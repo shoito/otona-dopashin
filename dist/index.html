@@ -140,6 +140,17 @@ a:focus-visible,button:focus-visible{outline:var(--focus-ring);outline-offset:3p
 .st.due{background:var(--color-danger);color:var(--color-on-strong)}.st.done{background:var(--color-success);color:var(--color-on-strong)}
 .room.next{background:var(--color-accent-soft);border-color:var(--color-accent)}
 .room.next::before{content:"次はここ";position:absolute;left:var(--space-3);top:calc(-1 * var(--space-3));background:var(--color-accent);color:var(--color-on-accent);font-size:var(--fs-2xs);font-weight:var(--fw-bold);border-radius:var(--radius-s);padding:0 var(--space-2)}
+.relay{background:var(--band-bg);color:var(--band-fg);border-radius:var(--radius-m);padding:var(--space-5);margin-top:var(--space-5);display:grid;gap:var(--space-3)}
+.relay h3{font-size:var(--fs-xl)}.relay h3 small{font-family:var(--font-body);font-size:var(--fs-s);color:var(--band-fg-muted);margin-left:var(--space-2);font-weight:var(--fw-regular)}
+.relay ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--space-2)}
+.relay li{font-size:var(--fs-s);font-weight:var(--fw-bold);background:rgb(255 255 255 / .08);border-radius:var(--radius-pill);padding:var(--space-1) var(--space-3)}
+.relay li.ok{color:var(--band-fg-muted);text-decoration:line-through}.relay li.now{background:var(--color-accent);color:var(--color-on-accent)}
+.relay .rgo{display:flex;align-items:center;justify-content:center;min-height:var(--btn-min-h);border-radius:var(--btn-radius);background:var(--btn-primary-bg);color:var(--btn-primary-fg);font-weight:var(--fw-bold);font-size:var(--fs-l);text-decoration:none}
+.relay p{margin:0;font-size:var(--fs-s);color:var(--band-fg-muted)}
+.relay .cal{display:flex;gap:var(--space-2);align-items:center;flex-wrap:wrap;font-size:var(--fs-s);color:var(--band-fg-muted)}
+.relay .cal select,.relay .cal button{font:inherit;font-size:var(--fs-s);min-height:40px;border-radius:var(--radius-s);border:1px solid var(--band-fg-muted);background:transparent;color:var(--band-fg);padding:0 var(--space-3)}
+.relay .cal button{cursor:pointer;font-weight:var(--fw-bold)}
+.relay .cal option{color:var(--color-text);background:var(--color-surface)}
 .course.on{cursor:pointer}.course.sel{outline:2px solid var(--color-accent)}
 /* セクション */
 main{padding-bottom:var(--space-4)}
@@ -168,9 +179,10 @@ footer a{font-weight:var(--fw-bold)}
 </div>
 <div class="wrap"><div class="today">
 <div class="today-head"><h2>今日の時間割</h2><div class="stats" id="stats"></div></div>
+<div class="relay" id="relay"></div>
 <div class="ctabs" id="ctabs" role="tablist"></div>
 <div class="rooms" id="rooms"></div>
-<p class="note">テーマごとの「今日のクエスト」は15問・約5分。復習がたまっているテーマからがおすすめです。</p>
+<p class="note">テーマごとの「今日のクエスト」は15問・約5分。じっくりやる日は、テーマを選んで進めましょう。</p>
 </div></div></header>
 
 <main class="wrap">
@@ -251,6 +263,16 @@ function speakDeck(id,name,worldIds){const mk=t=>({type:'speak',q:L('英語で�
  def(id,name,()=>{let pool=W.filter(w=>worldIds.includes(w.id)).flatMap(w=>w.sk);if(!pool.length)pool=W.flatMap(w=>w.sk);pool=pool.filter(s=>SK[s]&&!SK[s].speak&&!SK[s].listen&&!SK[s].write);
   for(let k=0;k<60&&pool.length;k++){const s=pick(pool);let q;try{q=SK[s].g()}catch(e){continue}const t=q&&q.say,n=typeof t==='string'?t.split(' ').length:0;if(n>=3&&n<=14&&/^[A-Z"']/.test(t)&&/[.!?]$/.test(t)&&!/_|\d{3,}/.test(t))return mk(t)}return mk('Nice to meet you.')});SK[id].speak=1}
 const lesson=(id,o)=>{const sk=SK[id];if(!sk)return;if(!o.v){let c;Object.defineProperty(o,"v",{get(){if(c===undefined)c=lessonAutoV(sk);return c},set(x){c=x},enumerable:true,configurable:true})}sk.lesson=o};
+
+// ---------- カレンダー登録（.ics）：毎日決まった時刻に10分の予定と通知 ----------
+// hm='07:30' 形式。タイムゾーンなしの時刻（端末の時刻のまま）で書くので、どの国でもその時刻に出る
+const icsDaily=(hm,url,title)=>{const p=n=>String(n).padStart(2,'0'),d=new Date(),[h,m]=hm.split(':').map(Number);d.setDate(d.getDate()+1);
+ const day=`${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}`,now=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+ const e=s=>String(s).replace(/[\;,]/g,c=>'\\'+c);
+ return['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//otona-dopashin//JA','CALSCALE:GREGORIAN','BEGIN:VEVENT',`UID:otona-dopashin-daily-${hm.replace(':','')}@otona-dopashin`,`DTSTAMP:${now}`,
+  `DTSTART:${day}T${p(h)}${p(m)}00`,'DURATION:PT10M','RRULE:FREQ=DAILY',`SUMMARY:${e(title)}`,`DESCRIPTION:${e('忘れかけた問題を思い出す5分。 '+url)}`,`URL:${url}`,
+  'BEGIN:VALARM','ACTION:DISPLAY',`DESCRIPTION:${e(title)}`,'TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n')+'\r\n'};
+const dlText=(name,text,type)=>{const u=URL.createObjectURL(new Blob([text],{type})),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)};
 // SVG で自動生成するキャラクター。同じ種（seed）からは必ず同じキャラができる。
 // デザイン：しずく形のやわらかい体、落ち着いた和の色、白く光る点の目（口はなし）、小さな手足、旅と勉強の小物
 // stage: 0=たまご 1=ちび 2=こども 3=おとな 4=ボス。rarity: N / R / SR（小物の数と珍しさが変わる）
@@ -341,6 +363,29 @@ document.getElementById('stats').innerHTML=`<span class="pill">${FL}${streak}日
 // コース
 document.getElementById('courses').innerHTML=DATA.courses.map(c=>c.subjects.length?`<div class="course on" data-c="${c.id}" role="button" tabindex="0"><b>${esc(c.name)}</b><span>${c.subjects.map(s=>esc(s.name)).join('・')}</span></div>`:`<div class="course soon"><b>${esc(c.name)}</b><span>準備中</span></div>`).join('');
 render();
+// ---------- 今日の5分：テーマをまたいで、復習がたまっているところから合計15問 ----------
+// 始めたテーマのうち「今日まだ」で復習の多い順に最大3つ。まだ何も始めていなければ、いま選んでいるコースの最初から
+const RKEY='dopa-relay',RTOTAL=15;
+const rGet=()=>{try{const r=JSON.parse(localStorage.getItem(RKEY));return r&&r.d===t&&Array.isArray(r.steps)?r:null}catch(e){return null}};
+function rPlan(){const started=all.filter(s=>s.st),pri=s=>(s.st.done?0:1000)+s.st.due;
+ let pick=started.filter(s=>!s.st.done||s.st.due>0).sort((a,b)=>pri(b)-pri(a)).slice(0,3);
+ if(!pick.length&&!started.length)pick=all.filter(s=>s.course===cur).slice(0,3);
+ if(!pick.length)return null;
+ const k=pick.length,base=Math.floor(RTOTAL/k);
+ return{d:t,i:0,steps:pick.map((s,j)=>({key:s.key,href:`${s.course.id}/${s.id}.html`,name:s.name,n:base+(j<RTOTAL%k?1:0)}))}}
+const HMS=[['07:30','朝 7:30'],['12:15','昼 12:15'],['19:30','夜 19:30'],['22:00','寝る前 22:00']];
+function relayRender(){const el=document.getElementById('relay'),r=rGet(),fin=r&&r.i>=r.steps.length,plan=r&&!fin?r:rPlan();
+ let hm='07:30';try{hm=localStorage.getItem('dopa-cal')||hm}catch(e){}
+ const cal=`<div class="cal"><span>毎日の時刻を</span><select id="calT" aria-label="時刻">${HMS.map(([v,l])=>`<option value="${v}"${v===hm?' selected':''}>${l}</option>`).join('')}</select><button id="calGo">📅 カレンダーに入れる</button></div>`;
+ if(fin){el.innerHTML=`<h3>今日の5分 ✓<small>${r.steps.map(s=>esc(s.name)).join('・')}</small></h3><p>今日の分は済みました。続けるなら、下のテーマから選んでください。</p>${cal}`;return}
+ if(!plan){el.innerHTML=`<h3>今日の5分<small>今日の復習はありません</small></h3><p>どのテーマも今日の分は済んでいます。</p>${cal}`;return}
+ const go=r?r.steps[r.i]:plan.steps[0];
+ el.innerHTML=`<h3>今日の5分<small>${RTOTAL}問・テーマをまたいで復習から</small></h3><ol>${plan.steps.map((s,j)=>`<li class="${r&&j<r.i?'ok':r&&j===r.i?'now':''}">${esc(s.name)} ${s.n}問</li>`).join('')}</ol><a class="rgo" id="rgo" href="${go.href}?relay=1">${r&&r.i>0?`続きから（${r.i+1} / ${r.steps.length}）`:'始める'}</a>${cal}`;
+ document.getElementById('rgo').onclick=()=>{if(!r)try{localStorage.setItem(RKEY,JSON.stringify(plan))}catch(e){}}}
+relayRender();
+document.addEventListener('click',e=>{if(e.target.id!=='calGo')return;const hm=document.getElementById('calT').value;try{localStorage.setItem('dopa-cal',hm)}catch(e){}
+ dlText('otona-dopashin.ics',icsDaily(hm,location.href.replace(/[?#].*$/,''),'おとなのドパシン 今日の5分'),'text/calendar');e.target.textContent='📅 作りました（開いて追加）'});
+document.addEventListener('click',e=>{if(e.target.closest('[data-c]'))relayRender()});
 }
 </script>
 </body></html>

@@ -753,6 +753,16 @@ function speakDeck(id,name,worldIds){const mk=t=>({type:'speak',q:L('英語で�
   for(let k=0;k<60&&pool.length;k++){const s=pick(pool);let q;try{q=SK[s].g()}catch(e){continue}const t=q&&q.say,n=typeof t==='string'?t.split(' ').length:0;if(n>=3&&n<=14&&/^[A-Z"']/.test(t)&&/[.!?]$/.test(t)&&!/_|\d{3,}/.test(t))return mk(t)}return mk('Nice to meet you.')});SK[id].speak=1}
 const lesson=(id,o)=>{const sk=SK[id];if(!sk)return;if(!o.v){let c;Object.defineProperty(o,"v",{get(){if(c===undefined)c=lessonAutoV(sk);return c},set(x){c=x},enumerable:true,configurable:true})}sk.lesson=o};
 
+// ---------- カレンダー登録（.ics）：毎日決まった時刻に10分の予定と通知 ----------
+// hm='07:30' 形式。タイムゾーンなしの時刻（端末の時刻のまま）で書くので、どの国でもその時刻に出る
+const icsDaily=(hm,url,title)=>{const p=n=>String(n).padStart(2,'0'),d=new Date(),[h,m]=hm.split(':').map(Number);d.setDate(d.getDate()+1);
+ const day=`${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}`,now=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+ const e=s=>String(s).replace(/[\;,]/g,c=>'\\'+c);
+ return['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//otona-dopashin//JA','CALSCALE:GREGORIAN','BEGIN:VEVENT',`UID:otona-dopashin-daily-${hm.replace(':','')}@otona-dopashin`,`DTSTAMP:${now}`,
+  `DTSTART:${day}T${p(h)}${p(m)}00`,'DURATION:PT10M','RRULE:FREQ=DAILY',`SUMMARY:${e(title)}`,`DESCRIPTION:${e('忘れかけた問題を思い出す5分。 '+url)}`,`URL:${url}`,
+  'BEGIN:VALARM','ACTION:DISPLAY',`DESCRIPTION:${e(title)}`,'TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n')+'\r\n'};
+const dlText=(name,text,type)=>{const u=URL.createObjectURL(new Blob([text],{type})),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)};
+
 // 図解（SVG）。問題や解説に「言葉＋図」で示すための部品（二重符号化：Mayer のマルチメディア原理）
 // どれも <svg class="viz"> の文字列を返す。色は currentColor（文字色）と var(--color-world)（教科・ワールドの色）
 const vS=(w,h,body,label)=>`<svg class="viz" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label||'図'}">${body}</svg>`;
@@ -1137,7 +1147,7 @@ function monCard(seed,o,rar,title,sub){return`<h2>${title}</h2>${monster(seed,o)
 // ---------- セッション ----------
 let run=null,timer=null;
 function start(mode,arg){let q=[];
- if(mode==='daily')q=buildDaily();else if(mode==='weak')q=buildWeak();else if(mode==='skill')q=buildSkill(arg);else if(mode==='boss')q=buildBoss(arg);else if(mode==='test')q=buildTest();else if(mode==='mock')q=buildMock();else if(mode==='diag')q=buildDiag();
+ if(mode==='daily')q=buildDaily();else if(mode==='relay'){q=buildDaily().slice(0,arg);if(!q.length)q=buildWeak().slice(0,arg)}else if(mode==='weak')q=buildWeak();else if(mode==='skill')q=buildSkill(arg);else if(mode==='boss')q=buildBoss(arg);else if(mode==='test')q=buildTest();else if(mode==='mock')q=buildMock();else if(mode==='diag')q=buildDiag();
  run={wr:{},mode,arg,queue:q,total:q.length,i:0,c:0,combo:0,maxc:0,xp:0,miss:[],seen:{},rq:{},lv0:lvl(D.xp),st0:stageOf(lvl(D.xp)),done:false,answered:0,det:{},sc:{},dg:{},ex:{}};
  clearInterval(timer);$('#bhud').hidden=mode!=='boss';
  if(mode==='boss'){misAdd('boss');const w=W.find(x=>x.id===arg);run.boss={hp:10,max:10,hearts:3,seed:'boss-'+SKEY+arg};$('#bpic').innerHTML=monster(run.boss.seed,{stage:4,boss:true});$('#bname').textContent=monName(run.boss.seed);bossHud()}
@@ -1159,16 +1169,16 @@ function next(){if(run.done)return;let c;
  const isS=q.type==='speak';$('#spk').hidden=!isS;if(isS){$('#ord').hidden=true;$('#ch').hidden=true;$('#inp').hidden=true;$('#wr').hidden=true;$('#fb').hidden=true;$('#okb').hidden=true;run.inMode=false;$('#qbadge').textContent='スピーキング';speakUI(q);progress();hud();return}
  const isW=q.type==='write';$('#wr').hidden=!isW;if(isW){$('#ord').hidden=true;$('#ch').hidden=true;$('#inp').hidden=true;$('#fb').hidden=true;$('#okb').hidden=true;run.inMode=false;$('#qbadge').textContent=q.en?'英作文':'記述';writeUI(q);progress();hud();return}
  const isO=q.type==='order';run.inMode=!isO&&q.inp&&run.mode!=='ta'&&run.mode!=='boss'&&run.mode!=='mock'&&run.mode!=='diag'&&box(c.k)>=((accRecent()||0)>.9?1:D.easy?3:2);
- $('#qbadge').textContent=run.mode==='diag'?'診断':run.inMode?'入力チャレンジ XP×2':!D.cards[c.k]&&run.mode==='daily'?'NEW':D.cards[c.k]&&D.cards[c.k].due<=TODAY()&&run.mode==='daily'?'復習':'';
+ $('#qbadge').textContent=run.mode==='diag'?'診断':run.inMode?'入力チャレンジ XP×2':!D.cards[c.k]&&/daily|relay/.test(run.mode)?'NEW':D.cards[c.k]&&D.cards[c.k].due<=TODAY()&&/daily|relay/.test(run.mode)?'復習':'';
  $('#ord').hidden=!isO;$('#ch').hidden=isO||run.inMode;$('#inp').hidden=!run.inMode;$('#fb').hidden=true;$('#qc').classList.remove('shake');$('#oa').className='card oa';
- run.conf=null;run.askConf=!isO&&!run.inMode&&['daily','weak','skill','test'].includes(run.mode)&&box(c.k)>=1&&Math.random()<.25;
+ run.conf=null;run.askConf=!isO&&!run.inMode&&['daily','weak','skill','test','relay'].includes(run.mode)&&box(c.k)>=1&&Math.random()<.25;
  if(isO){run.sel=[];ord()}else if(run.inMode)inputUI(q);else{const long=q.ch.some(x=>plain(x).length>11);$('#ch').className='choices'+(long?' one':'');$('#ch').innerHTML=q.ch.map((x,i)=>`<button data-i="${i}"><span class="kbd">${i+1}</span><span>${x}</span></button>`).join('');if(run.askConf){$('#ch').insertAdjacentHTML('beforebegin','<div id="confRow" class="conf"><span>答える前に：自信は？</span><button class="ghost" data-conf="hi">ある</button><button class="ghost" data-conf="lo">ない</button></div>');$('#ch').classList.add('locked')}}
  if(q.listen){if(SP.ok&&(SP.voices.length||!speechSynthesis.getVoices().length)){$('#qq').innerHTML=q.q+`<div class="listen"><button class="lbtn" data-play="">${SPK}<span>もう一度きく</span></button><button class="sayb" data-play="" data-slow="1">ゆっくり</button></div>`;setTimeout(()=>speak(q.say,{force:true}),250)}
   else $('#qq').innerHTML=q.q+`<p class="note">この端末では英語の読み上げが使えないため、英文を表示しています。</p><div class="math">${esc(q.say)}</div>`}
  $('#okb').hidden=true;$('#mini').className='minipet';
- if(run.mode==='diag')$('#qaux').innerHTML='<button id="dunno" class="ghost dunno">わからない（とばす）</button>';else if(D.easy&&['daily','weak','skill','test'].includes(run.mode))easyHelp(c,q);
- if(['daily','weak','skill','test'].includes(run.mode)){const pw=pitWarn(c.sk);if(pw)$('#qex').insertAdjacentHTML('afterbegin',pw)}
- if((run.mode==='daily'||run.mode==='weak')&&(run.lc||0)<2&&D.total>=3&&!D.lseen[c.sk]&&!(D.sk[c.sk]&&D.sk[c.sk].n)&&showLesson(c.sk,'pre'))run.lc=(run.lc||0)+1;
+ if(run.mode==='diag')$('#qaux').innerHTML='<button id="dunno" class="ghost dunno">わからない（とばす）</button>';else if(D.easy&&['daily','weak','skill','test','relay'].includes(run.mode))easyHelp(c,q);
+ if(['daily','weak','skill','test','relay'].includes(run.mode)){const pw=pitWarn(c.sk);if(pw)$('#qex').insertAdjacentHTML('afterbegin',pw)}
+ if((run.mode==='daily'||run.mode==='weak'||run.mode==='relay')&&(run.lc||0)<2&&D.total>=3&&!D.lseen[c.sk]&&!(D.sk[c.sk]&&D.sk[c.sk].n)&&showLesson(c.sk,'pre'))run.lc=(run.lc||0)+1;
  progress();hud()}
 // 記述：字数（英語は語数）を数え、答え合わせで要素チェック → 自己採点
 const wcount=(q,s)=>q.en?(s.trim().match(/[A-Za-z0-9'’-]+/g)||[]).length:s.replace(/\s/g,'').length;
@@ -1224,7 +1234,7 @@ function judge(ok,el,trap){if(run.lock||run.done)return;run.lock=true;const q=ru
   if(mode!=='ta'&&q.say&&(D.snd||q.listen)&&SP.ok){$('#qv').innerHTML=`<div class="reveal">${kara(q.say)}</div>`;const t0=Date.now();speak(q.say,{el:$('#qv'),force:q.listen}).then(()=>setTimeout(next,Math.max(250,700-(Date.now()-t0))));return}
   setTimeout(next,mode==='ta'||mode==='mock'?300:750);return}
  run.wr[c.sk]=(run.wr[c.sk]||0)+1;react(false);el.classList.add('wrong');run.combo=0;$('#play').classList.remove('fever');run.miss.push(q);$('#qc').classList.add('shake');tone(150,.3,'sawtooth',.07);if(trap)D.traps[trap]=(D.traps[trap]||0)+1;
- if(mode==='daily'||mode==='weak'||mode==='skill'||mode==='test'){const n=run.rq[c.k]||0;if(n<2){run.rq[c.k]=n+1;run.queue.splice(Math.min(3,run.queue.length),0,c)}}
+ if(mode==='daily'||mode==='relay'||mode==='weak'||mode==='skill'||mode==='test'){const n=run.rq[c.k]||0;if(n<2){run.rq[c.k]=n+1;run.queue.splice(Math.min(3,run.queue.length),0,c)}}
  if(mode==='boss'){const b=run.boss;b.hearts--;const bp=$('#bpic');bp.classList.remove('atk');void bp.offsetWidth;bp.classList.add('atk');bossHud()}
  save();progress();hud();
  if(mode==='ta')return setTimeout(next,1300);if(mode==='mock'){el.classList.remove('wrong');return setTimeout(next,350)}
@@ -1233,7 +1243,7 @@ function judge(ok,el,trap){if(run.lock||run.done)return;run.lock=true;const q=ru
  const gm=run.conf==='hi'?'<p class="gm">💡 自信があったのに間違えた問題は、ここで直すと記憶に残りやすくなります。明日もう一度出します。</p>':`<p class="gm">${pick(GROW)}</p>`;
  // 間違えたとき：見せるのは「正解・図・一言」だけ。くわしい説明・ハマりポイント・レッスンは「くわしく」をタップしたら（やさしめモードでは開いておく）
  const one=hp?`<p class="pitone">✓ ${esc(hp.check)}</p>`:gm,lessonB=run.wr[c.sk]>=2&&SK[c.sk].lesson?`<button class="sayb" data-learn="${c.sk}" data-help="1">30秒レッスンを見る</button>`:'',
-  more=(q.evz?`<p class="fbx">${q.exp}</p>`:'')+(hp?pitCard(hp,'hit')+gm:'')+(mode==='daily'||mode==='weak'||mode==='skill'?'<p class="note">この問題は、少しあとでもう一度出ます。</p>':'')+lessonB;
+  more=(q.evz?`<p class="fbx">${q.exp}</p>`:'')+(hp?pitCard(hp,'hit')+gm:'')+(mode==='daily'||mode==='relay'||mode==='weak'||mode==='skill'?'<p class="note">この問題は、少しあとでもう一度出ます。</p>':'')+lessonB;
  $('#fbE').innerHTML=q.type==='write'?`<p>模範解答を見ながら、書き直すつもりで読みましょう。少しあとでもう一度出ます。</p>`:`<p>正解は <span class="ok">${ans}</span></p>${q.say&&(q.say!==q.ansH||q.listen)?`<p class="sayline">${kara(q.say)}</p>`:''}${q.evz||`<p class="fbx">${q.exp}</p>`}${one}${more?`<details class="fbmore"${D.easy||run.wr[c.sk]>=2?' open':''}><summary>くわしく</summary>${more}</details>`:''}`;
  const bp=['daily','weak','skill','test'].includes(mode)&&run.wr[c.sk]>=2&&!run.det[c.sk]?preFor(c.sk):null;if(bp&&D.easy)detour(c.sk,bp,true);
  $('#sayrow').innerHTML=(q.say&&SP.ok?sayBtns():'')+(bp?D.easy?`<p class="note back">🧱 2回つまずいたので、土台「${esc(SK[bp].name)}」を3問はさむよ</p>`:`<button class="sayb back" data-det="${bp}">🧱 土台に戻る：${esc(SK[bp].name)}（3問）</button>`:'');$('#nx').textContent=mode==='boss'&&run.boss.hearts<=0?'結果を見る':'次へ';$('#fb').hidden=false;
@@ -1283,7 +1293,7 @@ function finish(){if(!run||run.done)return;run.done=true;clearInterval(timer);tr
   if(win){extra=`<div class="stars">${starH(st)}</div>`;if(!D.boss[run.arg]){modal(monCard(b.seed,{stage:4,boss:true},'まとめ','まとめ問題をクリア','図鑑に記録されました'));const bw=W.find(x=>x.id===run.arg);if(bw&&bw.why&&bw.why.u&&!(D.myuse||{})[bw.id])modal(useAsk(bw),'あとで')}D.boss[run.arg]=Math.max(D.boss[run.arg]||0,st);tone(523,.15);tone(659,.15,'triangle',.12,.12);tone(784,.25,'triangle',.12,.24)}}
  else if(m==='diag'){const res=(CONFIG.diag||[]).filter(sk=>sk in run.dg),gaps=res.filter(sk=>!run.dg[sk]);D.diagR={d:t,r:run.dg};for(const sk of res){if(run.dg[sk])delete D.gap[sk];else D.gap[sk]=t}
   head=`${run.c}<small style="font-size:.35em"> / ${run.answered}</small>`;sub=gaps.length?`つまずきが ${gaps.length} か所 見つかりました。ここから直せば、上の問題も解けるようになる`:'土台はばっちり！ 今日のクエストへ進みましょう';extra=diagRes(res,run.dg)}
- else{head=`${run.c}<small style="font-size:.35em"> / ${run.answered}</small>`;sub=m==='daily'?'今日のクエスト クリア！':'おつかれさまでした';
+ else{head=`${run.c}<small style="font-size:.35em"> / ${run.answered}</small>`;sub=m==='daily'?'今日のクエスト クリア！':m==='relay'?relayDone():'おつかれさまでした';
   if(m==='daily'&&!D.daily[t]){D.daily[t]=1;const roll=Math.random(),rar=roll<.08?'SR':roll<.35?'R':'N',seed=SKEY+'-chest-'+t+'-'+D.mons.length;D.mons.push({seed,rar,day:t});
    modal(`<h2>今日の分を達成</h2><svg viewBox="0 0 120 90" width="140" style="margin:6px auto;display:block"><rect x="14" y="36" width="92" height="46" rx="6" fill="var(--p-brass-700)" stroke="var(--p-sumi-ink)" stroke-width="3"/><path d="M14 40Q60 0 106 40Z" fill="var(--p-brass-500)" stroke="var(--p-sumi-ink)" stroke-width="3"/><rect x="52" y="44" width="16" height="18" rx="3" fill="var(--p-brass-500)" stroke="var(--p-sumi-ink)" stroke-width="3"/></svg><p>今日の分を達成しました。開いてみましょう。</p>`,'開く');
    modal(monCard(seed,{stage:3,rarity:rar},rar,'新しいカード','明日も続けると、また1枚増えます'))}}
@@ -1294,7 +1304,7 @@ function finish(){if(!run||run.done)return;run.done=true;clearInterval(timer);tr
  if(Date.now()-D.sess.start>25*60000&&!D.sess.brk){D.sess.brk=1;modal('<h2>ひと休みしましょう</h2><p>25分以上続けています。<br>目を休めて、水を飲み、少し体を動かしましょう。<br>今日の分が終わっていれば、続きは明日のほうが効果的です。</p>','休憩する')}
  save();const up=L2>run.lv0;if(up)[523,659,784,1047].forEach((f,i)=>tone(f,.18,'triangle',.12,i*.11));
  $('#resC').innerHTML=`${monster(m==='boss'&&run.boss.hp<=0?run.boss.seed:PET,m==='boss'&&run.boss.hp<=0?{stage:4,boss:true}:{stage:stageOf(L2),rarity:L2>=15?'SR':L2>=10?'R':'N'})}<p class="dg" style="font-size:20px">${m==='ta'?'タイムアップ！':m==='diag'?'つまずき診断 結果':m==='mock'?'実戦模試 結果':m==='boss'?'まとめ問題':'クリア！'}</p><div class="dg big">${head}</div>${extra}<p>${sub}</p><p>最大コンボ ${run.maxc}・獲得 ${run.xp} XP</p>${up?`<span class="lvup">レベルアップ！ Lv.${L2}</span>`:''}${m==='daily'?`<p class="note">間違えた問題は、明日また出題されます。</p>`:''}`;
- $('#again').textContent=m==='daily'?'おかわり（苦手10問）':'もう一回';
+ $('#again').textContent=m==='daily'?'おかわり（苦手10問）':m==='relay'?relayLabel():'もう一回';
  $('#rev').innerHTML=run.miss.length?`<h2 class="sec">ふりかえり（${run.miss.length}問）</h2>`+run.miss.map((q,k)=>`<div class="rv">${bl(q.q)}${q.viz||''}<p>正解：<span class="ok">${q.ansH}</span></p>${q.say?`<p class="sayline">${kara(q.say)}</p>`:''}<p>${q.exp}</p>${q.evz||''}${q.say&&SP.ok?sayBtns(k):''}</div>`).join(''):'<p class="note" style="text-align:center;margin-top:20px">ノーミス！ 罠をすべてかわした。</p>';
  show('result')}
 
@@ -1479,8 +1489,8 @@ const dstr=d=>{const x=new Date(d*864e5);return`${x.getUTCMonth()+1}月${x.getUT
 const avgM=sks=>sks.length?sks.reduce((a,s)=>a+mastery(s),0)/sks.length:0;
 function testHtml(){if(!testOn())return`<button class="ghost tlink" id="tSetGo">📅 定期テストの範囲を設定</button>`;const left=D.test.d-TODAY(),ws=W.filter(w=>D.test.w.includes(w.id)),m=avgM(ws.flatMap(w=>w.sk));
  return`<div class="tcard"><h3>📅 定期テストまで <span class="td">${left===0?'今日！':'あと'+left+'日'}</span></h3><p>範囲：${ws.map(w=>esc(w.name)).join('・')}</p><div class="tbar"><i style="width:${Math.round(m*100)}%"></i></div><p>範囲の仕上がり ${Math.round(m*100)}%　${left>=7?'毎日少しずつ。前日の一夜づけより、間をあけた復習が効く':left>=2?'苦手から順に総ざらい':'最後は見直しと睡眠を大切に'}</p><button class="go" id="tGo">範囲を総ざらい（${GOAL}問）</button></div>`}
-const WHENS=['朝の通勤中','昼休み','夕食のあと','寝る前','寝る前'];
-function whenHtml(){if(D.when)return`<div class="when"><b>⏰ 約束：${esc(D.when)}に${GOAL}問</b><p class="note">決めた時間にやると習慣になりやすい。<button class="mini" id="whenRe">変える</button></p></div>`;
+const WHENS=['朝の通勤中','昼休み','夕食のあと','寝る前'],WHEN_HM={'朝の通勤中':'07:30','昼休み':'12:15','夕食のあと':'19:30','寝る前':'22:00'};
+function whenHtml(){if(D.when)return`<div class="when"><b>⏰ 約束：${esc(D.when)}に${GOAL}問</b><p class="note">決めた時間にやると習慣になりやすい。<button class="mini" id="whenRe">変える</button></p><button class="ghost" id="whenCal" style="width:100%;margin-top:8px">📅 カレンダーに毎日の予定として入れる</button></div>`;
  return`<div class="when"><b>⏰ いつやる？ 先に決めておこう</b><div class="wchips">${WHENS.map(w=>`<button class="ghost" data-when="${w}">${w}</button>`).join('')}</div><p class="note">「いつ・どこで」を決めておくと、続けやすくなることが研究でわかっています。</p></div>`}
 function testUI(){$('#testSet').hidden=true;return;const t=TODAY(),cur=testOn()?D.test:{w:[],d:t+14};const iso=d=>new Date(d*864e5).toISOString().slice(0,10);
  $('#testSet').innerHTML=`<h2>定期テスト対策</h2><p class="note">テストの範囲（ワールド）と日にちを入れると、今日のクエストが範囲から優先して出て、ホームに「範囲を総ざらい」が出ます。</p><div class="tsel">${W.map(w=>`<label><input type="checkbox" value="${w.id}" ${cur.w.includes(w.id)?'checked':''}>${esc(w.name)}</label>`).join('')}</div><label class="note">テストの日 <input type="date" id="tDate" value="${iso(cur.d)}" min="${iso(t)}"></label><div class="btns"><button class="go" id="tSave">保存</button>${testOn()?'<button class="ghost" id="tClear">対策を終える</button>':''}</div>`}
@@ -1533,7 +1543,7 @@ document.addEventListener('click',e=>{const wEl=e.target.closest('[data-w]');if(
  if(b.dataset.rate){D.rate=b.dataset.rate;save();voiceUI();return speak('Hello! Let\'s study English together.',{force:true,el:$('#vtest')})}
  switch(b.id){case'daily':start('daily');break;case'more':start('weak');break;case'mTA':start('ta');break;case'mDex':dex();break;case'mSt':stats();break;
  case'pet':tone(880,.1);tone(1175,.12,'triangle',.1,.08);b.querySelector('.mon')?.animate([{transform:'translateY(0)'},{transform:'translateY(-18px) rotate(-8deg)'},{transform:'translateY(0)'}],{duration:420});break;
- case'nx':afterFb();break;case'wsub':writeCheck();break;case'whenRe':delete D.when;save();$('#voiceS').classList.contains('on')?whenUI():home();break;case'tGo':start('test');break;case'mSecret':showSecret();break;case'tShort':panel('🎬 ショート',shList());break;case'shX':case'shDone':shClose();break;case'shPause':case'shStage':shPause();break;case'shPrev':shSkip(-1);break;case'shNext':shSkip(1);break;case'tPit':case'pitBack':panel('🚧 ハマりポイント図鑑',pitDex());break;case'tMock':panel('🏁 実戦模試',examHtml());break;case'tDiag':panel('🩺 つまずき診断',diagHome().replace('tlink','go'));break;case'tTest':if(testOn())panel('📅 定期テスト',testHtml());else{voiceUI();planUI();easyUI();whenUI();testUI();bakUI();show('voiceS');setTimeout(()=>$('#testSet').scrollIntoView({behavior:'smooth'}),100)}break;case'mNature':showNature();break;case'safeCopy':D.bak=TODAY();save();copyText(bakCode());home();break;case'safeLater':D.iosHide=TODAY()+3;if(!RISKY||D.total>=30)D.bak=TODAY()-(RISKY||EMBED?4:23);save();home();break;case'mockGo':start('mock');break;case'diagGo':start('diag');break;case'dunno':if(run&&!run.lock&&run.mode==='diag')judge(false,$('#qc'),null);break;case'easyTg':D.easy=!D.easy;save();easyUI();banner(D.easy?'やさしめモードをオンにしました':'やさしめモードをオフにしました');break;case'easyOn':D.easy=true;save();b.outerHTML='<p class="note">✓ やさしめモードをオンにしました</p>';break;
+ case'nx':afterFb();break;case'wsub':writeCheck();break;case'whenCal':{const hm=WHEN_HM[D.when]||'07:30';dlText('otona-dopashin.ics',icsDaily(hm,new URL('../',location.href).href,'おとなのドパシン 今日の5分'),'text/calendar');banner(`📅 毎日 ${hm} の予定を作りました`);break}case'whenRe':delete D.when;save();$('#voiceS').classList.contains('on')?whenUI():home();break;case'tGo':start('test');break;case'mSecret':showSecret();break;case'tShort':panel('🎬 ショート',shList());break;case'shX':case'shDone':shClose();break;case'shPause':case'shStage':shPause();break;case'shPrev':shSkip(-1);break;case'shNext':shSkip(1);break;case'tPit':case'pitBack':panel('🚧 ハマりポイント図鑑',pitDex());break;case'tMock':panel('🏁 実戦模試',examHtml());break;case'tDiag':panel('🩺 つまずき診断',diagHome().replace('tlink','go'));break;case'tTest':if(testOn())panel('📅 定期テスト',testHtml());else{voiceUI();planUI();easyUI();whenUI();testUI();bakUI();show('voiceS');setTimeout(()=>$('#testSet').scrollIntoView({behavior:'smooth'}),100)}break;case'mNature':showNature();break;case'safeCopy':D.bak=TODAY();save();copyText(bakCode());home();break;case'safeLater':D.iosHide=TODAY()+3;if(!RISKY||D.total>=30)D.bak=TODAY()-(RISKY||EMBED?4:23);save();home();break;case'mockGo':start('mock');break;case'diagGo':start('diag');break;case'dunno':if(run&&!run.lock&&run.mode==='diag')judge(false,$('#qc'),null);break;case'easyTg':D.easy=!D.easy;save();easyUI();banner(D.easy?'やさしめモードをオンにしました':'やさしめモードをオフにしました');break;case'easyOn':D.easy=true;save();b.outerHTML='<p class="note">✓ やさしめモードをオンにしました</p>';break;
  case'pSave':{const p=planGet();p.name=$('#pName').value.trim();p.target=Math.max(0,Math.min(500,+$('#pTarget').value||0));p.nai={};document.querySelectorAll('#planSet .nv').forEach(x=>{const v=Math.max(0,Math.min(5,parseInt(x.value)||0));(p.nai[x.dataset.y]=p.nai[x.dataset.y]||[])[+x.dataset.i]=v||''});planSet(p);$('#pSum').textContent=`内申点 ${naiSum(p)} / 135`;banner('合格プランを保存しました');break}case'tSetGo':voiceUI();easyUI();testUI();bakUI();show('voiceS');setTimeout(()=>$('#testSet').scrollIntoView({behavior:'smooth'}),100);break;
  case'tSave':{const w=[...document.querySelectorAll('#testSet input[type=checkbox]:checked')].map(x=>x.value),v=$('#tDate').value;if(!w.length||!v){banner('範囲とテストの日を選んでください');break}const[y,mo,da]=v.split('-').map(Number);D.test={w,d:Math.floor(Date.UTC(y,mo-1,da)/864e5)};save();banner('📅 定期テスト対策をセットしました');home();break}
  case'tClear':delete D.test;save();testUI();banner('対策を終えました');break;
@@ -1542,7 +1552,7 @@ document.addEventListener('click',e=>{const wEl=e.target.closest('[data-w]');if(
  case'repCopy':copyText(report());break;case'spM':speakGo();break;case'spL':speak(run.q.target,{force:true,el:$('#spT')});break;case'spSkip':if(!run.lock){$('#spM').disabled=true;judge(false,$('#spT'),null)}break;case'mVoice':voiceUI();planUI();easyUI();whenUI();testUI();bakUI();show('voiceS');break;case'tHome':home();break;case'lGo':closeLesson(true);break;case'lClose':closeLesson(false);break;case'snd2':D.snd=!D.snd;save();voiceUI();break;case'vtry':speak('Hello! Let\'s study English together.',{force:true,el:$('#vtest')});break;case'back4':home();break;case'isub':submitInput();break;
  case'oc':{const q=run.q;if(run.lock||run.sel.length!==q.words.length)break;const sa=run.sel.map(k=>q.words[k]);$('#oa').innerHTML=q.sep?bl(sa.join(q.sep)):bl(cap(sa.join(' '))+q.ansH.slice(-1));judge(sa.join('\u0001')===q.toks.join('\u0001'),$('#oa'),null);$('#oc').disabled=true;break}
  case'quit':clearInterval(timer);if(run){run.done=true;save()}try{speechSynthesis.cancel()}catch(e){}home();break;
- case'again':start(run.mode==='daily'?'weak':run.mode,run.arg);break;case'home2':case'back':case'back2':case'back3':home();break;
+ case'again':if(run.mode==='relay'){relayGo();break}start(run.mode==='daily'?'weak':run.mode,run.arg);break;case'home2':case'back':case'back2':case'back3':home();break;
  case'bossGo':start('boss',curW);break;case'mOk':modals.shift();nextModal();break;
  case'snd':D.snd=!D.snd;save();home();break;
  case'reset':if(b.dataset.arm){const snd=D.snd;localStorage.removeItem(SKEY);D={v:2,xp:0,sk:{},ta:0,days:[],total:0,snd,cards:{},traps:{},log:{},boss:{},guard:{},daily:{},mons:[],sess:{start:0,last:0,brk:0}};save();delete b.dataset.arm;stats()}else{b.dataset.arm=1;b.textContent='本当に消す？もう一度タップ'}break}});
@@ -1593,7 +1603,18 @@ addEventListener('popstate',e=>{if(!HS.ok)return;if(HS.skip){HS.skip--;return}
  HS.hd=n;hBack();hQ()});
 new MutationObserver(hQ).observe(document.body,{attributes:true,attributeFilter:['hidden'],subtree:true});
 
-home();
+// ---------- 今日の5分（入口ページで組んだ、テーマをまたぐリレー）----------
+// dopa-relay = {d:日, steps:[{key,href,name,n}], i:次にやる番号}。各テーマでは「今日のクエスト」と同じ選び方で n 問だけ出す
+const RKEY='dopa-relay';
+const relayGet=()=>{try{const r=JSON.parse(localStorage.getItem(RKEY));return r&&r.d===TODAY()&&Array.isArray(r.steps)?r:null}catch(e){return null}};
+const relaySet=r=>{try{localStorage.setItem(RKEY,JSON.stringify(r))}catch(e){}};
+// クエストを終えたら次へ進める（いまのテーマの番のときだけ。開き直しても二重に進まない）
+function relayDone(){const r=relayGet();if(!r)return'おつかれさまでした';if(r.steps[r.i]&&r.steps[r.i].key===SKEY){r.i++;relaySet(r)}return`今日の5分 ${Math.min(r.i,r.steps.length)} / ${r.steps.length}`}
+function relayLabel(){const r=relayGet(),nx=r&&r.steps[r.i];return nx?`次へ：${nx.name}（${nx.n}問）▶`:'今日の5分 完了 ✓ 入口へ'}
+function relayGo(){const r=relayGet(),nx=r&&r.steps[r.i];location.href=nx?'../'+nx.href+'?relay=1':'../index.html'}
+{const r=/[?&]relay=1/.test(location.search)?relayGet():null,s=r&&r.steps[r.i];
+ try{if(location.search)history.replaceState(null,'',location.pathname)}catch(e){}
+ home();if(s&&s.key===SKEY)start('relay',s.n)}
 
 
 document.addEventListener('change',e=>{if(e.target&&e.target.id==='bIn'&&e.target.files[0]){const r=new FileReader();r.onload=()=>bakLoad(r.result);r.readAsText(e.target.files[0]);e.target.value=''}});

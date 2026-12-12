@@ -57,3 +57,13 @@ function speakDeck(id,name,worldIds){const mk=t=>({type:'speak',q:L('英語で�
  def(id,name,()=>{let pool=W.filter(w=>worldIds.includes(w.id)).flatMap(w=>w.sk);if(!pool.length)pool=W.flatMap(w=>w.sk);pool=pool.filter(s=>SK[s]&&!SK[s].speak&&!SK[s].listen&&!SK[s].write);
   for(let k=0;k<60&&pool.length;k++){const s=pick(pool);let q;try{q=SK[s].g()}catch(e){continue}const t=q&&q.say,n=typeof t==='string'?t.split(' ').length:0;if(n>=3&&n<=14&&/^[A-Z"']/.test(t)&&/[.!?]$/.test(t)&&!/_|\d{3,}/.test(t))return mk(t)}return mk('Nice to meet you.')});SK[id].speak=1}
 const lesson=(id,o)=>{const sk=SK[id];if(!sk)return;if(!o.v){let c;Object.defineProperty(o,"v",{get(){if(c===undefined)c=lessonAutoV(sk);return c},set(x){c=x},enumerable:true,configurable:true})}sk.lesson=o};
+
+// ---------- カレンダー登録（.ics）：毎日決まった時刻に10分の予定と通知 ----------
+// hm='07:30' 形式。タイムゾーンなしの時刻（端末の時刻のまま）で書くので、どの国でもその時刻に出る
+const icsDaily=(hm,url,title)=>{const p=n=>String(n).padStart(2,'0'),d=new Date(),[h,m]=hm.split(':').map(Number);d.setDate(d.getDate()+1);
+ const day=`${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}`,now=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+ const e=s=>String(s).replace(/[\;,]/g,c=>'\\'+c);
+ return['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//otona-dopashin//JA','CALSCALE:GREGORIAN','BEGIN:VEVENT',`UID:otona-dopashin-daily-${hm.replace(':','')}@otona-dopashin`,`DTSTAMP:${now}`,
+  `DTSTART:${day}T${p(h)}${p(m)}00`,'DURATION:PT10M','RRULE:FREQ=DAILY',`SUMMARY:${e(title)}`,`DESCRIPTION:${e('忘れかけた問題を思い出す5分。 '+url)}`,`URL:${url}`,
+  'BEGIN:VALARM','ACTION:DISPLAY',`DESCRIPTION:${e(title)}`,'TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n')+'\r\n'};
+const dlText=(name,text,type)=>{const u=URL.createObjectURL(new Blob([text],{type})),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)};
