@@ -1,7 +1,7 @@
 {
   "name": "旅と地理",
   "tagline": "気候と地形と文化を知って、旅先を深く楽しむ",
-  "background": "#fff1c9",
+  "background": "var(--color-surface-sunken)",
   "storageKey": "otona-travel-v1",
   "titles": [
     "旅と地理の見習い",
@@ -53,7 +53,7 @@
       "id": "earth",
       "name": "気候と地形",
       "sub": "気候と季節・日本の地形",
-      "col": "#7aa2ff",
+      "col": "var(--p-world-1)",
       "sk": [
         "cl",
         "jp",
@@ -64,7 +64,7 @@
       "id": "world",
       "name": "世界の地域",
       "sub": "ヨーロッパを歩く・アジアとオセアニア・アメリカ大陸",
-      "col": "#3fd4b4",
+      "col": "var(--p-world-2)",
       "sk": [
         "eu",
         "as",
@@ -75,7 +75,7 @@
       "id": "trip",
       "name": "旅の技術",
       "sub": "旅の技術と地図",
-      "col": "#ff8a5c",
+      "col": "var(--p-world-3)",
       "sk": [
         "tr"
       ]
@@ -84,7 +84,7 @@
       "id": "more",
       "name": "アフリカ・中東と、日本をめぐる",
       "sub": "砂漠と大河の地域・日本の端と自然・祭りと温泉",
-      "col": "#c58bff",
+      "col": "var(--p-world-4)",
       "sk": [
         "af",
         "jt"

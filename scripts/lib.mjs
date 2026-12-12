@@ -71,7 +71,7 @@ export function buildSubject(course, subject) {
   const script = subjectScript(course, subject) + '\n//--UI--\n' + read('src/engine/game.js').replace('//@SHORTS@', read('src/engine/shorts.js')).replace('//@NAV@', read('src/engine/nav.js'));
   const vars = {
     SUBJECT: cfg.name, COURSE: c.name, COURSE_SHORT: c.short, TAGLINE: cfg.tagline,
-    BG: cfg.background, MATH_SIZE: cfg.mathSize, STYLE: read('src/engine/style.css'), SCRIPT: script,
+    BG: cfg.background, MATH_SIZE: cfg.mathSize, STYLE: read('src/engine/tokens.css') + '\n' + read('src/engine/style.css'), SCRIPT: script,
   };
   return read('src/engine/template.html').replace(/\{\{(\w+)\}\}/g, (_, k) => {
     if (!(k in vars)) throw new Error(`template: unknown {{${k}}}`);
@@ -90,8 +90,8 @@ export function buildPortal() {
   }));
   const planned = json('site/plan.json').filter(p => !live.some(c => c.id === p.id)).map(p => ({ ...p, subjects: [] }));
   const data = { courses: [...live, ...planned].sort((a, b) => a.order - b.order) };
-  const vars = { DATA: JSON.stringify(data), ENGINE: read('src/engine/core.js') + read('src/engine/monsters.js') };
-  return read('site/index.html').replace(/\{\{(DATA|ENGINE)\}\}/g, (_, k) => vars[k]);
+  const vars = { DATA: JSON.stringify(data), ENGINE: read('src/engine/core.js') + read('src/engine/monsters.js'), TOKENS: read('src/engine/tokens.css') };
+  return read('site/index.html').replace(/\{\{(DATA|ENGINE|TOKENS)\}\}/g, (_, k) => vars[k]);
 }
 
 const RESERVED = new Set(['true', 'false', 'null', 'undefined', 'this', 'new', 'return', 'typeof']);

@@ -1,7 +1,7 @@
 {
   "name": "経済学の基礎",
   "tagline": "金利・物価・為替のニュースを、しくみで読む",
-  "background": "#e7ddff",
+  "background": "var(--color-surface-sunken)",
   "storageKey": "otona-economics-v1",
   "titles": [
     "経済の見習い",
@@ -53,7 +53,7 @@
       "id": "think",
       "name": "考え方と市場",
       "sub": "経済学の考え方・市場と価格",
-      "col": "#7aa2ff",
+      "col": "var(--p-world-1)",
       "sk": [
         "be",
         "mk",
@@ -64,7 +64,7 @@
       "id": "macro",
       "name": "景気と金融",
       "sub": "景気とGDP・金融と金利",
-      "col": "#3fd4b4",
+      "col": "var(--p-world-2)",
       "sk": [
         "mc",
         "mp"
@@ -74,7 +74,7 @@
       "id": "world",
       "name": "為替・貿易・財政",
       "sub": "為替と貿易・財政と社会保障",
-      "col": "#ff8a5c",
+      "col": "var(--p-world-3)",
       "sk": [
         "fx",
         "fs"
@@ -84,7 +84,7 @@
       "id": "strat",
       "name": "戦略と、働くことの経済",
       "sub": "ゲーム理論・情報と契約・賃金と格差",
-      "col": "#c58bff",
+      "col": "var(--p-world-4)",
       "sk": [
         "gm",
         "lb"

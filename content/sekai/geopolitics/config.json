@@ -1,7 +1,7 @@
 {
   "name": "地政学",
   "tagline": "国どうしの関係が今のようになっている理由",
-  "background": "#d8f1ec",
+  "background": "var(--color-surface-sunken)",
   "storageKey": "otona-geopolitics-v1",
   "titles": [
     "地政学の見習い",
@@ -49,7 +49,7 @@
       "id": "theory",
       "name": "古典理論",
       "sub": "古典理論",
-      "col": "#7aa2ff",
+      "col": "var(--p-world-1)",
       "sk": [
         "th"
       ]
@@ -58,7 +58,7 @@
       "id": "region",
       "name": "地域",
       "sub": "東アジアとインド太平洋・ロシア・ヨーロッパと中東・南北アメリカ",
-      "col": "#3fd4b4",
+      "col": "var(--p-world-2)",
       "sk": [
         "ea",
         "eu",
@@ -69,7 +69,7 @@
       "id": "res",
       "name": "海・資源と経済",
       "sub": "海峡とチョークポイント・エネルギーと経済安全保障",
-      "col": "#ff8a5c",
+      "col": "var(--p-world-3)",
       "sk": [
         "cp",
         "en"
@@ -79,7 +79,7 @@
       "id": "now",
       "name": "2026年の動き",
       "sub": "2026年の動き",
-      "col": "#c58bff",
+      "col": "var(--p-world-4)",
       "sk": [
         "y26"
       ]

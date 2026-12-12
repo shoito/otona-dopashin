@@ -1,7 +1,7 @@
 {
   "name": "哲学と倫理",
   "tagline": "生と死、AIと責任を考える道具",
-  "background": "#e7ddff",
+  "background": "var(--color-surface-sunken)",
   "storageKey": "otona-philosophy-v1",
   "titles": [
     "哲学の見習い",
@@ -53,7 +53,7 @@
       "id": "base",
       "name": "考える道具と倫理学",
       "sub": "考えるための道具・倫理学の3つの立場",
-      "col": "#7aa2ff",
+      "col": "var(--p-world-1)",
       "sk": [
         "tl",
         "et"
@@ -63,7 +63,7 @@
       "id": "hist",
       "name": "古代から近代へ",
       "sub": "古代の知恵・近代と自由",
-      "col": "#3fd4b4",
+      "col": "var(--p-world-2)",
       "sk": [
         "an",
         "mo"
@@ -73,7 +73,7 @@
       "id": "life",
       "name": "生と死",
       "sub": "実存主義と生きる意味・死の哲学",
-      "col": "#ff8a5c",
+      "col": "var(--p-world-3)",
       "sk": [
         "ex",
         "de"
@@ -83,7 +83,7 @@
       "id": "ai",
       "name": "AIと人間",
       "sub": "心とAIの哲学・テクノロジーと責任の倫理",
-      "col": "#c58bff",
+      "col": "var(--p-world-4)",
       "sk": [
         "mi",
         "te"

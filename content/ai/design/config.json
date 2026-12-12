@@ -1,7 +1,7 @@
 {
   "name": "ソフトウェア設計",
   "tagline": "変更に強い構造と、レガシーを安全に移す技術",
-  "background": "#dfe9ff",
+  "background": "var(--color-surface-sunken)",
   "storageKey": "otona-design-v1",
   "titles": [
     "設計の見習い",
@@ -53,7 +53,7 @@
       "id": "base",
       "name": "設計の原則",
       "sub": "モジュールと結合",
-      "col": "#7aa2ff",
+      "col": "var(--p-world-1)",
       "sk": [
         "mo"
       ]
@@ -62,7 +62,7 @@
       "id": "arch",
       "name": "ドメインとアーキテクチャ",
       "sub": "ドメイン駆動設計・アーキテクチャの型",
-      "col": "#3fd4b4",
+      "col": "var(--p-world-2)",
       "sk": [
         "dd",
         "ar",
@@ -73,7 +73,7 @@
       "id": "move",
       "name": "移行・判断・分散",
       "sub": "レガシーの移行・設計判断と記録・データと分散",
-      "col": "#ff8a5c",
+      "col": "var(--p-world-3)",
       "sk": [
         "lg",
         "dc",
@@ -84,7 +84,7 @@
       "id": "edge",
       "name": "APIと、壊れにくさの設計",
       "sub": "API設計・互換性・障害に強くする工夫",
-      "col": "#c58bff",
+      "col": "var(--p-world-4)",
       "sk": [
         "api",
         "rl"

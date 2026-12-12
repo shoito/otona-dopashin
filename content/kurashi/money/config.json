@@ -1,7 +1,7 @@
 {
   "name": "お金のリテラシー",
   "tagline": "複利・分散・制度・詐欺の見分け方を、しくみで知る",
-  "background": "#fff1c9",
+  "background": "var(--color-surface-sunken)",
   "storageKey": "otona-money-v1",
   "titles": [
     "お金の見習い",
@@ -53,7 +53,7 @@
       "id": "grow",
       "name": "増やすしくみ",
       "sub": "複利と時間・リスクと分散",
-      "col": "#7aa2ff",
+      "col": "var(--p-world-1)",
       "sk": [
         "ci",
         "ri",
@@ -64,7 +64,7 @@
       "id": "protect",
       "name": "備えと守り",
       "sub": "保険と備え・詐欺とお金の心理",
-      "col": "#3fd4b4",
+      "col": "var(--p-world-2)",
       "sk": [
         "ins",
         "fr"
@@ -74,7 +74,7 @@
       "id": "life",
       "name": "制度と人生のお金",
       "sub": "制度：NISAとiDeCo・人生の大きなお金",
-      "col": "#ff8a5c",
+      "col": "var(--p-world-3)",
       "sk": [
         "sy",
         "lc"
@@ -84,7 +84,7 @@
       "id": "house",
       "name": "税金と借り入れ",
       "sub": "所得税と控除・ふるさと納税・ローンと信用",
-      "col": "#c58bff",
+      "col": "var(--p-world-4)",
       "sk": [
         "tx",
         "ln"

@@ -1,7 +1,7 @@
 {
   "name": "統計とデータの読み方",
   "tagline": "数字とテスト結果をうのみにしない読み方",
-  "background": "#e7ddff",
+  "background": "var(--color-surface-sunken)",
   "storageKey": "otona-stats-v1",
   "titles": [
     "統計の見習い",
@@ -53,7 +53,7 @@
       "id": "base",
       "name": "データの要約と分布",
       "sub": "代表値とばらつき・分布と標本",
-      "col": "#7aa2ff",
+      "col": "var(--p-world-1)",
       "sk": [
         "ct",
         "ds"
@@ -63,7 +63,7 @@
       "id": "infer",
       "name": "確率と推測",
       "sub": "確率とベイズ・検定と信頼区間",
-      "col": "#3fd4b4",
+      "col": "var(--p-world-2)",
       "sk": [
         "by",
         "ht"
@@ -73,7 +73,7 @@
       "id": "cause",
       "name": "因果と実験",
       "sub": "相関と因果・A/Bテストと実験",
-      "col": "#ff8a5c",
+      "col": "var(--p-world-3)",
       "sk": [
         "cr",
         "ab",
@@ -84,7 +84,7 @@
       "id": "read",
       "name": "評価とニュースの読み方",
       "sub": "評価指標・グラフとニュースの数字",
-      "col": "#c58bff",
+      "col": "var(--p-world-4)",
       "sk": [
         "ev",
         "nw"

@@ -33,7 +33,7 @@
 
 ```
 otona-dopashin/
-├─ src/engine/          ゲームエンジン（ドパシンから。配色・文字・言葉づかいを大人向けに変更）
+├─ src/engine/          ゲームエンジン（ドパシンから。tokens.css がデザイントークン。docs/design-tokens.md）
 ├─ content/<course>/
 │  ├─ course.json       コース名・並び順・教科の一覧
 │  ├─ why.json          ワールドごとの「どこで使う？」

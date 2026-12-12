@@ -1,7 +1,7 @@
 {
   "name": "プロジェクト管理",
   "tagline": "計画・見積もり・リスクを根拠で進める",
-  "background": "#d9f2e4",
+  "background": "var(--color-surface-sunken)",
   "storageKey": "otona-pm-v1",
   "titles": [
     "PMの見習い",
@@ -53,7 +53,7 @@
       "id": "base",
       "name": "プロジェクトと関係者",
       "sub": "プロジェクトの基本・関係者とコミュニケーション",
-      "col": "#7aa2ff",
+      "col": "var(--p-world-1)",
       "sk": [
         "bs",
         "sh"
@@ -63,7 +63,7 @@
       "id": "plan",
       "name": "計画と見積もり",
       "sub": "計画とWBS・見積もり",
-      "col": "#3fd4b4",
+      "col": "var(--p-world-2)",
       "sk": [
         "wb",
         "es"
@@ -73,7 +73,7 @@
       "id": "run",
       "name": "進め方とリスク",
       "sub": "アジャイルとフロー・リスク管理",
-      "col": "#ff8a5c",
+      "col": "var(--p-world-3)",
       "sk": [
         "ag",
         "rk"
@@ -83,7 +83,7 @@
       "id": "ctrl",
       "name": "見える化と変化への対応",
       "sub": "進捗の見える化と指標・変更と遅延への対処",
-      "col": "#c58bff",
+      "col": "var(--p-world-4)",
       "sk": [
         "mt",
         "ch",

@@ -8,7 +8,7 @@
   },
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "node tests/check.mjs",
-    "check": "node tests/check.mjs && node scripts/build.mjs"
+    "test": "node tests/check.mjs && node tests/tokens.mjs",
+    "check": "node tests/check.mjs && node tests/tokens.mjs && node scripts/build.mjs"
   }
 }

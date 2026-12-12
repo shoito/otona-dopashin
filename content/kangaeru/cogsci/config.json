@@ -1,7 +1,7 @@
 {
   "name": "認知科学と行動経済学",
   "tagline": "記憶・注意・判断のくせを仕事に生かす",
-  "background": "#e7ddff",
+  "background": "var(--color-surface-sunken)",
   "storageKey": "otona-cogsci-v1",
   "titles": [
     "認知の見習い",
@@ -53,7 +53,7 @@
       "id": "mind",
       "name": "心のしくみ",
       "sub": "記憶のしくみ・注意と認知負荷",
-      "col": "#7aa2ff",
+      "col": "var(--p-world-1)",
       "sk": [
         "me",
         "at"
@@ -63,7 +63,7 @@
       "id": "judge",
       "name": "判断のくせ",
       "sub": "二重過程とヒューリスティック・代表的な認知バイアス",
-      "col": "#3fd4b4",
+      "col": "var(--p-world-2)",
       "sk": [
         "dp",
         "cb",
@@ -74,7 +74,7 @@
       "id": "econ",
       "name": "行動経済学",
       "sub": "プロスペクト理論と損失回避・時間割引とナッジ",
-      "col": "#ff8a5c",
+      "col": "var(--p-world-3)",
       "sk": [
         "pt",
         "nd"
@@ -84,7 +84,7 @@
       "id": "team",
       "name": "チームと研究の読み方",
       "sub": "集団の判断と見積もり・再現性の危機と研究の読み方",
-      "col": "#c58bff",
+      "col": "var(--p-world-4)",
       "sk": [
         "gr",
         "rp"

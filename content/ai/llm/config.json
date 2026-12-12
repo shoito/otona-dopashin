@@ -1,7 +1,7 @@
 {
   "name": "AI・LLMのしくみ",
   "tagline": "言語モデルの中身と限界を知り、仕事で使いこなす",
-  "background": "#dfe9ff",
+  "background": "var(--color-surface-sunken)",
   "storageKey": "otona-llm-v1",
   "titles": [
     "AIの見習い",
@@ -53,7 +53,7 @@
       "id": "base",
       "name": "しくみ",
       "sub": "トークンと次の語の予測・Transformerと学習",
-      "col": "#7aa2ff",
+      "col": "var(--p-world-1)",
       "sk": [
         "tk",
         "tr",
@@ -64,7 +64,7 @@
       "id": "safe",
       "name": "調整と安全",
       "sub": "調整と安全",
-      "col": "#3fd4b4",
+      "col": "var(--p-world-2)",
       "sk": [
         "al"
       ]
@@ -73,7 +73,7 @@
       "id": "use",
       "name": "エージェント・評価・使い方",
       "sub": "エージェントと道具・評価と限界・使いこなす",
-      "col": "#ff8a5c",
+      "col": "var(--p-world-3)",
       "sk": [
         "ag",
         "ev",
@@ -84,7 +84,7 @@
       "id": "beyond",
       "name": "画像・音声と、作り方・動かし方",
       "sub": "マルチモーダルと生成・学習の工程・軽く速く動かす工夫",
-      "col": "#c58bff",
+      "col": "var(--p-world-4)",
       "sk": [
         "mm",
         "ops"

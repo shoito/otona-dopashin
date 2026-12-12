@@ -1,7 +1,7 @@
 {
   "name": "アートと音楽の見方",
   "tagline": "美術館と演奏会を、見どころ・聴きどころを知って楽しむ",
-  "background": "#fff1c9",
+  "background": "var(--color-surface-sunken)",
   "storageKey": "otona-arts-v1",
   "titles": [
     "アートの見習い",
@@ -53,7 +53,7 @@
       "id": "art",
       "name": "美術を見る",
       "sub": "絵画の見方・日本の美術・近現代アートの見方",
-      "col": "#7aa2ff",
+      "col": "var(--p-world-1)",
       "sk": [
         "pa",
         "jp",
@@ -64,7 +64,7 @@
       "id": "music",
       "name": "音楽を聴く",
       "sub": "音楽のしくみ・クラシックの流れ・いろいろな音楽と聴き方",
-      "col": "#3fd4b4",
+      "col": "var(--p-world-2)",
       "sk": [
         "mu",
         "cl",
@@ -75,7 +75,7 @@
       "id": "stage",
       "name": "建築と、日本の伝統芸能",
       "sub": "建築の様式と建築家・能と歌舞伎・工芸",
-      "col": "#ff8a5c",
+      "col": "var(--p-world-3)",
       "sk": [
         "ar",
         "tr"

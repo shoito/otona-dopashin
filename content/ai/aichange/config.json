@@ -1,7 +1,7 @@
 {
   "name": "AIと変化の構造",
   "tagline": "AIで何が安くなり、何が希少になるかを業界横断で読む",
-  "background": "#dfe9ff",
+  "background": "var(--color-surface-sunken)",
   "storageKey": "otona-aichange-v1",
   "titles": [
     "AI変化の見習い",
@@ -57,7 +57,7 @@
       "id": "econ",
       "name": "技術と生産性",
       "sub": "汎用技術と生産性・ボトルネックの移動",
-      "col": "#7aa2ff",
+      "col": "var(--p-world-1)",
       "sk": [
         "gp",
         "bn",
@@ -68,7 +68,7 @@
       "id": "value",
       "name": "価値はどこへ移るか",
       "sub": "予測と判断・コモディティ化と価値の移動",
-      "col": "#3fd4b4",
+      "col": "var(--p-world-2)",
       "sk": [
         "pr",
         "cm"
@@ -78,7 +78,7 @@
       "id": "people",
       "name": "仕事と人",
       "sub": "需要と雇用・人と組織の側の変化",
-      "col": "#ff8a5c",
+      "col": "var(--p-world-3)",
       "sk": [
         "dm",
         "hu"
@@ -88,7 +88,7 @@
       "id": "cases",
       "name": "領域ごとの変化と予測",
       "sub": "ソフトウェア開発で起きていること・領域ごとに起きていること・予測とその読み方",
-      "col": "#c58bff",
+      "col": "var(--p-world-4)",
       "sk": [
         "sw",
         "dw",

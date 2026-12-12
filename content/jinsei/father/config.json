@@ -1,7 +1,7 @@
 {
   "name": "AI時代の父親",
   "tagline": "前提が変わった世界で、子どもに何をどう伝えるか",
-  "background": "#ffe6d6",
+  "background": "var(--color-surface-sunken)",
   "storageKey": "otona-father-v1",
   "titles": [
     "父親の見習い",
@@ -53,7 +53,7 @@
       "id": "world",
       "name": "変わる前提とAIリテラシー",
       "sub": "変わる仕事の前提・子どものAIリテラシー",
-      "col": "#7aa2ff",
+      "col": "var(--p-world-1)",
       "sk": [
         "ch",
         "lit"
@@ -63,7 +63,7 @@
       "id": "learn",
       "name": "学びと伸ばしたい力",
       "sub": "AIと学び・伸ばしたい力",
-      "col": "#3fd4b4",
+      "col": "var(--p-world-2)",
       "sk": [
         "st",
         "sk"
@@ -73,7 +73,7 @@
       "id": "talk",
       "name": "暮らしと親子の対話",
       "sub": "スクリーンとゲーム・父と子の対話",
-      "col": "#ff8a5c",
+      "col": "var(--p-world-3)",
       "sk": [
         "sc",
         "dl"
@@ -83,7 +83,7 @@
       "id": "safe",
       "name": "ネットの安全と、お金の自立",
       "sub": "子どものネットの守り方・お金の教え方・18歳成人",
-      "col": "#c58bff",
+      "col": "var(--p-world-4)",
       "sk": [
         "sf",
         "mn"

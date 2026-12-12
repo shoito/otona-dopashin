@@ -1,7 +1,7 @@
 {
   "name": "英語",
   "tagline": "仕事の会議・日常・家族の会話",
-  "background": "#d9f2e4",
+  "background": "var(--color-surface-sunken)",
   "storageKey": "otona-english-v1",
   "titles": [
     "英語の見習い",
@@ -89,7 +89,7 @@
       "id": "work",
       "name": "仕事の会議",
       "sub": "会議を始める・自己紹介・役割・進捗報告・意見・提案・賛成・反対・聞き返す・確認・設計・コードレビュー・障害報告・スプリント計画・見積もり・まとめ・次のアクション・発言・時間の管理",
-      "col": "#7aa2ff",
+      "col": "var(--p-world-1)",
       "sk": [
         "op",
         "in",
@@ -108,7 +108,7 @@
       "id": "life",
       "name": "日常・雑談",
       "sub": "雑談・外出・旅行・お店・予約・電話",
-      "col": "#3fd4b4",
+      "col": "var(--p-world-2)",
       "sk": [
         "sm",
         "dy",
@@ -119,7 +119,7 @@
       "id": "home",
       "name": "家族",
       "sub": "夫婦の会話・親子の会話・家族の趣味の話",
-      "col": "#ff8a5c",
+      "col": "var(--p-world-3)",
       "sk": [
         "sp",
         "kd",

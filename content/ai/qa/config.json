@@ -1,7 +1,7 @@
 {
   "name": "AI時代のQA",
   "tagline": "検証がボトルネックになる時代のテストと評価",
-  "background": "#dfe9ff",
+  "background": "var(--color-surface-sunken)",
   "storageKey": "otona-qa-v1",
   "titles": [
     "QAの見習い",
@@ -65,7 +65,7 @@
       "id": "strat",
       "name": "テスト戦略",
       "sub": "テストの形・リスクと戦略",
-      "col": "#7aa2ff",
+      "col": "var(--p-world-1)",
       "sk": [
         "tp",
         "rb",
@@ -76,7 +76,7 @@
       "id": "tech",
       "name": "テスト技法",
       "sub": "高度なテスト技法",
-      "col": "#3fd4b4",
+      "col": "var(--p-world-2)",
       "sk": [
         "pb"
       ]
@@ -85,7 +85,7 @@
       "id": "ai",
       "name": "AI時代の検証",
       "sub": "AIが書いたコードと出力の検証・ハーネスとフィードバック・LLMのセキュリティテスト・エージェントの評価・評価データと混入・毎回答えが変わることへの対処・LLMの判定の合わせ方",
-      "col": "#ff8a5c",
+      "col": "var(--p-world-3)",
       "sk": [
         "ai",
         "hn",
@@ -100,7 +100,7 @@
       "id": "ops",
       "name": "本番と観測",
       "sub": "本番と観測",
-      "col": "#c58bff",
+      "col": "var(--p-world-4)",
       "sk": [
         "ob"
       ]

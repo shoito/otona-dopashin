@@ -1,7 +1,7 @@
 {
   "name": "健康と睡眠の科学",
   "tagline": "40代からの睡眠・運動・食事を、研究でわかっていることから",
-  "background": "#ffe6d6",
+  "background": "var(--color-surface-sunken)",
   "storageKey": "otona-health-v1",
   "titles": [
     "健康の見習い",
@@ -53,7 +53,7 @@
       "id": "body",
       "name": "眠る・動く・食べる",
       "sub": "睡眠・運動・食事",
-      "col": "#7aa2ff",
+      "col": "var(--p-world-1)",
       "sk": [
         "sl",
         "ex",
@@ -64,7 +64,7 @@
       "id": "mind",
       "name": "心と年齢",
       "sub": "心とストレス・40代からのからだ",
-      "col": "#3fd4b4",
+      "col": "var(--p-world-2)",
       "sk": [
         "mi",
         "ag"
@@ -74,7 +74,7 @@
       "id": "read",
       "name": "健康情報の読み方",
       "sub": "健康情報の読み方",
-      "col": "#ff8a5c",
+      "col": "var(--p-world-3)",
       "sk": [
         "ev",
         "zu"
@@ -84,7 +84,7 @@
       "id": "care",
       "name": "予防と、医療のかかり方",
       "sub": "がん検診・ワクチン・お酒とたばこ・医療の上手な使い方",
-      "col": "#c58bff",
+      "col": "var(--p-world-4)",
       "sk": [
         "pv",
         "md"

@@ -1,7 +1,7 @@
 {
   "name": "会議と対話",
   "tagline": "会議の場づくりから、利害を聞く交渉と難しい会話まで",
-  "background": "#d9f2e4",
+  "background": "var(--color-surface-sunken)",
   "storageKey": "otona-dialogue-v1",
   "titles": [
     "対話の見習い",
@@ -77,7 +77,7 @@
       "id": "plan",
       "name": "会議の設計と場づくり",
       "sub": "会議の設計・場づくりと心理的安全性",
-      "col": "#7aa2ff",
+      "col": "var(--p-world-1)",
       "sk": [
         "ds",
         "ps"
@@ -87,7 +87,7 @@
       "id": "talk",
       "name": "問いと話し合いの進め方",
       "sub": "問いと傾聴・発散と収束・難しい場面と対立",
-      "col": "#3fd4b4",
+      "col": "var(--p-world-2)",
       "sk": [
         "qa",
         "dc",
@@ -98,7 +98,7 @@
       "id": "dec",
       "name": "決め方と改善",
       "sub": "合意形成と意思決定・振り返りと継続改善",
-      "col": "#ff8a5c",
+      "col": "var(--p-world-3)",
       "sk": [
         "cd",
         "rt"
@@ -108,7 +108,7 @@
       "id": "rem",
       "name": "オンラインと国際チーム",
       "sub": "オンライン・国際チームの会議",
-      "col": "#c58bff",
+      "col": "var(--p-world-4)",
       "sk": [
         "ol"
       ]
@@ -117,7 +117,7 @@
       "id": "base",
       "name": "交渉の基本",
       "sub": "立場と利害・BATNAと準備",
-      "col": "#ffd23f",
+      "col": "var(--p-world-5)",
       "sk": [
         "pi",
         "ba",
@@ -128,7 +128,7 @@
       "id": "create",
       "name": "価値を創る",
       "sub": "価値を創る・文化とくり返しの関係",
-      "col": "#ff3b5c",
+      "col": "var(--p-world-6)",
       "sk": [
         "vc",
         "cu"
@@ -138,7 +138,7 @@
       "id": "ntalk",
       "name": "対話と関係",
       "sub": "難しい会話・聞く技術",
-      "col": "#7aa2ff",
+      "col": "var(--p-world-1)",
       "sk": [
         "ndc",
         "li"

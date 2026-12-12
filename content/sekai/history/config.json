@@ -1,7 +1,7 @@
 {
   "name": "近現代史",
   "tagline": "ニュースの背景にある20世紀の出来事",
-  "background": "#d8f1ec",
+  "background": "var(--color-surface-sunken)",
   "storageKey": "otona-history-v1",
   "titles": [
     "近現代史の見習い",
@@ -53,7 +53,7 @@
       "id": "war",
       "name": "二つの世界大戦",
       "sub": "第一次世界大戦と帝国の解体・両大戦間と世界恐慌・第二次世界大戦と戦後秩序",
-      "col": "#7aa2ff",
+      "col": "var(--p-world-1)",
       "sk": [
         "w1",
         "iw",
@@ -64,7 +64,7 @@
       "id": "cold",
       "name": "冷戦と脱植民地化",
       "sub": "冷戦・脱植民地化と第三世界",
-      "col": "#3fd4b4",
+      "col": "var(--p-world-2)",
       "sk": [
         "cw",
         "dc"
@@ -74,7 +74,7 @@
       "id": "region",
       "name": "地域の戦後史",
       "sub": "中東の戦争と石油・東アジアの戦後と日本",
-      "col": "#ff8a5c",
+      "col": "var(--p-world-3)",
       "sk": [
         "me",
         "ea"
@@ -84,7 +84,7 @@
       "id": "now",
       "name": "冷戦後から今へ",
       "sub": "冷戦後とグローバル化",
-      "col": "#c58bff",
+      "col": "var(--p-world-4)",
       "sk": [
         "pc"
       ]

@@ -1,7 +1,7 @@
 {
   "name": "教育心理学",
   "tagline": "学び方とやる気の科学を、親として使える形で",
-  "background": "#ffe6d6",
+  "background": "var(--color-surface-sunken)",
   "storageKey": "otona-edupsych-v1",
   "titles": [
     "教育心理の見習い",
@@ -45,7 +45,7 @@
       "id": "learn",
       "name": "学び方の科学",
       "sub": "記憶と練習・理解とわかったつもり",
-      "col": "#7aa2ff",
+      "col": "var(--p-world-1)",
       "sk": [
         "ls",
         "mt"
@@ -55,7 +55,7 @@
       "id": "motive",
       "name": "やる気",
       "sub": "やる気のしくみ",
-      "col": "#3fd4b4",
+      "col": "var(--p-world-2)",
       "sk": [
         "mo"
       ]
@@ -64,7 +64,7 @@
       "id": "dev",
       "name": "思春期と親の関わり",
       "sub": "思春期の脳とからだ・親の関わり方",
-      "col": "#ff8a5c",
+      "col": "var(--p-world-3)",
       "sk": [
         "ad",
         "pa"
@@ -74,7 +74,7 @@
       "id": "use",
       "name": "家と職場での応用",
       "sub": "子育てと職場での応用",
-      "col": "#c58bff",
+      "col": "var(--p-world-4)",
       "sk": [
         "ap"
       ]

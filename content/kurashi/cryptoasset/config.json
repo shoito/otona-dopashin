@@ -1,7 +1,7 @@
 {
   "name": "暗号資産",
   "tagline": "しくみと制度で暗号資産のニュースを読む",
-  "background": "#fff1c9",
+  "background": "var(--color-surface-sunken)",
   "storageKey": "otona-cryptoasset-v1",
   "titles": [
     "暗号資産の見習い",
@@ -53,7 +53,7 @@
       "id": "hist",
       "name": "歴史と事件",
       "sub": "ビットコインの誕生・最近の動きとニュースの読み方",
-      "col": "#7aa2ff",
+      "col": "var(--p-world-1)",
       "sk": [
         "bo",
         "nw"
@@ -63,7 +63,7 @@
       "id": "tech",
       "name": "しくみ",
       "sub": "ブロックチェーンと取引のしくみ・合意形成とマイニング",
-      "col": "#3fd4b4",
+      "col": "var(--p-world-2)",
       "sk": [
         "bc",
         "pw"
@@ -73,7 +73,7 @@
       "id": "app",
       "name": "広がる応用",
       "sub": "イーサリアムとスマートコントラクト・ステーブルコイン",
-      "col": "#ff8a5c",
+      "col": "var(--p-world-3)",
       "sk": [
         "et",
         "sc"
@@ -83,7 +83,7 @@
       "id": "rule",
       "name": "制度と守り方",
       "sub": "ウォレットと取引所の守り方・日本の規制と税",
-      "col": "#c58bff",
+      "col": "var(--p-world-4)",
       "sk": [
         "wl",
         "jp"

@@ -1,7 +1,7 @@
 {
   "name": "死生学",
   "tagline": "死と喪失を学び、親とのこれからと自分の生き方を考える",
-  "background": "#ffe6d6",
+  "background": "var(--color-surface-sunken)",
   "storageKey": "otona-thanatology-v1",
   "titles": [
     "死生学の見習い",
@@ -53,7 +53,7 @@
       "id": "view",
       "name": "死をどう考えるか",
       "sub": "死生観の歴史と日本・哲学は死をどう考えたか",
-      "col": "#7aa2ff",
+      "col": "var(--p-world-1)",
       "sk": [
         "dv",
         "ph"
@@ -63,7 +63,7 @@
       "id": "care",
       "name": "最期の医療と準備",
       "sub": "最期の医療とケア・人生会議と遺す準備",
-      "col": "#3fd4b4",
+      "col": "var(--p-world-2)",
       "sk": [
         "eol",
         "acp"
@@ -73,7 +73,7 @@
       "id": "grief",
       "name": "喪失と、世代をつなぐこと",
       "sub": "悲嘆と喪失・世代をつなぐ",
-      "col": "#ff8a5c",
+      "col": "var(--p-world-3)",
       "sk": [
         "gr",
         "gen"
@@ -83,7 +83,7 @@
       "id": "rite",
       "name": "弔いの文化と、死の手続き",
       "sub": "世界の葬送・日本の弔い・亡くなったあとの法と手続き",
-      "col": "#c58bff",
+      "col": "var(--p-world-4)",
       "sk": [
         "fn",
         "lw"

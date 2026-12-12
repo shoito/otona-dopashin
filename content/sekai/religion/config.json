@@ -1,7 +1,7 @@
 {
   "name": "宗教学",
   "tagline": "戦争・経済・国家に影響する宗教を、中立に理解する",
-  "background": "#d8f1ec",
+  "background": "var(--color-surface-sunken)",
   "storageKey": "otona-religion-v1",
   "titles": [
     "宗教学の見習い",
@@ -53,7 +53,7 @@
       "id": "origin",
       "name": "おもな宗教の成り立ち",
       "sub": "アブラハムの宗教・アジアの宗教",
-      "col": "#7aa2ff",
+      "col": "var(--p-world-1)",
       "sk": [
         "ab",
         "as"
@@ -63,7 +63,7 @@
       "id": "sect",
       "name": "宗派の違い",
       "sub": "宗派の違い",
-      "col": "#3fd4b4",
+      "col": "var(--p-world-2)",
       "sk": [
         "sc"
       ]
@@ -72,7 +72,7 @@
       "id": "society",
       "name": "宗教と社会・国家",
       "sub": "宗教と国家・宗教と経済・社会・日本の宗教観・宗教と今の政治・日本の宗教と死生観",
-      "col": "#ff8a5c",
+      "col": "var(--p-world-3)",
       "sk": [
         "st",
         "ec",
