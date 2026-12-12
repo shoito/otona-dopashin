@@ -1,7 +1,0 @@
-{
- "ai:ag3": ["Model Control Protocol", "Machine Context Platform", "Multi-Agent Communication Protocol"],
- "cy:df7": ["WAF", "IDS", "SIEM"],
- "cy:st3": ["SQLインジェクション", "ブルートフォース", "XSS"],
- "ec:mc1": ["GNP", "CPI", "GNI"],
- "mo:fr3": ["マルチ商法", "ポンジ・スキーム", "ワンクリック詐欺"]
-}

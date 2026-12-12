@@ -1,11 +1,11 @@
 {
   "name": "暮らしと楽しみ",
-  "order": 50,
+  "order": 60,
   "short": "暮らし",
-  "description": "お金・からだ・旅・芸術",
+  "description": "お金・旅・芸術",
   "subjects": [
     "money",
-    "health",
+    "cryptoasset",
     "travel",
     "arts"
   ]

@@ -1,13 +1,11 @@
 {
   "name": "世界を読む",
-  "order": 30,
+  "order": 40,
   "short": "世界",
   "description": "ニュースの背景",
   "subjects": [
     "geopolitics",
     "history",
-    "religion",
-    "economics",
-    "cryptoasset"
+    "religion"
   ]
 }

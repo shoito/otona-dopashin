@@ -1,11 +1,12 @@
 {
   "name": "家族と人生",
-  "order": 40,
+  "order": 50,
   "short": "人生",
-  "description": "子ども・親・自分の時間",
+  "description": "子ども・親・自分のからだと時間",
   "subjects": [
     "edupsych",
     "father",
-    "thanatology"
+    "thanatology",
+    "health"
   ]
 }

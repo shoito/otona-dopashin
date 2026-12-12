@@ -1,0 +1,13 @@
+{
+  "name": "AI時代を読む",
+  "order": 10,
+  "short": "AI",
+  "description": "AIで変わる仕事・しくみ・品質・守り",
+  "subjects": [
+    "aichange",
+    "llm",
+    "qa",
+    "design",
+    "security"
+  ]
+}
