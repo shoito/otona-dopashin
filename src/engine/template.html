@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>おとなのドパシン {{SUBJECT}} {{COURSE_SHORT}}</title>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#1f2a4f"><meta name="apple-mobile-web-app-title" content="ドパシン{{SUBJECT}}"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--subject-bg:{{BG}};--math-size:{{MATH_SIZE}}}
+{{STYLE}}</style></head><body>
+
+<section id="home" class="scr on">
+<div class="band"><div class="wrap">
+<header class="bar-top"><div class="brandline"><span class="brand">おとなのドパシン</span><h1 class="subj">{{SUBJECT}}</h1></div><div class="chips"><span id="stk" class="chip-streak"></span><button id="snd" class="icon" aria-label="音のオン・オフ">音 ON</button></div></header>
+<p class="tag">{{COURSE}}・{{TAGLINE}}</p><a id="portal" class="portal" href="../" hidden>おとなのドパシンの入口へ戻る</a>
+<div class="partner"><button id="pet" class="pet" aria-label="相棒をなでる"></button><div class="say"><p id="bubble" class="bubble"></p><p id="petName" class="petname"></p></div></div>
+<div class="lvrow"><span class="dg" id="lvN">Lv.1</span><span id="lvT" class="lvt"></span><span id="xpTx" class="xptx"></span></div><div class="xpbar"><i id="xpB"></i></div>
+</div></div>
+<div class="wrap paper">
+<button id="daily" class="daily"><span id="dRing" class="ring"></span><span class="dtx"><b id="dTitle">今日のクエスト</b><span id="dSub"></span></span><span class="go-pill">出発</span></button>
+<div id="misBox"></div>
+<button id="more" class="more" hidden>おかわり：苦手を10問</button>
+<div id="nextBox"></div>
+<h2 class="sec">旅の地図</h2><div id="map" class="map"></div>
+<h2 class="sec">ほかの遊び方</h2>
+<div id="modes" class="modes tiles"></div>
+<p class="note">今日のクエストは、忘れかけた問題を思い出すのにちょうどいい日に出し直します。1日15問、毎日少しずつが一番伸びます。</p>
+<p class="credit">キャラクターデザイン：ドッペルさん（<a href="https://doppeltravel.halito.dev/" target="_blank" rel="noopener">Doppel Travel</a>）</p>
+</div></section>
+
+<section id="world" class="scr"><div class="wrap">
+<div class="top"><div><p class="tag" id="wSub"></p><h1 id="wName" class="wname"></h1></div><button id="back2" class="mini">もどる</button></div>
+<div class="bosscard"><div id="bossPic" class="bosspic"></div><div class="bossinfo"><b id="bossName"></b><p id="bossTx"></p><button id="bossGo" class="go red">ボスに挑む</button></div></div>
+<div id="why" hidden></div>
+<h2 class="sec">スキル</h2><div id="skills"></div>
+<p class="note">★は「どれだけ長く覚えていられるか」の目安です。特訓で正解すると、次に出す日がのびていきます。</p>
+</div></section>
+
+<section id="play" class="scr"><div class="wrap">
+<div class="pbar"><button id="quit" class="mini x" aria-label="やめる">✕</button><div class="bar"><i id="pg"></i></div><span id="cnt" class="dg"></span><span id="mini" class="minipet" aria-hidden="true"></span></div>
+<div id="dots" class="dots" aria-hidden="true"></div>
+<div id="bhud" class="bhud" hidden><div id="bpic" class="bpic"></div><div class="bstat"><b id="bname"></b><div class="bar hp"><i id="hp"></i></div><div id="hearts" class="hearts"></div></div></div>
+<div class="hud"><span id="combo" class="combo"></span><span id="xpNow" class="dg"></span></div>
+<div id="qc" class="qcard"><div class="qhead"><span id="qt" class="qtag"></span><span id="qbadge" class="qbadge"></span></div><div id="qq"></div><div id="qv"></div></div>
+<div id="qex"></div>
+<div id="ch" class="choices"></div>
+<div id="ord" hidden><div id="oa" class="oa"></div><div id="op" class="op"></div><button id="oc" class="go">これで決定</button></div>
+<div id="inp" hidden><div class="ibox"><span id="ipre"></span><input id="ival" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="答え"><span id="isuf"></span></div><div id="kp" class="kp"></div><button id="isub" class="go">答える</button></div>
+<div id="qaux"></div>
+<div id="spk" hidden><div class="card spT" id="spT"></div><div class="spB"><button id="spL" class="ghost">🔊 お手本</button><button id="spM" class="go">🎤 話す</button></div><div id="spR" aria-live="polite"></div><button id="spSkip" class="ghost spS">むずかしい…次へ</button></div>
+<div id="wr" hidden><div class="wbox card"><textarea id="wtx" rows="6" spellcheck="false" aria-label="答えを書く"></textarea><div class="wmeta"><span id="wtip"></span><span id="wcnt"></span></div></div><button id="wsub" class="go">答え合わせ</button><div id="wres" hidden></div></div>
+<div id="okb" class="sheet good" hidden aria-live="polite"><b id="okT"></b></div>
+<div id="fb" class="sheet bad" hidden role="dialog" aria-live="assertive"><div class="sheet-in"><div id="fbH" class="fbh">罠にかかった！</div><div id="fbE"></div><div id="sayrow"></div></div><button id="nx" class="go">わかった！次へ</button></div>
+</div></section>
+
+<section id="result" class="scr"><div class="wrap">
+<div class="res" id="resC"></div>
+<div class="btns"><button id="again" class="go">もう一回</button><button id="home2" class="ghost">ホームへ</button></div>
+<div id="rev"></div>
+</div></section>
+
+<section id="dex" class="scr"><div class="wrap">
+<div class="top"><h1 class="wname">モンスター図鑑</h1><button id="back3" class="mini">もどる</button></div>
+<div id="dexB"></div>
+</div></section>
+
+<section id="stats" class="scr"><div class="wrap">
+<div class="top"><h1 class="wname">記録</h1><button id="back" class="mini">もどる</button></div>
+<div id="stB"></div>
+<div class="st" id="repBox"></div>
+<button id="reset" class="ghost danger">記録をリセット</button>
+</div></section>
+
+<section id="voiceS" class="scr"><div class="wrap">
+<div class="top"><h1 class="wname">設定</h1><button id="back4" class="mini">もどる</button></div>
+<div class="st"><h2>音</h2><button id="snd2" class="ghost wide"></button><p class="note">効果音と英語の読み上げをまとめてオン・オフします。</p></div>
+<div id="vB"></div>
+<div class="st" id="planSet" hidden></div>
+<div class="st" id="easySet"></div>
+<div class="st" id="whenSet"></div>
+<div class="st" id="testSet"></div>
+<div class="st" id="bakSet"></div>
+</div></section>
+
+<nav id="tabs" class="tabs" aria-label="メニュー">
+<button id="tHome" class="tab on"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>ホーム</span></button>
+<button id="mDex" class="tab"><svg viewBox="0 0 24 24"><path d="M12 3c4 0 7 4 7 9 0 4-2 7-7 7s-7-3-7-7c0-5 3-9 7-9z"/><circle cx="9.5" cy="11" r="1.3" fill="var(--paper)"/><circle cx="14.5" cy="11" r="1.3" fill="var(--paper)"/></svg><span>図鑑</span><em id="dexN"></em></button>
+<button id="mSt" class="tab"><svg viewBox="0 0 24 24"><path d="M4 20V10h4v10zm6 0V4h4v16zm6 0v-7h4v7z"/></svg><span>記録</span></button>
+<button id="mVoice" class="tab"><svg viewBox="0 0 24 24"><path d="M12 8.5A3.5 3.5 0 1 0 12 15.5 3.5 3.5 0 0 0 12 8.5zm8.4 4.8l1.9 1.5-2 3.4-2.3-.9a8 8 0 0 1-2 1.2L15.6 21h-4l-.4-2.5a8 8 0 0 1-2-1.2l-2.3.9-2-3.4 1.9-1.5a8 8 0 0 1 0-2.6L4.9 9.2l2-3.4 2.3.9a8 8 0 0 1 2-1.2L11.6 3h4l.4 2.5a8 8 0 0 1 2 1.2l2.3-.9 2 3.4-1.9 1.5a8 8 0 0 1 0 2.6z" fill-rule="evenodd"/></svg><span>設定</span></button>
+</nav>
+
+<div id="shortS" class="shorts" hidden role="dialog" aria-modal="true" aria-labelledby="shT"><div class="shin">
+<div id="shBar" class="shbar"></div>
+<div class="shtop"><b id="shT"></b><button id="shX" class="shx" aria-label="とじる">✕</button></div>
+<button id="shStage" class="shstage" aria-label="一時停止／再生"></button>
+<div id="shCap" class="shcap"></div>
+<div id="shNav" class="shnav"><button id="shPrev" aria-label="前の場面">◀</button><button id="shPause" aria-label="一時停止">⏸</button><button id="shNext" aria-label="次の場面">▶</button></div>
+<div id="shQ" class="shq" hidden></div>
+</div></div>
+<div id="lesson" class="lesson" hidden role="dialog" aria-modal="true" aria-labelledby="lT"><div class="lbox"><p class="ltag">30秒レッスン</p><h2 id="lT"></h2><div id="lB"></div><div class="lbtns"><button id="lGo" class="go">わかった！ 解いてみる</button><button id="lClose" class="ghost">閉じる</button></div></div></div>
+
+<div id="modal" class="modal" hidden><div class="mbox" role="dialog" aria-modal="true"><div id="mBody"></div><button id="mOk" class="go">やったね！</button></div></div>
+
+<script>
+{
+{{SCRIPT}}
+}
+</script>
+</body></html>

@@ -1,0 +1,11 @@
+{
+  "name": "家族と人生",
+  "order": 40,
+  "short": "人生",
+  "description": "子ども・親・自分の時間",
+  "subjects": [
+    "edupsych",
+    "father",
+    "thanatology"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "仕事に効く",
+  "order": 10,
+  "short": "仕事",
+  "description": "会議・品質・設計・守り・進め方",
+  "subjects": [
+    "english",
+    "facilitation",
+    "negotiation",
+    "pm",
+    "qa",
+    "design",
+    "llm",
+    "security",
+    "crypto"
+  ]
+}

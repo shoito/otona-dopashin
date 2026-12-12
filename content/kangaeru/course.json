@@ -1,0 +1,12 @@
+{
+  "name": "考える道具",
+  "order": 20,
+  "short": "考える",
+  "description": "変化・判断・数字・問い",
+  "subjects": [
+    "aichange",
+    "cogsci",
+    "stats",
+    "philosophy"
+  ]
+}

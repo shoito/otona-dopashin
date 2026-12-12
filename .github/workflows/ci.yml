@@ -1,0 +1,24 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+      - name: 問題データのチェック
+        run: npm test
+      - name: ビルド
+        run: npm run build
+      - name: dist/ が最新か確認
+        run: |
+          if [ -n "$(git status --porcelain dist)" ]; then
+            echo "::error::dist/ が古いままです。npm run build を実行して dist/ もコミットしてください"
+            git status --porcelain dist
+            exit 1
+          fi

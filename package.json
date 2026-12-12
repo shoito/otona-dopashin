@@ -1,0 +1,14 @@
+{
+  "name": "otona-dopashin",
+  "private": true,
+  "description": "おとなのドパシン — 大人の学び直しのためのゲーム型学習ドリル（ドパシンのしくみを使用）",
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node tests/check.mjs",
+    "check": "node tests/check.mjs && node scripts/build.mjs"
+  }
+}

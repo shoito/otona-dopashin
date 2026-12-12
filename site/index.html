@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>おとなのドパシン｜大人の学び直し</title>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#1f2a4f"><meta name="apple-mobile-web-app-title" content="ドパシン"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="1日5分、ゲームみたいに。忘れる前に思い出すから、ちゃんと残る。仕事と人生に効く、大人のためのゲーム型学習ドリル。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* おとなのドパシン 入口「夜の学び旅」：教科アプリと同じ色と文字。主役は夜道を歩く5体の相棒 */
+:root{color-scheme:light dark;--ai:#1f2f57;--ai2:#2c4277;--yama:#f2b632;--yama-d:#c98a12;--take:#2f9e5b;--beni:#d9435a;
+ --paper:light-dark(#eef1f5,#121a30);--card:light-dark(#ffffff,#1b2542);--ink:light-dark(#232838,#eef1f7);--mut:light-dark(#646b7d,#a7afc4);--line:light-dark(#d8dee8,#2c3a5e);--soft:light-dark(#e3e8f0,#24304f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 "Zen Maru Gothic",system-ui,sans-serif;font-weight:500;overflow-x:clip}
+h1,h2,h3{margin:0;font-weight:900;line-height:1.2}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+a{color:inherit}
+/* 夜空の看板 */
+.hero{background:radial-gradient(120% 100% at 75% 0%,#3a5592 0%,var(--ai) 55%,#141e3a 100%);color:#eef1f7;position:relative;overflow:hidden;padding:36px 0 0}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 10% 20%,#fff9 50%,transparent 51%),radial-gradient(1px 1px at 28% 8%,#fffa 50%,transparent 51%),radial-gradient(2px 2px at 64% 18%,#fff8 50%,transparent 51%),radial-gradient(1px 1px at 86% 10%,#fffb 50%,transparent 51%),radial-gradient(1.5px 1.5px at 46% 34%,#fff7 50%,transparent 51%),radial-gradient(1px 1px at 92% 38%,#fff9 50%,transparent 51%);pointer-events:none}
+.moon{position:absolute;right:8%;top:28px;width:64px;height:64px;border-radius:50%;background:#fff3c4;box-shadow:0 0 40px #fff3c480}
+.moon::after{content:"";position:absolute;left:18px;top:-6px;width:60px;height:60px;border-radius:50%;background:#2a3f72}
+.logo{font-family:"Dela Gothic One";font-weight:400;font-size:clamp(40px,10.5vw,84px);line-height:1.05;letter-spacing:.02em;color:#fff;position:relative}
+.logo small{display:block;font-family:"Zen Maru Gothic";font-weight:900;font-size:clamp(15px,4vw,20px);color:var(--yama);letter-spacing:0;margin-bottom:6px}
+.lead{margin:14px 0 0;font-size:clamp(16px,4.4vw,20px);font-weight:700;max-width:30em;position:relative}
+.parade{position:relative;margin-top:6px;height:clamp(150px,40vw,210px)}
+.parade svg.road{position:absolute;left:0;right:0;bottom:0;width:100%;height:60px}
+.walkers{position:absolute;left:0;right:0;bottom:22px;display:flex;justify-content:center;gap:clamp(0px,2vw,18px)}
+.walker{width:clamp(70px,19vw,130px);margin:0 -4px;text-align:center;animation:walk 1.6s ease-in-out infinite}
+.walker:nth-child(2){animation-delay:.2s}.walker:nth-child(3){animation-delay:.4s}.walker:nth-child(4){animation-delay:.6s}.walker:nth-child(5){animation-delay:.8s}
+.walker .mon{width:100%;height:auto;display:block;transform:scale(1.35);transform-origin:50% 90%}
+.walker span{display:block;font-size:12px;font-weight:900;color:#dfe6f7;margin-top:2px;position:relative}
+@keyframes walk{50%{transform:translateY(-6px) rotate(-2deg)}}
+/* 今日の時間割 */
+.ctabs{display:flex;gap:6px;margin:4px 0 12px;background:var(--soft,#e6ebf2);padding:4px;border-radius:14px}.ctabs button{flex:1;border:0;border-radius:11px;padding:9px 6px;font:inherit;font-weight:900;font-size:14px;background:none;color:inherit;cursor:pointer}.ctabs button[aria-selected=true]{background:#1f2f57;color:#fff;box-shadow:0 2px 0 #f2b632}
+.course.on{cursor:pointer}.course.sel{outline:3px solid #f2b632}
+.today{position:relative;margin-top:-6px;background:var(--card);color:var(--ink);border-radius:26px 26px 0 0;padding:22px 18px 8px}
+.today-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.today h2{font-size:22px}
+.stats{display:flex;gap:8px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--soft);border-radius:99px;padding:4px 12px;font-weight:900;font-size:14px}
+.pill svg{width:18px;height:18px}
+.rooms{display:grid;gap:10px;margin-top:14px}
+.room{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;text-decoration:none;color:var(--ink);background:var(--paper);border-radius:20px;padding:8px 12px 8px 8px;position:relative;box-shadow:0 3px 0 var(--line);transition:transform .08s,box-shadow .08s}
+.room:active{transform:translateY(3px);box-shadow:none}
+.room:focus-visible{outline:3px solid #5b8cff;outline-offset:3px}
+.room .av{width:64px;height:64px;border-radius:16px;background:var(--c);display:grid;place-items:center;overflow:hidden}
+.room .av .mon{width:62px;height:62px}
+.room b{display:block;font-size:19px;font-weight:900;line-height:1.3}.room small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--mut);font-size:12px;font-weight:700;line-height:1.4}
+.st{font-size:13px;font-weight:900;border-radius:99px;padding:6px 12px;white-space:nowrap}
+.st.due{background:var(--beni);color:#fff}.st.done{background:var(--take);color:#fff}.st.new{background:var(--soft)}
+.room.next{background:#fff6dc;box-shadow:0 3px 0 var(--yama-d)}
+:root[data-theme=dark] .room.next{background:#3a3320}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .room.next{background:#3a3320}}
+.room.next::before{content:"次はここ";position:absolute;left:66px;top:-10px;background:var(--yama);color:#1f2f57;font-size:11px;font-weight:900;border-radius:99px;padding:1px 10px}
+/* セクション */
+section.block{padding:34px 0 0}
+.block h2{font-size:22px;margin-bottom:12px}
+.courses{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.course{background:var(--card);border-radius:18px;padding:14px;box-shadow:0 2px 0 var(--line)}
+.course b{display:block;font-size:17px}.course span{font-size:12px;color:var(--mut);font-weight:700}
+.course.soon{background:transparent;box-shadow:inset 0 0 0 2px var(--line);color:var(--mut)}
+.course.on{background:var(--ai);color:#fff}.course.on span{color:#b9c5e3}
+.how{display:grid;gap:12px}
+.how div{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:center;background:var(--card);border-radius:18px;padding:12px 14px}
+.how svg{width:56px;height:56px}
+.how b{display:block;font-size:16px}.how p{margin:0;font-size:14px;color:var(--mut)}
+.parents{background:var(--card);border-radius:20px;padding:16px 18px}
+.parents ul{margin:0;padding-left:1.2em}.parents li{margin:4px 0;font-size:15px}
+footer{padding:30px 0 50px;font-size:13px;color:var(--mut)}
+footer a{font-weight:700}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header class="hero"><div class="moon" aria-hidden="true"></div><div class="wrap">
+<h1 class="logo"><small>大人の学び直し</small>おとなのドパシン</h1>
+<p class="lead">1日5分、ゲームみたいに。<br>忘れる前に思い出すから、ちゃんと残る。</p>
+<div class="parade" aria-hidden="true"><svg class="road" viewBox="0 0 400 60" preserveAspectRatio="none"><path d="M0 40Q200 10 400 40V60H0Z" fill="#17234a"/><path d="M0 44Q200 14 400 44" fill="none" stroke="#f2b63266" stroke-width="2" stroke-dasharray="6 10"/></svg><div class="walkers" id="walkers"></div></div>
+</div>
+<div class="wrap"><div class="today">
+<div class="today-head"><h2>今日の時間割</h2><div class="stats" id="stats"></div></div>
+<div class="ctabs" id="ctabs" role="tablist"></div>
+<div class="rooms" id="rooms"></div>
+<p style="font-size:13px;color:var(--mut);margin:12px 0 4px">教科ごとの「今日のクエスト」は15問・約5分。復習がたまっている教科からがおすすめです。</p>
+</div></div></header>
+
+<main class="wrap">
+<section class="block"><h2>コース</h2><div class="courses" id="courses"></div></section>
+<section class="block"><h2>おとなのドパシンのしくみ</h2><div class="how">
+<div><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="6" y="10" width="44" height="40" rx="8" fill="#2c4277"/><rect x="6" y="10" width="44" height="12" rx="6" fill="#f2b632"/><path d="M18 36l6 6 14-14" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>1日15問、毎日すこしずつ</b><p>まとめてやるより、日を分けたほうが記憶に残ります。15問で宝箱、25分で休憩のおすすめ。</p></span></div>
+<div><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="22" fill="#2f9e5b"/><path d="M28 14v14l10 6" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg><span><b>忘れかけたころに、もう一度</b><p>正解するたびに、次に出す日が 1日 → 2日 → 4日 → 1週間…とのびていきます。</p></span></div>
+<div><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="6" y="8" width="20" height="20" rx="6" fill="#ffb3a0"/><rect x="30" y="8" width="20" height="20" rx="6" fill="#9fc3ff"/><rect x="6" y="30" width="20" height="20" rx="6" fill="#9be0bf"/><rect x="30" y="30" width="20" height="20" rx="6" fill="#f2b632"/></svg><span><b>単元をまぜて出す</b><p>どの解き方を使うかを自分で見分ける練習になり、テストで強くなります。</p></span></div>
+<div><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="8" y="12" width="40" height="32" rx="8" fill="#d9435a"/><path d="M18 28h20M18 36h12" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M40 6l8 8-18 18h-8v-8z" fill="#f2b632" stroke="#1f2f57" stroke-width="2"/></svg><span><b>覚えてきたら、自分で答えを書く</b><p>選ぶより思い出すほうが記憶は強くなります。まちがえた問題は、少しあとでもう一度。</p></span></div>
+</div><p style="font-size:13px;color:var(--mut)">根拠の研究：<a href="https://github.com/shoito/otona-dopashin/blob/main/docs/learning-science.md">学習のしくみと科学的根拠</a></p></section>
+<section class="block"><h2>使う人へ</h2><div class="parents"><ul>
+<li>アカウント登録・広告・課金はありません。記録はこの端末のブラウザにだけ保存されます。</li>
+<li>各教科の「記録」で、正答率・習熟度・復習の予定を見られます。</li>
+<li>時事・制度・数字の問題は作成時点（2026年12月）の内容です。古くなったものは見直していきます。</li>
+<li>投資・医療などの問題は、しくみを理解するためのもので、個別の助言ではありません。</li>
+</ul></div></section>
+</main>
+<footer class="wrap">おとなのドパシン｜<a href="https://github.com/shoito/otona-dopashin">GitHub</a>（<a href="https://github.com/shoito/dopashin">ドパシン</a>のしくみを使っています）<br><small>キャラクターデザイン：ドッペルさん（<a href="https://doppeltravel.halito.dev/" target="_blank" rel="noopener">Doppel Travel</a>）</small></footer>
+
+<script>
+{
+{{ENGINE}}
+const DATA={{DATA}};
+const TODAY=()=>{const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const stageOf=L=>L<3?0:L<6?1:L<10?2:3;
+function read(key){let d=null;try{d=JSON.parse(localStorage.getItem(key))}catch(e){}if(!d)return null;const t=TODAY();
+ return{lv:Math.floor(Math.sqrt((d.xp||0)/40))+1,due:Object.values(d.cards||{}).filter(c=>c&&c.due<=t).length,done:!!(d.daily||{})[t],today:((d.log||{})[t]||{}).n||0,log:d.log||{},total:d.total||0}}
+const t=TODAY(),live=DATA.courses.filter(c=>c.subjects.length);const all=live.flatMap(c=>c.subjects.map(s=>({...s,course:c,st:read(s.key)})));
+const last=c=>Math.max(0,...all.filter(s=>s.course===c&&s.st).flatMap(s=>Object.keys(s.st.log).map(Number)));
+let cur=(()=>{let id=null;try{id=localStorage.getItem('dopa-course')}catch(e){}const c=live.find(x=>x.id===id);if(c)return c;const act=[...live].sort((a,b)=>last(b)-last(a))[0];return last(act)>0?act:(live.find(x=>x.id==='chu1')||live[0])})();
+function render(){const subs=all.filter(s=>s.course===cur);
+ document.getElementById('ctabs').innerHTML=live.map(c=>`<button role="tab" aria-selected="${c===cur}" data-c="${c.id}">${esc(c.name)}</button>`).join('');
+ // 夜道を歩く相棒（遊んだ教科は今の姿、まだの教科はおとなの姿で）
+ document.getElementById('walkers').innerHTML=subs.slice(0,5).map(s=>{const L=s.st?s.st.lv:5;return`<div class="walker">${monster(s.key+'-pet',{stage:s.st?Math.max(1,stageOf(L)):3,rarity:L>=15?'SR':L>=10?'R':'N'})}<span>${esc(s.name)}</span></div>`}).join('');
+ // 今日の時間割
+ const order=subs.map((s,i)=>({s,i,score:!s.st?1:s.st.done?-1:2+s.st.due}));const next=order.filter(o=>o.score>=0).sort((a,b)=>b.score-a.score)[0];
+ document.getElementById('rooms').innerHTML=subs.map((s,i)=>{const st=s.st,L=st?st.lv:1;
+  const chip=!st?'<span class="st new">はじめよう</span>':st.done?'<span class="st done">今日クリア</span>':st.due?`<span class="st due">復習 ${st.due}</span>`:'<span class="st new">今日まだ</span>';
+  return`<a class="room${next&&next.i===i?' next':''}" href="${s.course.id}/${s.id}.html" style="--c:${s.bg}"><span class="av">${monster(s.key+'-pet',{stage:st?stageOf(L):0,rarity:L>=15?'SR':L>=10?'R':'N'})}</span><span><b>${esc(s.name)}</b><small>${st?`Lv.${L}・今日 ${st.today} 問`:esc(s.tagline.replace(/^[^：]*『[^』]*』[^：]*：/,'').replace(/（.*?）/g,''))}</small></span>${chip}</a>`}).join('');
+ document.querySelectorAll('.course.on').forEach(el=>el.classList.toggle('sel',el.dataset.c===cur.id))}
+const pickC=id=>{const c=live.find(x=>x.id===id);if(!c)return;cur=c;try{localStorage.setItem('dopa-course',id)}catch(e){}render()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){pickC(b.dataset.c);if(b.classList.contains('course'))document.querySelector('.today').scrollIntoView({behavior:'smooth'})}});
+const subs=all;
+// 連続日数（どの教科でも、その日に1問でも解けば1日）と今日の合計
+const days=new Set();let today=0;for(const s of subs)if(s.st){for(const d of Object.keys(s.st.log))days.add(+d);today+=s.st.today}
+let streak=0,d=days.has(t)?t:t-1;while(days.has(d)){streak++;d--}
+const FL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-6 1-9z" fill="#ff9d3b"/></svg>';
+document.getElementById('stats').innerHTML=`<span class="pill">${FL}${streak}日連続</span><span class="pill">今日 ${today} 問</span>`;
+// コース
+document.getElementById('courses').innerHTML=DATA.courses.map(c=>c.subjects.length?`<div class="course on" data-c="${c.id}" role="button" tabindex="0"><b>${esc(c.name)}</b><span>${c.subjects.map(s=>esc(s.name)).join('・')}</span></div>`:`<div class="course soon"><b>${esc(c.name)}</b><span>準備中</span></div>`).join('');
+render();
+}
+</script>
+</body></html>
