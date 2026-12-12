@@ -460,3 +460,46 @@ p.back{color:#9a5a00;font-weight:800}
 .shend .ghost{color:#fff;border-color:#ffffff55}
 body.noscroll{overflow:hidden}
 .shstage{box-shadow:none!important;border-radius:0}
+
+/* ===== おとなのドパシン：大人向けのデザイン =====
+   - 夜空と原色をやめ、墨と生成り（きなり）の落ち着いた配色。決定の色は真鍮
+   - 本文は Zen Kaku Gothic New、見出しは Shippori Mincho B1（明朝）
+   - ボタンは押しこむ立体をやめて平らに。角の丸みも控えめに
+   - 相棒は小さく、動きも止める（ゲームの要素は残すが目立たせない） */
+:root{
+ --ai:#25313a;--ai2:#34434d;--yama:#d4b36f;--yama-d:#a8873f;--take:#3f7d5c;--take-d:#2c5a42;--beni:#b4473c;--beni-d:#86322a;--kin:#c2a45a;--shu:#a6402f;
+ --paper:light-dark(#f5f3ee,#121417);--card:light-dark(#ffffff,#1b1e22);--ink:light-dark(#1f2328,#e9e7e2);--mut:light-dark(#686c72,#a3a6ab);--line:light-dark(#e3ded3,#2c3036);--soft:light-dark(#ece8df,#24282d);
+ --c:#d4b36f}
+body{font-family:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;font-weight:500;letter-spacing:.01em}
+h1,h2,.subj,.sec,.res h2{font-family:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:700;letter-spacing:.02em}
+.dg,.chip-streak{font-family:"Zen Kaku Gothic New",system-ui,sans-serif;font-weight:700;font-variant-numeric:tabular-nums}
+.band{background:var(--ai)}
+.band::before{display:none}
+.band .tag,.petname{color:#b8bfc4}
+.portal,.chip-streak{color:var(--yama)}
+.icon{background:#ffffff14}
+button{border-radius:10px;box-shadow:none}
+button:active:not(:disabled){transform:none;box-shadow:none;filter:brightness(.95)}
+.go,.go.red,.go-pill,.daily.done .go-pill,.skill button,.lbtn{box-shadow:none}
+.go{font-weight:700;letter-spacing:.04em}
+.ghost{box-shadow:inset 0 0 0 1px var(--line)}
+.daily,.bosscard,.res{border-radius:14px;box-shadow:none;border:1px solid var(--line)}
+.bosscard,.res{border:0}
+.partner{grid-template-columns:56px minmax(0,1fr);gap:10px}
+.pet,.pet .mon{width:56px;height:56px}
+.pet .mon{animation:none}
+.bubble{border-radius:10px;font-weight:500;font-size:14px;background:#ffffff;color:#1f2328}
+.lvrow .dg{font-size:18px}
+.xpbar{height:6px}
+.xpbar i{background:var(--yama)}
+.qtag,.rar{border-radius:6px}
+.sec{font-size:19px}
+@media(max-width:380px){.partner{grid-template-columns:48px minmax(0,1fr)}.pet,.pet .mon{width:48px;height:48px}}
+/* 立体の影をなくし、細い線で区切る */
+button,.qcard,.tile,.mis,.when,.misd,.pitrow,.shrow,.skill,.why,.tcard,.daily,.choices button,.mode,.rates button.on,.skill .learn{box-shadow:none!important}
+.qcard,.tile,.mis,.when,.misd,.pitrow,.shrow,.skill,.choices button{border:1px solid var(--line);border-radius:12px}
+.choices button{font-weight:700}
+.choices button.right{border-color:var(--take)}.choices button.wrong{border-color:var(--beni)}
+.tcard{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px}
+.tile.short,.tile.ta,.mode.ta{background:var(--ai);color:#fff}
+.why{border-radius:12px;border-width:1px}

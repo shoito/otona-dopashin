@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>おとなのドパシン｜大人の学び直し</title>
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#1f2a4f"><meta name="apple-mobile-web-app-title" content="ドパシン"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#25313a"><meta name="apple-mobile-web-app-title" content="ドパシン"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="1日5分、ゲームみたいに。忘れる前に思い出すから、ちゃんと残る。仕事と人生に効く、大人のためのゲーム型学習ドリル。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 /* おとなのドパシン 入口「夜の学び旅」：教科アプリと同じ色と文字。主役は夜道を歩く5体の相棒 */
 :root{color-scheme:light dark;--ai:#1f2f57;--ai2:#2c4277;--yama:#f2b632;--yama-d:#c98a12;--take:#2f9e5b;--beni:#d9435a;
@@ -70,6 +70,23 @@ section.block{padding:34px 0 0}
 footer{padding:30px 0 50px;font-size:13px;color:var(--mut)}
 footer a{font-weight:700}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== おとなのドパシン：大人向けのデザイン（墨と生成り、明朝の見出し、平らなボタン） ===== */
+:root{--ai:#25313a;--ai2:#34434d;--yama:#d4b36f;--yama-d:#a8873f;--take:#3f7d5c;--beni:#b4473c;
+ --paper:light-dark(#f5f3ee,#121417);--card:light-dark(#ffffff,#1b1e22);--ink:light-dark(#1f2328,#e9e7e2);--mut:light-dark(#686c72,#a3a6ab);--line:light-dark(#e3ded3,#2c3036);--soft:light-dark(#ece8df,#24282d)}
+body{font-family:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;letter-spacing:.01em}
+h1,h2,h3,.logo{font-family:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:700;letter-spacing:.03em}
+.hero{background:var(--ai);padding-top:40px}
+.hero::before,.moon,.parade{display:none}
+.logo{font-size:clamp(34px,9vw,60px);line-height:1.15}
+.logo small{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700;letter-spacing:.12em;color:var(--yama)}
+.lead{color:#cfd4d8}
+.today{border-radius:14px;box-shadow:none}
+.room,.course,.pill{border-radius:10px;box-shadow:none}
+.room .av .mon{animation:none}
+.ctabs{overflow-x:auto;scrollbar-width:none}.ctabs button{flex:0 0 auto;white-space:nowrap;padding:9px 12px;font-weight:700}
+.course{box-shadow:none;border:1px solid var(--line)}
+.room.next::before{border-radius:6px}
 </style></head><body>
 <header class="hero"><div class="moon" aria-hidden="true"></div><div class="wrap">
 <h1 class="logo"><small>大人の学び直し</small>おとなのドパシン</h1>

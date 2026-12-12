@@ -1,6 +1,6 @@
 # おとなのドパシン
 
-大人の学び直しのための、ゲーム型ドリルです。[ドパシン](https://github.com/shoito/dopashin)（中学生向け）のしくみをそのまま使い、教材を「仕事に効く・考える道具・世界を読む・家族と人生・暮らしと楽しみ」の25教科に入れかえています。
+大人の学び直しのための、ゲーム型ドリルです。[ドパシン](https://github.com/shoito/dopashin)（中学生向け）のしくみを使い、教材を「AI時代を読む・チームと仕事・考える道具・世界を読む・家族と人生・暮らしと楽しみ」の6コース23教科に入れかえています。見た目と言葉づかいは大人向けに変えています（墨と生成りの配色、明朝の見出し、平らなボタン）。
 
 - **今日のクエスト**：1日15問。忘れかけた問題を、思い出すのにちょうどいい日に出し直す（間隔反復）。単元をまぜて出す（インターリーブ）
 - **4択でサクッと**：スマホで片手で答えられる。覚えてきた短い用語は、選択肢を消して自分で入力
@@ -14,15 +14,16 @@
 
 公開先（予定）：GitHub Pages（`https://shoito.github.io/otona-dopashin/`）
 
-## コースと教科（全1789問）
+## コースと教科（全2077問）
 
 | フォルダ | コース | 教科 |
 |---|---|---|
-| `content/shigoto/` | 仕事に効く | [英語](https://github.com/shoito/otona-dopashin/blob/main/dist/shigoto/english.html)（208問）・[ファシリテーション](https://github.com/shoito/otona-dopashin/blob/main/dist/shigoto/facilitation.html)（83問）・[交渉と対話](https://github.com/shoito/otona-dopashin/blob/main/dist/shigoto/negotiation.html)（48問）・[プロジェクト管理](https://github.com/shoito/otona-dopashin/blob/main/dist/shigoto/pm.html)（81問）・[AI時代のQA](https://github.com/shoito/otona-dopashin/blob/main/dist/shigoto/qa.html)（87問）・[ソフトウェア設計](https://github.com/shoito/otona-dopashin/blob/main/dist/shigoto/design.html)（48問）・[AI・LLMのしくみ](https://github.com/shoito/otona-dopashin/blob/main/dist/shigoto/llm.html)（48問）・[セキュリティとサイバー攻撃](https://github.com/shoito/otona-dopashin/blob/main/dist/shigoto/security.html)（48問）・[暗号技術](https://github.com/shoito/otona-dopashin/blob/main/dist/shigoto/crypto.html)（80問） |
-| `content/kangaeru/` | 考える道具 | [AIと変化の構造](https://github.com/shoito/otona-dopashin/blob/main/dist/kangaeru/aichange.html)（72問）・[認知科学と行動経済学](https://github.com/shoito/otona-dopashin/blob/main/dist/kangaeru/cogsci.html)（84問）・[統計とデータの読み方](https://github.com/shoito/otona-dopashin/blob/main/dist/kangaeru/stats.html)（80問）・[哲学と倫理](https://github.com/shoito/otona-dopashin/blob/main/dist/kangaeru/philosophy.html)（80問） |
-| `content/sekai/` | 世界を読む | [地政学](https://github.com/shoito/otona-dopashin/blob/main/dist/sekai/geopolitics.html)（85問）・[近現代史](https://github.com/shoito/otona-dopashin/blob/main/dist/sekai/history.html)（82問）・[宗教学](https://github.com/shoito/otona-dopashin/blob/main/dist/sekai/religion.html)（72問）・[経済学の基礎](https://github.com/shoito/otona-dopashin/blob/main/dist/sekai/economics.html)（48問）・[暗号資産](https://github.com/shoito/otona-dopashin/blob/main/dist/sekai/cryptoasset.html)（80問） |
-| `content/jinsei/` | 家族と人生 | [教育心理学](https://github.com/shoito/otona-dopashin/blob/main/dist/jinsei/edupsych.html)（73問）・[AI時代の父親](https://github.com/shoito/otona-dopashin/blob/main/dist/jinsei/father.html)（48問）・[死生学](https://github.com/shoito/otona-dopashin/blob/main/dist/jinsei/thanatology.html)（48問） |
-| `content/kurashi/` | 暮らしと楽しみ | [お金のリテラシー](https://github.com/shoito/otona-dopashin/blob/main/dist/kurashi/money.html)（48問）・[健康と睡眠の科学](https://github.com/shoito/otona-dopashin/blob/main/dist/kurashi/health.html)（48問）・[旅と地理](https://github.com/shoito/otona-dopashin/blob/main/dist/kurashi/travel.html)（48問）・[アートと音楽の見方](https://github.com/shoito/otona-dopashin/blob/main/dist/kurashi/arts.html)（48問） |
+| `content/ai/` | AI時代を読む | [AIと変化の構造](https://github.com/shoito/otona-dopashin/blob/main/dist/ai/aichange.html)（73問）・[AI・LLMのしくみ](https://github.com/shoito/otona-dopashin/blob/main/dist/ai/llm.html)（81問）・[AI時代のQA](https://github.com/shoito/otona-dopashin/blob/main/dist/ai/qa.html)（88問）・[ソフトウェア設計](https://github.com/shoito/otona-dopashin/blob/main/dist/ai/design.html)（81問）・[セキュリティと暗号](https://github.com/shoito/otona-dopashin/blob/main/dist/ai/security.html)（129問） |
+| `content/shigoto/` | チームと仕事 | [英語](https://github.com/shoito/otona-dopashin/blob/main/dist/shigoto/english.html)（208問）・[会議と対話](https://github.com/shoito/otona-dopashin/blob/main/dist/shigoto/dialogue.html)（132問）・[プロジェクト管理](https://github.com/shoito/otona-dopashin/blob/main/dist/shigoto/pm.html)（82問） |
+| `content/kangaeru/` | 考える道具 | [認知科学と行動経済学](https://github.com/shoito/otona-dopashin/blob/main/dist/kangaeru/cogsci.html)（85問）・[統計とデータの読み方](https://github.com/shoito/otona-dopashin/blob/main/dist/kangaeru/stats.html)（82問）・[哲学と倫理](https://github.com/shoito/otona-dopashin/blob/main/dist/kangaeru/philosophy.html)（80問）・[経済学の基礎](https://github.com/shoito/otona-dopashin/blob/main/dist/kangaeru/economics.html)（81問） |
+| `content/sekai/` | 世界を読む | [地政学](https://github.com/shoito/otona-dopashin/blob/main/dist/sekai/geopolitics.html)（85問）・[近現代史](https://github.com/shoito/otona-dopashin/blob/main/dist/sekai/history.html)（82問）・[宗教学](https://github.com/shoito/otona-dopashin/blob/main/dist/sekai/religion.html)（72問） |
+| `content/jinsei/` | 家族と人生 | [教育心理学](https://github.com/shoito/otona-dopashin/blob/main/dist/jinsei/edupsych.html)（73問）・[AI時代の父親](https://github.com/shoito/otona-dopashin/blob/main/dist/jinsei/father.html)（80問）・[死生学](https://github.com/shoito/otona-dopashin/blob/main/dist/jinsei/thanatology.html)（80問）・[健康と睡眠の科学](https://github.com/shoito/otona-dopashin/blob/main/dist/jinsei/health.html)（81問） |
+| `content/kurashi/` | 暮らしと楽しみ | [お金のリテラシー](https://github.com/shoito/otona-dopashin/blob/main/dist/kurashi/money.html)（81問）・[暗号資産](https://github.com/shoito/otona-dopashin/blob/main/dist/kurashi/cryptoasset.html)（80問）・[旅と地理](https://github.com/shoito/otona-dopashin/blob/main/dist/kurashi/travel.html)（81問）・[アートと音楽の見方](https://github.com/shoito/otona-dopashin/blob/main/dist/kurashi/arts.html)（80問） |
 
 各教科は1つのHTMLファイルにまとまっているので、`dist/<コース>/<教科>.html` をダウンロードすれば、インターネットにつながなくても動きます。記録はそのブラウザにだけ保存されます。
 
@@ -32,7 +33,7 @@
 
 ```
 otona-dopashin/
-├─ src/engine/          ゲームエンジン（ドパシンと同じ。ブランド名だけ変更）
+├─ src/engine/          ゲームエンジン（ドパシンから。配色・文字・言葉づかいを大人向けに変更）
 ├─ content/<course>/
 │  ├─ course.json       コース名・並び順・教科の一覧
 │  ├─ why.json          ワールドごとの「どこで使う？」
@@ -45,7 +46,6 @@ otona-dopashin/
 ├─ site/index.html      入口ページ
 ├─ scripts/             ビルド
 ├─ tests/check.mjs      全問題の自動チェック
-├─ tools/from-artifact/ Claude のアーティファクト版からの書き出しスクリプト
 └─ dist/                ビルド結果（1ファイルHTML）
 ```
 
@@ -68,19 +68,9 @@ npm test        # 全問題のチェック（選択肢が4つで重複がない�
 npm run build   # dist/ に書き出し
 ```
 
-## アーティファクト版から作り直す
+## 教材の元
 
-この教材は、Claude のアーティファクト「おとなのドパシン」（1ファイルのアプリ）で作ったものです。アーティファクト側で問題を直したときは、そのHTMLを保存して次のように書き出し直せます。
-
-```sh
-node tools/from-artifact/extract.cjs artifact.html   # data.json を作る
-node tools/from-artifact/convert.cjs data.json .     # content/ を作り直す（手で直した content/ は上書きされるので注意）
-```
-
-- 誤答：アーティファクトで問題ごとに作った誤答（よくある勘違い）を使う。ないものは、同じ単元のほかの問題の答えから、意味の近い・長さの近いものを選ぶ
-- 「罠を見破る」問題は選択肢が3つなので、同じ単元のほかの問題の誤答から1つ足して4択にしている
-- `overrides.json`：自動では良い誤答が作れない問題の手書きの誤答
-- `why_src.cjs`：ワールドごとの「どこで使う？」
+教材はもともと Claude のアーティファクト版「おとなのドパシン」で作ったものですが、今は**このリポジトリの content/ が元**です。直すときは content/ を直接編集してください。
 
 ## 謝辞
 
