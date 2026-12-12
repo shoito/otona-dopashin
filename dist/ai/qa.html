@@ -1021,7 +1021,8 @@ function srs(k,ok,fast){const t=TODAY();if(D.cards[k]&&D.cards[k].due<=t&&D.card
 function genQ(c){const S=SK[c.sk],q=c.i>=0?S.gi(c.i):S.g();q.card=c.k;q.sk=c.sk;return q}
 function interleave(a){const out=[],rest=a.slice();while(rest.length){let j=rest.findIndex(c=>!out.length||c.sk!==out[out.length-1].sk);if(j<0)j=0;out.push(rest.splice(j,1)[0])}return out}
 // ---------- 定期テスト対策：範囲（ワールド）とテスト日 ----------
-const testOn=()=>D.test&&D.test.w&&D.test.w.length&&D.test.d>=TODAY();
+// おとなのドパシンでは定期テスト対策を使わない（範囲の絞りこみ・ホームのおすすめ・設定の欄をすべて出さない）
+const testOn=()=>false;
 const inTest=c=>!testOn()||D.test.w.includes(c.w);
 // 実戦模試：ワールド（大問）ごとに数問ずつ、順番どおりに20問。制限時間あり・途中で解説を出さない
 const MOCKN=20,MOCKMIN=15;
@@ -1449,7 +1450,6 @@ function tilesHtml(){const t=TODAY(),gaps=Object.keys(D.gap).length,ms=(D.mock||
  return[T('mTA','ta','⏱ タイムアタック',D.ta?`自己ベスト ${D.ta} 問`:'60秒で何問とける？'),
   CONFIG.exam?T('tMock','','🏁 実戦模試',ms?`前回 ${ms.s} 点`:`${MOCKN}問・${MOCKMIN}分`):'',
   (CONFIG.diag||[]).length?T('tDiag','','🩺 つまずき診断',gaps?`直している土台 ${gaps}`:D.diagR?`${dayStr(D.diagR.d)}に診断`:'約10分でチェック'):'',
-  T('tTest','',`📅 定期テスト`,testOn()?(D.test.d-t===0?'今日！':`あと ${D.test.d-t} 日`):'範囲と日にちを設定'),
   CONFIG.nature?T('mNature','info',`🧭 ${esc(CONFIG.subjName)}ってどんな教科？`,'とくちょうと注意点'):'',
   SHLIST.length?T('tShort','short','🎬 ショート',`30秒〜1分の動画 ・ 今日 ${shToday()} / ${SHMAX}`):'',
   PITS.length?T('tPit','',`🚧 ハマりポイント図鑑`,`見破った ${PITS.filter(p=>pitSt(p.id).f).length} / ${PITS.length}`):'',
@@ -1487,7 +1487,7 @@ function testHtml(){if(!testOn())return`<button class="ghost tlink" id="tSetGo">
 const WHENS=['朝の通勤中','昼休み','夕食のあと','寝る前','寝る前'];
 function whenHtml(){if(D.when)return`<div class="when"><b>⏰ 約束：${esc(D.when)}に${GOAL}問</b><p class="note">決めた時間にやると習慣になりやすい。<button class="mini" id="whenRe">変える</button></p></div>`;
  return`<div class="when"><b>⏰ いつやる？ 先に決めておこう</b><div class="wchips">${WHENS.map(w=>`<button class="ghost" data-when="${w}">${w}</button>`).join('')}</div><p class="note">「いつ・どこで」を決めておくと、続けやすくなることが研究でわかっています。</p></div>`}
-function testUI(){const t=TODAY(),cur=testOn()?D.test:{w:[],d:t+14};const iso=d=>new Date(d*864e5).toISOString().slice(0,10);
+function testUI(){$('#testSet').hidden=true;return;const t=TODAY(),cur=testOn()?D.test:{w:[],d:t+14};const iso=d=>new Date(d*864e5).toISOString().slice(0,10);
  $('#testSet').innerHTML=`<h2>定期テスト対策</h2><p class="note">テストの範囲（ワールド）と日にちを入れると、今日のクエストが範囲から優先して出て、ホームに「範囲を総ざらい」が出ます。</p><div class="tsel">${W.map(w=>`<label><input type="checkbox" value="${w.id}" ${cur.w.includes(w.id)?'checked':''}>${esc(w.name)}</label>`).join('')}</div><label class="note">テストの日 <input type="date" id="tDate" value="${iso(cur.d)}" min="${iso(t)}"></label><div class="btns"><button class="go" id="tSave">保存</button>${testOn()?'<button class="ghost" id="tClear">対策を終える</button>':''}</div>`}
 function bakUI(){$('#bakSet').innerHTML=`<h2>記録の引っ越し</h2><p class="note">会社のPCと家のスマホなど、別の端末に記録を移せます（この教科の記録だけ）。</p><div class="btns"><button class="ghost" id="bOut">書き出す（コード）</button>${window.top===window?'<button class="ghost" id="bFile">ファイルで保存</button>':''}<label class="ghost btnlike">ファイルから読みこむ<input type="file" id="bIn" accept=".json,application/json" hidden></label></div><textarea class="code" id="bCode" placeholder="ここに書き出したコードが出ます／移したいコードを貼りつけて「読みこむ」"></textarea><div class="btns"><button class="ghost" id="bCopy">コピー</button><button class="go" id="bLoad">読みこむ</button></div>`}
 const bakCode=()=>'DOPA1:'+SKEY+':'+btoa(unescape(encodeURIComponent(JSON.stringify(D))));
