@@ -34,7 +34,7 @@ function termInp(q,a){if(/<|\d{3,}/.test(a)||/[（(]/.test(a.replace(/（[^）]*
  if(en&&!(blank||/何という|英語で|英語/.test(q)))return null;
  if(!en&&/[ぁ-ん]/.test(main.replace(/[ぁ-ん]+$/,'')+'')&&!/何という|何と呼|を何|だれ|人物は|名前/.test(q))return null;
  if(!en&&!/何という|何と呼|を何|だれ|人物|名前|は？|は何|品詞|どれ？|何群|何型|何類/.test(q)&&!blank)return null;
- if(/どれ|正しい|あてはまる|ふくまれない|まちが|誤っ|適切|理由|なぜ|どうなる|どのよう/.test(q)||(/意味/.test(q)&&/[ぁ-ん]{3}/.test(main)))return null;
+ if(/どれ|正しい|あてはまる|含まれない|間違|誤っ|適切|理由|なぜ|どうなる|どのよう/.test(q)||(/意味/.test(q)&&/[ぁ-ん]{3}/.test(main)))return null;
  return{val:main,alts,kb:'text',pre:'',suf:'',term:1}}
 function bank(id,name,txt,lead,opt={}){const items=txt.trim().split('\n').map(l=>l.trim().split('|'));let deck=[];const bv=BVIZ[id];
  const mk=i=>{const[q,a,w,e]=items[i];const o=Q(lead?L(lead,q):L(q),a,sh(w.split(/,(?! )/)),e?`${e}<br>→ <b>${a}</b>`:`答え：<b>${a}</b>`);

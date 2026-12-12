@@ -40,7 +40,7 @@ function vBalance(l,r){return vS(340,130,`<path d="M170 30L170 110M120 118L220 1
  ${vT(170,18,'＝ つり合っている','text-anchor="middle" font-size="12" font-weight="800" fill="currentColor"')}`,'天びん')}
 
 // おうぎ形
-function vSector(r,a,o={}){if(a>=360)return vS(220,196,`<circle cx="110" cy="95" r="70" fill="var(--color-world)" fill-opacity=".55" stroke="currentColor" stroke-width="2.5"/><line x1="110" y1="95" x2="180" y2="95" stroke="var(--color-highlight)" stroke-width="2.5"/>${vT(145,88,r+' cm','text-anchor="middle" font-size="14" font-weight="800" fill="currentColor"')}${vT(110,188,'円ぜんぶ ＝ 360°','text-anchor="middle" font-size="13" font-weight="800" fill="currentColor"')}`,'円');const R=70,cx=110,cy=95,rad=d=>(90-d)*Math.PI/180,x=cx+R*Math.cos(rad(a)),y=cy-R*Math.sin(rad(a)),big=a>180?1:0;
+function vSector(r,a,o={}){if(a>=360)return vS(220,196,`<circle cx="110" cy="95" r="70" fill="var(--color-world)" fill-opacity=".55" stroke="currentColor" stroke-width="2.5"/><line x1="110" y1="95" x2="180" y2="95" stroke="var(--color-highlight)" stroke-width="2.5"/>${vT(145,88,r+' cm','text-anchor="middle" font-size="14" font-weight="800" fill="currentColor"')}${vT(110,188,'円全部 ＝ 360°','text-anchor="middle" font-size="13" font-weight="800" fill="currentColor"')}`,'円');const R=70,cx=110,cy=95,rad=d=>(90-d)*Math.PI/180,x=cx+R*Math.cos(rad(a)),y=cy-R*Math.sin(rad(a)),big=a>180?1:0;
  return vS(220,180,`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-dasharray="4 4"/>
  <path d="M${cx} ${cy}L${cx} ${cy-R}A${R} ${R} 0 ${big} 1 ${x.toFixed(1)} ${y.toFixed(1)}Z" fill="var(--color-world)" stroke="currentColor" stroke-width="2.5"/>
  <path d="M${cx} ${cy-20}A20 20 0 ${big} 1 ${(cx+20*Math.cos(rad(a))).toFixed(1)} ${(cy-20*Math.sin(rad(a))).toFixed(1)}" fill="none" stroke="var(--color-highlight)" stroke-width="2.5"/>
@@ -58,7 +58,7 @@ function vSolid(kind,a,b){const f='fill="var(--color-world)" fill-opacity=".55" 
 function vBeaker(s,w){const tot=s+w,W=320,bw=W-40,sx=20+bw*s/tot;
  return vS(W,110,`<rect x="20" y="30" width="${bw}" height="34" rx="6" fill="var(--p-blue-300)" stroke="currentColor" stroke-width="2"/><rect x="20" y="30" width="${(sx-20).toFixed(1)}" height="34" rx="6" fill="var(--color-highlight)" stroke="currentColor" stroke-width="2"/>
  ${vT(20,22,'食塩 '+s+' g','font-size="13" font-weight="800" fill="currentColor"')}${vT(W-20,22,'水 '+w+' g','text-anchor="end" font-size="13" font-weight="800" fill="currentColor"')}
- <path d="M20 76V84H${W-20}V76" fill="none" stroke="currentColor" stroke-width="2"/>${vT(W/2,102,'食塩水ぜんぶ ＝ '+tot+' g（ここで割る）','text-anchor="middle" font-size="13" font-weight="800" fill="currentColor"')}`,'食塩水の内訳')}
+ <path d="M20 76V84H${W-20}V76" fill="none" stroke="currentColor" stroke-width="2"/>${vT(W/2,102,'食塩水全部 ＝ '+tot+' g（ここで割る）','text-anchor="middle" font-size="13" font-weight="800" fill="currentColor"')}`,'食塩水の内訳')}
 
 // 経度と時差：経度15度で1時間
 function vMeridian(city,lon){const W=340,px=l=>20+(l+180)/360*(W-40),j=px(135),c=px(lon);let t='';for(let l=-180;l<=180;l+=45)t+=`<line x1="${px(l)}" y1="40" x2="${px(l)}" y2="64" stroke="currentColor" stroke-opacity=".35"/>`+vT(px(l),78,l===0?'0°':l<0?'西'+(-l):'東'+l,'text-anchor="middle" font-size="9" fill="currentColor"');

@@ -52,4 +52,4 @@ function shAnswer(i,b){const q=shs.q,c=shs.c;if(!q||q.done)return;q.done=1;const
  document.querySelectorAll('[data-sha]').forEach((x,j)=>{x.disabled=true;if(j===q.ok)x.classList.add('right')});if(!ok)b.classList.add('wrong');if(ok){D.xp+=10;tone(880,.15)}else tone(150,.3,'sawtooth',.07);save();
  $('#shQ').insertAdjacentHTML('beforeend',`<div class="shres ${ok?'good':'ng'}"><b>${ok?'正解！ +10XP':'おしい！'}</b>${ok?'':`<p>正解は <span class="ok">${q.ansH}</span></p>${q.evz||''}<p class="fbx">${q.exp}</p>`}</div>`+shEnd(ok))}
 function shEnd(ok){const left=SHMAX-shToday(),nx=SHLIST.find(s=>!D.shorts[s.id]&&s.id!==shs.cur.id);
- return`<div class="shend">${left>0&&nx?`<button class="go" data-short="${nx.id}">次のショート ▶<small>${esc(nx.title)}</small></button>`:`<p class="note">${left<=0?'今日のショートはここまで。続きは今日のクエストで！':'ぜんぶ見たよ！'}</p>`}<button class="ghost" id="shDone">ホームにもどる</button></div>`}
+ return`<div class="shend">${left>0&&nx?`<button class="go" data-short="${nx.id}">次のショート ▶<small>${esc(nx.title)}</small></button>`:`<p class="note">${left<=0?'今日のショートはここまで。続きは今日のクエストで！':'今日の分はすべて見ました'}</p>`}<button class="ghost" id="shDone">ホームに戻る</button></div>`}
