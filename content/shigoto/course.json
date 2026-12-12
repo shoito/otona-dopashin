@@ -2,10 +2,13 @@
   "name": "チームと仕事",
   "order": 20,
   "short": "仕事",
-  "description": "英語・会議・交渉・プロジェクト",
+  "description": "英語・会議・交渉・プロジェクト・プロダクト・組織・法律",
   "subjects": [
     "english",
     "dialogue",
-    "pm"
+    "pm",
+    "product",
+    "team",
+    "makerlaw"
   ]
 }

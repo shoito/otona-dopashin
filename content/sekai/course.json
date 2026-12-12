@@ -2,9 +2,10 @@
   "name": "世界を読む",
   "order": 40,
   "short": "世界",
-  "description": "ニュースの背景",
+  "description": "ニュースの背景・エネルギー",
   "subjects": [
     "geopolitics",
+    "energy",
     "history",
     "religion"
   ]

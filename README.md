@@ -1,13 +1,13 @@
 # おとなのドパシン
 
-大人の学び直しのための、ゲーム型ドリルです。[ドパシン](https://github.com/shoito/dopashin)（中学生向け）のしくみを使い、教材を「AI時代を読む・チームと仕事・考える道具・世界を読む・家族と人生・暮らしと楽しみ」の6コース23教科に入れかえています。見た目と言葉づかいは大人向けに変えています（墨と生成りの配色、明朝の見出し、平らなボタン）。
+大人の学び直しのための、ゲーム型ドリルです。[ドパシン](https://github.com/shoito/dopashin)（中学生向け）のしくみを使い、教材を「AI時代を読む・チームと仕事・考える道具・世界を読む・家族と人生・暮らしと楽しみ」の6コース30教科に入れかえています。見た目と言葉づかいは大人向けに変えています（墨と生成りの配色、明朝の見出し、平らなボタン）。
 
 - **今日のクエスト**：1日15問。忘れかけた問題を、思い出すのにちょうどいい日に出し直す（間隔反復）。単元をまぜて出す（インターリーブ）
 - **今日の5分**：入口ページのボタン1つで、復習がたまっているテーマを最大3つ選んで合計15問。終わると次のテーマへそのまま進む
 - **カレンダーに入れる**：毎日の時刻を選ぶと、10分の予定と通知の .ics ファイルを作る（入口ページと各テーマの「いつやる？」から）
 - **4択でサクッと**：スマホで片手で答えられる。覚えてきた短い用語は、選択肢を消して自分で入力
 - **図で確かめる**：全単元に図（SVG）。まちがえたら解説に図が出る。図を見てから答える「図を読む」問題もある
-- **なぜちがう？**：誤答ごとに「どこがまちがいか」の説明つき
+- **なぜちがう？**：多くの問題で、誤答ごとに「どこがまちがいか」の説明つき
 - **30秒レッスン**：単元ごとに要点3つ＋例題＋図
 - **どこで使う？**：ワールドごとに、仕事や暮らしで使う場面を選べる
 - **ゲーム要素**：レベルで進化する相棒、ワールドごとのまとめ問題、1日1回の宝箱、キャラクター図鑑
@@ -16,20 +16,20 @@
 
 公開先（予定）：GitHub Pages（`https://shoito.github.io/otona-dopashin/`）
 
-## コースと教科（全2077問）
+## コースと教科（全2652問）
 
 | フォルダ | コース | 教科 |
 |---|---|---|
-| `content/ai/` | AI時代を読む | [AIと変化の構造](https://github.com/shoito/otona-dopashin/blob/main/dist/ai/aichange.html)（73問）・[AI・LLMのしくみ](https://github.com/shoito/otona-dopashin/blob/main/dist/ai/llm.html)（81問）・[AI時代のQA](https://github.com/shoito/otona-dopashin/blob/main/dist/ai/qa.html)（88問）・[ソフトウェア設計](https://github.com/shoito/otona-dopashin/blob/main/dist/ai/design.html)（81問）・[セキュリティと暗号](https://github.com/shoito/otona-dopashin/blob/main/dist/ai/security.html)（129問） |
-| `content/shigoto/` | チームと仕事 | [英語](https://github.com/shoito/otona-dopashin/blob/main/dist/shigoto/english.html)（208問）・[会議と対話](https://github.com/shoito/otona-dopashin/blob/main/dist/shigoto/dialogue.html)（132問）・[プロジェクト管理](https://github.com/shoito/otona-dopashin/blob/main/dist/shigoto/pm.html)（82問） |
-| `content/kangaeru/` | 考える道具 | [認知科学と行動経済学](https://github.com/shoito/otona-dopashin/blob/main/dist/kangaeru/cogsci.html)（85問）・[統計とデータの読み方](https://github.com/shoito/otona-dopashin/blob/main/dist/kangaeru/stats.html)（82問）・[哲学と倫理](https://github.com/shoito/otona-dopashin/blob/main/dist/kangaeru/philosophy.html)（80問）・[経済学の基礎](https://github.com/shoito/otona-dopashin/blob/main/dist/kangaeru/economics.html)（81問） |
-| `content/sekai/` | 世界を読む | [地政学](https://github.com/shoito/otona-dopashin/blob/main/dist/sekai/geopolitics.html)（85問）・[近現代史](https://github.com/shoito/otona-dopashin/blob/main/dist/sekai/history.html)（82問）・[宗教学](https://github.com/shoito/otona-dopashin/blob/main/dist/sekai/religion.html)（72問） |
-| `content/jinsei/` | 家族と人生 | [教育心理学](https://github.com/shoito/otona-dopashin/blob/main/dist/jinsei/edupsych.html)（73問）・[AI時代の父親](https://github.com/shoito/otona-dopashin/blob/main/dist/jinsei/father.html)（80問）・[死生学](https://github.com/shoito/otona-dopashin/blob/main/dist/jinsei/thanatology.html)（80問）・[健康と睡眠の科学](https://github.com/shoito/otona-dopashin/blob/main/dist/jinsei/health.html)（81問） |
-| `content/kurashi/` | 暮らしと楽しみ | [お金のリテラシー](https://github.com/shoito/otona-dopashin/blob/main/dist/kurashi/money.html)（81問）・[暗号資産](https://github.com/shoito/otona-dopashin/blob/main/dist/kurashi/cryptoasset.html)（80問）・[旅と地理](https://github.com/shoito/otona-dopashin/blob/main/dist/kurashi/travel.html)（81問）・[アートと音楽の見方](https://github.com/shoito/otona-dopashin/blob/main/dist/kurashi/arts.html)（80問） |
+| `content/ai/` | AI時代を読む | [AIと変化の構造](https://github.com/shoito/otona-dopashin/blob/main/dist/ai/aichange.html)（72問）・[AI・LLMのしくみ](https://github.com/shoito/otona-dopashin/blob/main/dist/ai/llm.html)（80問）・[AI時代のQA](https://github.com/shoito/otona-dopashin/blob/main/dist/ai/qa.html)（87問）・[ソフトウェア設計](https://github.com/shoito/otona-dopashin/blob/main/dist/ai/design.html)（80問）・[セキュリティと暗号](https://github.com/shoito/otona-dopashin/blob/main/dist/ai/security.html)（128問） |
+| `content/shigoto/` | チームと仕事 | [英語](https://github.com/shoito/otona-dopashin/blob/main/dist/shigoto/english.html)（208問）・[会議と対話](https://github.com/shoito/otona-dopashin/blob/main/dist/shigoto/dialogue.html)（131問）・[プロジェクト管理](https://github.com/shoito/otona-dopashin/blob/main/dist/shigoto/pm.html)（81問）・[プロダクトの勝ち筋と届け方](https://github.com/shoito/otona-dopashin/blob/main/dist/shigoto/product.html)（84問）・[組織とチームの設計](https://github.com/shoito/otona-dopashin/blob/main/dist/shigoto/team.html)（84問）・[作る人のための法律](https://github.com/shoito/otona-dopashin/blob/main/dist/shigoto/makerlaw.html)（84問） |
+| `content/kangaeru/` | 考える道具 | [認知科学と行動経済学](https://github.com/shoito/otona-dopashin/blob/main/dist/kangaeru/cogsci.html)（84問）・[統計とデータの読み方](https://github.com/shoito/otona-dopashin/blob/main/dist/kangaeru/stats.html)（80問）・[哲学と倫理](https://github.com/shoito/otona-dopashin/blob/main/dist/kangaeru/philosophy.html)（80問）・[経済学の基礎](https://github.com/shoito/otona-dopashin/blob/main/dist/kangaeru/economics.html)（80問） |
+| `content/sekai/` | 世界を読む | [地政学](https://github.com/shoito/otona-dopashin/blob/main/dist/sekai/geopolitics.html)（85問）・[電気とエネルギーのしくみ](https://github.com/shoito/otona-dopashin/blob/main/dist/sekai/energy.html)（84問）・[近現代史](https://github.com/shoito/otona-dopashin/blob/main/dist/sekai/history.html)（82問）・[宗教学](https://github.com/shoito/otona-dopashin/blob/main/dist/sekai/religion.html)（72問） |
+| `content/jinsei/` | 家族と人生 | [教育心理学](https://github.com/shoito/otona-dopashin/blob/main/dist/jinsei/edupsych.html)（73問）・[AI時代の父親](https://github.com/shoito/otona-dopashin/blob/main/dist/jinsei/father.html)（80問）・[思春期の脳と親子の対話](https://github.com/shoito/otona-dopashin/blob/main/dist/jinsei/teen.html)（84問）・[死生学](https://github.com/shoito/otona-dopashin/blob/main/dist/jinsei/thanatology.html)（80問）・[親の老いと介護・相続](https://github.com/shoito/otona-dopashin/blob/main/dist/jinsei/care.html)（85問）・[健康と睡眠の科学](https://github.com/shoito/otona-dopashin/blob/main/dist/jinsei/health.html)（80問） |
+| `content/kurashi/` | 暮らしと楽しみ | [お金のリテラシー](https://github.com/shoito/otona-dopashin/blob/main/dist/kurashi/money.html)（80問）・[暗号資産](https://github.com/shoito/otona-dopashin/blob/main/dist/kurashi/cryptoasset.html)（80問）・[旅と地理](https://github.com/shoito/otona-dopashin/blob/main/dist/kurashi/travel.html)（80問）・[つくばで知る科学](https://github.com/shoito/otona-dopashin/blob/main/dist/kurashi/tsukuba.html)（84問）・[アートと音楽の見方](https://github.com/shoito/otona-dopashin/blob/main/dist/kurashi/arts.html)（80問） |
 
 各教科は1つのHTMLファイルにまとまっているので、`dist/<コース>/<教科>.html` をダウンロードすれば、インターネットにつながなくても動きます。記録はそのブラウザにだけ保存されます。
 
-時事・制度・数字の問題は 2026年12月時点の内容です。投資・医療などの問題は、しくみを理解するためのもので、個別の助言ではありません。
+時事・制度・数字の問題は 2026年12月時点の内容です。投資・医療・法律・介護などの問題は、しくみを理解するためのもので、個別の助言ではありません。
 
 ## リポジトリの構成
 
