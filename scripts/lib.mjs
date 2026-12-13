@@ -137,17 +137,10 @@ function withWhy(course, subject, worlds) {
   return worlds.map(w => m[w.id] ? { ...w, why: { t: m[w.id][0], s: m[w.id][1], u: m[w.id][2] } } : w);
 }
 
-// content/subjects.json：5教科それぞれが「どんな教科か」（積み上げ型など）。教科の画面で子ども向けに見せる
-const SUBJ_NAMES = { math: '数学', english: '英語', science: '理科', social: '社会', japanese: '国語' };
-let COURSE_NOW = null;
+// ハマりポイント（content/pitfalls.json）：「学年:スキルID」を、この教室でのスキルID に直して渡す。おとなのテーマには該当なし
 function natureOf(subject, name, course) {
-  COURSE_NOW = course;
-  const all = json('content/subjects.json');
-  if (!all[subject]) return {};
-  const natAll = Object.entries(all).map(([k, v]) => ({ k, name: SUBJ_NAMES[k], type: v.type, stack: v.stack, memo: v.memo }));
-  // ハマりポイント（数学・英語）：「学年:スキルID」を、この教室でのスキルID に直して渡す（下の学年は s6- / c1- などの接頭辞）
-  const own = { sho6: 's6', chu1: 'c1', chu2: 'c2', chu3: 'c3' }[COURSE_NOW] || null;
+  const own = { sho6: 's6', chu1: 'c1', chu2: 'c2', chu3: 'c3' }[course] || null;
   const local = g => { const [gr, s] = g.split(':'); return gr === own ? s : gr + '-' + s; };
   const pits = (json('content/pitfalls.json')[subject] || []).map(p => ({ ...p, skills: p.skills.map(local) }));
-  return { subj: subject, subjName: name, nature: all[subject], natAll, pits, grade: own };
+  return pits.length ? { subj: subject, subjName: name, pits, grade: own } : {};
 }

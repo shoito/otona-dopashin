@@ -96,7 +96,7 @@ footer a{font-weight:var(--fw-bold)}
 <li>投資・医療などの問題は、しくみを理解するためのもので、個別の助言ではありません。</li>
 </ul></div></section>
 </main>
-<footer class="wrap">おとなのドパシン｜<a href="https://github.com/shoito/otona-dopashin">GitHub</a>（<a href="https://github.com/shoito/dopashin">ドパシン</a>のしくみを使っています）<br><small>キャラクターデザイン：ドッペルさん（<a href="https://doppeltravel.halito.dev/" target="_blank" rel="noopener">Doppel Travel</a>）</small></footer>
+<footer class="wrap">おとなのドパシン｜<a href="https://github.com/shoito/otona-dopashin">GitHub</a>（<a href="https://github.com/shoito/dopashin">ドパシン</a>のしくみを使っています）</footer>
 
 <script>
 {
@@ -108,17 +108,18 @@ function read(key){let d=null;try{d=JSON.parse(localStorage.getItem(key))}catch(
  return{lv:Math.floor(Math.sqrt((d.xp||0)/40))+1,due:Object.values(d.cards||{}).filter(c=>c&&c.due<=t).length,done:!!(d.daily||{})[t],today:((d.log||{})[t]||{}).n||0,log:d.log||{},total:d.total||0}}
 const t=TODAY(),live=DATA.courses.filter(c=>c.subjects.length);const all=live.flatMap(c=>c.subjects.map(s=>({...s,course:c,st:read(s.key)})));
 const last=c=>Math.max(0,...all.filter(s=>s.course===c&&s.st).flatMap(s=>Object.keys(s.st.log).map(Number)));
-let cur=(()=>{let id=null;try{id=localStorage.getItem('dopa-course')}catch(e){}const c=live.find(x=>x.id===id);if(c)return c;const act=[...live].sort((a,b)=>last(b)-last(a))[0];return last(act)>0?act:(live.find(x=>x.id==='chu1')||live[0])})();
+// 古いキー（dopa-）からの引き継ぎ。dopa- は子ども向けドパシンと同じ名前で、同じサイトだとぶつかるため otona- に変えた
+try{for(const[o,n]of[['dopa-relay','otona-relay'],['dopa-course','otona-course']]){const v=localStorage.getItem(o);if(v!=null&&localStorage.getItem(n)==null&&(n!=='otona-course'||live.some(c=>c.id===v)))localStorage.setItem(n,v)}}catch(e){}
+let cur=(()=>{let id=null;try{id=localStorage.getItem('otona-course')}catch(e){}const c=live.find(x=>x.id===id);if(c)return c;const act=[...live].sort((a,b)=>last(b)-last(a))[0];return last(act)>0?act:live[0]})();
 function render(){const subs=all.filter(s=>s.course===cur);
  document.getElementById('ctabs').innerHTML=live.map(c=>`<button role="tab" aria-selected="${c===cur}" data-c="${c.id}">${esc(c.name)}</button>`).join('');
- // 夜道を歩く相棒（遊んだ教科は今の姿、まだの教科はおとなの姿で）
  // 今日の時間割
  const order=subs.map((s,i)=>({s,i,score:!s.st?1:s.st.done?-1:2+s.st.due}));const next=order.filter(o=>o.score>=0).sort((a,b)=>b.score-a.score)[0];
  document.getElementById('rooms').innerHTML=subs.map((s,i)=>{const st=s.st,L=st?st.lv:1;
   const chip=!st?'<span class="st new">はじめよう</span>':st.done?'<span class="st done">今日クリア</span>':st.due?`<span class="st due">復習 ${st.due}</span>`:'<span class="st new">今日まだ</span>';
   return`<a class="room${next&&next.i===i?' next':''}" href="${s.course.id}/${s.id}.html" style="--c:${s.bg}"><span class="av" aria-hidden="true">${esc([...s.name][0])}</span><span><b>${esc(s.name)}</b><small>${st?`Lv.${L}・今日 ${st.today} 問`:esc(s.tagline.replace(/^[^：]*『[^』]*』[^：]*：/,'').replace(/（.*?）/g,''))}</small></span>${chip}</a>`}).join('');
  document.querySelectorAll('.course.on').forEach(el=>el.classList.toggle('sel',el.dataset.c===cur.id))}
-const pickC=id=>{const c=live.find(x=>x.id===id);if(!c)return;cur=c;try{localStorage.setItem('dopa-course',id)}catch(e){}render()};
+const pickC=id=>{const c=live.find(x=>x.id===id);if(!c)return;cur=c;try{localStorage.setItem('otona-course',id)}catch(e){}render()};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){pickC(b.dataset.c);if(b.classList.contains('course'))document.querySelector('.today').scrollIntoView({behavior:'smooth'})}});
 const subs=all;
 // 連続日数（どの教科でも、その日に1問でも解けば1日）と今日の合計
@@ -131,7 +132,7 @@ document.getElementById('courses').innerHTML=DATA.courses.map(c=>c.subjects.leng
 render();
 // ---------- 今日の5分：テーマをまたいで、復習がたまっているところから合計15問 ----------
 // 始めたテーマのうち「今日まだ」で復習の多い順に最大3つ。まだ何も始めていなければ、いま選んでいるコースの最初から
-const RKEY='dopa-relay',RTOTAL=15;
+const RKEY='otona-relay',RTOTAL=15;
 const rGet=()=>{try{const r=JSON.parse(localStorage.getItem(RKEY));return r&&r.d===t&&Array.isArray(r.steps)?r:null}catch(e){return null}};
 function rPlan(){const started=all.filter(s=>s.st),pri=s=>(s.st.done?0:1000)+s.st.due;
  let pick=started.filter(s=>!s.st.done||s.st.due>0).sort((a,b)=>pri(b)-pri(a)).slice(0,3);

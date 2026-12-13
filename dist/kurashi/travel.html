@@ -143,13 +143,13 @@ button:disabled{opacity:.45;cursor:default}
 .icon{min-height:40px;padding:var(--space-1) var(--space-3);font-size:var(--fs-s);background:var(--color-scrim-light);color:var(--color-on-strong);box-shadow:none;border-radius:var(--radius-pill)}
 .band .tag{margin:var(--space-1) 0 0;font-size:var(--fs-s);color:var(--band-fg-muted)}
 .portal{display:inline-block;margin-top:var(--space-1);font-size:var(--fs-s);font-weight:700;color:var(--color-accent)}
-.partner{display:grid;grid-template-columns:120px minmax(0,1fr);gap:var(--space-3);align-items:center;margin-top:var(--space-3)}
-.pet{width:120px;height:120px;padding:0;background:none;box-shadow:none;min-height:0}
-.pet .mon{width:120px;height:120px;animation:bob 3s ease-in-out infinite}
+
+
+
 @keyframes bob{50%{transform:translateY(-4px)}}
 .bubble{position:relative;margin:0;background:var(--color-surface);color:var(--color-text);border-radius:var(--radius-l);padding:var(--space-3) var(--space-4);font-weight:700;font-size:var(--fs-base);line-height:1.55}
 .bubble::before{content:"";position:absolute;left:-8px;top:22px;border:8px solid transparent;border-right-color:var(--color-on-strong);border-left:0}
-.petname{margin:var(--space-2) 0 0 var(--space-1);font-size:var(--fs-xs);color:var(--band-fg-muted)}
+
 .lvrow{display:flex;align-items:baseline;gap:var(--space-3);margin-top:var(--space-4);flex-wrap:wrap}.lvrow .dg{font-size:var(--fs-2xl);color:var(--color-on-strong)}
 .lvt{font-weight:var(--fw-bold)}.xptx{margin-left:auto;font-size:var(--fs-xs);color:var(--band-fg-muted)}
 .xpbar{height:10px;border-radius:var(--radius-pill);background:var(--color-scrim-light);overflow:hidden;margin-top:var(--space-2)}.xpbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--color-accent),var(--color-accent));border-radius:var(--radius-pill);transition:width .5s}
@@ -183,7 +183,7 @@ button:disabled{opacity:.45;cursor:default}
 .tag{margin:0;font-size:var(--fs-s);color:var(--color-text-muted);font-weight:700}
 .wname{font-size:clamp(24px,7.5vw,34px);white-space:nowrap}
 .bosscard{display:grid;grid-template-columns:120px minmax(0,1fr);gap:var(--space-3);align-items:center;padding:var(--space-4);border-radius:var(--radius-l);background:var(--band-bg);color:var(--band-fg)}
-.bosspic .mon{width:120px;height:120px}
+
 .bossinfo b{font-size:var(--fs-l);font-weight:var(--fw-bold)}.bossinfo p{margin:var(--space-1) 0 var(--space-3);font-size:var(--fs-s);color:var(--band-fg-muted)}
 .skill{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--space-2) var(--space-3);align-items:center;padding:var(--space-4) var(--space-5);margin-bottom:var(--space-3);background:var(--color-surface);border-radius:var(--radius-l);box-shadow:none}
 .skill b{font-size:var(--fs-base)}.skill small{display:block;color:var(--color-text-muted);font-size:var(--fs-xs);font-weight:700}
@@ -196,8 +196,8 @@ button:disabled{opacity:.45;cursor:default}
 .bar{height:14px;border-radius:var(--radius-pill);background:var(--color-surface-sunken);overflow:hidden;flex:1}
 .bar i{display:block;height:100%;width:0;background:var(--color-success);border-radius:var(--radius-pill);transition:width .4s}
 #cnt{font-size:var(--fs-base);white-space:nowrap;color:var(--color-text-muted)}
-.minipet{width:44px;height:44px;flex:none}.minipet .mon{width:44px;height:44px}
-.minipet.yay .mon{animation:yay .5s}.minipet.oops .mon{animation:oops .5s}
+
+
 @keyframes yay{40%{transform:translateY(-10px) scale(1.08)}}@keyframes oops{25%,75%{transform:rotate(-10deg)}50%{transform:rotate(10deg)}}
 .dots{display:flex;flex-wrap:wrap;gap:var(--space-1);margin:var(--space-2) 0 0;min-height:8px}.dots i{width:8px;height:8px;border-radius:50%;background:var(--color-success)}.dots i.x{background:var(--color-danger)}
 .hud{display:flex;justify-content:space-between;align-items:center;min-height:36px;margin:var(--space-1) 0}
@@ -242,7 +242,7 @@ sup{font-size:.6em}
 @keyframes cf{to{transform:translate(var(--x),var(--y)) rotate(400deg);opacity:0}}
 /* ボス */
 .bhud{display:grid;grid-template-columns:88px minmax(0,1fr);gap:var(--space-3);align-items:center;margin-top:var(--space-3);background:var(--band-bg);color:var(--color-on-strong);border-radius:var(--radius-l);padding:var(--space-2) var(--space-3)}
-.bpic .mon{width:88px;height:88px}.bpic.hit .mon{animation:hit .35s}.bpic.atk .mon{animation:atk .4s}
+
 @keyframes hit{25%{transform:translateX(8px) rotate(6deg);filter:brightness(1.8)}75%{transform:translateX(-5px)}}
 @keyframes atk{40%{transform:scale(1.2) translateY(6px)}}
 .bstat b{font-size:var(--fs-base)}.bar.hp{height:14px;margin:var(--space-2) 0;background:var(--color-scrim-light)}.bar.hp i{background:var(--color-danger)}
@@ -270,7 +270,7 @@ sup{font-size:.6em}
 .lbtn{display:flex;flex-direction:column;align-items:center;gap:var(--space-1);min-width:140px;min-height:96px;background:var(--color-accent);color:var(--color-on-accent);box-shadow:none;border-radius:var(--radius-l)}.lbtn .spk{width:40px;height:40px}
 /* ---------- 結果 ---------- */
 .res{text-align:center;padding:var(--space-8) var(--space-5);background:var(--band-bg);color:var(--band-fg);border-radius:var(--radius-l);position:relative;overflow:hidden}
-.res .mon{width:130px;height:130px}
+
 .res .big{font-size:clamp(52px,16vw,80px);line-height:1}
 .res .stars{font-size:var(--fs-4xl);margin:var(--space-2) 0;color:var(--color-accent)}
 .res p{font-weight:700;margin:var(--space-2) 0}.res .note{color:var(--band-fg-muted)}
@@ -280,13 +280,12 @@ sup{font-size:.6em}
 /* ---------- モーダル ---------- */
 .modal{position:fixed;inset:0;background:var(--color-overlay);display:grid;place-items:center;padding:var(--page-pad);z-index:40}
 .mbox{max-width:420px;width:100%;padding:var(--space-6);text-align:center;background:var(--color-surface);border-radius:var(--radius-l);animation:pop .35s}
-.mbox .mon{width:170px;height:170px}.mbox h2{font-size:var(--fs-2xl)}.mbox p{font-weight:700;margin:var(--space-2) 0}
-.rar{display:inline-block;padding:2px var(--space-3);border-radius:var(--radius-pill);font-weight:var(--fw-bold);font-size:var(--fs-xs);color:var(--color-on-accent)}
-.rar.N{background:var(--color-surface-sunken)}.rar.R{background:var(--color-info-soft)}.rar.SR{background:linear-gradient(90deg,var(--color-accent-soft),var(--color-accent-soft),var(--color-accent-soft))}.rar.BOSS{background:var(--color-danger-soft)}.rar.G{background:var(--color-success-soft)}
-/* ---------- 図鑑・記録・設定 ---------- */
-.dexg{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:var(--space-3)}
-.dx{padding:var(--space-2);text-align:center;background:var(--color-surface);border-radius:var(--radius-l)}.dx .mon{width:100%;height:auto;aspect-ratio:1}.dx b{display:block;font-size:var(--fs-s)}.dx small{display:block;font-size:var(--fs-2xs);color:var(--color-text-muted)}
-.dx.lock .mon{filter:grayscale(1) brightness(.4);opacity:.25}
+.mbox h2{font-size:var(--fs-2xl)}.mbox p{font-weight:700;margin:var(--space-2) 0}
+
+
+
+
+
 .st{padding:var(--space-4);margin-bottom:var(--space-4);background:var(--color-surface);border-radius:var(--radius-l)}.st h2{font-size:var(--fs-l);margin-bottom:var(--space-2)}
 .heat svg{width:100%;height:auto;display:block}
 .row{display:grid;grid-template-columns:8.5em minmax(0,1fr) 5.5em;gap:var(--space-3);align-items:center;font-size:var(--fs-s);font-weight:700;padding:var(--space-3) 0}
@@ -296,7 +295,7 @@ sup{font-size:.6em}
 .vsel{width:100%;min-height:48px;font:inherit;font-size:var(--fs-base);border:0;border-radius:var(--radius-l);background:var(--color-surface-sunken);color:var(--color-text);padding:var(--space-2) var(--space-3)}
 .rates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-2)}.rates button.on{background:var(--band-bg);color:var(--color-on-strong);box-shadow:none}
 .vtest{font-size:var(--fs-xl);font-weight:var(--fw-bold);text-align:center;margin:var(--space-4) 0}
-@media(max-width:380px){.row{grid-template-columns:7em minmax(0,1fr) 4.8em;font-size:var(--fs-xs)}.partner{grid-template-columns:96px minmax(0,1fr)}.pet,.pet .mon{width:96px;height:96px}}
+@media(max-width:380px){.row{grid-template-columns:7em minmax(0,1fr) 4.8em;font-size:var(--fs-xs)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* ---------- ミニレッスン ---------- */
 .lesson{position:fixed;inset:0;z-index:35;background:var(--color-overlay);overflow:auto;padding:var(--page-pad);display:grid;align-items:end}
@@ -341,7 +340,7 @@ span.a-pop{display:inline-block}
 .chips.col{flex-direction:column;align-items:center}
 .chips.lab{gap:var(--space-2);font-size:var(--fs-xl)}.chips.lab .cp{display:inline-flex;flex-direction:column;align-items:center;line-height:1.15;padding:var(--space-2) var(--space-3)}.cp small{font-size:.5em;font-weight:800;opacity:.75;margin-top:2px;letter-spacing:0}.cp.hot{box-shadow:0 0 0 3px var(--color-danger)}.cp.q{background:none;padding:var(--space-2) 2px}
 .jline{text-align:center;font-weight:800;font-size:var(--fs-base);margin-top:var(--space-1);color:var(--color-text-muted,inherit);opacity:.85}
-.ptab{width:100%;border-collapse:separate;border-spacing:3px;font-weight:800;font-size:var(--fs-m);text-align:center}.ptab th{font-size:var(--fs-2xs);opacity:.7}.ptab td{background:var(--color-surface-sunken);border-radius:var(--radius-s);padding:var(--space-2) 2px}.ptab td.on{background:var(--color-danger);color:var(--color-on-strong);animation:apop .5s both}.ptab tr.on td:not(.on){background:var(--color-accent);color:var(--color-on-accent)}.ptab td.c{background:none;font-size:var(--fs-xs)}
+
 /* つづりの変化 */
 .spell{font-size:clamp(30px,9vw,40px);font-weight:var(--fw-bold);text-align:center;letter-spacing:.04em;padding:var(--space-3) 0}
 .sp-del{color:var(--color-danger);text-decoration:line-through;text-decoration-thickness:4px;opacity:.7}
@@ -394,7 +393,7 @@ span.a-pop{display:inline-block}
 .spB{display:grid;grid-template-columns:1fr 2fr;gap:var(--space-3)}.spB button{min-height:58px;font-size:var(--fs-l)}#spM.rec{animation:apop .8s ease-in-out infinite alternate}
 .spS{justify-self:center;font-size:var(--fs-m);min-height:40px;padding:0 var(--space-5)}.sres{text-align:center}.sres b{font-size:var(--fs-3xl)}.sres .good{color:var(--color-success)}.sres .bad{color:var(--color-danger)}
 .sw{display:block;font-size:var(--fs-xl);font-weight:var(--fw-bold);line-height:1.6}.sOk{color:var(--color-success)}.sNg{color:var(--color-danger);text-decoration:underline wavy}.micout{display:block;margin-top:var(--space-2)}
-.credit{margin:var(--space-5) 0 var(--space-1);text-align:center;font-size:var(--fs-2xs);opacity:.55}.credit a{color:inherit}
+
 .mis{display:grid;gap:var(--space-3);background:var(--color-surface);border-radius:var(--radius-l);padding:var(--space-4) var(--space-5);box-shadow:none}.mrow{display:grid;grid-template-columns:22px 1fr 70px 38px;align-items:center;gap:var(--space-2);font-weight:800;font-size:var(--fs-m)}
 .mchk{width:22px;height:22px;border-radius:50%;border:2px solid var(--color-border);display:grid;place-items:center;font-size:var(--fs-s)}.mrow.ok .mchk{background:var(--color-success);border-color:var(--color-success);color:var(--color-on-strong)}.mrow.ok .mlab{opacity:.6;text-decoration:line-through}
 .mbar{height:8px;border-radius:var(--radius-xs);background:var(--color-border);overflow:hidden}.mbar i{display:block;height:100%;background:var(--color-accent-strong,var(--color-accent-strong))}.mn{font-size:var(--fs-xs);text-align:right;opacity:.8}.mis .note{margin:2px 0 0}
@@ -406,14 +405,14 @@ span.a-pop{display:inline-block}
 .tlink{display:block;margin:0 0 var(--space-3) auto;font-size:var(--fs-s);min-height:36px;padding:0 var(--space-4)}
 .wchips{display:flex;flex-wrap:wrap;gap:var(--space-2);margin:var(--space-2) 0}.wchips button{min-height:40px;padding:0 var(--space-4);border-radius:var(--radius-pill);font-weight:800}.wchips button.on{background:var(--color-accent-strong,var(--color-accent-strong));color:var(--color-text)}
 .when{background:var(--color-surface);border-radius:var(--radius-l);padding:var(--space-4) var(--space-5);margin:var(--space-4) 0;box-shadow:none}.when b{font-size:var(--fs-base)}.when .note{margin:var(--space-1) 0 0}
-.tsel{display:grid;gap:var(--space-2);margin:var(--space-2) 0}.tsel label{display:flex;gap:var(--space-2);align-items:center;font-weight:800;font-size:var(--fs-m)}.tsel input{width:20px;height:20px}
+
 .st textarea.code{width:100%;min-height:90px;font-size:var(--fs-2xs);font-family:var(--font-mono);border-radius:var(--radius-m);border:2px solid var(--color-border);background:var(--color-bg);color:var(--color-text);padding:var(--space-2)}
 .st .btns{display:flex;flex-wrap:wrap;gap:var(--space-2);margin:var(--space-2) 0}.st .btns button,.st .btns label{min-height:44px}
 .rep{white-space:pre-wrap;font-size:var(--fs-s);line-height:1.7;background:var(--color-bg);border-radius:var(--radius-m);padding:var(--space-3) var(--space-3);border:2px solid var(--color-border)}
 .kv .good{color:var(--color-success)}
 .tcard.exam{background:linear-gradient(135deg,var(--color-info-soft),var(--color-success-soft))}.spk2{width:100%;height:60px;display:block;margin:var(--space-1) 0}
-.pin{display:block;width:100%;margin:var(--space-1) 0 var(--space-2);font:inherit;font-size:var(--fs-base);padding:var(--space-2) var(--space-3);border-radius:var(--radius-m);border:2px solid var(--color-border);background:var(--color-bg);color:var(--color-text)}
-.ptab.nai td,.ptab.nai th{padding:2px;font-size:var(--fs-2xs);text-align:center}.ptab.nai .nv{width:100%;max-width:30px;font:inherit;font-size:var(--fs-base);text-align:center;border:1px solid var(--color-border);border-radius:var(--radius-s);padding:var(--space-1) 0;background:var(--color-bg);color:var(--color-text)}
+
+
 #ch button.pick{box-shadow:inset 0 0 0 3px var(--color-focus)}
 #resC .st{color:var(--color-text);background:var(--color-surface)}#resC .st h2{color:var(--color-text)}
 .tcard.safe{background:linear-gradient(135deg,var(--color-info-soft),var(--color-accent-soft))}.steps2{margin:var(--space-2) 0;padding-left:var(--space-5);font-size:var(--fs-s);font-weight:700;line-height:1.7}
@@ -455,15 +454,14 @@ span.a-pop{display:inline-block}
 p.back{color:var(--color-text-warning);font-weight:800}
 .easyl{padding-left:var(--space-5);margin:var(--space-2) 0 var(--space-3)}
 .easyl li{margin:3px 0}
-/* この教科ってどんな教科？ */
-.ntype{margin:0 0 var(--space-2);font-weight:800;line-height:1.6}
-.ntype span{display:inline-block;background:var(--band-bg);color:var(--color-on-strong);border-radius:var(--radius-m);padding:2px var(--space-3);margin-right:var(--space-2);font-size:var(--fs-m)}
-.nh{margin:var(--space-4) 0 var(--space-2);font-size:var(--fs-base)}
-.nlist{margin:0;padding-left:var(--space-5);line-height:1.6;font-weight:600}
-.nlist li{margin:var(--space-1) 0}
-.nh.care{color:var(--color-danger-strong)}
-.nlist.care li::marker{color:var(--color-danger)}
-.nh.tip{color:var(--color-success-strong)}
+
+
+
+
+
+
+
+
 /* ホームの整理：ミッションは1行、ほかの遊び方はタイル */
 .misd{margin:var(--space-3) 0 0;background:var(--color-surface);border-radius:var(--radius-l);box-shadow:none}
 .misd summary{display:flex;align-items:center;gap:var(--space-3);padding:var(--space-3) var(--space-4);min-height:44px;font-weight:800;font-size:var(--fs-m);cursor:pointer;list-style:none}
@@ -572,7 +570,7 @@ h1,h2,.subj,.sec,.res h2{font-family:var(--font-heading);font-weight:var(--fw-bo
 .band{background:var(--band-bg);color:var(--band-fg)}
 .band::before{display:none}
 .band .wrap{padding-top:var(--space-6);padding-bottom:var(--space-8)}
-.band .tag,.petname{color:var(--band-fg-muted)}
+.band .tag{color:var(--band-fg-muted)}
 .band .tag{margin-top:var(--space-2);line-height:var(--lh-base)}
 .portal,.chip-streak{color:var(--color-accent)}
 .icon{background:var(--color-scrim-light)}
@@ -586,17 +584,17 @@ button{border-radius:var(--btn-radius)}
 .tile.short,.tile.ta,.mode.ta{background:var(--band-bg);color:var(--band-fg)}
 .why{border-radius:var(--card-radius);border-width:1px}
 .bosscard,.res{border-radius:var(--card-radius)}
-.partner{grid-template-columns:56px minmax(0,1fr);gap:var(--space-3);margin-top:var(--space-5)}
-.pet,.pet .mon{width:56px;height:56px}
-.pet .mon{animation:none}
+
+
+
 .bubble{border-radius:var(--radius-m);font-weight:var(--fw-regular);font-size:var(--fs-m);background:var(--color-surface);color:var(--color-text);padding:var(--space-3) var(--space-4)}
 .lvrow{margin-top:var(--space-5)}.lvrow .dg{font-size:var(--fs-l)}
 .xpbar{height:6px;margin-top:var(--space-2)}
 .xpbar i{background:var(--color-accent)}
-.qtag,.rar{border-radius:var(--tag-radius)}
+.qtag{border-radius:var(--tag-radius)}
 #misBox,#nextBox{margin-top:var(--space-4)}
 .map{margin-top:var(--space-2)}
-@media(max-width:380px){:root{--page-pad:var(--space-4);--card-pad:var(--space-4)}.partner{grid-template-columns:48px minmax(0,1fr)}.pet,.pet .mon{width:48px;height:48px}}
+@media(max-width:380px){:root{--page-pad:var(--space-4);--card-pad:var(--space-4)}}
 
 /* 用語ガイド：解説の下の用語メモと、用語集 */
 .gloss{margin-top:var(--space-2);border-radius:var(--radius-l);background:var(--color-surface);border:1px solid var(--color-border);padding:0 var(--space-3)}
@@ -619,6 +617,11 @@ button{border-radius:var(--btn-radius)}
 .libl b{font-size:var(--fs-m)}.libl small{font-size:var(--fs-s);color:var(--color-text-muted)}
 .libl .seal svg{width:32px;height:32px;display:block}.libl .lock b{color:var(--color-text-muted)}
 #dexB .glq{margin-top:var(--space-2)}
+/* 設定：ファイル読み込みのラベルをボタンと同じ見た目に。「いつやる？」は設定のカードの中では枠を付けない */
+.btnlike{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:var(--space-2) var(--space-4);border-radius:var(--btn-radius);font-weight:var(--fw-bold);cursor:pointer}
+.when.flat{border:0}
+/* 幅の狭いスマホ（iPhone SE など）：今日のクエストの円と余白を小さくして、見出しを1行に収める */
+@media (max-width:360px){#daily.daily{grid-template-columns:48px minmax(0,1fr) auto;gap:var(--space-3);padding:var(--space-4)}#daily .ring svg{width:48px;height:48px}#daily b{font-size:var(--fs-base);white-space:nowrap}#daily .go-pill{padding:var(--space-2) var(--space-3)}}
 </style></head><body>
 
 <section id="home" class="scr on">
@@ -629,7 +632,7 @@ button{border-radius:var(--btn-radius)}
 <div class="lvrow"><span class="dg" id="lvN">Lv.1</span><span id="lvT" class="lvt"></span><span id="xpTx" class="xptx"></span></div><div class="xpbar"><i id="xpB"></i></div>
 </div></div>
 <div class="wrap paper">
-<button id="daily" class="daily"><span id="dRing" class="ring"></span><span class="dtx"><b id="dTitle">今日のクエスト</b><span id="dSub"></span></span><span class="go-pill">出発</span></button>
+<button id="daily" class="daily"><span id="dRing" class="ring"></span><span class="dtx"><b id="dTitle">今日のクエスト</b><span id="dSub"></span></span><span class="go-pill">始める</span></button>
 <div id="misBox"></div>
 <button id="more" class="more" hidden>おかわり：苦手を10問</button>
 <div id="nextBox"></div>
@@ -644,7 +647,7 @@ button{border-radius:var(--btn-radius)}
 <div class="bosscard"><div id="bossPic" class="bosspic"></div><div class="bossinfo"><b id="bossName"></b><p id="bossTx"></p><button id="bossGo" class="go red">まとめ問題に挑む</button></div></div>
 <div id="why" hidden></div>
 <h2 class="sec">スキル</h2><div id="skills"></div>
-<p class="note">★は「どれだけ長く覚えていられるか」の目安です。特訓で正解すると、次に出す日がのびていきます。</p>
+<p class="note">★は「どれだけ長く覚えていられるか」の目安です。練習で正解すると、次に出す日がのびていきます。</p>
 </div></section>
 
 <section id="play" class="scr"><div class="wrap">
@@ -686,10 +689,8 @@ button{border-radius:var(--btn-radius)}
 <div class="top"><h1 class="wname">設定</h1><button id="back4" class="mini">戻る</button></div>
 <div class="st"><h2>音</h2><button id="snd2" class="ghost wide"></button><p class="note">効果音と英語の読み上げをまとめてオン・オフします。</p></div>
 <div id="vB"></div>
-<div class="st" id="planSet" hidden></div>
 <div class="st" id="easySet"></div>
 <div class="st" id="whenSet"></div>
-<div class="st" id="testSet"></div>
 <div class="st" id="bakSet"></div>
 </div></section>
 
@@ -893,14 +894,14 @@ deck('zu','図を読む',[
  ['tg:qf1',()=>V(Q(L("図は2つの都市の気温の変化。地中海性気候の都市はどちら？"),"A：夏に暑く乾燥し、冬に雨が多い",sh(["B：夏に雨が多く、冬は乾燥する","どちらでもない","B：一年中雨が多く、気温の差が小さい"]),"夏の乾燥に強いオリーブやブドウの栽培が盛んです。 雨が多いのが夏か冬かを見ると、見分けやすくなります。<br><span class=\"small\">✕ 「B：夏に雨が多く、冬は乾燥する」：モンスーンの影響を受ける東アジアに近い特徴です。</span><br><span class=\"small\">✕ 「どちらでもない」：Aが地中海性気候の特徴です。</span><br>→ <b>A：夏に暑く乾燥し、冬に雨が多い</b>"),{q:OF[3][1],e:oFig(3)})]
 ]);
 
-bank("cl","気候と季節","気温と降水量の特徴から世界の気候を分類した、ドイツの気候学者の名前がついた区分は？|ケッペンの気候区分|モンスーン,フィリピン海プレート,シェンゲン協定|熱帯・乾燥帯・温帯・冷帯・寒帯の5つが基本で、植物の分布をもとに考えられました。\n地球は24時間で360度回るので、経度が（　　）度ずれると時刻が1時間ずれる （　　）に入ることばは？|15|5,0,10|日本の標準時は、兵庫県明石市を通る東経135度の時刻です（UTC＋9時間）。\nヨーロッパの西側（ロンドンやパリ）が、札幌より北にあるのに冬が比較的おだやかな理由は？|暖かい北大西洋海流と、その上を吹く偏西風|標高が低いから,太陽に近いから,緯度が高いので、夏が長いから|海で暖められた空気が、一年中西から流れてきます。 西岸海洋性気候と呼ばれ、夏はすずしく冬もそれほど寒くありません。<br><span class=\"small\">✕ 「標高が低いから」：主な理由は海流と風です。</span><br><span class=\"small\">✕ 「太陽に近いから」：緯度が高いので、太陽の高さはむしろ低いです。</span>\nイタリアやギリシャなどの地中海性気候の特徴は？|夏は暑く乾燥し、冬に雨が多い|夏に雨が多く、冬は乾燥する,一年中雨が多い,冬は雪が多く、夏は涼しい|夏の乾燥に強いオリーブやブドウの栽培が盛んです。 夏の旅行は日差しが強いので、帽子と水が欠かせません。<br><span class=\"small\">✕ 「夏に雨が多く、冬は乾燥する」：それは日本などモンスーンの影響が強い地域の特徴です。</span><br><span class=\"small\">✕ 「一年中雨が多い」：夏はほとんど雨が降りません。</span>\n夏と冬で風向きが大きく変わる、アジアに雨季と乾季をもたらす風を何という？|モンスーン|ケッペンの気候区分,アマゾン川,ハラール|日本の梅雨や、インドの雨季もモンスーンと関係しています。\n北半球と南半球では季節が（　　）になるので、オーストラリアのクリスマスは夏 （　　）に入ることばは？|逆|バリア,大圏,造山|地球の自転軸が傾いているため、太陽の光が当たる角度が半球ごとに違うからです。\n東京からニューヨーク（日本より14時間遅い。夏時間は13時間）へ、日本時間の金曜18時に飛行機で出発し、13時間で着いた。現地の時刻は？|金曜の17時ごろ（夏時間なら18時ごろ）|土曜の7時,木曜の17時,土曜の17時ごろ|日本時間では土曜7時に着きますが、14時間戻すと金曜17時です。 東へ大きく移動すると、日付変更線をこえて同じ日を2回過ごすような感覚になります。<br><span class=\"small\">✕ 「土曜の7時」：これは日本時間での到着時刻です。</span><br><span class=\"small\">✕ 「木曜の17時」：14時間戻しても、日付は金曜です。</span>\n同じくらいの緯度でも、場所によって気候が大きく違うのはなぜか いちばん的を射た説明は？|気候は緯度だけでなく、海からの距離、海流、風、標高で大きく変わります。海に近い所は海が温度の変化をやわらげるので、夏と冬の差が小さくなり、内陸は差が大きくなります。暖流や寒流、一年中吹く風の向き、山の高さによっても、気温や雨の量が変わります。|雨季か乾季か、暑さの厳しい時期かを知っておけば、行く時期や持ち物を選べ、体調も崩しにくくなります。宗教や習慣を知っておけば、寺院での服装や食事の決まりで困らず、地元の人に失礼にならずにすみます。さらに、景色や料理、祭りの背景がわかるので、見るものの意味が深まり、旅の楽しみが増えます。,時差ぼけは、体内時計が出発地の時刻のまま、現地の時刻とずれることで起きます。体内時計を合わせる一番の手がかりは光なので、着いたら現地の朝の光を浴び、昼は外に出て、夜は明るい光を避けます。食事も現地の時刻に合わせると早く慣れます。出発前の数日、寝る時刻を少しずつ現地に近づけておく方法もあります。,標高が高い所では気圧が低く、同じ空気を吸っても体に取り込める酸素が少なくなります。体が慣れる前に急に高い所へ上がると、酸素不足から頭痛や吐き気、息苦しさが起きます。防ぐには、一日に上がる高さを少なくしてゆっくり体を慣らし、水分をとり、飲酒や激しい運動を控えます。症状が重いときは、低い所へ下りることが最も効果的です。|旅先の気候を調べるときは、緯度より「海沿いか内陸か、標高は」を見ると予想しやすくなります。\n","",{});
-bank("jp","日本の地形","日本の国土のおよそ（　　）分の2は森林におおわれている （　　）に入ることばは？|3|2,1,6|森林率は約67%で、先進国の中でも高い水準です。\n本州の中央部を南北に横切る大きな溝状の地帯「フォッサマグナ」の西の端とされる断層線は？|糸魚川静岡構造線|中央構造線,日付変更線,日本海溝|新潟県糸魚川市から静岡市あたりまで続きます。 糸魚川には、フォッサマグナミュージアムがあります。<br><span class=\"small\">✕ 「中央構造線」：こちらは西日本を東西に走る大きな断層の帯です。</span><br><span class=\"small\">✕ 「日付変更線」：太平洋上の、日付の境目の線です。</span>\n日本列島の下で押し合っている岩盤（プレート）は、ユーラシア・北米・太平洋と、もう一つは？|フィリピン海プレート|富士山,ケッペンの気候区分,シェンゲン協定|4つのプレートがぶつかる場所なので、地震や火山が多く、温泉にも恵まれています。\n日本三景に含まれないものは？|富士山|松島（宮城県）,宮島（広島県）,天橋立（京都府）|富士山は世界遺産ですが、日本三景には入っていません。 残りの一つは、京都府の天橋立です。<br><span class=\"small\">✕ 「松島（宮城県）」：日本三景の一つです。</span><br><span class=\"small\">✕ 「宮島（広島県）」：厳島神社のある宮島は日本三景の一つです。</span>\n日本で最も高い山と、その標高は？（山の名前で）|富士山|フィリピン海プレート,亜熱帯,世界遺産|標高は3776mです。2013年に「信仰の対象と芸術の源泉」として世界文化遺産になりました。\n火山の噴火でできた大きなくぼ地を（　　）という。阿蘇山のものは世界有数の大きさ （　　）に入ることばは？|カルデラ|持ち込み,バリア,ユーロ|阿蘇のカルデラは東西約18km、南北約25kmで、中に町や鉄道があります。\n日本の川が、ヨーロッパの大河と比べて特徴的とされる点は？|短く、流れが急で、雨のあと急に水が増える|どの川も長くゆるやか,ほとんどの川に水がない,ヨーロッパの川より長く、ゆっくり流れる|明治時代に来日したオランダの技術者が「これは川ではなく滝だ」と言ったという話が伝わります（真偽は不明）。 急な川は水害の原因にもなる一方、水力発電や豊かな水に恵まれる理由にもなっています。<br><span class=\"small\">✕ 「どの川も長くゆるやか」：山が海に近く、川は短く急です。</span><br><span class=\"small\">✕ 「ほとんどの川に水がない」：雨が多く、水量は豊かです。</span>\n日本に地震・火山・温泉が多いのはなぜか いちばん的を射た説明は？|日本列島は、ユーラシア、北米、太平洋、フィリピン海の4つのプレートがぶつかる場所にあります。沈み込むプレートどうしがひずみをためて一気に動くと地震が起き、地下深くで溶けた岩石（マグマ）が上がってくると火山ができます。マグマで温められた地下水がわき出したものが温泉なので、地震・火山・温泉は同じしくみから生まれています。|ヨーロッパの多くの国は、シェンゲン協定という取り決めに加わっていて、加盟国の間では国境での出入国審査をなくしています。そのため、加盟国の外から最初に入る国で審査を受ければ、その後は国内の移動のように国境を越えられます。ただし、加盟していない国に入るときは審査があり、状況によって一時的に国境審査が復活することもあります。,標高が高い所では気圧が低く、同じ空気を吸っても体に取り込める酸素が少なくなります。体が慣れる前に急に高い所へ上がると、酸素不足から頭痛や吐き気、息苦しさが起きます。防ぐには、一日に上がる高さを少なくしてゆっくり体を慣らし、水分をとり、飲酒や激しい運動を控えます。症状が重いときは、低い所へ下りることが最も効果的です。,時差ぼけは、体内時計が出発地の時刻のまま、現地の時刻とずれることで起きます。体内時計を合わせる一番の手がかりは光なので、着いたら現地の朝の光を浴び、昼は外に出て、夜は明るい光を避けます。食事も現地の時刻に合わせると早く慣れます。出発前の数日、寝る時刻を少しずつ現地に近づけておく方法もあります。|旅先の温泉や火山の景色は、災害と表裏一体の恵みです。\n","",{});
-bank("eu","ヨーロッパを歩く","ノルウェーのフィヨルドはどうやってできた？|氷河がけずった深い谷に、海水が入りこんでできた|川がゆっくりけずってできた,火山の噴火でできた,海の底が隆起して、山になってできた|氷河期に厚い氷が谷を深くけずりました。 ソグネフィヨルドなど、深さが1000mを超える所もあります。<br><span class=\"small\">✕ 「川がゆっくりけずってできた」：川ではなく、氷河の働きです。</span><br><span class=\"small\">✕ 「火山の噴火でできた」：火山とは関係ありません。</span>\n加盟国の間では、国境で出入国の審査をせずに行き来できる、ヨーロッパの取り決めを何という？|シェンゲン協定|世界遺産,海外安全情報,アンデス山脈|EUの国でも入っていない国（アイルランドなど）や、EU外でも入っている国（スイスなど）があります。\nドイツ、フランス、イタリアなどで使われている共通の通貨を（　　）という （　　）に入ることばは？|ユーロ|緯度,バリア,高山|1999年に導入され、2002年から紙幣と硬貨が使われています。\nヨーロッパの旅で、日本からの観光客に求められるようになる予定の手続きは？|事前にオンラインで申請する渡航認証（ETIAS）|すべての国で観光ビザの面接,手続きは今後もまったく不要,入国時に現金で入国税を払う|シェンゲン協定の国へビザなしで行く人が対象です。開始はくり返し延期され、2026年12月時点でも開始日は決まっていません。公式サイト（europa.eu/etias）以外の代行サイトに注意し、出発前に最新情報を確かめます。 英国でも、2025年から日本人などに電子渡航認証（ETA）が求められています。<br><span class=\"small\">✕ 「すべての国で観光ビザの面接」：短期の観光で日本人に面接が必要になる予定はありません。</span><br><span class=\"small\">✕ 「手続きは今後もまったく不要」：事前の渡航認証の導入が予定されています。</span>\nパリのセーヌ川沿いや、ローマの歴史地区など、人類にとって特に価値がある場所としてユネスコが登録したものを何という？|世界遺産|シェンゲン協定,ハラール,時差ぼけ|1972年に採択された世界遺産条約にもとづきます。\nヨーロッパの多くの古い町の中心に、大聖堂と広場がある理由として近いのは？|教会が町の信仰と暮らしの中心で、広場で市場や集会が開かれたから|観光客を集めるために近年つくったから,偶然そうなった,王様が住むために、すべての町を同じ形で作ったから|中世の町は、教会と市場を中心に発展しました。 旅先では、町の中心の広場から歩き始めると、町のつくりが見えてきます。<br><span class=\"small\">✕ 「観光客を集めるために近年つくったから」：多くは数百年前から続くものです。</span><br><span class=\"small\">✕ 「偶然そうなった」：町の成り立ちと深く関係しています。</span>\nパリやロンドンの夏が日本より夜遅くまで明るいのは、日本より（　　）が高い（北にある）から （　　）に入ることばは？|緯度|ユーロ,大圏,高山|夏至のころのパリは、夜10時近くまで明るいです。\nヨーロッパを旅するとき、国境を越えても入国審査がないことが多いのはなぜか いちばん的を射た説明は？|ヨーロッパの多くの国は、シェンゲン協定という取り決めに加わっていて、加盟国の間では国境での出入国審査をなくしています。そのため、加盟国の外から最初に入る国で審査を受ければ、その後は国内の移動のように国境を越えられます。ただし、加盟していない国に入るときは審査があり、状況によって一時的に国境審査が復活することもあります。|標高が高い所では気圧が低く、同じ空気を吸っても体に取り込める酸素が少なくなります。体が慣れる前に急に高い所へ上がると、酸素不足から頭痛や吐き気、息苦しさが起きます。防ぐには、一日に上がる高さを少なくしてゆっくり体を慣らし、水分をとり、飲酒や激しい運動を控えます。症状が重いときは、低い所へ下りることが最も効果的です。,日本列島は、ユーラシア、北米、太平洋、フィリピン海の4つのプレートがぶつかる場所にあります。沈み込むプレートどうしがひずみをためて一気に動くと地震が起き、地下深くで溶けた岩石（マグマ）が上がってくると火山ができます。マグマで温められた地下水がわき出したものが温泉なので、地震・火山・温泉は同じしくみから生まれています。,時差ぼけは、体内時計が出発地の時刻のまま、現地の時刻とずれることで起きます。体内時計を合わせる一番の手がかりは光なので、着いたら現地の朝の光を浴び、昼は外に出て、夜は明るい光を避けます。食事も現地の時刻に合わせると早く慣れます。出発前の数日、寝る時刻を少しずつ現地に近づけておく方法もあります。|パスポートの残りの有効期間の条件もあるので、出発前に確かめます。\n","",{});
-bank("as","アジアとオセアニア","東南アジアや南アジアで稲作が盛んな理由は？|モンスーンによる雨季の多い雨と、高い気温|雨がほとんど降らないから,寒冷な気候だから,一年中雪が降るので、水が豊富だから|たくさんの水を必要とする稲に向いています。 棚田の景色は、山の多い地域で水を引いて稲を育てる工夫です。<br><span class=\"small\">✕ 「雨がほとんど降らないから」：稲作には多くの水が必要です。</span><br><span class=\"small\">✕ 「寒冷な気候だから」：高温多湿の気候が稲に向いています。</span>\nイスラム教の教えで「許されたもの」を意味し、豚肉やお酒を使わないなどの基準を満たした食べ物を何という？|ハラール|亜熱帯,時差ぼけ,世界遺産|イスラム教徒の多いマレーシアやインドネシアでは、ハラールの表示をよく見かけます。\nオーストラリアの北東の海に広がる、世界最大のサンゴ礁の名前はグレート・（　　）・リーフ （　　）に入ることばは？|バリア|ヒンドゥー,ユーロ,高山|宇宙からも見えるといわれるほど大きく、世界自然遺産です。海水温の上昇による白化が心配されています。\nオーストラリア大陸の気候の特徴として正しいのは？|大陸の大部分が乾燥していて、人口は雨の多い海沿いに集中している|大陸全体が熱帯雨林,一年中雪が多い,大陸の内陸部に大都市が集まっている|内陸は砂漠や草原が広がり、アウトバックと呼ばれます。 中央部には、先住民アボリジナルの聖地ウルル（エアーズロック）があります。<br><span class=\"small\">✕ 「大陸全体が熱帯雨林」：熱帯雨林は北部の一部です。</span><br><span class=\"small\">✕ 「一年中雪が多い」：雪が降るのは南東部の山地など一部だけです。</span>\n沖縄の那覇など、熱帯に近く一年中あたたかい気候を何という？|亜熱帯|ハラール,富士山,世界遺産|サンゴ礁やマングローブが見られます。台風の通り道でもあります。\nタイやバリ島などで、旅行者が気をつけたい現地の習慣として正しいのは？|寺院では肩やひざを出さない服装にし、靴を脱ぐ場所がある|寺院はどんな服装で入ってもよい,人の頭をなでるのは親しみの表現,食事は左手で受け取るのが礼儀|宗教施設では、地元の決まりに合わせるのが礼儀です。 行く前に、その国の宗教や習慣を少し調べておくと安心です。<br><span class=\"small\">✕ 「寺院はどんな服装で入ってもよい」：服装の決まりがある所が多いです。</span><br><span class=\"small\">✕ 「人の頭をなでるのは親しみの表現」：タイなどでは頭は神聖な場所とされ、なでるのは失礼とされます。</span>\nインドネシアのバリ島は、イスラム教徒の多い国の中で、（　　）教の人が多い珍しい島 （　　）に入ることばは？|ヒンドゥー|バリア,持ち込み,カルデラ|寺院や家の前に、毎日お供えをする光景が見られます。\n旅先の気候や宗教を知っておくと、旅がどう変わるか いちばん的を射た説明は？|雨季か乾季か、暑さの厳しい時期かを知っておけば、行く時期や持ち物を選べ、体調も崩しにくくなります。宗教や習慣を知っておけば、寺院での服装や食事の決まりで困らず、地元の人に失礼にならずにすみます。さらに、景色や料理、祭りの背景がわかるので、見るものの意味が深まり、旅の楽しみが増えます。|時差ぼけは、体内時計が出発地の時刻のまま、現地の時刻とずれることで起きます。体内時計を合わせる一番の手がかりは光なので、着いたら現地の朝の光を浴び、昼は外に出て、夜は明るい光を避けます。食事も現地の時刻に合わせると早く慣れます。出発前の数日、寝る時刻を少しずつ現地に近づけておく方法もあります。,日本列島は、ユーラシア、北米、太平洋、フィリピン海の4つのプレートがぶつかる場所にあります。沈み込むプレートどうしがひずみをためて一気に動くと地震が起き、地下深くで溶けた岩石（マグマ）が上がってくると火山ができます。マグマで温められた地下水がわき出したものが温泉なので、地震・火山・温泉は同じしくみから生まれています。,標高が高い所では気圧が低く、同じ空気を吸っても体に取り込める酸素が少なくなります。体が慣れる前に急に高い所へ上がると、酸素不足から頭痛や吐き気、息苦しさが起きます。防ぐには、一日に上がる高さを少なくしてゆっくり体を慣らし、水分をとり、飲酒や激しい運動を控えます。症状が重いときは、低い所へ下りることが最も効果的です。|宗教学や地政学の教科で学んだことも、旅先で生きてきます。\n","",{});
-bank("am","アメリカ大陸","グランドキャニオンをけずってつくった川は？|コロラド川|ミシシッピ川,アマゾン川,リオ・グランデ川|数百万年かけて、大地をけずり深い谷をつくりました。 谷の壁の地層には、約20億年分ともいわれる地球の歴史が刻まれています。<br><span class=\"small\">✕ 「ミシシッピ川」：アメリカ中部を流れる大河ですが、グランドキャニオンとは別です。</span><br><span class=\"small\">✕ 「アマゾン川」：南アメリカの川です。</span>\n流域面積（雨が集まる範囲）が世界最大の川は？|アマゾン川|アンデス山脈,世界遺産,モンスーン|長さはナイル川と1位を争うとされ、測り方で順位が変わります。\n標高が高い所へ急に上がると、酸素が少ないために頭痛や吐き気が起きることがある。これを（　　）病という （　　）に入ることばは？|高山|造山,大圏,緯度|標高2500mを超えると起きやすくなります。ゆっくり高度を上げ、水を多めに飲むのが予防の基本です。\nペルーのマチュピチュ観光で、高山病に注意が必要とされる理由は？|観光の拠点になるクスコが標高約3400mと高いから|マチュピチュが海抜0mにあるから,雨が多いから,マチュピチュは標高約6000mにあるから|マチュピチュ自体は約2400mで、クスコより低い所にあります。 クスコに着いた日は、ゆっくり過ごして体を慣らすのがよいとされます。<br><span class=\"small\">✕ 「マチュピチュが海抜0mにあるから」：山の上の遺跡です。</span><br><span class=\"small\">✕ 「雨が多いから」：高山病は雨ではなく標高の問題です。</span>\n南アメリカ大陸の西側を、南北約7000kmにわたって連なる山脈は？|アンデス山脈|アマゾン川,海外安全情報,モンスーン|世界で最も長い山脈で、最高峰はアルゼンチンのアコンカグア（約6960m）です。\nアメリカ合衆国の本土で、国内の時差があるのはなぜ？|東西に広く、経度で約60度にわたるので、4つの標準時が使われているから|南北に長いから,州ごとに好きな時刻を決めているから,アメリカだけが夏時間を使っているから|東部と西部では3時間の時差があります。 アラスカやハワイを入れると、さらに時間帯が増えます。<br><span class=\"small\">✕ 「南北に長いから」：時差を生むのは東西の広がり（経度）です。</span><br><span class=\"small\">✕ 「州ごとに好きな時刻を決めているから」：標準時は法律で決められています。</span>\n北アメリカの西部を南北に走るロッキー山脈と、南アメリカのアンデス山脈は、太平洋をとりまく造山帯の一部で、環太平洋（　　）帯と呼ばれる （　　）に入ることばは？|造山|高山,緯度,大圏|日本もこの造山帯の上にあり、火山や地震が多い地域です。\n高山病はなぜ起きるのか、そしてどう防ぐのか いちばん的を射た説明は？|標高が高い所では気圧が低く、同じ空気を吸っても体に取り込める酸素が少なくなります。体が慣れる前に急に高い所へ上がると、酸素不足から頭痛や吐き気、息苦しさが起きます。防ぐには、一日に上がる高さを少なくしてゆっくり体を慣らし、水分をとり、飲酒や激しい運動を控えます。症状が重いときは、低い所へ下りることが最も効果的です。|ヨーロッパの多くの国は、シェンゲン協定という取り決めに加わっていて、加盟国の間では国境での出入国審査をなくしています。そのため、加盟国の外から最初に入る国で審査を受ければ、その後は国内の移動のように国境を越えられます。ただし、加盟していない国に入るときは審査があり、状況によって一時的に国境審査が復活することもあります。,日本列島は、ユーラシア、北米、太平洋、フィリピン海の4つのプレートがぶつかる場所にあります。沈み込むプレートどうしがひずみをためて一気に動くと地震が起き、地下深くで溶けた岩石（マグマ）が上がってくると火山ができます。マグマで温められた地下水がわき出したものが温泉なので、地震・火山・温泉は同じしくみから生まれています。,時差ぼけは、体内時計が出発地の時刻のまま、現地の時刻とずれることで起きます。体内時計を合わせる一番の手がかりは光なので、着いたら現地の朝の光を浴び、昼は外に出て、夜は明るい光を避けます。食事も現地の時刻に合わせると早く慣れます。出発前の数日、寝る時刻を少しずつ現地に近づけておく方法もあります。|持病がある人や心配な人は、出発前に医師に相談します。\n","",{});
-bank("tr","旅の技術と地図","日本で最初に世界遺産に登録された（1993年）4件に含まれないものは？|富士山|法隆寺地域の仏教建造物,屋久島,白神山地|富士山の登録は2013年です。 もう1件は姫路城です。日本は1992年に世界遺産条約を結びました。<br><span class=\"small\">✕ 「法隆寺地域の仏教建造物」：1993年に登録されました。</span><br><span class=\"small\">✕ 「屋久島」：1993年に白神山地とともに自然遺産として登録されました。</span>\n時差のある場所へ移動したとき、体内時計と現地の時刻がずれて起きる眠気やだるさを何という？|時差ぼけ|海外安全情報,世界遺産,ハラール|一般に、一日が短くなる東向きの移動のほうがつらいとされます。現地の朝の光を浴びると早く慣れます。\nメルカトル図法の世界地図で、グリーンランドがアフリカと同じくらい大きく見えるのはなぜ？|北や南に行くほど、実際より大きく描かれる図法だから|グリーンランドが実際に大きいから,地図の印刷のまちがい,グリーンランドは毎年氷で大きくなっているから|実際の面積は、アフリカがグリーンランドの約14倍です。 角度が正しく描けるので、昔の航海に便利な図法でした。<br><span class=\"small\">✕ 「グリーンランドが実際に大きいから」：実際はアフリカよりずっと小さいです。</span><br><span class=\"small\">✕ 「地図の印刷のまちがい」：図法の性質によるものです。</span>\n地球の表面で2点を結ぶ最短の道は、地球儀上の大きな円にそった（　　）航路になる （　　）に入ることばは？|大圏|持ち込み,造山,高山|東京からニューヨークへの飛行機は、平面の地図で見ると北に大きくふくらんだ道を通ります。\n海外旅行の前に、外務省が国や地域ごとの安全の情報を出しているものを何という？|海外安全情報|時差ぼけ,アンデス山脈,アマゾン川|外務省の「たびレジ」に登録すると、現地の緊急情報をメールで受け取れます。\n旅行中の病気やけがに備えて、確かめておきたいこととして正しいのは？|海外旅行保険やクレジットカード付帯の保険の補償内容と、使う条件|日本の健康保険があれば、海外の医療費はすべて無料,保険はどれも同じなので確かめなくてよい,旅行先の大使館が、医療費をすべて払ってくれる|国によっては、医療費が非常に高額になることがあります。 持病のある人は、英文の診断書や薬の説明書を用意しておくと安心です。<br><span class=\"small\">✕ 「日本の健康保険があれば、海外の医療費はすべて無料」：海外療養費の制度はありますが、日本の基準で計算した一部しか戻りません。</span><br><span class=\"small\">✕ 「保険はどれも同じなので確かめなくてよい」：補償の上限や対象、自動付帯か利用付帯かなど、違いがあります。</span>\n飛行機で、日本を出る国際線では、液体は100ml以下の容器に入れ、透明な袋に入れて手荷物で持ち込む。これを液体物の（　　）制限という （　　）に入ることばは？|持ち込み|大圏,カルデラ,バリア|空港や国によって、新しい検査機で制限がゆるくなっている所もあります。\n時差ぼけを軽くするには、どうすればよいか いちばん的を射た説明は？|時差ぼけは、体内時計が出発地の時刻のまま、現地の時刻とずれることで起きます。体内時計を合わせる一番の手がかりは光なので、着いたら現地の朝の光を浴び、昼は外に出て、夜は明るい光を避けます。食事も現地の時刻に合わせると早く慣れます。出発前の数日、寝る時刻を少しずつ現地に近づけておく方法もあります。|標高が高い所では気圧が低く、同じ空気を吸っても体に取り込める酸素が少なくなります。体が慣れる前に急に高い所へ上がると、酸素不足から頭痛や吐き気、息苦しさが起きます。防ぐには、一日に上がる高さを少なくしてゆっくり体を慣らし、水分をとり、飲酒や激しい運動を控えます。症状が重いときは、低い所へ下りることが最も効果的です。,雨季か乾季か、暑さの厳しい時期かを知っておけば、行く時期や持ち物を選べ、体調も崩しにくくなります。宗教や習慣を知っておけば、寺院での服装や食事の決まりで困らず、地元の人に失礼にならずにすみます。さらに、景色や料理、祭りの背景がわかるので、見るものの意味が深まり、旅の楽しみが増えます。,ヨーロッパの多くの国は、シェンゲン協定という取り決めに加わっていて、加盟国の間では国境での出入国審査をなくしています。そのため、加盟国の外から最初に入る国で審査を受ければ、その後は国内の移動のように国境を越えられます。ただし、加盟していない国に入るときは審査があり、状況によって一時的に国境審査が復活することもあります。|健康と睡眠の科学の教科で学ぶ、体内時計のしくみと同じです。\n","",{});
-bank("af","アフリカ・中東の地理","アフリカ大陸の最高峰は？|キリマンジャロ|エベレスト,アコンカグア,モンブラン|タンザニアにある独立峰で、標高は約5895mです。赤道近くにありながら山頂に氷河があります。\nアフリカ北部に広がる、世界最大の暑い砂漠は？|サハラ砂漠|ゴビ砂漠,アタカマ砂漠,カラハリ砂漠|寒い地域も含めると、南極が世界最大の砂漠とされます。\nナイル川が流れていく方向と、行き着く先は？|北へ流れ、地中海に注ぐ|南へ流れ、インド洋に注ぐ,西へ流れ、大西洋に注ぐ,東へ流れ、紅海に注ぐ|毎年の洪水が運ぶ肥えた土が、古代エジプトの農業と文明を支えました。\n湖面が海面より約430m低く、陸地で最も低い場所とされる湖は？|死海|カスピ海,バイカル湖,ビクトリア湖|塩分がとても濃いので、人の体が浮きやすいことで知られます。\n地中海と紅海を結び、1869年に開通した運河は？|スエズ運河|パナマ運河,キール運河,コリントス運河|アジアとヨーロッパの航路を大きく短くしました。\nアフリカ東部を南北に走る、大地が裂けてできた巨大な谷の地形は？|大地溝帯（グレート・リフト・バレー）|フォッサマグナ,グランドキャニオン,フィヨルド|人類の祖先の化石が多く見つかっている地域でもあります。\nアフリカで最も大きい湖で、ナイル川（白ナイル）の源流の一つとされるのは？|ビクトリア湖|チャド湖,タンガニーカ湖,マラウイ湖|ウガンダ、ケニア、タンザニアの3か国にまたがっています。\nエジプトのギザにある三大ピラミッドのうち、最も大きいのは？|クフ王のピラミッド|カフラー王のピラミッド,メンカウラー王のピラミッド,ツタンカーメン王のピラミッド|約4500年前に造られたとされます。ツタンカーメンの墓は王家の谷にあります。\nアフリカ大陸の南の端近くにあり、大航海時代にヨーロッパからアジアへの航路で目印になった岬は？|喜望峰|ホーン岬,宗谷岬,ベルデ岬|南アフリカのケープタウンの近くにあります。\nイスラム教徒の多い国を、ラマダン（断食月）の時期に旅行するときの心がけとして正しいのは？|日中は人前での飲食を控えるなど、現地の人への配慮をする|旅行者も法律で必ず断食しなければならない,ラマダンの間は観光地がすべて閉まる,ふだんと何も変わらない|日没後の食事（イフタール）の時間は、町がにぎわいます。時期は毎年少しずつ早まります。\nアラブ首長国連邦のドバイが、20世紀後半から大きく発展した背景として近いのは？|石油の収入をもとに、金融・観光・物流の拠点づくりを進めたから|大きな川があり、農業が盛んだから,産業革命が最初に起きた場所だから,冬に雪が多く、スキーで有名だから|石油だけに頼らない経済をめざし、空港や港を整えました。\nモロッコのマラケシュやフェズなどの旧市街（メディナ）の特徴は？|細い路地が迷路のように入り組み、市場（スーク）が広がる|碁盤の目のようにまっすぐな道が広がる,高層ビルが立ち並ぶ,人が住まない遺跡だけがある|フェズの旧市街は世界遺産です。\nサハラ砂漠の南に広がり、砂漠化が進んでいることで知られる地域は？|サヘル|パンパ,ツンドラ,サバナ|干ばつや人口の増加、過放牧などが、砂漠化の原因とされます。\nエジプトで、ナイル川の水量を調節するために1970年に完成した大きなダムは？|アスワン・ハイ・ダム|フーバーダム,三峡ダム,黒部ダム|洪水を防ぎ電力を生む一方、肥えた土が下流に届かなくなるなどの影響もありました。\n南アフリカの首都について正しいのは？|行政・立法・司法の首都を3つの都市に分けている|ヨハネスブルグだけが首都,ケープタウンだけが首都,首都はない|行政はプレトリア、立法はケープタウン、司法はブルームフォンテーンです。\n中東の地理と石油の関係について、正しい説明は？|ペルシャ湾の周りに、世界の石油の埋蔵量の大きな部分が集まっている|中東では石油はほとんど出ない,石油は中東より日本で多く出る,石油は海のない内陸だけで出る|そのため、ホルムズ海峡の安全は日本のエネルギーにとっても大きな関心事です。\n","",{});
-bank("jt","日本をめぐる","日本で最も長い川は？|信濃川|利根川,石狩川,最上川|長さは約367kmで、長野県では千曲川と呼ばれます。流域面積が最も広いのは利根川です。\n日本で最も大きい湖は？|琵琶湖|霞ヶ浦,サロマ湖,猪苗代湖|滋賀県の面積の約6分の1を占め、近畿地方の水がめになっています。\n日本で最も深い湖は？|田沢湖（秋田県）|琵琶湖,摩周湖,十和田湖|最も深いところは約423mです。\n日本の西の端にある島は？|与那国島（沖縄県）|石垣島,対馬,五島列島の福江島|晴れた日には台湾が見えることもあります。\n日本の南の端にある島は？|沖ノ鳥島（東京都）|波照間島,南鳥島,硫黄島|満潮時には小さな岩が水面に出るだけで、護岸工事で守られています。\n日本の東の端にある島は？|南鳥島（東京都）|父島,根室半島の納沙布岬,八丈島|一般の人は行けません。周りの海底でレアアースを含む泥が見つかったことでも知られます。\n温泉法で「温泉」と呼べる条件として正しいのは？|地中から出る温度が25℃以上か、決められた成分のどれかを基準以上含むこと|必ず40℃以上であること,火山の近くにあること,白くにごっていること|冷たい湧き水でも、成分の基準を満たせば温泉です。\n東海道新幹線（東京〜新大阪）が開業したのは？|1964年|1945年,1972年,1988年|東京オリンピックの直前の10月1日に開業しました。\n青森ねぶた祭、秋田竿燈まつりとあわせて「東北三大祭り」と呼ばれるのは？|仙台七夕まつり|祇園祭,阿波おどり,博多祇園山笠|どれも8月上旬に行われます。\n合掌造りの集落で、1995年に世界遺産になったのは？|白川郷・五箇山の合掌造り集落|妻籠宿,大内宿,竹富島の集落|岐阜県と富山県にあり、雪が落ちやすい急な屋根が特徴です。\n2007年に世界遺産になった、かつて世界の銀の大きな部分を産出した鉱山の遺跡は？|石見銀山遺跡（島根県）|佐渡金山,足尾銅山,別子銅山|16〜17世紀には、日本の銀が世界の産出量の大きな部分を占めたとされます。\n日本の気候で、冬に日本海側で雪が多い理由は？|冷たい北西の季節風が、日本海で水分を含み、山にぶつかって雪を降らせるから|太平洋から暖かい風が吹くから,日本海側のほうが標高が低いから,台風が冬に来るから|山を越えた太平洋側では、乾いた晴れの日が多くなります。\n梅雨がほとんどないとされる地域は？|北海道|九州,四国,沖縄|梅雨前線が北海道まで届く前に弱まるためです。\n日本の「国立公園」の説明として正しいのは？|国を代表するすぐれた自然の風景地として、環境大臣が指定する|都道府県が自由に名前をつけたもの,動物園と同じ施設,すべて立ち入り禁止の場所|都道府県が指定する「国定公園」や「県立自然公園」もあります。\n旅行の計画で、紅葉の見ごろについて一般に言えることは？|北の地方や標高の高い所から始まり、だんだん南や低い所へ移っていく|南から北へ移っていく,全国で同じ日に始まる,海に近いほど早い|桜の開花は逆に、南から北へ移っていきます。\n日本の「三名園」に含まれる、石川県金沢市の庭園は？|兼六園|偕楽園,後楽園,栗林公園|偕楽園（水戸市）、後楽園（岡山市）とあわせて三名園と呼ばれます。\n","",{});
+bank("cl","気候と季節","気温と降水量の特徴から世界の気候を分類した、ドイツの気候学者の名前がついた区分は？|ケッペンの気候区分|モンスーン,フィリピン海プレート,シェンゲン協定|熱帯・乾燥帯・温帯・冷帯・寒帯の5つが基本で、植物の分布をもとに考えられました。\n地球は24時間で360度回るので、経度が（　　）度ずれると時刻が1時間ずれる （　　）に入ることばは？|15|5,0,10|日本の標準時は、兵庫県明石市を通る東経135度の時刻です（UTC＋9時間）。\nヨーロッパの西側（ロンドンやパリ）が、札幌より北にあるのに冬が比較的おだやかな理由は？|暖かい北大西洋海流と、その上を吹く偏西風|標高が低く、太陽に近い位置にあるから,太陽に近いから,緯度が高いので、夏が長いから|海で暖められた空気が、一年中西から流れてきます。 西岸海洋性気候と呼ばれ、夏はすずしく冬もそれほど寒くありません。<br><span class=\"small\">✕ 「標高が低いから」：主な理由は海流と風です。</span><br><span class=\"small\">✕ 「太陽に近いから」：緯度が高いので、太陽の高さはむしろ低いです。</span>\nイタリアやギリシャなどの地中海性気候の特徴は？|夏は暑く乾燥し、冬に雨が多い|夏に雨が多く、冬は乾燥する,一年中雨が多い,冬は雪が多く、夏は涼しい|夏の乾燥に強いオリーブやブドウの栽培が盛んです。 夏の旅行は日差しが強いので、帽子と水が欠かせません。<br><span class=\"small\">✕ 「夏に雨が多く、冬は乾燥する」：それは日本などモンスーンの影響が強い地域の特徴です。</span><br><span class=\"small\">✕ 「一年中雨が多い」：夏はほとんど雨が降りません。</span>\n夏と冬で風向きが大きく変わる、アジアに雨季と乾季をもたらす風を何という？|モンスーン|ケッペンの気候区分,アマゾン川,ハラール|日本の梅雨や、インドの雨季もモンスーンと関係しています。\n北半球と南半球では季節が（　　）になるので、オーストラリアのクリスマスは夏 （　　）に入ることばは？|逆|同じ,ひと月ずれ,ばらばら|地球の自転軸が傾いているため、太陽の光が当たる角度が半球ごとに違うからです。\n東京からニューヨーク（日本より14時間遅い。夏時間は13時間）へ、日本時間の金曜18時に飛行機で出発し、13時間で着いた。現地の時刻は？|金曜の17時ごろ（夏時間なら18時ごろ）|土曜の7時ごろ（夏時間なら8時ごろ）,木曜の17時ごろ,土曜の17時ごろ|日本時間では土曜7時に着きますが、14時間戻すと金曜17時です。 東へ大きく移動すると、日付変更線をこえて同じ日を2回過ごすような感覚になります。<br><span class=\"small\">✕ 「土曜の7時」：これは日本時間での到着時刻です。</span><br><span class=\"small\">✕ 「木曜の17時」：14時間戻しても、日付は金曜です。</span>\n同じくらいの緯度でも、場所によって気候が大きく違うのはなぜか いちばん的を射た説明は？|気候は緯度だけでなく、海からの距離、海流、風、標高で大きく変わります。海に近い所は海が温度の変化をやわらげるので、夏と冬の差が小さくなり、内陸は差が大きくなります。暖流や寒流、一年中吹く風の向き、山の高さによっても、気温や雨の量が変わります。|雨季か乾季か、暑さの厳しい時期かを知っておけば、行く時期や持ち物を選べ、体調も崩しにくくなります。宗教や習慣を知っておけば、寺院での服装や食事の決まりで困らず、地元の人に失礼にならずにすみます。さらに、景色や料理、祭りの背景がわかるので、見るものの意味が深まり、旅の楽しみが増えます。,時差ぼけは、体内時計が出発地の時刻のまま、現地の時刻とずれることで起きます。体内時計を合わせる一番の手がかりは光なので、着いたら現地の朝の光を浴び、昼は外に出て、夜は明るい光を避けます。食事も現地の時刻に合わせると早く慣れます。出発前の数日、寝る時刻を少しずつ現地に近づけておく方法もあります。,標高が高い所では気圧が低く、同じ空気を吸っても体に取り込める酸素が少なくなります。体が慣れる前に急に高い所へ上がると、酸素不足から頭痛や吐き気、息苦しさが起きます。防ぐには、一日に上がる高さを少なくしてゆっくり体を慣らし、水分をとり、飲酒や激しい運動を控えます。症状が重いときは、低い所へ下りることが最も効果的です。|旅先の気候を調べるときは、緯度より「海沿いか内陸か、標高は」を見ると予想しやすくなります。\n","",{});
+bank("jp","日本の地形","日本の国土のおよそ（　　）分の2は森林におおわれている （　　）に入ることばは？|3|2,1,6|森林率は約67%で、先進国の中でも高い水準です。\n本州の中央部を南北に横切る大きな溝状の地帯「フォッサマグナ」の西の端とされる断層線は？|糸魚川静岡構造線|中央構造線,日付変更線,日本海溝|新潟県糸魚川市から静岡市あたりまで続きます。 糸魚川には、フォッサマグナミュージアムがあります。<br><span class=\"small\">✕ 「中央構造線」：こちらは西日本を東西に走る大きな断層の帯です。</span><br><span class=\"small\">✕ 「日付変更線」：太平洋上の、日付の境目の線です。</span>\n日本列島の下で押し合っている岩盤（プレート）は、ユーラシア・北米・太平洋と、もう一つは？|フィリピン海プレート|富士山,ケッペンの気候区分,シェンゲン協定|4つのプレートがぶつかる場所なので、地震や火山が多く、温泉にも恵まれています。\n日本三景に含まれないものは？|富士山|松島（宮城県）,宮島（広島県）,天橋立（京都府）|富士山は世界遺産ですが、日本三景には入っていません。 残りの一つは、京都府の天橋立です。<br><span class=\"small\">✕ 「松島（宮城県）」：日本三景の一つです。</span><br><span class=\"small\">✕ 「宮島（広島県）」：厳島神社のある宮島は日本三景の一つです。</span>\n日本で最も高い山と、その標高は？（山の名前で）|富士山|フィリピン海プレート,亜熱帯,世界遺産|標高は3776mです。2013年に「信仰の対象と芸術の源泉」として世界文化遺産になりました。\n火山の噴火でできた大きなくぼ地を（　　）という。阿蘇山のものは世界有数の大きさ （　　）に入ることばは？|カルデラ|火口湖,盆地,扇状地|阿蘇のカルデラは東西約18km、南北約25kmで、中に町や鉄道があります。\n日本の川が、ヨーロッパの大河と比べて特徴的とされる点は？|短く、流れが急で、雨のあと急に水が増える|どの川も長くゆるやか,ほとんどの川に水がない,ヨーロッパの川より長く、ゆっくり流れる|明治時代に来日したオランダの技術者が「これは川ではなく滝だ」と言ったという話が伝わります（真偽は不明）。 急な川は水害の原因にもなる一方、水力発電や豊かな水に恵まれる理由にもなっています。<br><span class=\"small\">✕ 「どの川も長くゆるやか」：山が海に近く、川は短く急です。</span><br><span class=\"small\">✕ 「ほとんどの川に水がない」：雨が多く、水量は豊かです。</span>\n日本に地震・火山・温泉が多いのはなぜか いちばん的を射た説明は？|日本列島は、ユーラシア、北米、太平洋、フィリピン海の4つのプレートがぶつかる場所にあります。沈み込むプレートどうしがひずみをためて一気に動くと地震が起き、地下深くで溶けた岩石（マグマ）が上がってくると火山ができます。マグマで温められた地下水がわき出したものが温泉なので、地震・火山・温泉は同じしくみから生まれています。|ヨーロッパの多くの国は、シェンゲン協定という取り決めに加わっていて、加盟国の間では国境での出入国審査をなくしています。そのため、加盟国の外から最初に入る国で審査を受ければ、その後は国内の移動のように国境を越えられます。ただし、加盟していない国に入るときは審査があり、状況によって一時的に国境審査が復活することもあります。,標高が高い所では気圧が低く、同じ空気を吸っても体に取り込める酸素が少なくなります。体が慣れる前に急に高い所へ上がると、酸素不足から頭痛や吐き気、息苦しさが起きます。防ぐには、一日に上がる高さを少なくしてゆっくり体を慣らし、水分をとり、飲酒や激しい運動を控えます。症状が重いときは、低い所へ下りることが最も効果的です。,時差ぼけは、体内時計が出発地の時刻のまま、現地の時刻とずれることで起きます。体内時計を合わせる一番の手がかりは光なので、着いたら現地の朝の光を浴び、昼は外に出て、夜は明るい光を避けます。食事も現地の時刻に合わせると早く慣れます。出発前の数日、寝る時刻を少しずつ現地に近づけておく方法もあります。|旅先の温泉や火山の景色は、災害と表裏一体の恵みです。\n","",{});
+bank("eu","ヨーロッパを歩く","ノルウェーのフィヨルドはどうやってできた？|氷河がけずった深い谷に、海水が入りこんでできた|川が長い時間をかけてゆっくりけずってできた,火山の噴火でできた,海の底が隆起して、山になってできた|氷河期に厚い氷が谷を深くけずりました。 ソグネフィヨルドなど、深さが1000mを超える所もあります。<br><span class=\"small\">✕ 「川がゆっくりけずってできた」：川ではなく、氷河の働きです。</span><br><span class=\"small\">✕ 「火山の噴火でできた」：火山とは関係ありません。</span>\n加盟国の間では、国境で出入国の審査をせずに行き来できる、ヨーロッパの取り決めを何という？|シェンゲン協定|世界遺産,海外安全情報,アンデス山脈|EUの国でも入っていない国（アイルランドなど）や、EU外でも入っている国（スイスなど）があります。\nドイツ、フランス、イタリアなどで使われている共通の通貨を（　　）という （　　）に入ることばは？|ユーロ|ポンド,フラン,マルク|1999年に導入され、2002年から紙幣と硬貨が使われています。\nヨーロッパの旅で、日本からの観光客に求められるようになる予定の手続きは？|事前にオンラインで申請する渡航認証（ETIAS）|すべての国で、出発前に大使館で観光ビザの面接を受けること,手続きは今後もまったく不要,入国時に現金で入国税を払う|シェンゲン協定の国へビザなしで行く人が対象です。開始はくり返し延期され、2026年12月時点でも開始日は決まっていません。公式サイト（europa.eu/etias）以外の代行サイトに注意し、出発前に最新情報を確かめます。 英国でも、2025年から日本人などに電子渡航認証（ETA）が求められています。<br><span class=\"small\">✕ 「すべての国で観光ビザの面接」：短期の観光で日本人に面接が必要になる予定はありません。</span><br><span class=\"small\">✕ 「手続きは今後もまったく不要」：事前の渡航認証の導入が予定されています。</span>\nパリのセーヌ川沿いや、ローマの歴史地区など、人類にとって特に価値がある場所としてユネスコが登録したものを何という？|世界遺産|シェンゲン協定,ハラール,時差ぼけ|1972年に採択された世界遺産条約にもとづきます。\nヨーロッパの多くの古い町の中心に、大聖堂と広場がある理由として近いのは？|教会が町の信仰と暮らしの中心で、広場で市場や集会が開かれたから|観光客を集めるために近年つくったから,偶然そうなった,王様が住むために、すべての町を同じ形で作ったから|中世の町は、教会と市場を中心に発展しました。 旅先では、町の中心の広場から歩き始めると、町のつくりが見えてきます。<br><span class=\"small\">✕ 「観光客を集めるために近年つくったから」：多くは数百年前から続くものです。</span><br><span class=\"small\">✕ 「偶然そうなった」：町の成り立ちと深く関係しています。</span>\nパリやロンドンの夏が日本より夜遅くまで明るいのは、日本より（　　）が高い（北にある）から （　　）に入ることばは？|緯度|経度,標高,気温|夏至のころのパリは、夜10時近くまで明るいです。\nヨーロッパを旅するとき、国境を越えても入国審査がないことが多いのはなぜか いちばん的を射た説明は？|ヨーロッパの多くの国は、シェンゲン協定という取り決めに加わっていて、加盟国の間では国境での出入国審査をなくしています。そのため、加盟国の外から最初に入る国で審査を受ければ、その後は国内の移動のように国境を越えられます。ただし、加盟していない国に入るときは審査があり、状況によって一時的に国境審査が復活することもあります。|標高が高い所では気圧が低く、同じ空気を吸っても体に取り込める酸素が少なくなります。体が慣れる前に急に高い所へ上がると、酸素不足から頭痛や吐き気、息苦しさが起きます。防ぐには、一日に上がる高さを少なくしてゆっくり体を慣らし、水分をとり、飲酒や激しい運動を控えます。症状が重いときは、低い所へ下りることが最も効果的です。,日本列島は、ユーラシア、北米、太平洋、フィリピン海の4つのプレートがぶつかる場所にあります。沈み込むプレートどうしがひずみをためて一気に動くと地震が起き、地下深くで溶けた岩石（マグマ）が上がってくると火山ができます。マグマで温められた地下水がわき出したものが温泉なので、地震・火山・温泉は同じしくみから生まれています。,時差ぼけは、体内時計が出発地の時刻のまま、現地の時刻とずれることで起きます。体内時計を合わせる一番の手がかりは光なので、着いたら現地の朝の光を浴び、昼は外に出て、夜は明るい光を避けます。食事も現地の時刻に合わせると早く慣れます。出発前の数日、寝る時刻を少しずつ現地に近づけておく方法もあります。|パスポートの残りの有効期間の条件もあるので、出発前に確かめます。\n","",{});
+bank("as","アジアとオセアニア","東南アジアや南アジアで稲作が盛んな理由は？|モンスーンによる雨季の多い雨と、高い気温|雨がほとんど降らないから,寒冷な気候だから,一年中雪が降るので、水が豊富だから|たくさんの水を必要とする稲に向いています。 棚田の景色は、山の多い地域で水を引いて稲を育てる工夫です。<br><span class=\"small\">✕ 「雨がほとんど降らないから」：稲作には多くの水が必要です。</span><br><span class=\"small\">✕ 「寒冷な気候だから」：高温多湿の気候が稲に向いています。</span>\nイスラム教の教えで「許されたもの」を意味し、豚肉やお酒を使わないなどの基準を満たした食べ物を何という？|ハラール|亜熱帯,時差ぼけ,世界遺産|イスラム教徒の多いマレーシアやインドネシアでは、ハラールの表示をよく見かけます。\nオーストラリアの北東の海に広がる、世界最大のサンゴ礁の名前はグレート・（　　）・リーフ （　　）に入ることばは？|バリア|コーラル,オーシャン,パシフィック|宇宙からも見えるといわれるほど大きく、世界自然遺産です。海水温の上昇による白化が心配されています。\nオーストラリア大陸の気候の特徴として正しいのは？|大陸の大部分が乾燥していて、人口は雨の多い海沿いに集中している|大陸の大部分が熱帯雨林で、人口は内陸の大都市に集中している,一年中雪が多い,大陸の内陸部に大都市が集まっている|内陸は砂漠や草原が広がり、アウトバックと呼ばれます。 中央部には、先住民アボリジナルの聖地ウルル（エアーズロック）があります。<br><span class=\"small\">✕ 「大陸全体が熱帯雨林」：熱帯雨林は北部の一部です。</span><br><span class=\"small\">✕ 「一年中雪が多い」：雪が降るのは南東部の山地など一部だけです。</span>\n沖縄の那覇など、熱帯に近く一年中あたたかい気候を何という？|亜熱帯|ハラール,富士山,世界遺産|サンゴ礁やマングローブが見られます。台風の通り道でもあります。\nタイやバリ島などで、旅行者が気をつけたい現地の習慣として正しいのは？|寺院では肩やひざを出さない服装にし、靴を脱ぐ場所がある|寺院はどんな服装でもよく、子どもの頭をなでるのは親しみの表現になる,寺院はどんな服装で入ってもよい,食事は左手で受け取るのが礼儀|宗教施設では、地元の決まりに合わせるのが礼儀です。 行く前に、その国の宗教や習慣を少し調べておくと安心です。<br><span class=\"small\">✕ 「寺院はどんな服装で入ってもよい」：服装の決まりがある所が多いです。</span><br><span class=\"small\">✕ 「人の頭をなでるのは親しみの表現」：タイなどでは頭は神聖な場所とされ、なでるのは失礼とされます。</span>\nインドネシアのバリ島は、イスラム教徒の多い国の中で、（　　）教の人が多い珍しい島 （　　）に入ることばは？|ヒンドゥー|仏,キリスト,シク|寺院や家の前に、毎日お供えをする光景が見られます。\n旅先の気候や宗教を知っておくと、旅がどう変わるか いちばん的を射た説明は？|雨季か乾季か、暑さの厳しい時期かを知っておけば、行く時期や持ち物を選べ、体調も崩しにくくなります。宗教や習慣を知っておけば、寺院での服装や食事の決まりで困らず、地元の人に失礼にならずにすみます。さらに、景色や料理、祭りの背景がわかるので、見るものの意味が深まり、旅の楽しみが増えます。|時差ぼけは、体内時計が出発地の時刻のまま、現地の時刻とずれることで起きます。体内時計を合わせる一番の手がかりは光なので、着いたら現地の朝の光を浴び、昼は外に出て、夜は明るい光を避けます。食事も現地の時刻に合わせると早く慣れます。出発前の数日、寝る時刻を少しずつ現地に近づけておく方法もあります。,日本列島は、ユーラシア、北米、太平洋、フィリピン海の4つのプレートがぶつかる場所にあります。沈み込むプレートどうしがひずみをためて一気に動くと地震が起き、地下深くで溶けた岩石（マグマ）が上がってくると火山ができます。マグマで温められた地下水がわき出したものが温泉なので、地震・火山・温泉は同じしくみから生まれています。,標高が高い所では気圧が低く、同じ空気を吸っても体に取り込める酸素が少なくなります。体が慣れる前に急に高い所へ上がると、酸素不足から頭痛や吐き気、息苦しさが起きます。防ぐには、一日に上がる高さを少なくしてゆっくり体を慣らし、水分をとり、飲酒や激しい運動を控えます。症状が重いときは、低い所へ下りることが最も効果的です。|宗教学や地政学の教科で学んだことも、旅先で生きてきます。\n","",{});
+bank("am","アメリカ大陸","グランドキャニオンをけずってつくった川は？|コロラド川|ミシシッピ川,アマゾン川,リオ・グランデ川|数百万年かけて、大地をけずり深い谷をつくりました。 谷の壁の地層には、約20億年分ともいわれる地球の歴史が刻まれています。<br><span class=\"small\">✕ 「ミシシッピ川」：アメリカ中部を流れる大河ですが、グランドキャニオンとは別です。</span><br><span class=\"small\">✕ 「アマゾン川」：南アメリカの川です。</span>\n流域面積（雨が集まる範囲）が世界最大の川は？|アマゾン川|アンデス山脈,世界遺産,モンスーン|長さはナイル川と1位を争うとされ、測り方で順位が変わります。\n標高が高い所へ急に上がると、酸素が少ないために頭痛や吐き気が起きることがある。これを（　　）病という （　　）に入ることばは？|高山|低圧,航空,乗り物|標高2500mを超えると起きやすくなります。ゆっくり高度を上げ、水を多めに飲むのが予防の基本です。\nペルーのマチュピチュ観光で、高山病に注意が必要とされる理由は？|観光の拠点になるクスコが標高約3400mと高いから|マチュピチュが海抜0mにあるから,雨が多いから,マチュピチュは標高約6000mにあるから|マチュピチュ自体は約2400mで、クスコより低い所にあります。 クスコに着いた日は、ゆっくり過ごして体を慣らすのがよいとされます。<br><span class=\"small\">✕ 「マチュピチュが海抜0mにあるから」：山の上の遺跡です。</span><br><span class=\"small\">✕ 「雨が多いから」：高山病は雨ではなく標高の問題です。</span>\n南アメリカ大陸の西側を、南北約7000kmにわたって連なる山脈は？|アンデス山脈|アマゾン川,海外安全情報,モンスーン|世界で最も長い山脈で、最高峰はアルゼンチンのアコンカグア（約6960m）です。\nアメリカ合衆国の本土で、国内の時差があるのはなぜ？|東西に広く、経度で約60度にわたるので、4つの標準時が使われているから|南北に長く、緯度の差が大きいので、北と南で標準時を分けているから,州ごとに好きな時刻を決めているから,アメリカだけが夏時間を使っているから|東部と西部では3時間の時差があります。 アラスカやハワイを入れると、さらに時間帯が増えます。<br><span class=\"small\">✕ 「南北に長いから」：時差を生むのは東西の広がり（経度）です。</span><br><span class=\"small\">✕ 「州ごとに好きな時刻を決めているから」：標準時は法律で決められています。</span>\n北アメリカの西部を南北に走るロッキー山脈と、南アメリカのアンデス山脈は、太平洋をとりまく造山帯の一部で、環太平洋（　　）帯と呼ばれる （　　）に入ることばは？|造山|火山,地震,変動|日本もこの造山帯の上にあり、火山や地震が多い地域です。\n高山病はなぜ起きるのか、そしてどう防ぐのか いちばん的を射た説明は？|標高が高い所では気圧が低く、同じ空気を吸っても体に取り込める酸素が少なくなります。体が慣れる前に急に高い所へ上がると、酸素不足から頭痛や吐き気、息苦しさが起きます。防ぐには、一日に上がる高さを少なくしてゆっくり体を慣らし、水分をとり、飲酒や激しい運動を控えます。症状が重いときは、低い所へ下りることが最も効果的です。|ヨーロッパの多くの国は、シェンゲン協定という取り決めに加わっていて、加盟国の間では国境での出入国審査をなくしています。そのため、加盟国の外から最初に入る国で審査を受ければ、その後は国内の移動のように国境を越えられます。ただし、加盟していない国に入るときは審査があり、状況によって一時的に国境審査が復活することもあります。,日本列島は、ユーラシア、北米、太平洋、フィリピン海の4つのプレートがぶつかる場所にあります。沈み込むプレートどうしがひずみをためて一気に動くと地震が起き、地下深くで溶けた岩石（マグマ）が上がってくると火山ができます。マグマで温められた地下水がわき出したものが温泉なので、地震・火山・温泉は同じしくみから生まれています。,時差ぼけは、体内時計が出発地の時刻のまま、現地の時刻とずれることで起きます。体内時計を合わせる一番の手がかりは光なので、着いたら現地の朝の光を浴び、昼は外に出て、夜は明るい光を避けます。食事も現地の時刻に合わせると早く慣れます。出発前の数日、寝る時刻を少しずつ現地に近づけておく方法もあります。|持病がある人や心配な人は、出発前に医師に相談します。\n","",{});
+bank("tr","旅の技術と地図","日本で最初に世界遺産に登録された（1993年）4件に含まれないものは？|富士山|法隆寺地域の仏教建造物,屋久島,白神山地|富士山の登録は2013年です。 もう1件は姫路城です。日本は1992年に世界遺産条約を結びました。<br><span class=\"small\">✕ 「法隆寺地域の仏教建造物」：1993年に登録されました。</span><br><span class=\"small\">✕ 「屋久島」：1993年に白神山地とともに自然遺産として登録されました。</span>\n時差のある場所へ移動したとき、体内時計と現地の時刻がずれて起きる眠気やだるさを何という？|時差ぼけ|海外安全情報,世界遺産,ハラール|一般に、一日が短くなる東向きの移動のほうがつらいとされます。現地の朝の光を浴びると早く慣れます。\nメルカトル図法の世界地図で、グリーンランドがアフリカと同じくらい大きく見えるのはなぜ？|北や南に行くほど、実際より大きく描かれる図法だから|グリーンランドが実際に大きいから,地図の印刷のまちがい,グリーンランドは毎年氷で大きくなっているから|実際の面積は、アフリカがグリーンランドの約14倍です。 角度が正しく描けるので、昔の航海に便利な図法でした。<br><span class=\"small\">✕ 「グリーンランドが実際に大きいから」：実際はアフリカよりずっと小さいです。</span><br><span class=\"small\">✕ 「地図の印刷のまちがい」：図法の性質によるものです。</span>\n地球の表面で2点を結ぶ最短の道は、地球儀上の大きな円にそった（　　）航路になる （　　）に入ることばは？|大圏|等角,直線,赤道|東京からニューヨークへの飛行機は、平面の地図で見ると北に大きくふくらんだ道を通ります。\n海外旅行の前に、外務省が国や地域ごとの安全の情報を出しているものを何という？|海外安全情報|時差ぼけ,アンデス山脈,アマゾン川|外務省の「たびレジ」に登録すると、現地の緊急情報をメールで受け取れます。\n旅行中の病気やけがに備えて、確かめておきたいこととして正しいのは？|海外旅行保険やクレジットカード付帯の保険の補償内容と、使う条件|日本の健康保険があれば、海外の医療費はすべて無料,保険はどれも同じなので確かめなくてよい,旅行先の大使館が、医療費をすべて払ってくれる|国によっては、医療費が非常に高額になることがあります。 持病のある人は、英文の診断書や薬の説明書を用意しておくと安心です。<br><span class=\"small\">✕ 「日本の健康保険があれば、海外の医療費はすべて無料」：海外療養費の制度はありますが、日本の基準で計算した一部しか戻りません。</span><br><span class=\"small\">✕ 「保険はどれも同じなので確かめなくてよい」：補償の上限や対象、自動付帯か利用付帯かなど、違いがあります。</span>\n飛行機で、日本を出る国際線では、液体は100ml以下の容器に入れ、透明な袋に入れて手荷物で持ち込む。これを液体物の（　　）制限という （　　）に入ることばは？|持ち込み|容量,申告,重量|空港や国によって、新しい検査機で制限がゆるくなっている所もあります。\n時差ぼけを軽くするには、どうすればよいか いちばん的を射た説明は？|時差ぼけは、体内時計が出発地の時刻のまま、現地の時刻とずれることで起きます。体内時計を合わせる一番の手がかりは光なので、着いたら現地の朝の光を浴び、昼は外に出て、夜は明るい光を避けます。食事も現地の時刻に合わせると早く慣れます。出発前の数日、寝る時刻を少しずつ現地に近づけておく方法もあります。|標高が高い所では気圧が低く、同じ空気を吸っても体に取り込める酸素が少なくなります。体が慣れる前に急に高い所へ上がると、酸素不足から頭痛や吐き気、息苦しさが起きます。防ぐには、一日に上がる高さを少なくしてゆっくり体を慣らし、水分をとり、飲酒や激しい運動を控えます。症状が重いときは、低い所へ下りることが最も効果的です。,雨季か乾季か、暑さの厳しい時期かを知っておけば、行く時期や持ち物を選べ、体調も崩しにくくなります。宗教や習慣を知っておけば、寺院での服装や食事の決まりで困らず、地元の人に失礼にならずにすみます。さらに、景色や料理、祭りの背景がわかるので、見るものの意味が深まり、旅の楽しみが増えます。,ヨーロッパの多くの国は、シェンゲン協定という取り決めに加わっていて、加盟国の間では国境での出入国審査をなくしています。そのため、加盟国の外から最初に入る国で審査を受ければ、その後は国内の移動のように国境を越えられます。ただし、加盟していない国に入るときは審査があり、状況によって一時的に国境審査が復活することもあります。|健康と睡眠の科学の教科で学ぶ、体内時計のしくみと同じです。\n","",{});
+bank("af","アフリカ・中東の地理","アフリカ大陸の最高峰は？|キリマンジャロ|エベレスト,アコンカグア,モンブラン|タンザニアにある独立峰で、標高は約5895mです。赤道近くにありながら山頂に氷河があります。\nアフリカ北部に広がる、世界最大の暑い砂漠は？|サハラ砂漠|ゴビ砂漠,アタカマ砂漠,カラハリ砂漠|寒い地域も含めると、南極が世界最大の砂漠とされます。\nナイル川が流れていく方向と、行き着く先は？|北へ流れ、地中海に注ぐ|南へ流れ、インド洋に注ぐ,西へ流れ、大西洋に注ぐ,東へ流れ、紅海に注ぐ|毎年の洪水が運ぶ肥えた土が、古代エジプトの農業と文明を支えました。\n湖面が海面より約430m低く、陸地で最も低い場所とされる湖は？|死海|カスピ海,バイカル湖,ビクトリア湖|塩分がとても濃いので、人の体が浮きやすいことで知られます。\n地中海と紅海を結び、1869年に開通した運河は？|スエズ運河|パナマ運河,キール運河,コリントス運河|アジアとヨーロッパの航路を大きく短くしました。\nアフリカ東部を南北に走る、大地が裂けてできた巨大な谷の地形は？|大地溝帯（グレート・リフト・バレー）|フォッサマグナ（大きな溝）,グランドキャニオン（大峡谷）,フィヨルド（氷河の谷）|人類の祖先の化石が多く見つかっている地域でもあります。\nアフリカで最も大きい湖で、ナイル川（白ナイル）の源流の一つとされるのは？|ビクトリア湖|チャド湖,タンガニーカ湖,マラウイ湖|ウガンダ、ケニア、タンザニアの3か国にまたがっています。\nエジプトのギザにある三大ピラミッドのうち、最も大きいのは？|クフ王のピラミッド|カフラー王のピラミッド,メンカウラー王のピラミッド,ツタンカーメン王のピラミッド|約4500年前に造られたとされます。ツタンカーメンの墓は王家の谷にあります。\nアフリカ大陸の南の端近くにあり、大航海時代にヨーロッパからアジアへの航路で目印になった岬は？|喜望峰|ホーン岬,宗谷岬,ベルデ岬|南アフリカのケープタウンの近くにあります。\nイスラム教徒の多い国を、ラマダン（断食月）の時期に旅行するときの心がけとして正しいのは？|日中は人前での飲食を控えるなど、現地の人への配慮をする|旅行者も現地の法律で、日中は必ず断食しなければならない,ラマダンの間は、観光地がすべて閉まる,ふだんと何も変わらない|日没後の食事（イフタール）の時間は、町がにぎわいます。時期は毎年少しずつ早まります。\nアラブ首長国連邦のドバイが、20世紀後半から大きく発展した背景として近いのは？|石油の収入をもとに、金融・観光・物流の拠点づくりを進めたから|大きな川があり、古くから農業と製造業が盛んだったから,産業革命が最初に起きた場所だから,冬に雪が多く、スキーで有名だから|石油だけに頼らない経済をめざし、空港や港を整えました。\nモロッコのマラケシュやフェズなどの旧市街（メディナ）の特徴は？|細い路地が迷路のように入り組み、市場（スーク）が広がる|碁盤の目のようにまっすぐな道が広がり、大きな広場がある,高層ビルが立ち並ぶ,人が住まない遺跡だけがある|フェズの旧市街は世界遺産です。\nサハラ砂漠の南に広がり、砂漠化が進んでいることで知られる地域は？|サヘル|パンパ,ツンドラ,サバナ|干ばつや人口の増加、過放牧などが、砂漠化の原因とされます。\nエジプトで、ナイル川の水量を調節するために1970年に完成した大きなダムは？|アスワン・ハイ・ダム|フーバーダム（アメリカ）,三峡ダム（中国）,カリバ・ダム（ザンビア）|洪水を防ぎ電力を生む一方、肥えた土が下流に届かなくなるなどの影響もありました。\n南アフリカの首都について正しいのは？|行政・立法・司法の首都を3つの都市に分けている|ヨハネスブルグだけが首都で、ほかの都市には政府の機関はない,ケープタウンだけが首都,首都はない|行政はプレトリア、立法はケープタウン、司法はブルームフォンテーンです。\n中東の地理と石油の関係について、正しい説明は？|ペルシャ湾の周りに、世界の石油の埋蔵量の大きな部分が集まっている|中東では石油はほとんど出ず、世界の石油の多くは日本で出ている,石油は海のない内陸だけで出る,石油は中東より日本で多く出る|そのため、ホルムズ海峡の安全は日本のエネルギーにとっても大きな関心事です。\n","",{});
+bank("jt","日本をめぐる","日本で最も長い川は？|信濃川|利根川,石狩川,最上川|長さは約367kmで、長野県では千曲川と呼ばれます。流域面積が最も広いのは利根川です。\n日本で最も大きい湖は？|琵琶湖|霞ヶ浦,サロマ湖,猪苗代湖|滋賀県の面積の約6分の1を占め、近畿地方の水がめになっています。\n日本で最も深い湖は？|田沢湖（秋田県）|琵琶湖（滋賀県）,摩周湖（北海道）,十和田湖（青森県・秋田県）|最も深いところは約423mです。\n日本の西の端にある島は？|与那国島（沖縄県）|石垣島,対馬,五島列島の福江島|晴れた日には台湾が見えることもあります。\n日本の南の端にある島は？|沖ノ鳥島（東京都）|波照間島（沖縄県）,南鳥島（東京都）,与那国島（沖縄県）|満潮時には小さな岩が水面に出るだけで、護岸工事で守られています。\n日本の東の端にある島は？|南鳥島（東京都）|父島,根室半島の納沙布岬,八丈島|一般の人は行けません。周りの海底でレアアースを含む泥が見つかったことでも知られます。\n温泉法で「温泉」と呼べる条件として正しいのは？|地中から出る温度が25℃以上か、決められた成分のどれかを基準以上含むこと|地中から出る温度が必ず40℃以上で、火山の近くにあること,火山の近くにあること,白くにごっていること|冷たい湧き水でも、成分の基準を満たせば温泉です。\n東海道新幹線（東京〜新大阪）が開業したのは？|1964年|1945年,1972年,1988年|東京オリンピックの直前の10月1日に開業しました。\n青森ねぶた祭、秋田竿燈まつりとあわせて「東北三大祭り」と呼ばれるのは？|仙台七夕まつり|祇園祭,阿波おどり,博多祇園山笠|どれも8月上旬に行われます。\n合掌造りの集落で、1995年に世界遺産になったのは？|白川郷・五箇山の合掌造り集落|妻籠宿（長野県）,大内宿（福島県）,竹富島の集落|岐阜県と富山県にあり、雪が落ちやすい急な屋根が特徴です。\n2007年に世界遺産になった、かつて世界の銀の大きな部分を産出した鉱山の遺跡は？|石見銀山遺跡（島根県）|佐渡金山（新潟県）,足尾銅山（栃木県）,別子銅山（愛媛県）|16〜17世紀には、日本の銀が世界の産出量の大きな部分を占めたとされます。\n日本の気候で、冬に日本海側で雪が多い理由は？|冷たい北西の季節風が、日本海で水分を含み、山にぶつかって雪を降らせるから|太平洋から暖かく湿った風が吹きこみ、日本海側の山で冷やされるから,日本海側のほうが標高が低いから,台風が冬に来るから|山を越えた太平洋側では、乾いた晴れの日が多くなります。\n梅雨がほとんどないとされる地域は？|北海道|九州,四国,沖縄|梅雨前線が北海道まで届く前に弱まるためです。\n日本の「国立公園」の説明として正しいのは？|国を代表するすぐれた自然の風景地として、環境大臣が指定する|都道府県が、それぞれ自由に名前をつけて指定したもの,動物園と同じ施設,すべて立ち入り禁止の場所|都道府県が指定する「国定公園」や「県立自然公園」もあります。\n旅行の計画で、紅葉の見ごろについて一般に言えることは？|北の地方や標高の高い所から始まり、だんだん南や低い所へ移っていく|南の地方や海に近い所から始まり、だんだん北や山へ移っていく,全国で同じ日に始まる,海に近いほど早い|桜の開花は逆に、南から北へ移っていきます。\n日本の「三名園」に含まれる、石川県金沢市の庭園は？|兼六園|偕楽園,後楽園,栗林公園|偕楽園（水戸市）、後楽園（岡山市）とあわせて三名園と呼ばれます。\n","",{});
 // 旅と地理のミニレッスン
 lesson("cl",{...{"p":["気候は緯度だけでなく、海からの距離・海流・風・標高で決まる","経度15度で1時間の時差。日本は東経135度が基準","北半球と南半球で季節は逆になる"],"q":"経度が何度ずれると時刻が1時間ずれる？","a":"<b>15度</b>"},v:OU["cl"]>=0?OF[OU["cl"]][1]:undefined});
 lesson("jp",{...{"p":["国土の約3分の2が森林、4つのプレートがぶつかる場所","フォッサマグナと糸魚川静岡構造線が本州を分ける","地震・火山・温泉は同じしくみから生まれる"],"q":"日本の国土のおよそどれくらいが森林？","a":"<b>約3分の2</b>"},v:OU["jp"]>=0?OF[OU["jp"]][1]:undefined});
@@ -977,15 +978,13 @@ function srs(k,ok,fast){const t=TODAY();if(D.cards[k]&&D.cards[k].due<=t&&D.card
  if(ok){if(same)return;c.b=Math.min(8,c.b+(fast&&c.b>=1?2:1))}else{c.l++;c.b=1}c.last=t;c.due=t+INT[c.b]}
 function genQ(c){const S=SK[c.sk],q=c.i>=0?S.gi(c.i):S.g();q.card=c.k;q.sk=c.sk;return q}
 function interleave(a){const out=[],rest=a.slice();while(rest.length){let j=rest.findIndex(c=>!out.length||c.sk!==out[out.length-1].sk);if(j<0)j=0;out.push(rest.splice(j,1)[0])}return out}
-// ---------- 定期テスト対策：範囲（ワールド）とテスト日 ----------
+// ---------- 出題の範囲 ----------
 // おとなのドパシンでは定期テスト対策を使わない（範囲の絞りこみ・ホームのおすすめ・設定の欄をすべて出さない）
-const testOn=()=>false;
-const inTest=c=>!testOn()||D.test.w.includes(c.w);
+const inTest=c=>true;
 // 実戦模試：ワールド（大問）ごとに数問ずつ、順番どおりに20問。制限時間あり・途中で解説を出さない
 const MOCKN=20,MOCKMIN=15;
 function buildMock(){const ws=W.filter(w=>!w.base).map(w=>CARDS.filter(c=>c.w===w.id&&!SK[c.sk].write&&!SK[c.sk].speak&&!SK[c.sk].listen)).filter(a=>a.length);const per=Math.max(1,Math.floor(MOCKN/ws.length));let out=[];
  for(const a of ws)out.push(...sh(a).slice(0,per));const rest=sh(ws.flat().filter(c=>!out.includes(c)));out.push(...rest.slice(0,MOCKN-out.length));return out.slice(0,MOCKN).sort((a,b)=>W.findIndex(w=>w.id===a.w)-W.findIndex(w=>w.id===b.w))}
-function buildTest(){const t=TODAY(),cs=CARDS.filter(c=>D.test.w.includes(c.w)&&!SK[c.sk].write&&!SK[c.sk].speak&&!SK[c.sk].listen);const sc=c=>{const s=D.cards[c.k];return!s?1.5:s.due<=t?0:2+s.b+Math.random()};return interleave(sh(cs).sort((a,b)=>sc(a)-sc(b)).slice(0,GOAL))}
 // 難しさの自動調整：最近7日の正答率で、新しい問題と復習の割合を変える（正答率8割前後を保つ）
 const accRecent=()=>{const t=TODAY(),r=Object.entries(D.log).filter(([d])=>d>t-7).reduce((a,[,l])=>[a[0]+(l.c||0),a[1]+(l.n||0)],[0,0]);return r[1]>=20?r[0]/r[1]:null};
 // やさしめモード（D.easy）：正答率8割くらいを保つ。新しい問題は1日4問まで、前の章から順番に
@@ -994,7 +993,7 @@ function buildDaily(){const t=TODAY(),easy=!!D.easy,due=dueCards().sort((a,b)=>(
  // 土台のつまずき（診断・さかのぼりで見つかったもの）を先に
  for(const sk of sh(Object.keys(D.gap)).slice(0,3))cardsOf(sk).slice().sort((a,b)=>box(a.k)-box(b.k)).slice(0,easy?2:1).forEach(add);
  for(const c of due){if(list.length>=nDue)break;add(c)}
- const pools=W.filter(w=>!testOn()||D.test.w.includes(w.id)).flatMap(w=>w.sk).filter(sk=>!SK[sk].write&&!SK[sk].speak&&(!isBase(sk)||D.gap[sk])).map(sk=>cardsOf(sk).filter(c=>!D.cards[c.k])).filter(p=>p.length);
+ const pools=W.flatMap(w=>w.sk).filter(sk=>!SK[sk].write&&!SK[sk].speak&&(!isBase(sk)||D.gap[sk])).map(sk=>cardsOf(sk).filter(c=>!D.cards[c.k])).filter(p=>p.length);
  if(easy){let n=0;for(const p of pools){for(const c of p.slice(0,2))if(n<4){add(c);n++}if(n>=4)break}}
  else{let i=0;while(list.length<GOAL&&pools.some(p=>p.length)){const p=pools[i%pools.length];if(p.length)add(p.shift());i++}}
  if(list.length<GOAL)sh(CARDS.filter(c=>!list.includes(c)&&D.cards[c.k]&&inTest(c)&&!SK[c.sk].write&&!SK[c.sk].speak)).sort((a,b)=>box(a.k)-box(b.k)).forEach(add);
@@ -1007,7 +1006,7 @@ function buildSkill(sk){const cs=cardsOf(sk);if(cs.length===1)return Array(8).fi
  const score=c=>{const s=D.cards[c.k];return!s?1:s.due<=t?0:2+s.b};return sh(cs).sort((a,b)=>score(a)-score(b)).slice(0,10)}
 function buildBoss(wid){const w=W.find(x=>x.id===wid),cs=CARDS.filter(c=>c.w===wid&&!SK[c.sk].write);let out=[];while(out.length<30)out.push(...sh(cs));return interleave(out.slice(0,30))}
 
-// ---------- レベル・相棒 ----------
+// ---------- レベル ----------
 const TT=CONFIG.titles;
 const lvl=x=>Math.floor(Math.sqrt(x/40))+1,need=l=>40*l*l;
 function streak(){let n=0,t=TODAY();if(!D.log[t])t--;while(D.log[t]){n++;t--}return n}
@@ -1026,14 +1025,14 @@ function home(){const L1=lvl(D.xp),t=TODAY(),st=streak();$('#lvN').textContent='
  const lo=need(L1-1),hi=need(L1);$('#xpB').style.width=((D.xp-lo)/(hi-lo)*100)+'%';$('#xpTx').textContent=`次のレベルまで ${hi-D.xp} XP`;
  $('#stk').innerHTML=FLAME+st;$('#stk').title=`${st}日連続・合計${D.total}問`;$('#stk').setAttribute('aria-label',`${st}日連続`);$('#snd').textContent=D.snd?'音 ON':'音 OFF';
  const today=D.log[t]?.n||0,due=dueCards().length,fresh=CARDS.filter(c=>!D.cards[c.k]).length,done=!!D.daily[t];
- if(CONFIG.nature&&!D.natSeen&&D.total>=10&&!window.__e2e)setTimeout(showNature,600);$('#bubble').textContent=bubbleText(L1,due,done,st);$('#misBox').innerHTML=misHtml();$('#nextBox').innerHTML=nextHtml();$('#modes').innerHTML=tilesHtml();
+ $('#bubble').textContent=bubbleText(L1,due,done,st);$('#misBox').innerHTML=misHtml();$('#nextBox').innerHTML=nextHtml();$('#modes').innerHTML=tilesHtml();
  $('#dRing').innerHTML=ring(today/GOAL,done?'var(--color-success)':'var(--color-accent-strong)');$('#daily').classList.toggle('done',done);
  $('#dTitle').textContent=done?'今日のクエスト クリア！':'今日のクエスト';
- $('#dSub').textContent=done?'もう一度解くこともできます。':`復習 ${due} 問＋新しい問題で ${GOAL} 問`;$('.go-pill').textContent=done?'もう一回':'出発';
+ $('#dSub').textContent=done?'もう一度解くこともできます。':`復習 ${due} 問＋新しい問題で ${GOAL} 問`;$('.go-pill').textContent=done?'もう一回':'始める';
  $('#more').hidden=!done;
  const dn=Object.keys(D.guard).length;$('#dexN').textContent=dn||'';
  drawMap();show('home')}
-// 学習マップ：ワールドを道沿いの宿場として並べる。外側の緑の輪が習熟度、赤い丸が今日の復習、朱の印がボス撃破
+// 学習マップ：ワールドを道沿いの宿場として並べる。外側の緑の輪が習熟度、赤い丸が今日の復習、朱の印がまとめ問題クリア
 function drawMap(){const n=W.length,Wd=340,step=124,H=60+n*step;let path='',nodes='';
  W.forEach((w,i)=>{const x=i%2?246:94,y=58+i*step;path+=i?` C${i%2?94:246} ${y-step*.55} ${x} ${y-step*.45} ${x} ${y}`:`M${x} ${y}`;
   const m=w.sk.reduce((s,sk)=>s+mastery(sk),0)/w.sk.length,due=w.sk.reduce((s,sk)=>s+dueIn(sk,TODAY()),0),bs=D.boss[w.id]||0,lab=w.name.length>7?13:15;
@@ -1051,10 +1050,10 @@ function world(wid){curW=wid;const w=W.find(x=>x.id===wid),t=TODAY(),bs=D.boss[w
  $('#wName').textContent=w.name;$('#wSub').textContent=w.sub;$('#bossPic').innerHTML=SEAL(bs);
  $('#bossName').textContent='まとめ問題';$('#bossTx').innerHTML=bs?`クリア済み ${starH(bs)}<br>ミスが少ないほど★が増えます`:'このワールドの問題がまざって出る仕上げのテスト。ミス3回まで。';
  whyCard(w);$('#skills').innerHTML=w.sk.map(sk=>{const s=stars5(sk),due=dueIn(sk,t),n=cardsOf(sk).length,st=D.sk[sk],bp=st&&st.n>=5&&st.c/st.n<.6?preFor(sk):null;
-  return`<div class="skill"><div><b>${esc(SK[sk].name)}</b> <span class="st5">${starH(s,5)}</span><small>${n>1?n+'問':'∞ 毎回ちがう問題'}${due?` ・ 復習 ${due}`:''}${st&&st.n?` ・ 正答率 ${Math.round(st.c/st.n*100)}%`:''}${D.guard[sk]?' ・ カード獲得':''}</small>${bp?`<button class="mini back" data-sk="${bp}">🧱 土台「${esc(SK[bp].name)}」から</button>`:''}</div><div class="sbtns">${SK[sk].lesson?`<button class="learn" data-learn="${sk}">まなぶ</button>`:''}<button data-sk="${sk}">特訓</button></div></div>`}).join('');show('world')}
+  return`<div class="skill"><div><b>${esc(SK[sk].name)}</b> <span class="st5">${starH(s,5)}</span><small>${n>1?n+'問':'∞ 毎回ちがう問題'}${due?` ・ 復習 ${due}`:''}${st&&st.n?` ・ 正答率 ${Math.round(st.c/st.n*100)}%`:''}${D.guard[sk]?' ・ カード獲得':''}</small>${bp?`<button class="mini back" data-sk="${bp}">🧱 土台「${esc(SK[bp].name)}」から</button>`:''}</div><div class="sbtns">${SK[sk].lesson?`<button class="learn" data-learn="${sk}">学ぶ</button>`:''}<button data-sk="${sk}">練習</button></div></div>`}).join('');show('world')}
 
 // ---------- どこで使う？（学ぶ意味。実社会とのつながり） ----------
-// 初めて開いたワールドでは開いた状態で見せ、2回目からは閉じておく。ボスを初めて倒したら「きみなら何に使えそう？」を聞く
+// 初めて開いたワールドでは開いた状態で見せ、2回目からは閉じておく。まとめ問題を初めてクリアしたら「どこで使えそう？」を聞く
 function whyCard(w){const y=w.why,el=$('#why');if(!y){el.hidden=true;return}D.whys=D.whys||{};D.myuse=D.myuse||{};const first=!D.whys[w.id],mine=D.myuse[w.id];
  el.innerHTML=`<details class="why"${first?' open':''}><summary><span class="wq">どこで使う？</span><span class="wt">${esc(y.t)}</span></summary><div class="whyb"><p>${y.s}</p>${mine?`<p class="mine">あなたの答え：<b>${esc(mine)}</b></p>`:y.u?'<p class="mine soft">まとめ問題を終えたら、あなたの考えも記録できます</p>':''}</div></details>`;el.hidden=false;if(first){D.whys[w.id]=1;save()}}
 function useAsk(w){return`<h2>この単元、どこで使えそうですか？</h2><p>正解はありません。近いものを選ぶか、自分の言葉で書いてください</p><div class="uopts">${w.why.u.map(o=>`<button class="uopt" data-use="${esc(o)}" data-uw="${w.id}">${esc(o)}</button>`).join('')}</div><div class="urow"><input id="useIn" maxlength="40" placeholder="自分の言葉で（40字まで）" aria-label="自分の言葉で"><button class="uopt" data-usein="${w.id}">これにする</button></div>`}
@@ -1096,7 +1095,7 @@ const SEAL=done=>`<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" 
 // ---------- セッション ----------
 let run=null,timer=null;
 function start(mode,arg){let q=[];
- if(mode==='daily')q=buildDaily();else if(mode==='relay'){q=buildDaily().slice(0,arg);if(!q.length)q=buildWeak().slice(0,arg)}else if(mode==='weak')q=buildWeak();else if(mode==='skill')q=buildSkill(arg);else if(mode==='boss')q=buildBoss(arg);else if(mode==='test')q=buildTest();else if(mode==='mock')q=buildMock();else if(mode==='diag')q=buildDiag();
+ if(mode==='daily')q=buildDaily();else if(mode==='relay'){q=buildDaily().slice(0,arg);if(!q.length)q=buildWeak().slice(0,arg)}else if(mode==='weak')q=buildWeak();else if(mode==='skill')q=buildSkill(arg);else if(mode==='boss')q=buildBoss(arg);else if(mode==='mock')q=buildMock();else if(mode==='diag')q=buildDiag();
  run={wr:{},mode,arg,queue:q,total:q.length,i:0,c:0,combo:0,maxc:0,xp:0,miss:[],seen:{},rq:{},lv0:lvl(D.xp),done:false,answered:0,det:{},sc:{},dg:{},ex:{}};
  clearInterval(timer);$('#bhud').hidden=mode!=='boss';
  if(mode==='boss'){misAdd('boss');const w=W.find(x=>x.id===arg);run.boss={hp:10,max:10,hearts:3};$('#bpic').innerHTML=SEAL(0);$('#bname').textContent='まとめ問題：'+(w?w.name:'');bossHud()}
@@ -1106,7 +1105,7 @@ function start(mode,arg){let q=[];
  show('play');next()}
 function bossHud(){const b=run.boss;$('#hp').style.width=(b.hp/b.max*100)+'%';$('#hearts').innerHTML=Array.from({length:3},(_,i)=>`<span class="${i<b.hearts?'':'o'}">♥</span>`).join('')}
 // 今日のクエストなどは5問ごとの「ラウンド」に区切る（小さなゴールで集中を保つ）
-const ROUNDM=['daily','weak','test'],RN=5;
+const ROUNDM=['daily','weak'],RN=5;
 function roundPop(n,left){const d=document.createElement('div');d.className='roundpop';d.innerHTML=`<b>ラウンド${n} クリア！</b><span>${left>1?`あと ${left} ラウンド`:'ラストラウンド！'} ・ +10XP</span>`;document.body.appendChild(d);D.xp+=10;save();hud();tone(660,.12,'triangle',.06);setTimeout(()=>tone(880,.16,'triangle',.06),120);setTimeout(()=>d.remove(),1300)}
 function progress(){if(run.mode==='ta')return;if(run.mode==='mock'||run.mode==='diag'){$('#pg').style.width=(run.answered/run.total*100)+'%';if(run.mode==='diag')$('#cnt').textContent=`${run.answered}/${run.total}`;return}const tot=run.answered+run.queue.length;$('#pg').style.width=(tot?run.answered/tot*100:0)+'%';const bar=$('#pg').parentNode;bar.querySelectorAll('.tk').forEach(x=>x.remove());if(ROUNDM.includes(run.mode)&&tot>=10)for(let k=RN;k<tot;k+=RN)bar.insertAdjacentHTML('beforeend',`<span class="tk" style="left:${k/tot*100}%"></span>`);$('#cnt').textContent=run.mode==='boss'?`HP ${run.boss.hp}`:`${run.answered}/${tot}`}
 function next(){if(run.done)return;let c;
@@ -1120,13 +1119,13 @@ function next(){if(run.done)return;let c;
  const isO=q.type==='order';run.inMode=!isO&&q.inp&&run.mode!=='ta'&&run.mode!=='boss'&&run.mode!=='mock'&&run.mode!=='diag'&&box(c.k)>=((accRecent()||0)>.9?1:D.easy?3:2);
  $('#qbadge').textContent=run.mode==='diag'?'診断':run.inMode?'入力チャレンジ XP×2':!D.cards[c.k]&&/daily|relay/.test(run.mode)?'NEW':D.cards[c.k]&&D.cards[c.k].due<=TODAY()&&/daily|relay/.test(run.mode)?'復習':'';
  $('#ord').hidden=!isO;$('#ch').hidden=isO||run.inMode;$('#inp').hidden=!run.inMode;$('#fb').hidden=true;$('#qc').classList.remove('shake');$('#oa').className='card oa';
- run.conf=null;run.askConf=!isO&&!run.inMode&&['daily','weak','skill','test','relay'].includes(run.mode)&&box(c.k)>=1&&Math.random()<.25;
+ run.conf=null;run.askConf=!isO&&!run.inMode&&['daily','weak','skill','relay'].includes(run.mode)&&box(c.k)>=1&&Math.random()<.25;
  if(isO){run.sel=[];ord()}else if(run.inMode)inputUI(q);else{const long=q.ch.some(x=>plain(x).length>11);$('#ch').className='choices'+(long?' one':'');$('#ch').innerHTML=q.ch.map((x,i)=>`<button data-i="${i}"><span class="kbd">${i+1}</span><span>${x}</span></button>`).join('');if(run.askConf){$('#ch').insertAdjacentHTML('beforebegin','<div id="confRow" class="conf"><span>答える前に：自信は？</span><button class="ghost" data-conf="hi">ある</button><button class="ghost" data-conf="lo">ない</button></div>');$('#ch').classList.add('locked')}}
  if(q.listen){if(SP.ok&&(SP.voices.length||!speechSynthesis.getVoices().length)){$('#qq').innerHTML=q.q+`<div class="listen"><button class="lbtn" data-play="">${SPK}<span>もう一度きく</span></button><button class="sayb" data-play="" data-slow="1">ゆっくり</button></div>`;setTimeout(()=>speak(q.say,{force:true}),250)}
   else $('#qq').innerHTML=q.q+`<p class="note">この端末では英語の読み上げが使えないため、英文を表示しています。</p><div class="math">${esc(q.say)}</div>`}
  $('#okb').hidden=true;
- if(run.mode==='diag')$('#qaux').innerHTML='<button id="dunno" class="ghost dunno">わからない（とばす）</button>';else if(D.easy&&['daily','weak','skill','test','relay'].includes(run.mode))easyHelp(c,q);
- if(['daily','weak','skill','test','relay'].includes(run.mode)){const pw=pitWarn(c.sk);if(pw)$('#qex').insertAdjacentHTML('afterbegin',pw)}
+ if(run.mode==='diag')$('#qaux').innerHTML='<button id="dunno" class="ghost dunno">わからない（とばす）</button>';else if(D.easy&&['daily','weak','skill','relay'].includes(run.mode))easyHelp(c,q);
+ if(['daily','weak','skill','relay'].includes(run.mode)){const pw=pitWarn(c.sk);if(pw)$('#qex').insertAdjacentHTML('afterbegin',pw)}
  if((run.mode==='daily'||run.mode==='weak'||run.mode==='relay')&&(run.lc||0)<2&&D.total>=3&&!D.lseen[c.sk]&&!(D.sk[c.sk]&&D.sk[c.sk].n)&&showLesson(c.sk,'pre'))run.lc=(run.lc||0)+1;
  progress();hud()}
 // 記述：字数（英語は語数）を数え、答え合わせで要素チェック → 自己採点
@@ -1183,7 +1182,7 @@ function judge(ok,el,trap){if(run.lock||run.done)return;run.lock=true;const q=ru
   if(mode!=='ta'&&q.say&&(D.snd||q.listen)&&SP.ok){$('#qv').innerHTML=`<div class="reveal">${kara(q.say)}</div>`;const t0=Date.now();speak(q.say,{el:$('#qv'),force:q.listen}).then(()=>setTimeout(next,Math.max(250,700-(Date.now()-t0))));return}
   setTimeout(next,mode==='ta'||mode==='mock'?300:750);return}
  run.wr[c.sk]=(run.wr[c.sk]||0)+1;react(false);el.classList.add('wrong');run.combo=0;$('#play').classList.remove('fever');run.miss.push(q);$('#qc').classList.add('shake');tone(150,.3,'sawtooth',.07);if(trap)D.traps[trap]=(D.traps[trap]||0)+1;
- if(mode==='daily'||mode==='relay'||mode==='weak'||mode==='skill'||mode==='test'){const n=run.rq[c.k]||0;if(n<2){run.rq[c.k]=n+1;run.queue.splice(Math.min(3,run.queue.length),0,c)}}
+ if(mode==='daily'||mode==='relay'||mode==='weak'||mode==='skill'){const n=run.rq[c.k]||0;if(n<2){run.rq[c.k]=n+1;run.queue.splice(Math.min(3,run.queue.length),0,c)}}
  if(mode==='boss'){const b=run.boss;b.hearts--;const bp=$('#bpic');bp.classList.remove('atk');void bp.offsetWidth;bp.classList.add('atk');bossHud()}
  save();progress();hud();
  if(mode==='ta')return setTimeout(next,1300);if(mode==='mock'){el.classList.remove('wrong');return setTimeout(next,350)}
@@ -1195,7 +1194,7 @@ function judge(ok,el,trap){if(run.lock||run.done)return;run.lock=true;const q=ru
   gl=glossFor(q),glH=gl.length?`<details class="gloss"><summary>📘 用語メモ（${gl.length}）</summary><dl>${gl.map(([t,d])=>`<dt>${esc(t)}</dt><dd>${esc(d)}</dd>`).join('')}</dl></details>`:'',
   more=(q.evz?`<p class="fbx">${q.exp}</p>`:'')+(hp?pitCard(hp,'hit')+gm:'')+(mode==='daily'||mode==='relay'||mode==='weak'||mode==='skill'?'<p class="note">この問題は、少しあとでもう一度出ます。</p>':'')+lessonB;
  $('#fbE').innerHTML=q.type==='write'?`<p>模範解答を見ながら、書き直すつもりで読みましょう。少しあとでもう一度出ます。</p>`:`<p>正解は <span class="ok">${ans}</span></p>${q.say&&(q.say!==q.ansH||q.listen)?`<p class="sayline">${kara(q.say)}</p>`:''}${q.evz||`<p class="fbx">${q.exp}</p>`}${one}${glH}${more?`<details class="fbmore"${D.easy||run.wr[c.sk]>=2?' open':''}><summary>くわしく</summary>${more}</details>`:''}`;
- const bp=['daily','weak','skill','test'].includes(mode)&&run.wr[c.sk]>=2&&!run.det[c.sk]?preFor(c.sk):null;if(bp&&D.easy)detour(c.sk,bp,true);
+ const bp=['daily','weak','skill'].includes(mode)&&run.wr[c.sk]>=2&&!run.det[c.sk]?preFor(c.sk):null;if(bp&&D.easy)detour(c.sk,bp,true);
  $('#sayrow').innerHTML=(q.say&&SP.ok?sayBtns():'')+(bp?D.easy?`<p class="note back">🧱 2回つまずいたので、土台「${esc(SK[bp].name)}」を3問はさむよ</p>`:`<button class="sayb back" data-det="${bp}">🧱 土台に戻る：${esc(SK[bp].name)}（3問）</button>`:'');$('#nx').textContent=mode==='boss'&&run.boss.hearts<=0?'結果を見る':'次へ';$('#fb').hidden=false;
  speak(q.say,{el:$('#fbE'),force:q.listen});setTimeout(()=>$('#fb').scrollIntoView({behavior:'smooth',block:'nearest'}),300)}
 // ---------- やさしめモード：お手本とヒント（手助けをだんだん減らす） ----------
@@ -1218,7 +1217,7 @@ function useHint(){const q=run.q;if(!run||run.lock||run.hint)return;run.hint=1;c
 const gradeOf=sk=>{const m=/^(s6|c[123])-/.exec(sk);if(m)return{s6:'小6',c1:'中1',c2:'中2',c3:'中3'}[m[1]];const w=W.find(x=>x.sk.includes(sk));return w?w.name:''};
 function diagRes(res,r){const gaps=res.filter(sk=>!r[sk]),first=gaps[0];
  return`<div class="st dgres" style="text-align:left"><h2>土台のチェック（やさしい順）</h2><ol class="dgl">${res.map(sk=>`<li class="${r[sk]?'dok':'dng'}"><span class="dgm">${r[sk]?'✓':'✗'}</span><span class="dgn">${esc(SK[sk].name)}</span><span class="dgg">${esc(gradeOf(sk))}</span></li>`).join('')}</ol>
- ${first?`<div class="dgnext"><p>まずはここから：<b>${esc(SK[first].name)}</b></p><p class="note">いちばん下でつまずいたところから直すのが近道。上の学年の問題は、ここが土台になっている。</p><button class="go" data-sk="${first}">「${esc(SK[first].name)}」を特訓する</button>${gaps.length>=3&&!D.easy?`<button class="ghost" id="easyOn" style="margin-top:8px;width:100%">やさしめモードをオンにする</button><p class="note">やさしめの問題から始めて、お手本とヒントつきで練習できるモード。</p>`:''}</div>`:'<p class="note">✓ がそろった！ つまずいたら、また診断しよう。</p>'}
+ ${first?`<div class="dgnext"><p>まずはここから：<b>${esc(SK[first].name)}</b></p><p class="note">いちばん下でつまずいたところから直すのが近道。上の学年の問題は、ここが土台になっている。</p><button class="go" data-sk="${first}">「${esc(SK[first].name)}」を練習する</button>${gaps.length>=3&&!D.easy?`<button class="ghost" id="easyOn" style="margin-top:8px;width:100%">やさしめモードをオンにする</button><p class="note">やさしめの問題から始めて、お手本とヒントつきで練習できるモード。</p>`:''}</div>`:'<p class="note">✓ がそろった！ つまずいたら、また診断しよう。</p>'}
  <p class="note">✗ のところは「土台」として、今日のクエストに少しずつ出ます。直せたら自動で消えます。</p></div>`}
 function diagHome(){const n=(CONFIG.diag||[]).length;if(!n)return'';const r=D.diagR,gaps=Object.keys(D.gap);
  if(r&&!gaps.length&&r.d<TODAY()-30)return`<button class="ghost tlink" id="diagGo">🩺 つまずき診断をもう一度（${n}問）</button>`;
@@ -1238,7 +1237,7 @@ function finish(){if(!run||run.done)return;run.done=true;clearInterval(timer);tr
  if(m==='ta'){const nb=run.c>D.ta;if(nb)D.ta=run.c;head=`${run.c}<small style="font-size:.35em"> 問</small>`;sub=nb?'自己ベスト更新！':`自己ベスト ${D.ta} 問`}
  else if(m==='mock'){const sc=Math.round(run.c/run.total*100),prev=(D.mock||[]).slice(-1)[0];D.mock=(D.mock||[]).concat([{d:t,s:sc,w:run.mw}]).slice(-30);head=`${sc}<small style="font-size:.35em"> 点</small>`;sub=prev?`前回 ${prev.s} 点（${sc-prev.s>=0?'+':''}${sc-prev.s}）`:'はじめての実戦模試';
   const ws=W.filter(w=>run.mw[w.id]).map(w=>{const[c,n]=run.mw[w.id];return`<div class="row"><span>${esc(w.name)}</span><div class="bar"><i style="width:${c/n*100}%;background:${w.col}"></i></div><b>${c}/${n}</b></div>`}).join('');
-  const un=run.total-run.answered;extra=`<div class="st" style="text-align:left"><h2>分野別の得点</h2>${ws}${un?`<p class="note">時間切れで ${un} 問が未回答（0点あつかい）。時間配分も実力のうち！</p>`:''}${planLine(sc)}</div>`}
+  const un=run.total-run.answered;extra=`<div class="st" style="text-align:left"><h2>分野別の得点</h2>${ws}${un?`<p class="note">時間切れで ${un} 問が未回答（0点あつかい）。時間配分も実力のうち！</p>`:''}</div>`}
  else if(m==='boss'){const b=run.boss,win=b.hp<=0,st=win?b.hearts:0;head=win?'クリア！':'もう一歩';sub=win?`ミス ${3-b.hearts} 回でクリア`:'解説を読み、単元を復習してから再挑戦しましょう';
   if(win){extra=`<div class="stars">${starH(st)}</div>`;if(!D.boss[run.arg]){const bw=W.find(x=>x.id===run.arg);if(bw&&bw.why&&bw.why.u&&!(D.myuse||{})[bw.id])modal(useAsk(bw),'あとで')}D.boss[run.arg]=Math.max(D.boss[run.arg]||0,st);tone(523,.15);tone(659,.15,'triangle',.12,.12);tone(784,.25,'triangle',.12,.24)}}
  else if(m==='diag'){const res=(CONFIG.diag||[]).filter(sk=>sk in run.dg),gaps=res.filter(sk=>!run.dg[sk]);D.diagR={d:t,r:run.dg};for(const sk of res){if(run.dg[sk])delete D.gap[sk];else D.gap[sk]=t}
@@ -1267,14 +1266,13 @@ function voiceUI(){const r=D.rate||'normal',vs=SP.voices;$('#snd2').textContent=
 document.addEventListener('change',e=>{if(e.target.id==='vsel'){D.voice=e.target.value;save();SP.voice=SP.voices.find(v=>v.name===D.voice)||SP.voice;speak("Hello! Let's study English together.",{force:true,el:$('#vtest')})}});
 document.addEventListener('pointerdown',unlockSpeech,{once:true});
 // ---------- ミニレッスン ----------
-// pre：新しいスキルの最初（スキップ可）／world：ワールド画面の「まなぶ」／help：同じスキルで2回続けて間違えたとき
+// pre：新しいスキルの最初（スキップ可）／world：ワールド画面の「学ぶ」／help：同じスキルで2回続けて間違えたとき
 let lctx=null;
 function showLesson(sk,mode){const L=SK[sk]&&SK[sk].lesson;if(!L)return false;document.querySelector('#lesson .ltag').textContent='30秒レッスン';misAdd('lesson');lctx={sk,mode};$('#lT').textContent=SK[sk].name;
  $('#lB').innerHTML=`${L.v||''}<ul class="lpts">${L.p.map((x,i)=>`<li class="a-up" style="animation-delay:${.15+i*.25}s">${x}</li>`).join('')}</ul><div class="lex"><p class="lexq"><b>例題</b>${L.q}</p><button class="ghost lreveal">まず考えてから、解き方を見る</button><div class="lexa" hidden>${L.a}</div></div>`;
- $('#lGo').textContent=mode==='world'?'このスキルを特訓する':'解いてみる';$('#lClose').hidden=false;$('#lGo').hidden=false;$('#lClose').textContent=mode==='pre'?'スキップ':'閉じる';
+ $('#lGo').textContent=mode==='world'?'このスキルを練習する':'解いてみる';$('#lClose').hidden=false;$('#lGo').hidden=false;$('#lClose').textContent=mode==='pre'?'スキップ':'閉じる';
  $('#lesson').hidden=false;$('#lesson').scrollTop=0;D.lseen[sk]=1;save();setTimeout(()=>$('#lGo').focus(),50);return true}
 function closeLesson(go){$('#lesson').hidden=true;const c=lctx;lctx=null;if(!c)return;if(c.mode==='world'){if(go)start('skill',c.sk);return}if(run&&!run.done)run.t0=Date.now()}
-// ---------- ライブラリ・記録 ----------
 // ---------- ライブラリ（用語集・習得した単元・まとめ問題） ----------
 function dex(){const gl=GLOSS.length?`<h2 class="sec">📘 用語集（${GLOSS.length}語）</h2><input id="glQ" class="glq" type="search" placeholder="用語や説明の言葉で探す" aria-label="用語を探す"><dl class="glist">${GLOSS.map(([t,d])=>`<div data-g="${esc((t+' '+d).toLowerCase())}"><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join('')}</dl><p class="note" id="glN"></p>`:'';
  const done=ALL.filter(sk=>D.guard[sk]);
@@ -1287,20 +1285,11 @@ function heat(){const t=TODAY(),weeks=12,cell=22,startD=t-(weeks*7-1)-((new Date
   g+=`<rect x="${col*cell+28}" y="${row*cell+6}" width="${cell-4}" height="${cell-4}" rx="4" fill="${n?'var(--color-success)':'currentColor'}" fill-opacity="${n?a.toFixed(2):.08}"><title>${dayStr(d)}：${n}問</title></rect>`}
  return`<svg viewBox="0 0 ${weeks*cell+32} ${7*cell+26}" role="img" aria-label="12週間の学習カレンダー">${g}<text x="28" y="${7*cell+22}" font-size="11" fill="currentColor">12週前</text><text x="${weeks*cell+28}" y="${7*cell+22}" font-size="11" text-anchor="end" fill="currentColor">今日</text></svg>`}
 
-// ---------- 合格プラン（高校受験コース・全教科共通）：内申点と学力検査の目標 ----------
-const PKEY='dopa-plan',SUBJ9=['国語','社会','数学','理科','音楽','美術','保健体育','技術・家庭','英語'];
-const planGet=()=>{try{return JSON.parse(localStorage.getItem(PKEY))||{}}catch(e){return{}}};const planSet=p=>{try{localStorage.setItem(PKEY,JSON.stringify(p))}catch(e){}};
-const naiSum=p=>['1','2','3'].reduce((a,y)=>a+((p.nai||{})[y]||[]).reduce((s,v)=>s+(+v||0),0),0);
-function planLine(sc){const p=planGet();if(!p.target)return'<p class="note">高校受験コースの「設定」で合格プラン（目標点）を決めると、ここに目標との差が出ます。</p>';const goal=Math.round(p.target/5);return`<p class="note"><b>この教科の目標 ${goal} 点</b>（学力検査 ${p.target}/500 点の5等分）→ ${sc>=goal?'目標クリア！ 次は＋5点を':'あと '+(goal-sc)+' 点'}</p>`}
-function examHtml(){if(!CONFIG.exam)return'';const ms=D.mock||[],last=ms.slice(-1)[0],p=planGet(),goal=p.target?Math.round(p.target/5):null;
+// ---------- 実戦模試（CONFIG.exam のときだけ。おとなでは未使用） ----------
+function examHtml(){if(!CONFIG.exam)return'';const ms=D.mock||[],last=ms.slice(-1)[0],goal=null;
  const spark=ms.length>1?`<svg viewBox="0 0 220 60" class="spk2"><polyline fill="none" stroke="var(--color-danger)" stroke-width="3" points="${ms.slice(-10).map((m,i,a)=>`${10+i*(200/Math.max(1,a.length-1))},${55-m.s*.5}`).join(' ')}"/>${goal?`<line x1="0" x2="220" y1="${55-goal*.5}" y2="${55-goal*.5}" stroke="var(--color-success)" stroke-dasharray="4 3"/>`:''}</svg>`:'';
  const weakW=last?W.filter(w=>last.w[w.id]).map(w=>[w,last.w[w.id][0]/last.w[w.id][1]]).sort((a,b)=>a[1]-b[1]).slice(0,2).filter(x=>x[1]<1):[];
- return`<div class="tcard exam"><h3>🏁 実戦模試（${MOCKN}問・${MOCKMIN}分）</h3><p>本番と同じく、時間内に解いて最後にまとめて答え合わせ。${goal?`この教科の目標は <b>${goal}点</b>。`:''}</p>${last?`<p>前回 <b>${last.s}点</b>${goal?`（目標まで ${Math.max(0,goal-last.s)} 点）`:''}${weakW.length?`　弱い分野：${weakW.map(([w])=>esc(w.name)).join('・')}`:''}</p>`:''}${spark}<button class="go" id="mockGo">模試を受ける</button>${weakW.length?`<button class="ghost" data-w="${weakW[0][0].id}" style="margin-top:6px;width:100%">弱い分野「${esc(weakW[0][0].name)}」を特訓</button>`:''}</div>`}
-function planUI(){if(!CONFIG.exam){$('#planSet').hidden=true;return}$('#planSet').hidden=false;const p=planGet(),n=p.nai||{};
- $('#planSet').innerHTML=`<h2>合格プラン（高校受験）</h2><p class="note">茨城県立高校は、学力検査（5教科×100点＝500点）と調査書（9教科×5段階×3学年＝135点）をほぼ同じ重みで見ます。志望校の目安点を入れると、教科ごとの目標が出ます。5教科すべてで共通です。</p>
- <label class="note">志望校（任意）<input id="pName" value="${esc(p.name||'')}" maxlength="20" class="pin"></label><label class="note">学力検査の目標点（500点中）<input id="pTarget" type="number" min="0" max="500" value="${p.target||''}" class="pin"></label>
- <table class="ptab nai"><tr><th></th>${SUBJ9.map(s=>`<th>${s.slice(0,2)}</th>`).join('')}</tr>${['1','2','3'].map(y=>`<tr><td class="c">中${y}</td>${SUBJ9.map((s,i)=>`<td><input class="nv" data-y="${y}" data-i="${i}" inputmode="numeric" maxlength="1" value="${((n[y]||[])[i])||''}"></td>`).join('')}</tr>`).join('')}</table>
- <p class="note" id="pSum">内申点 ${naiSum(p)} / 135</p><div class="btns"><button class="go" id="pSave">保存</button></div><p class="note">内申は5教科だけでなく実技4教科も同じ重み。実技は「実技4教科」コースと定期テスト対策で上げよう。</p>`}
+ return`<div class="tcard exam"><h3>🏁 実戦模試（${MOCKN}問・${MOCKMIN}分）</h3><p>本番と同じく、時間内に解いて最後にまとめて答え合わせ。${goal?`この教科の目標は <b>${goal}点</b>。`:''}</p>${last?`<p>前回 <b>${last.s}点</b>${goal?`（目標まで ${Math.max(0,goal-last.s)} 点）`:''}${weakW.length?`　弱い分野：${weakW.map(([w])=>esc(w.name)).join('・')}`:''}</p>`:''}${spark}<button class="go" id="mockGo">模試を受ける</button>${weakW.length?`<button class="ghost" data-w="${weakW[0][0].id}" style="margin-top:6px;width:100%">弱い分野「${esc(weakW[0][0].name)}」を練習</button>`:''}</div>`}
 // ---------- 記録を守る：iPhone・iPad の Safari は、しばらく開かないと保存データが消えることがある ----------
 const IOS=typeof navigator!=='undefined'&&(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1));
 const STANDALONE=typeof window!=='undefined'&&(navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches));
@@ -1324,7 +1313,7 @@ function secretFigs(){const H='var(--color-highlight)';
 function showSecret(){const F=secretFigs();lctx={sk:null,mode:'info'};document.querySelector('#lesson .ltag').textContent='研究でわかったこと';$('#lT').textContent='📖 学び方の根拠';
  $('#lB').innerHTML=vSteps(F.map(([s,c])=>({s,c})))+`<ul class="lpts"><li>「今日のクエスト」は、忘れかけた問題をちょうどいい日に出し直す（①②）</li><li>覚えてきたら選択肢を消して、自分で書いて答える（③）</li><li>ミッションやまとめ問題で、小さな「できた」を積み重ねる（④）</li><li>間違えても大丈夫。直した問題ほど伸びる（⑤）</li></ul><p class="note">どれも、繰り返し実験で確かめられている学び方です。</p>`;
  $('#lGo').textContent='わかった！';$('#lClose').hidden=false;$('#lGo').hidden=false;$('#lClose').textContent='閉じる';$('#lesson').hidden=false;$('#lesson').scrollTop=0}
-// ---------- ハマりポイント（content/pitfalls.json：中学生がよくハマるところ） ----------
+// ---------- ハマりポイント（content/pitfalls.json。おとなでは未使用） ----------
 // はじめてのスキルで「ハマり注意」（予防）→ その罠にかかったら「ハマりポイント」の説明 → 図鑑で「見破りチャレンジ」（間違った答案のどこが違うかを見つける）
 const PITS=(CONFIG.pits||[]).map(p=>({...p,skills:p.skills.filter(sk=>SK[sk]&&CARDS.some(c=>c.sk===sk))})).filter(p=>p.skills.length);D.pit=D.pit||{};
 const pitSt=id=>D.pit[id]||(D.pit[id]={});
@@ -1398,13 +1387,12 @@ function shEnd(ok){const left=SHMAX-shToday(),nx=SHLIST.find(s=>!D.shorts[s.id]&
 
 // ---------- ホームの整理：今日のクエストの下に「おすすめ」を1枚だけ。ほかは「ほかの学び方」のタイルにしまう ----------
 // 優先順：記録が消える危険 → 1週間以内の定期テスト → まだ受けていない診断 → 「いつやる？」（最初のクエストのあと）
-function nextHtml(){const s=safeHtml();if(s)return s;if(testOn()&&D.test.d-TODAY()<=7)return testHtml();
+function nextHtml(){const s=safeHtml();if(s)return s;
  if((CONFIG.diag||[]).length&&!D.diagR)return diagHome();if(!D.when&&D.total>=15)return whenHtml();return''}
 function tilesHtml(){const t=TODAY(),gaps=Object.keys(D.gap).length,ms=(D.mock||[]).slice(-1)[0],T=(id,cls,h,sub)=>`<button id="${id}" class="tile ${cls}"><b>${h}</b><span>${sub}</span></button>`;
  return[T('mTA','ta','⏱ タイムアタック',D.ta?`自己ベスト ${D.ta} 問`:'60秒で何問解ける？'),
   CONFIG.exam?T('tMock','','🏁 実戦模試',ms?`前回 ${ms.s} 点`:`${MOCKN}問・${MOCKMIN}分`):'',
   (CONFIG.diag||[]).length?T('tDiag','','🩺 つまずき診断',gaps?`直している土台 ${gaps}`:D.diagR?`${dayStr(D.diagR.d)}に診断`:'約10分でチェック'):'',
-  CONFIG.nature?T('mNature','info',`🧭 ${esc(CONFIG.subjName)}ってどんな教科？`,'とくちょうと注意点'):'',
   SHLIST.length?T('tShort','short','🎬 ショート',`30秒〜1分の動画 ・ 今日 ${shToday()} / ${SHMAX}`):'',
   PITS.length?T('tPit','',`🚧 ハマりポイント図鑑`,`見破った ${PITS.filter(p=>pitSt(p.id).f).length} / ${PITS.length}`):'',
   T('mSecret','info','📖 学び方の根拠','記憶に残る学び方と研究')].join('')}
@@ -1418,48 +1406,37 @@ function glossPanel(){panel('📘 用語集',`<p class="note">このテーマの
  const inp=$('#glQ');inp.oninput=()=>{const v=inp.value.trim().toLowerCase();let n=0;document.querySelectorAll('.glist>div').forEach(e=>{const on=!v||e.dataset.g.includes(v);e.hidden=!on;if(on)n++});$('#glN').textContent=v?(n?`${n}語`:'見つかりませんでした'):''}}
 function panel(title,html){lctx={sk:null,mode:'info'};document.querySelector('#lesson .ltag').textContent='ほかの学び方';$('#lT').textContent=title;$('#lB').innerHTML=html.replace(/<h3>[\s\S]*?<\/h3>/,'');$('#lClose').hidden=false;$('#lClose').textContent='閉じる';$('#lGo').hidden=true;$('#lesson').hidden=false;$('#lesson').scrollTop=0}
 function whenUI(){$('#whenSet').innerHTML=whenHtml().replace('class="when"','class="when flat"')}
-// ---------- この教科ってどんな教科？（content/subjects.json） ----------
 // 教科の性格（積み上げ型・4分野型など）と、気をつけることを、図で本人に伝える
-function natFig(k){const H='var(--color-highlight)',C=['var(--p-brass-500)','var(--p-world-3)','var(--p-world-1)','var(--p-world-2)','var(--p-world-4)','var(--p-world-6)'];
- const pyr=(labs,gap,x0,w0)=>labs.map((l,i)=>{const w=w0-i*(w0/labs.length*.55),x=x0+(w0-w)/2,y=170-i*27,g=i===gap;return`<rect x="${x}" y="${y}" width="${w}" height="24" rx="5" fill="${g?'none':C[i%6]}" fill-opacity=".75" stroke="${g?H:'none'}" stroke-width="2" stroke-dasharray="${g?'5 3':''}"${i>gap&&gap>=0?` transform="rotate(${i%2?2:-2} ${x+w/2} ${y+12})"`:''}/>`+ST(x+w/2,y+16,g?'？ 抜けると…':l,`font-size="${w<120?9:10}"${g?` fill="${H}"`:''}`)}).join('');
- if(k==='math')return vS(320,210,pyr(['小学校の計算・分数','正負の数','文字と式','方程式','連立方程式・一次関数','二次方程式'],2,20,280)+ST(160,22,'下が土台。1つ抜けると、上がぐらつく',`fill="${H}"`),'積み上げ型の教科');
- if(k==='english')return vS(320,210,pyr(['be動詞・一般動詞','三単現・過去形','進行形・未来','不定詞・比較','受け身・現在完了','関係代名詞'],-1,10,200)+`<g>${Array.from({length:18},(_,i)=>`<rect x="${226+(i%3)*28}" y="${176-Math.floor(i/3)*22}" width="24" height="18" rx="4" fill="var(--p-world-2)" fill-opacity="${.35+(i%4)*.15}"/>`).join('')}</g>`+ST(268,50,'単語 約2000語','font-size="11"')+ST(268,64,'毎日少しずつ','font-size="10" fill="'+H+'"')+ST(110,22,'文法は積み上げ',`fill="${H}"`),'積み上げ型＋ことばの量');
- if(k==='science'){const b=[['物理','光・音・力・電気','計算・理屈'],['化学','物質・化学変化','計算・実験'],['生物','植物・からだ','観察・用語'],['地学','大地・天気・宇宙','観察・用語']];
-  return vS(320,210,b.map(([n,a,t],i)=>{const x=14+(i%2)*152,y=34+Math.floor(i/2)*70;return`<rect x="${x}" y="${y}" width="140" height="60" rx="12" fill="${C[i+1]}" fill-opacity=".35"/>`+ST(x+70,y+22,n,'font-size="15"')+ST(x+70,y+38,a,'font-size="9"')+ST(x+70,y+52,t,'font-size="9" fill="'+H+'"')}).join('')+`<rect x="14" y="178" width="292" height="24" rx="12" fill="currentColor" fill-opacity=".08"/>`+ST(160,194,'実験・観察 → 結果 → 考察（なぜ？）','font-size="11"')+ST(160,22,'4つの分野で、性格がちがう',`fill="${H}"`),'4分野型の教科')}
- if(k==='social')return vS(320,210,`<circle cx="112" cy="92" r="58" fill="var(--p-world-2)" fill-opacity=".35"/><circle cx="208" cy="92" r="58" fill="var(--p-world-3)" fill-opacity=".35"/><circle cx="160" cy="150" r="58" fill="var(--p-world-1)" fill-opacity=".35"/>`+ST(92,80,'地理','font-size="15"')+ST(92,96,'どこで？','font-size="10"')+ST(228,80,'歴史','font-size="15"')+ST(228,96,'いつ・なぜ？','font-size="10"')+ST(160,176,'公民','font-size="15"')+ST(160,192,'今のしくみ','font-size="10"')+ST(160,120,'つながる','font-size="11" fill="'+H+'"')+ST(160,22,'単元ごとにやり直せて、つながるほど強い',`fill="${H}"`),'単元ごと型＋つながり');
- if(k==='japanese')return vS(320,210,['数学','英語','理科','社会'].map((n,i)=>`<rect x="${34+i*66}" y="60" width="54" height="90" rx="8" fill="${C[i+1]}" fill-opacity=".45"/>`+ST(61+i*66,110,n,'font-size="13"')).join('')+`<rect x="20" y="154" width="280" height="36" rx="10" fill="var(--p-brass-500)" fill-opacity=".8"/>`+ST(160,177,'国語（読む力・書く力）','font-size="14"')+`<path d="M20 50 L160 30 L300 50 Z" fill="currentColor" fill-opacity=".12"/>`+ST(160,22,'読む力は、全部の教科の土台',`fill="${H}"`),'全教科の土台型');
- return''}
-function natCompare(){const A=CONFIG.natAll||[];if(!A.length)return'';const dots=(n,col)=>Array.from({length:5},(_,i)=>`<circle cx="${i*14}" cy="0" r="5" fill="${i<n?col:'currentColor'}" fill-opacity="${i<n?1:.12}"/>`).join('');
- return vS(320,40+A.length*34,ST(160,22,'積み上げ','font-size="11"')+ST(260,22,'覚える量','font-size="11"')+A.map((a,i)=>{const y=48+i*34,me=a.k===CONFIG.subj;return`${me?`<rect x="4" y="${y-17}" width="312" height="30" rx="10" fill="var(--color-world)" fill-opacity=".3"/>`:''}`+vT(14,y-1,a.name,'font-size="14" font-weight="900" fill="currentColor"')+vT(14,y+11,a.type,'font-size="8" font-weight="700" fill="currentColor" opacity=".7"')+`<g transform="translate(132 ${y})">${dots(a.stack,'var(--p-world-3)')}</g><g transform="translate(232 ${y})">${dots(a.memo,'var(--p-world-1)')}</g>`}).join(''),'5教科くらべ')}
-function showNature(){const N=CONFIG.nature;if(!N)return;D.natSeen=1;save();lctx={sk:null,mode:'info'};document.querySelector('#lesson .ltag').textContent='この教科を知ろう';
- const nm=CONFIG.subjName||'この教科',li=a=>a.map(x=>`<li>${esc(x)}</li>`).join('');
- $('#lT').textContent=`🧭 ${nm}ってどんな教科？`;
- $('#lB').innerHTML=`<p class="ntype"><span>${esc(N.type)}</span>${esc(N.one)}</p>${natFig(CONFIG.subj)}
- <h3 class="nh">とくちょう</h3><ul class="nlist">${li(N.feat)}</ul>
- <h3 class="nh care">⚠️ 気をつけること</h3><ul class="nlist care">${li(N.care)}</ul>
- <h3 class="nh tip">💡 こうするといい</h3><ul class="nlist tip">${li(N.tips)}</ul>
- <h3 class="nh">5教科くらべ</h3>${natCompare()}<p class="note">●の数は目安。教科によって、勉強のしかたを変えるのがコツ。</p>`;
- $('#lGo').textContent='わかった！';$('#lClose').hidden=false;$('#lGo').hidden=false;$('#lClose').textContent='閉じる';$('#lesson').hidden=false;$('#lesson').scrollTop=0}
 // ---------- 上に出るお知らせ ----------
 function banner(t){const b=document.createElement('div');b.className='banner';b.textContent=t;document.body.appendChild(b);setTimeout(()=>b.remove(),2300)}
 const dstr=d=>{const x=new Date(d*864e5);return`${x.getUTCMonth()+1}月${x.getUTCDate()}日`};
 const avgM=sks=>sks.length?sks.reduce((a,s)=>a+mastery(s),0)/sks.length:0;
-function testHtml(){if(!testOn())return`<button class="ghost tlink" id="tSetGo">📅 定期テストの範囲を設定</button>`;const left=D.test.d-TODAY(),ws=W.filter(w=>D.test.w.includes(w.id)),m=avgM(ws.flatMap(w=>w.sk));
- return`<div class="tcard"><h3>📅 定期テストまで <span class="td">${left===0?'今日！':'あと'+left+'日'}</span></h3><p>範囲：${ws.map(w=>esc(w.name)).join('・')}</p><div class="tbar"><i style="width:${Math.round(m*100)}%"></i></div><p>範囲の仕上がり ${Math.round(m*100)}%　${left>=7?'毎日少しずつ。前日の一夜づけより、間をあけた復習が効く':left>=2?'苦手から順に総ざらい':'最後は見直しと睡眠を大切に'}</p><button class="go" id="tGo">範囲を総ざらい（${GOAL}問）</button></div>`}
 const WHENS=['朝の通勤中','昼休み','夕食のあと','寝る前'];
 function whenHtml(){if(D.when)return`<div class="when"><b>⏰ 約束：${esc(D.when)}に${GOAL}問</b><p class="note">決めた時間にやると習慣になりやすい。<button class="mini" id="whenRe">変える</button></p></div>`;
  return`<div class="when"><b>⏰ いつやる？ 先に決めておこう</b><div class="wchips">${WHENS.map(w=>`<button class="ghost" data-when="${w}">${w}</button>`).join('')}</div><p class="note">「いつ・どこで」を決めておくと、続けやすくなることが研究でわかっています。</p></div>`}
-function testUI(){$('#testSet').hidden=true;return;const t=TODAY(),cur=testOn()?D.test:{w:[],d:t+14};const iso=d=>new Date(d*864e5).toISOString().slice(0,10);
- $('#testSet').innerHTML=`<h2>定期テスト対策</h2><p class="note">テストの範囲（ワールド）と日にちを入れると、今日のクエストが範囲から優先して出て、ホームに「範囲を総ざらい」が出ます。</p><div class="tsel">${W.map(w=>`<label><input type="checkbox" value="${w.id}" ${cur.w.includes(w.id)?'checked':''}>${esc(w.name)}</label>`).join('')}</div><label class="note">テストの日 <input type="date" id="tDate" value="${iso(cur.d)}" min="${iso(t)}"></label><div class="btns"><button class="go" id="tSave">保存</button>${testOn()?'<button class="ghost" id="tClear">対策を終える</button>':''}</div>`}
-function bakUI(){$('#bakSet').innerHTML=`<h2>記録の引っ越し</h2><p class="note">会社のPCと家のスマホなど、別の端末に記録を移せます（このテーマの記録だけ）。</p><div class="btns"><button class="ghost" id="bOut">書き出す（コード）</button>${window.top===window?'<button class="ghost" id="bFile">ファイルで保存</button>':''}<label class="ghost btnlike">ファイルから読み込む<input type="file" id="bIn" accept=".json,application/json" hidden></label></div><textarea class="code" id="bCode" placeholder="ここに書き出したコードが出ます／移したいコードを貼りつけて「読み込む」"></textarea><div class="btns"><button class="ghost" id="bCopy">コピー</button><button class="go" id="bLoad">読み込む</button></div>`}
-const bakCode=()=>'DOPA1:'+SKEY+':'+btoa(unescape(encodeURIComponent(JSON.stringify(D))));
-function bakLoad(txt){try{txt=String(txt).trim();let obj;if(txt.startsWith('DOPA1:')){const[,key,b64]=txt.split(':');if(key!==SKEY&&!confirm('別のテーマの記録のようです。それでも読み込みますか？'))return;obj=JSON.parse(decodeURIComponent(escape(atob(b64))))}else obj=JSON.parse(txt);
- if(!obj||typeof obj!=='object'||!obj.cards)throw 0;if(!confirm('いまの記録を、読み込んだ記録で置きかえます。よろしいですか？'))return;D=obj;for(const k of['cards','traps','log','boss','guard','daily','lseen'])D[k]=D[k]||{};D.mons=D.mons||[];D.sess=D.sess||{start:0,last:0,brk:0};save();banner('記録を読み込みました');home()}catch(e){alert('読み込めませんでした。コードが最後までコピーされているか確かめてください。')}}
+function bakUI(){$('#bakSet').innerHTML=`<h2>記録の引っ越し</h2><p class="note">会社のPCと家のスマホなど、別の端末に記録を移せます。<b>全テーマの記録をまとめて</b>書き出し・読み込みします。</p><div class="btns"><button class="ghost" id="bOut">書き出す（コード）</button>${window.top===window?'<button class="ghost" id="bFile">ファイルで保存</button>':''}<label class="ghost btnlike">ファイルから読み込む<input type="file" id="bIn" accept=".json,application/json" hidden></label></div><textarea class="code" id="bCode" placeholder="ここに書き出したコードが出ます／移したいコードを貼りつけて「読み込む」"></textarea><div class="btns"><button class="ghost" id="bCopy">コピー</button><button class="go" id="bLoad">読み込む</button></div>`}
+// 記録はテーマごとに localStorage の「otona-」で始まるキーにある。引っ越しは全部まとめて行う
+const BAKP='otona-';
+function bakAll(){const t=TODAY(),data={};D.bak=t;save();for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||!k.startsWith(BAKP))continue;try{const v=JSON.parse(localStorage.getItem(k));if(v&&v.cards&&k!==SKEY){v.bak=t;localStorage.setItem(k,JSON.stringify(v))}data[k]=v}catch(e){}}return{v:2,app:'otona-dopashin',at:Date.now(),data}}
+const b64e=u8=>{let s='';for(let i=0;i<u8.length;i+=8192)s+=String.fromCharCode.apply(null,u8.subarray(i,i+8192));return btoa(s)};
+const b64d=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function bakCode(){const json=JSON.stringify(bakAll());if(typeof CompressionStream==='function'){const buf=await new Response(new Blob([json]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer();return'OTONA2:'+b64e(new Uint8Array(buf))}return'OTONA2J:'+b64e(new TextEncoder().encode(json))}
+async function unBak(txt){txt=String(txt).trim().replace(/\s+/g,'');
+ if(txt.startsWith('OTONA2:')){const u8=b64d(txt.slice(7));return JSON.parse(await new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream('gzip'))).text())}
+ if(txt.startsWith('OTONA2J:'))return JSON.parse(new TextDecoder().decode(b64d(txt.slice(8))));
+ if(txt.startsWith('DOPA1:')){const[,key,b64]=txt.split(':');return{v:2,data:{[key]:JSON.parse(new TextDecoder().decode(b64d(b64)))}}}
+ const o=JSON.parse(txt);if(o&&o.v===2&&o.data)return o;if(o&&o.cards)return{v:2,data:{[SKEY]:o}};throw 0}
+async function bakLoad(txt){let o;try{o=await unBak(txt)}catch(e){alert('読み込めませんでした。コードが最後までコピーされているか確かめてください。');return}
+ const ks=Object.keys(o.data||{}).filter(k=>k.startsWith(BAKP)),n=ks.filter(k=>o.data[k]&&o.data[k].cards).length;if(!ks.length){alert('読み込める記録が見つかりませんでした。');return}
+ if(!confirm(`${n} テーマ分の記録を読み込みます。この端末にある同じテーマの記録は置きかわります。よろしいですか？`))return;
+ for(const k of ks){try{localStorage.setItem(k,JSON.stringify(o.data[k]))}catch(e){}}banner('記録を読み込みました');setTimeout(()=>location.reload(),600)}
+// 非同期で作る文字列をコピーする。Safari はタップの直後でないとコピーできないので、ClipboardItem に Promise ごと渡す
+async function copyLater(p){try{if(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write){await navigator.clipboard.write([new ClipboardItem({'text/plain':p.then(t=>new Blob([t],{type:'text/plain'}))})]);banner('コピーしました');return}}catch(e){}copyText(await p)}
 function report(){const t=TODAY(),wk=Object.entries(D.log).filter(([d])=>d>t-7).reduce((a,[,l])=>[a[0]+(l.c||0),a[1]+(l.n||0)],[0,0]),days=Object.entries(D.log).filter(([d,l])=>d>t-7&&l.n).length;
  const rv=Object.entries(D.rv||{}).filter(([d])=>d>t-14).reduce((a,[,r])=>[a[0]+r.c,a[1]+r.n],[0,0]);
  const sks=ALL.filter(sk=>D.sk[sk]&&D.sk[sk].n>=4),weak=sks.map(sk=>[sk,D.sk[sk].c/D.sk[sk].n]).sort((a,b)=>a[1]-b[1]).slice(0,3).filter(x=>x[1]<.8),good=ALL.map(sk=>[sk,mastery(sk)]).filter(x=>x[1]>.3).sort((a,b)=>b[1]-a[1]).slice(0,3);
  const traps=Object.entries(D.traps).sort((a,b)=>b[1]-a[1]).slice(0,3);const d=new Date();
- return`【${document.title}】${d.getMonth()+1}/${d.getDate()}\n・この7日間：${days}日 取り組み、${wk[1]}問（正答率 ${wk[1]?Math.round(wk[0]/wk[1]*100):0}%）\n・連続日数：${streak()}日／レベル ${lvl(D.xp)}\n・定着率（復習の問題をどれだけ覚えていたか・14日）：${rv[1]?Math.round(rv[0]/rv[1]*100)+'%（'+rv[1]+'問）':'まだデータなし'}\n・よく身についている：${good.length?good.map(([s])=>SK[s].name).join('、'):'これから'}\n・つまずき中：${weak.length?weak.map(([s,a])=>SK[s].name+'（'+Math.round(a*100)+'%）').join('、'):'特になし'}\n・よくかかる罠：${traps.length?traps.map(([k,v])=>k+' '+v+'回').join('、'):'特になし'}${Object.keys(D.gap).length?`\n・直している土台：${Object.keys(D.gap).map(k=>SK[k].name).join('、')}`:''}${(()=>{const h=PITS.filter(p=>pitSt(p.id).h).sort((a,b)=>pitSt(b.id).h-pitSt(a.id).h).slice(0,3);return h.length?`\n・よくハマるポイント：${h.map(p=>p.name+' '+pitSt(p.id).h+'回').join('、')}`:''})()}${D.easy?'\n・やさしめモード：オン':''}${testOn()?`\n・定期テスト：あと${D.test.d-t}日（範囲 ${W.filter(w=>D.test.w.includes(w.id)).map(w=>w.name).join('・')}）`:''}`}
+ return`【${document.title}】${d.getMonth()+1}/${d.getDate()}\n・この7日間：${days}日 取り組み、${wk[1]}問（正答率 ${wk[1]?Math.round(wk[0]/wk[1]*100):0}%）\n・連続日数：${streak()}日／レベル ${lvl(D.xp)}\n・定着率（復習の問題をどれだけ覚えていたか・14日）：${rv[1]?Math.round(rv[0]/rv[1]*100)+'%（'+rv[1]+'問）':'まだデータなし'}\n・よく身についている：${good.length?good.map(([s])=>SK[s].name).join('、'):'これから'}\n・つまずき中：${weak.length?weak.map(([s,a])=>SK[s].name+'（'+Math.round(a*100)+'%）').join('、'):'特になし'}\n・よくかかる罠：${traps.length?traps.map(([k,v])=>k+' '+v+'回').join('、'):'特になし'}${Object.keys(D.gap).length?`\n・直している土台：${Object.keys(D.gap).map(k=>SK[k].name).join('、')}`:''}${(()=>{const h=PITS.filter(p=>pitSt(p.id).h).sort((a,b)=>pitSt(b.id).h-pitSt(a.id).h).slice(0,3);return h.length?`\n・よくハマるポイント：${h.map(p=>p.name+' '+pitSt(p.id).h+'回').join('、')}`:''})()}${D.easy?'\n・やさしめモード：オン':''}`}
 function repUI(){const t=TODAY(),rv=Object.entries(D.rv||{}).filter(([d])=>d>t-14).reduce((a,[,r])=>[a[0]+r.c,a[1]+r.n],[0,0]);
  $('#repBox').innerHTML=`<h2>学習レポート</h2><div class="kv"><div><b class="good">${rv[1]?Math.round(rv[0]/rv[1]*100)+'%':'—'}</b><span>定着率（復習で覚えていた割合・14日）</span></div></div><p class="rep" id="repT">${esc(report())}</p><div class="btns"><button class="go" id="repCopy">レポートをコピー</button></div><p class="note">LINE やメールに貼りつけて送れます。名前などの個人情報は含まれません。</p>`}
 async function copyText(txt){try{await navigator.clipboard.writeText(txt);banner('コピーしました')}catch(e){const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');banner('コピーしました')}catch(_){}ta.remove()}}
@@ -1499,14 +1476,14 @@ document.addEventListener('click',e=>{const wEl=e.target.closest('[data-w]');if(
  if(b.dataset.play!==undefined){const k=b.dataset.play,q=k===''?run.q:run.miss[+k],el=k===''?($('#fb').hidden?$('#qq'):$('#fbE')):b.closest('.rv');return speak(q.say,{force:true,slow:!!b.dataset.slow,el})}
  if(b.dataset.rate){D.rate=b.dataset.rate;save();voiceUI();return speak('Hello! Let\'s study English together.',{force:true,el:$('#vtest')})}
  switch(b.id){case'daily':start('daily');break;case'more':start('weak');break;case'mTA':start('ta');break;case'mDex':dex();break;case'mSt':stats();break;
- case'pet':tone(880,.1);tone(1175,.12,'triangle',.1,.08);b.querySelector('.mon')?.animate([{transform:'translateY(0)'},{transform:'translateY(-18px) rotate(-8deg)'},{transform:'translateY(0)'}],{duration:420});break;
- case'nx':afterFb();break;case'wsub':writeCheck();break;case'whenRe':delete D.when;save();$('#voiceS').classList.contains('on')?whenUI():home();break;case'tGo':start('test');break;case'mSecret':showSecret();break;case'mGloss':glossPanel();break;case'tShort':panel('🎬 ショート',shList());break;case'shX':case'shDone':shClose();break;case'shPause':case'shStage':shPause();break;case'shPrev':shSkip(-1);break;case'shNext':shSkip(1);break;case'tPit':case'pitBack':panel('🚧 ハマりポイント図鑑',pitDex());break;case'tMock':panel('🏁 実戦模試',examHtml());break;case'tDiag':panel('🩺 つまずき診断',diagHome().replace('tlink','go'));break;case'tTest':if(testOn())panel('📅 定期テスト',testHtml());else{voiceUI();planUI();easyUI();whenUI();testUI();bakUI();show('voiceS');setTimeout(()=>$('#testSet').scrollIntoView({behavior:'smooth'}),100)}break;case'mNature':showNature();break;case'safeCopy':D.bak=TODAY();save();copyText(bakCode());home();break;case'safeLater':D.iosHide=TODAY()+3;if(!RISKY||D.total>=30)D.bak=TODAY()-(RISKY||EMBED?4:23);save();home();break;case'mockGo':start('mock');break;case'diagGo':start('diag');break;case'dunno':if(run&&!run.lock&&run.mode==='diag')judge(false,$('#qc'),null);break;case'easyTg':D.easy=!D.easy;save();easyUI();banner(D.easy?'やさしめモードをオンにしました':'やさしめモードをオフにしました');break;case'easyOn':D.easy=true;save();b.outerHTML='<p class="note">✓ やさしめモードをオンにしました</p>';break;
- case'pSave':{const p=planGet();p.name=$('#pName').value.trim();p.target=Math.max(0,Math.min(500,+$('#pTarget').value||0));p.nai={};document.querySelectorAll('#planSet .nv').forEach(x=>{const v=Math.max(0,Math.min(5,parseInt(x.value)||0));(p.nai[x.dataset.y]=p.nai[x.dataset.y]||[])[+x.dataset.i]=v||''});planSet(p);$('#pSum').textContent=`内申点 ${naiSum(p)} / 135`;banner('合格プランを保存しました');break}case'tSetGo':voiceUI();easyUI();testUI();bakUI();show('voiceS');setTimeout(()=>$('#testSet').scrollIntoView({behavior:'smooth'}),100);break;
- case'tSave':{const w=[...document.querySelectorAll('#testSet input[type=checkbox]:checked')].map(x=>x.value),v=$('#tDate').value;if(!w.length||!v){banner('範囲とテストの日を選んでください');break}const[y,mo,da]=v.split('-').map(Number);D.test={w,d:Math.floor(Date.UTC(y,mo-1,da)/864e5)};save();banner('📅 定期テスト対策をセットしました');home();break}
- case'tClear':delete D.test;save();testUI();banner('対策を終えました');break;
- case'bOut':D.bak=TODAY();save();$('#bCode').value=bakCode();$('#bCode').select();break;case'bCopy':D.bak=TODAY();save();copyText($('#bCode').value||bakCode());break;case'bLoad':bakLoad($('#bCode').value);break;
- case'bFile':{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:'application/json'}));a.download='dopashin-'+SKEY+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);break}
- case'repCopy':copyText(report());break;case'spM':speakGo();break;case'spL':speak(run.q.target,{force:true,el:$('#spT')});break;case'spSkip':if(!run.lock){$('#spM').disabled=true;judge(false,$('#spT'),null)}break;case'mVoice':voiceUI();planUI();easyUI();whenUI();testUI();bakUI();show('voiceS');break;case'tHome':home();break;case'lGo':closeLesson(true);break;case'lClose':closeLesson(false);break;case'snd2':D.snd=!D.snd;save();voiceUI();break;case'vtry':speak('Hello! Let\'s study English together.',{force:true,el:$('#vtest')});break;case'back4':home();break;case'isub':submitInput();break;
+ 
+ case'nx':afterFb();break;case'wsub':writeCheck();break;case'whenRe':delete D.when;save();$('#voiceS').classList.contains('on')?whenUI():home();break;case'mSecret':showSecret();break;case'mGloss':glossPanel();break;case'tShort':panel('🎬 ショート',shList());break;case'shX':case'shDone':shClose();break;case'shPause':case'shStage':shPause();break;case'shPrev':shSkip(-1);break;case'shNext':shSkip(1);break;case'tPit':case'pitBack':panel('🚧 ハマりポイント図鑑',pitDex());break;case'tMock':panel('🏁 実戦模試',examHtml());break;case'tDiag':panel('🩺 つまずき診断',diagHome().replace('tlink','go'));break;case'safeCopy':copyLater(bakCode()).then(home);break;case'safeLater':D.iosHide=TODAY()+3;if(!RISKY||D.total>=30)D.bak=TODAY()-(RISKY||EMBED?4:23);save();home();break;case'mockGo':start('mock');break;case'diagGo':start('diag');break;case'dunno':if(run&&!run.lock&&run.mode==='diag')judge(false,$('#qc'),null);break;case'easyTg':D.easy=!D.easy;save();easyUI();banner(D.easy?'やさしめモードをオンにしました':'やさしめモードをオフにしました');break;case'easyOn':D.easy=true;save();b.outerHTML='<p class="note">✓ やさしめモードをオンにしました</p>';break;
+ 
+ 
+ 
+ case'bOut':bakCode().then(c=>{$('#bCode').value=c;$('#bCode').select()});break;case'bCopy':copyLater($('#bCode').value?Promise.resolve($('#bCode').value):bakCode());break;case'bLoad':bakLoad($('#bCode').value);break;
+ case'bFile':{const a=document.createElement('a');const dt=new Date(),ymd=`${dt.getFullYear()}${String(dt.getMonth()+1).padStart(2,'0')}${String(dt.getDate()).padStart(2,'0')}`;a.href=URL.createObjectURL(new Blob([JSON.stringify(bakAll())],{type:'application/json'}));a.download=`otona-dopashin-${ymd}.json`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);break}
+ case'repCopy':copyText(report());break;case'spM':speakGo();break;case'spL':speak(run.q.target,{force:true,el:$('#spT')});break;case'spSkip':if(!run.lock){$('#spM').disabled=true;judge(false,$('#spT'),null)}break;case'mVoice':voiceUI();easyUI();whenUI();bakUI();show('voiceS');break;case'tHome':home();break;case'lGo':closeLesson(true);break;case'lClose':closeLesson(false);break;case'snd2':D.snd=!D.snd;save();voiceUI();break;case'vtry':speak('Hello! Let\'s study English together.',{force:true,el:$('#vtest')});break;case'back4':home();break;case'isub':submitInput();break;
  case'oc':{const q=run.q;if(run.lock||run.sel.length!==q.words.length)break;const sa=run.sel.map(k=>q.words[k]);$('#oa').innerHTML=q.sep?bl(sa.join(q.sep)):bl(cap(sa.join(' '))+q.ansH.slice(-1));judge(sa.join('\u0001')===q.toks.join('\u0001'),$('#oa'),null);$('#oc').disabled=true;break}
  case'quit':clearInterval(timer);if(run){run.done=true;save()}try{speechSynthesis.cancel()}catch(e){}home();break;
  case'again':if(run.mode==='relay'){relayGo();break}start(run.mode==='daily'?'weak':run.mode,run.arg);break;case'home2':case'back':case'back2':case'back3':home();break;
@@ -1537,7 +1514,7 @@ const HS={st:['home'],hd:0,skip:0,fwd:[],ok:true,q:false};
 try{HS.hd=(history.state&&history.state.dopa)||0;if(!history.state)history.replaceState({dopa:0},'')}catch(e){HS.ok=false}
 const HOV=['#modal','#shortS','#lesson'];
 const hOpen=s=>{const el=$(s);return!!el&&!el.hidden};
-const HREN={home:()=>home(),world:()=>curW?world(curW):home(),dex:()=>dex(),stats:()=>stats(),voiceS:()=>{voiceUI();planUI();easyUI();whenUI();testUI();bakUI();show('voiceS')}};
+const HREN={home:()=>home(),world:()=>curW?world(curW):home(),dex:()=>dex(),stats:()=>stats(),voiceS:()=>{voiceUI();easyUI();whenUI();bakUI();show('voiceS')}};
 function hScr(id){const s=HS.st;if(id==='home'){HS.st=['home'];return}
  if((id==='result'||id==='play')&&(s[s.length-1]==='play'||s[s.length-1]==='result'))s.pop();
  const i=s.indexOf(id);if(i>=0)s.length=i+1;else s.push(id);hQ()}
@@ -1561,8 +1538,8 @@ addEventListener('popstate',e=>{if(!HS.ok)return;if(HS.skip){HS.skip--;return}
 new MutationObserver(hQ).observe(document.body,{attributes:true,attributeFilter:['hidden'],subtree:true});
 
 // ---------- 今日の5分（入口ページで組んだ、テーマをまたぐリレー）----------
-// dopa-relay = {d:日, steps:[{key,href,name,n}], i:次にやる番号}。各テーマでは「今日のクエスト」と同じ選び方で n 問だけ出す
-const RKEY='dopa-relay';
+// otona-relay = {d:日, steps:[{key,href,name,n}], i:次にやる番号}。各テーマでは「今日のクエスト」と同じ選び方で n 問だけ出す
+const RKEY='otona-relay';
 const relayGet=()=>{try{const r=JSON.parse(localStorage.getItem(RKEY));return r&&r.d===TODAY()&&Array.isArray(r.steps)?r:null}catch(e){return null}};
 const relaySet=r=>{try{localStorage.setItem(RKEY,JSON.stringify(r))}catch(e){}};
 // クエストを終えたら次へ進める（いまのテーマの番のときだけ。開き直しても二重に進まない）

@@ -143,13 +143,13 @@ button:disabled{opacity:.45;cursor:default}
 .icon{min-height:40px;padding:var(--space-1) var(--space-3);font-size:var(--fs-s);background:var(--color-scrim-light);color:var(--color-on-strong);box-shadow:none;border-radius:var(--radius-pill)}
 .band .tag{margin:var(--space-1) 0 0;font-size:var(--fs-s);color:var(--band-fg-muted)}
 .portal{display:inline-block;margin-top:var(--space-1);font-size:var(--fs-s);font-weight:700;color:var(--color-accent)}
-.partner{display:grid;grid-template-columns:120px minmax(0,1fr);gap:var(--space-3);align-items:center;margin-top:var(--space-3)}
-.pet{width:120px;height:120px;padding:0;background:none;box-shadow:none;min-height:0}
-.pet .mon{width:120px;height:120px;animation:bob 3s ease-in-out infinite}
+
+
+
 @keyframes bob{50%{transform:translateY(-4px)}}
 .bubble{position:relative;margin:0;background:var(--color-surface);color:var(--color-text);border-radius:var(--radius-l);padding:var(--space-3) var(--space-4);font-weight:700;font-size:var(--fs-base);line-height:1.55}
 .bubble::before{content:"";position:absolute;left:-8px;top:22px;border:8px solid transparent;border-right-color:var(--color-on-strong);border-left:0}
-.petname{margin:var(--space-2) 0 0 var(--space-1);font-size:var(--fs-xs);color:var(--band-fg-muted)}
+
 .lvrow{display:flex;align-items:baseline;gap:var(--space-3);margin-top:var(--space-4);flex-wrap:wrap}.lvrow .dg{font-size:var(--fs-2xl);color:var(--color-on-strong)}
 .lvt{font-weight:var(--fw-bold)}.xptx{margin-left:auto;font-size:var(--fs-xs);color:var(--band-fg-muted)}
 .xpbar{height:10px;border-radius:var(--radius-pill);background:var(--color-scrim-light);overflow:hidden;margin-top:var(--space-2)}.xpbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--color-accent),var(--color-accent));border-radius:var(--radius-pill);transition:width .5s}
@@ -183,7 +183,7 @@ button:disabled{opacity:.45;cursor:default}
 .tag{margin:0;font-size:var(--fs-s);color:var(--color-text-muted);font-weight:700}
 .wname{font-size:clamp(24px,7.5vw,34px);white-space:nowrap}
 .bosscard{display:grid;grid-template-columns:120px minmax(0,1fr);gap:var(--space-3);align-items:center;padding:var(--space-4);border-radius:var(--radius-l);background:var(--band-bg);color:var(--band-fg)}
-.bosspic .mon{width:120px;height:120px}
+
 .bossinfo b{font-size:var(--fs-l);font-weight:var(--fw-bold)}.bossinfo p{margin:var(--space-1) 0 var(--space-3);font-size:var(--fs-s);color:var(--band-fg-muted)}
 .skill{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--space-2) var(--space-3);align-items:center;padding:var(--space-4) var(--space-5);margin-bottom:var(--space-3);background:var(--color-surface);border-radius:var(--radius-l);box-shadow:none}
 .skill b{font-size:var(--fs-base)}.skill small{display:block;color:var(--color-text-muted);font-size:var(--fs-xs);font-weight:700}
@@ -196,8 +196,8 @@ button:disabled{opacity:.45;cursor:default}
 .bar{height:14px;border-radius:var(--radius-pill);background:var(--color-surface-sunken);overflow:hidden;flex:1}
 .bar i{display:block;height:100%;width:0;background:var(--color-success);border-radius:var(--radius-pill);transition:width .4s}
 #cnt{font-size:var(--fs-base);white-space:nowrap;color:var(--color-text-muted)}
-.minipet{width:44px;height:44px;flex:none}.minipet .mon{width:44px;height:44px}
-.minipet.yay .mon{animation:yay .5s}.minipet.oops .mon{animation:oops .5s}
+
+
 @keyframes yay{40%{transform:translateY(-10px) scale(1.08)}}@keyframes oops{25%,75%{transform:rotate(-10deg)}50%{transform:rotate(10deg)}}
 .dots{display:flex;flex-wrap:wrap;gap:var(--space-1);margin:var(--space-2) 0 0;min-height:8px}.dots i{width:8px;height:8px;border-radius:50%;background:var(--color-success)}.dots i.x{background:var(--color-danger)}
 .hud{display:flex;justify-content:space-between;align-items:center;min-height:36px;margin:var(--space-1) 0}
@@ -242,7 +242,7 @@ sup{font-size:.6em}
 @keyframes cf{to{transform:translate(var(--x),var(--y)) rotate(400deg);opacity:0}}
 /* ボス */
 .bhud{display:grid;grid-template-columns:88px minmax(0,1fr);gap:var(--space-3);align-items:center;margin-top:var(--space-3);background:var(--band-bg);color:var(--color-on-strong);border-radius:var(--radius-l);padding:var(--space-2) var(--space-3)}
-.bpic .mon{width:88px;height:88px}.bpic.hit .mon{animation:hit .35s}.bpic.atk .mon{animation:atk .4s}
+
 @keyframes hit{25%{transform:translateX(8px) rotate(6deg);filter:brightness(1.8)}75%{transform:translateX(-5px)}}
 @keyframes atk{40%{transform:scale(1.2) translateY(6px)}}
 .bstat b{font-size:var(--fs-base)}.bar.hp{height:14px;margin:var(--space-2) 0;background:var(--color-scrim-light)}.bar.hp i{background:var(--color-danger)}
@@ -270,7 +270,7 @@ sup{font-size:.6em}
 .lbtn{display:flex;flex-direction:column;align-items:center;gap:var(--space-1);min-width:140px;min-height:96px;background:var(--color-accent);color:var(--color-on-accent);box-shadow:none;border-radius:var(--radius-l)}.lbtn .spk{width:40px;height:40px}
 /* ---------- 結果 ---------- */
 .res{text-align:center;padding:var(--space-8) var(--space-5);background:var(--band-bg);color:var(--band-fg);border-radius:var(--radius-l);position:relative;overflow:hidden}
-.res .mon{width:130px;height:130px}
+
 .res .big{font-size:clamp(52px,16vw,80px);line-height:1}
 .res .stars{font-size:var(--fs-4xl);margin:var(--space-2) 0;color:var(--color-accent)}
 .res p{font-weight:700;margin:var(--space-2) 0}.res .note{color:var(--band-fg-muted)}
@@ -280,13 +280,12 @@ sup{font-size:.6em}
 /* ---------- モーダル ---------- */
 .modal{position:fixed;inset:0;background:var(--color-overlay);display:grid;place-items:center;padding:var(--page-pad);z-index:40}
 .mbox{max-width:420px;width:100%;padding:var(--space-6);text-align:center;background:var(--color-surface);border-radius:var(--radius-l);animation:pop .35s}
-.mbox .mon{width:170px;height:170px}.mbox h2{font-size:var(--fs-2xl)}.mbox p{font-weight:700;margin:var(--space-2) 0}
-.rar{display:inline-block;padding:2px var(--space-3);border-radius:var(--radius-pill);font-weight:var(--fw-bold);font-size:var(--fs-xs);color:var(--color-on-accent)}
-.rar.N{background:var(--color-surface-sunken)}.rar.R{background:var(--color-info-soft)}.rar.SR{background:linear-gradient(90deg,var(--color-accent-soft),var(--color-accent-soft),var(--color-accent-soft))}.rar.BOSS{background:var(--color-danger-soft)}.rar.G{background:var(--color-success-soft)}
-/* ---------- 図鑑・記録・設定 ---------- */
-.dexg{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:var(--space-3)}
-.dx{padding:var(--space-2);text-align:center;background:var(--color-surface);border-radius:var(--radius-l)}.dx .mon{width:100%;height:auto;aspect-ratio:1}.dx b{display:block;font-size:var(--fs-s)}.dx small{display:block;font-size:var(--fs-2xs);color:var(--color-text-muted)}
-.dx.lock .mon{filter:grayscale(1) brightness(.4);opacity:.25}
+.mbox h2{font-size:var(--fs-2xl)}.mbox p{font-weight:700;margin:var(--space-2) 0}
+
+
+
+
+
 .st{padding:var(--space-4);margin-bottom:var(--space-4);background:var(--color-surface);border-radius:var(--radius-l)}.st h2{font-size:var(--fs-l);margin-bottom:var(--space-2)}
 .heat svg{width:100%;height:auto;display:block}
 .row{display:grid;grid-template-columns:8.5em minmax(0,1fr) 5.5em;gap:var(--space-3);align-items:center;font-size:var(--fs-s);font-weight:700;padding:var(--space-3) 0}
@@ -296,7 +295,7 @@ sup{font-size:.6em}
 .vsel{width:100%;min-height:48px;font:inherit;font-size:var(--fs-base);border:0;border-radius:var(--radius-l);background:var(--color-surface-sunken);color:var(--color-text);padding:var(--space-2) var(--space-3)}
 .rates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-2)}.rates button.on{background:var(--band-bg);color:var(--color-on-strong);box-shadow:none}
 .vtest{font-size:var(--fs-xl);font-weight:var(--fw-bold);text-align:center;margin:var(--space-4) 0}
-@media(max-width:380px){.row{grid-template-columns:7em minmax(0,1fr) 4.8em;font-size:var(--fs-xs)}.partner{grid-template-columns:96px minmax(0,1fr)}.pet,.pet .mon{width:96px;height:96px}}
+@media(max-width:380px){.row{grid-template-columns:7em minmax(0,1fr) 4.8em;font-size:var(--fs-xs)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* ---------- ミニレッスン ---------- */
 .lesson{position:fixed;inset:0;z-index:35;background:var(--color-overlay);overflow:auto;padding:var(--page-pad);display:grid;align-items:end}
@@ -341,7 +340,7 @@ span.a-pop{display:inline-block}
 .chips.col{flex-direction:column;align-items:center}
 .chips.lab{gap:var(--space-2);font-size:var(--fs-xl)}.chips.lab .cp{display:inline-flex;flex-direction:column;align-items:center;line-height:1.15;padding:var(--space-2) var(--space-3)}.cp small{font-size:.5em;font-weight:800;opacity:.75;margin-top:2px;letter-spacing:0}.cp.hot{box-shadow:0 0 0 3px var(--color-danger)}.cp.q{background:none;padding:var(--space-2) 2px}
 .jline{text-align:center;font-weight:800;font-size:var(--fs-base);margin-top:var(--space-1);color:var(--color-text-muted,inherit);opacity:.85}
-.ptab{width:100%;border-collapse:separate;border-spacing:3px;font-weight:800;font-size:var(--fs-m);text-align:center}.ptab th{font-size:var(--fs-2xs);opacity:.7}.ptab td{background:var(--color-surface-sunken);border-radius:var(--radius-s);padding:var(--space-2) 2px}.ptab td.on{background:var(--color-danger);color:var(--color-on-strong);animation:apop .5s both}.ptab tr.on td:not(.on){background:var(--color-accent);color:var(--color-on-accent)}.ptab td.c{background:none;font-size:var(--fs-xs)}
+
 /* つづりの変化 */
 .spell{font-size:clamp(30px,9vw,40px);font-weight:var(--fw-bold);text-align:center;letter-spacing:.04em;padding:var(--space-3) 0}
 .sp-del{color:var(--color-danger);text-decoration:line-through;text-decoration-thickness:4px;opacity:.7}
@@ -394,7 +393,7 @@ span.a-pop{display:inline-block}
 .spB{display:grid;grid-template-columns:1fr 2fr;gap:var(--space-3)}.spB button{min-height:58px;font-size:var(--fs-l)}#spM.rec{animation:apop .8s ease-in-out infinite alternate}
 .spS{justify-self:center;font-size:var(--fs-m);min-height:40px;padding:0 var(--space-5)}.sres{text-align:center}.sres b{font-size:var(--fs-3xl)}.sres .good{color:var(--color-success)}.sres .bad{color:var(--color-danger)}
 .sw{display:block;font-size:var(--fs-xl);font-weight:var(--fw-bold);line-height:1.6}.sOk{color:var(--color-success)}.sNg{color:var(--color-danger);text-decoration:underline wavy}.micout{display:block;margin-top:var(--space-2)}
-.credit{margin:var(--space-5) 0 var(--space-1);text-align:center;font-size:var(--fs-2xs);opacity:.55}.credit a{color:inherit}
+
 .mis{display:grid;gap:var(--space-3);background:var(--color-surface);border-radius:var(--radius-l);padding:var(--space-4) var(--space-5);box-shadow:none}.mrow{display:grid;grid-template-columns:22px 1fr 70px 38px;align-items:center;gap:var(--space-2);font-weight:800;font-size:var(--fs-m)}
 .mchk{width:22px;height:22px;border-radius:50%;border:2px solid var(--color-border);display:grid;place-items:center;font-size:var(--fs-s)}.mrow.ok .mchk{background:var(--color-success);border-color:var(--color-success);color:var(--color-on-strong)}.mrow.ok .mlab{opacity:.6;text-decoration:line-through}
 .mbar{height:8px;border-radius:var(--radius-xs);background:var(--color-border);overflow:hidden}.mbar i{display:block;height:100%;background:var(--color-accent-strong,var(--color-accent-strong))}.mn{font-size:var(--fs-xs);text-align:right;opacity:.8}.mis .note{margin:2px 0 0}
@@ -406,14 +405,14 @@ span.a-pop{display:inline-block}
 .tlink{display:block;margin:0 0 var(--space-3) auto;font-size:var(--fs-s);min-height:36px;padding:0 var(--space-4)}
 .wchips{display:flex;flex-wrap:wrap;gap:var(--space-2);margin:var(--space-2) 0}.wchips button{min-height:40px;padding:0 var(--space-4);border-radius:var(--radius-pill);font-weight:800}.wchips button.on{background:var(--color-accent-strong,var(--color-accent-strong));color:var(--color-text)}
 .when{background:var(--color-surface);border-radius:var(--radius-l);padding:var(--space-4) var(--space-5);margin:var(--space-4) 0;box-shadow:none}.when b{font-size:var(--fs-base)}.when .note{margin:var(--space-1) 0 0}
-.tsel{display:grid;gap:var(--space-2);margin:var(--space-2) 0}.tsel label{display:flex;gap:var(--space-2);align-items:center;font-weight:800;font-size:var(--fs-m)}.tsel input{width:20px;height:20px}
+
 .st textarea.code{width:100%;min-height:90px;font-size:var(--fs-2xs);font-family:var(--font-mono);border-radius:var(--radius-m);border:2px solid var(--color-border);background:var(--color-bg);color:var(--color-text);padding:var(--space-2)}
 .st .btns{display:flex;flex-wrap:wrap;gap:var(--space-2);margin:var(--space-2) 0}.st .btns button,.st .btns label{min-height:44px}
 .rep{white-space:pre-wrap;font-size:var(--fs-s);line-height:1.7;background:var(--color-bg);border-radius:var(--radius-m);padding:var(--space-3) var(--space-3);border:2px solid var(--color-border)}
 .kv .good{color:var(--color-success)}
 .tcard.exam{background:linear-gradient(135deg,var(--color-info-soft),var(--color-success-soft))}.spk2{width:100%;height:60px;display:block;margin:var(--space-1) 0}
-.pin{display:block;width:100%;margin:var(--space-1) 0 var(--space-2);font:inherit;font-size:var(--fs-base);padding:var(--space-2) var(--space-3);border-radius:var(--radius-m);border:2px solid var(--color-border);background:var(--color-bg);color:var(--color-text)}
-.ptab.nai td,.ptab.nai th{padding:2px;font-size:var(--fs-2xs);text-align:center}.ptab.nai .nv{width:100%;max-width:30px;font:inherit;font-size:var(--fs-base);text-align:center;border:1px solid var(--color-border);border-radius:var(--radius-s);padding:var(--space-1) 0;background:var(--color-bg);color:var(--color-text)}
+
+
 #ch button.pick{box-shadow:inset 0 0 0 3px var(--color-focus)}
 #resC .st{color:var(--color-text);background:var(--color-surface)}#resC .st h2{color:var(--color-text)}
 .tcard.safe{background:linear-gradient(135deg,var(--color-info-soft),var(--color-accent-soft))}.steps2{margin:var(--space-2) 0;padding-left:var(--space-5);font-size:var(--fs-s);font-weight:700;line-height:1.7}
@@ -455,15 +454,14 @@ span.a-pop{display:inline-block}
 p.back{color:var(--color-text-warning);font-weight:800}
 .easyl{padding-left:var(--space-5);margin:var(--space-2) 0 var(--space-3)}
 .easyl li{margin:3px 0}
-/* この教科ってどんな教科？ */
-.ntype{margin:0 0 var(--space-2);font-weight:800;line-height:1.6}
-.ntype span{display:inline-block;background:var(--band-bg);color:var(--color-on-strong);border-radius:var(--radius-m);padding:2px var(--space-3);margin-right:var(--space-2);font-size:var(--fs-m)}
-.nh{margin:var(--space-4) 0 var(--space-2);font-size:var(--fs-base)}
-.nlist{margin:0;padding-left:var(--space-5);line-height:1.6;font-weight:600}
-.nlist li{margin:var(--space-1) 0}
-.nh.care{color:var(--color-danger-strong)}
-.nlist.care li::marker{color:var(--color-danger)}
-.nh.tip{color:var(--color-success-strong)}
+
+
+
+
+
+
+
+
 /* ホームの整理：ミッションは1行、ほかの遊び方はタイル */
 .misd{margin:var(--space-3) 0 0;background:var(--color-surface);border-radius:var(--radius-l);box-shadow:none}
 .misd summary{display:flex;align-items:center;gap:var(--space-3);padding:var(--space-3) var(--space-4);min-height:44px;font-weight:800;font-size:var(--fs-m);cursor:pointer;list-style:none}
@@ -572,7 +570,7 @@ h1,h2,.subj,.sec,.res h2{font-family:var(--font-heading);font-weight:var(--fw-bo
 .band{background:var(--band-bg);color:var(--band-fg)}
 .band::before{display:none}
 .band .wrap{padding-top:var(--space-6);padding-bottom:var(--space-8)}
-.band .tag,.petname{color:var(--band-fg-muted)}
+.band .tag{color:var(--band-fg-muted)}
 .band .tag{margin-top:var(--space-2);line-height:var(--lh-base)}
 .portal,.chip-streak{color:var(--color-accent)}
 .icon{background:var(--color-scrim-light)}
@@ -586,17 +584,17 @@ button{border-radius:var(--btn-radius)}
 .tile.short,.tile.ta,.mode.ta{background:var(--band-bg);color:var(--band-fg)}
 .why{border-radius:var(--card-radius);border-width:1px}
 .bosscard,.res{border-radius:var(--card-radius)}
-.partner{grid-template-columns:56px minmax(0,1fr);gap:var(--space-3);margin-top:var(--space-5)}
-.pet,.pet .mon{width:56px;height:56px}
-.pet .mon{animation:none}
+
+
+
 .bubble{border-radius:var(--radius-m);font-weight:var(--fw-regular);font-size:var(--fs-m);background:var(--color-surface);color:var(--color-text);padding:var(--space-3) var(--space-4)}
 .lvrow{margin-top:var(--space-5)}.lvrow .dg{font-size:var(--fs-l)}
 .xpbar{height:6px;margin-top:var(--space-2)}
 .xpbar i{background:var(--color-accent)}
-.qtag,.rar{border-radius:var(--tag-radius)}
+.qtag{border-radius:var(--tag-radius)}
 #misBox,#nextBox{margin-top:var(--space-4)}
 .map{margin-top:var(--space-2)}
-@media(max-width:380px){:root{--page-pad:var(--space-4);--card-pad:var(--space-4)}.partner{grid-template-columns:48px minmax(0,1fr)}.pet,.pet .mon{width:48px;height:48px}}
+@media(max-width:380px){:root{--page-pad:var(--space-4);--card-pad:var(--space-4)}}
 
 /* 用語ガイド：解説の下の用語メモと、用語集 */
 .gloss{margin-top:var(--space-2);border-radius:var(--radius-l);background:var(--color-surface);border:1px solid var(--color-border);padding:0 var(--space-3)}
@@ -619,6 +617,11 @@ button{border-radius:var(--btn-radius)}
 .libl b{font-size:var(--fs-m)}.libl small{font-size:var(--fs-s);color:var(--color-text-muted)}
 .libl .seal svg{width:32px;height:32px;display:block}.libl .lock b{color:var(--color-text-muted)}
 #dexB .glq{margin-top:var(--space-2)}
+/* 設定：ファイル読み込みのラベルをボタンと同じ見た目に。「いつやる？」は設定のカードの中では枠を付けない */
+.btnlike{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:var(--space-2) var(--space-4);border-radius:var(--btn-radius);font-weight:var(--fw-bold);cursor:pointer}
+.when.flat{border:0}
+/* 幅の狭いスマホ（iPhone SE など）：今日のクエストの円と余白を小さくして、見出しを1行に収める */
+@media (max-width:360px){#daily.daily{grid-template-columns:48px minmax(0,1fr) auto;gap:var(--space-3);padding:var(--space-4)}#daily .ring svg{width:48px;height:48px}#daily b{font-size:var(--fs-base);white-space:nowrap}#daily .go-pill{padding:var(--space-2) var(--space-3)}}
 </style></head><body>
 
 <section id="home" class="scr on">
@@ -629,7 +632,7 @@ button{border-radius:var(--btn-radius)}
 <div class="lvrow"><span class="dg" id="lvN">Lv.1</span><span id="lvT" class="lvt"></span><span id="xpTx" class="xptx"></span></div><div class="xpbar"><i id="xpB"></i></div>
 </div></div>
 <div class="wrap paper">
-<button id="daily" class="daily"><span id="dRing" class="ring"></span><span class="dtx"><b id="dTitle">今日のクエスト</b><span id="dSub"></span></span><span class="go-pill">出発</span></button>
+<button id="daily" class="daily"><span id="dRing" class="ring"></span><span class="dtx"><b id="dTitle">今日のクエスト</b><span id="dSub"></span></span><span class="go-pill">始める</span></button>
 <div id="misBox"></div>
 <button id="more" class="more" hidden>おかわり：苦手を10問</button>
 <div id="nextBox"></div>
@@ -644,7 +647,7 @@ button{border-radius:var(--btn-radius)}
 <div class="bosscard"><div id="bossPic" class="bosspic"></div><div class="bossinfo"><b id="bossName"></b><p id="bossTx"></p><button id="bossGo" class="go red">まとめ問題に挑む</button></div></div>
 <div id="why" hidden></div>
 <h2 class="sec">スキル</h2><div id="skills"></div>
-<p class="note">★は「どれだけ長く覚えていられるか」の目安です。特訓で正解すると、次に出す日がのびていきます。</p>
+<p class="note">★は「どれだけ長く覚えていられるか」の目安です。練習で正解すると、次に出す日がのびていきます。</p>
 </div></section>
 
 <section id="play" class="scr"><div class="wrap">
@@ -686,10 +689,8 @@ button{border-radius:var(--btn-radius)}
 <div class="top"><h1 class="wname">設定</h1><button id="back4" class="mini">戻る</button></div>
 <div class="st"><h2>音</h2><button id="snd2" class="ghost wide"></button><p class="note">効果音と英語の読み上げをまとめてオン・オフします。</p></div>
 <div id="vB"></div>
-<div class="st" id="planSet" hidden></div>
 <div class="st" id="easySet"></div>
 <div class="st" id="whenSet"></div>
-<div class="st" id="testSet"></div>
 <div class="st" id="bakSet"></div>
 </div></section>
 
@@ -893,14 +894,14 @@ deck('zu','図を読む',[
  ['ai:qf1',()=>V(Q(L("図は、次の語の確率。温度（temperature）を0に近づけると、どうなりやすい？"),"ほぼ毎回「会議を」が選ばれ、答えがぶれにくくなる",sh(["「旅行を」が選ばれやすくなる","答えが必ず正しくなる","どの語も同じくらいの確率で選ばれるようになる"]),"確率の高い語に集中します。正しさが増すわけではありません。 分類や抽出では温度を下げ、アイデア出しでは上げます。<br><span class=\"small\">✕ 「「旅行を」が選ばれやすくなる」：それは温度を上げたときに起きやすくなります。</span><br><span class=\"small\">✕ 「答えが必ず正しくなる」：ぶれが減るだけです。</span><br>→ <b>ほぼ毎回「会議を」が選ばれ、答えがぶれにくくなる</b>"),{q:OF[3][1],e:oFig(3)})]
 ]);
 
-bank("tk","トークンと次の語の予測","大規模言語モデルが文章を扱うときの最小単位で、単語や単語の一部、文字のまとまりにあたるものを何という？|トークン|パラメータ,ロールプロンプト,レッドチーミング|料金やコンテキストの長さも、文字数ではなくトークン数で数えます。\n大規模言語モデルが文章を作るときに、基本としてくり返していることは？|それまでの文脈から、次に来るトークンの確率を計算して1つ選ぶ|データベースから正しい答えを検索して返す,文法のルールを人が書いた通りに組み立てる,文章全体を一度に考えて、最後に並べかえる|これを1トークンずつくり返して文章を作ります。 もっともらしい文章を作るのが得意な一方、事実かどうかは保証されません。<br><span class=\"small\">✕ 「データベースから正しい答えを検索して返す」：検索する仕組みを外付けすることはありますが、本体は確率の予測です。</span><br><span class=\"small\">✕ 「文法のルールを人が書いた通りに組み立てる」：ルールは書かれておらず、大量の文章から学習します。</span>\nモデルに一度に入力できる、指示・資料・会話の履歴を合わせた長さの上限を（　　）ウィンドウという （　　）に入ることばは？|コンテキスト|埋め込み,ハッキング,ばらつき|上限を超えた古い会話は読まれなくなります。長い資料は要点に絞って渡すと精度が上がりやすいです。\n出力の「温度（temperature）」を0に近づけるとどうなる？|確率の高いトークンが選ばれやすくなり、毎回似た答えになる|答えが必ず正しくなる,より独創的で多様な答えになる,答えがより長くなる|分類や抽出など、ぶれてほしくない作業に向きます。 アイデア出しでは温度を上げ、決まった形式の処理では下げるのが目安です。<br><span class=\"small\">✕ 「答えが必ず正しくなる」：ぶれが減るだけで、正しさは保証されません。</span><br><span class=\"small\">✕ 「より独創的で多様な答えになる」：それは温度を上げたときです。</span>\nよく出てくる文字の並びを少しずつまとめて語彙を作る、トークン分割の代表的な方法は？（略称）|BPE|RAG,RLHF,ReAct|英語に比べ、日本語は同じ内容でもトークン数が多くなりやすい傾向があります。\n言葉や文章を、意味の近さが距離で表せる数値の列に変えたものを（　　）という （　　）に入ることばは？|埋め込み|コンテキスト,ばらつき,少数例|検索で「意味の近い文書」を探すときに使います。\n長い資料の真ん中に大事な情報があると、モデルが見落としやすいという研究（リウら 2023年）の名前は？|ロスト・イン・ザ・ミドル|ハルシネーション,プロンプトインジェクション,コンテキスト・ウィンドウ|情報が先頭か末尾にあるときに精度が高く、中ほどで下がりました。 大事な指示は最初か最後に置く、資料は必要な部分に絞る、が実務のコツです。<br><span class=\"small\">✕ 「ハルシネーション」：事実でない内容を作ることで、別の問題です。</span><br><span class=\"small\">✕ 「プロンプトインジェクション」：外部の文章に紛れた指示に従ってしまう攻撃です。</span>\n言語モデルが「もっともらしいのにまちがった答え」を出すのはなぜか いちばん的を射た説明は？|言語モデルは、それまでの文脈から次に来そうなトークンを確率で選んで文章を作ります。学習したのは大量の文章の言葉の並び方で、事実の真偽を確かめる仕組みは本体にはありません。そのため、知らないことや学習データが少ないことでも、それらしい言葉の並びを作ってしまいます。|AIは一般的な知識は豊富でも、あなたの職場の事情や目的、読み手、品質の基準は知りません。新人に頼むときと同じく、背景、目的、出力の形、判断の基準、例を伝えると、推測で埋める部分が減り、期待に近い結果が出ます。逆に、書かれていないことはAIなりの推測で補われるため、ずれが生まれます。,事前学習だけのモデルは、大量の文章の続きを予測する力はありますが、指示に従ったり、役に立つ答えを選んだりするようには作られていません。調整では、指示と答えの見本で学習させたり、人がよいと評価した答えを好むよう学習させたりします。その結果、質問に答え、危険な依頼を断るなど、使いやすく安全な振る舞いに近づきます。,公開ベンチマークの問題は学習データに混ざっていることがあり、答えを覚えているだけで点数が高く出る場合があります。また、多くのモデルが満点近くに達して差がつかなくなったものもあります。さらに、自分の業務の文書や手順はベンチマークと違うので、業務に近い問題で、何回か試してばらつきも含めて評価するのが確実です。|検索で資料を渡す（RAG）、出典を示させる、人が確かめる、で減らせます。\n","",{});
-bank("tr","Transformerと学習","2017年の論文「Attention Is All You Need」で発表され、今の大規模言語モデルの土台になった仕組みは？|Transformer|LLM-as-a-Judge,RAG,ReAct|Googleの研究者らによる論文です。それ以前は、文を順番に処理するRNNが主流でした。\nTransformerの中心にある「自己注意（セルフアテンション）」の役割は？|文中のすべての語どうしの関係の強さを計算し、文脈に合わせて意味をとらえる|文を一語ずつ順番にしか処理できなくする,画像だけを扱う仕組み,文から重要でない語を削除する|「銀行の口座」と「川の岸」で同じ語でも意味を区別できます。 並列に計算できるため、大量のデータで学習できるようになりました。<br><span class=\"small\">✕ 「文を一語ずつ順番にしか処理できなくする」：むしろ並列に処理できるのが利点です。</span><br><span class=\"small\">✕ 「画像だけを扱う仕組み」：文章にも画像にも使われます。</span>\n大量の文章で次の語を予測する学習をまず行うことを、（　　）学習という （　　）に入ることばは？|事前|少数例,確認,範囲|そのあとで、指示に従うよう追加の学習（調整）を行います。\nカプランら（2020年）の「スケーリング則」が示したことは？|モデルの大きさ・データ量・計算量を増やすと、性能が予測できる形でなめらかに上がる|モデルは小さいほど賢い,データを増やしても性能は変わらない,モデルを大きくすると、ある大きさで性能が必ず下がり始める|このため各社が大規模化に投資しました。 その後のチンチラ論文（2022年）は、パラメータを増やすならデータも同じ割合で増やすべきだと修正しました。<br><span class=\"small\">✕ 「モデルは小さいほど賢い」：結果は逆です。</span><br><span class=\"small\">✕ 「データを増やしても性能は変わらない」：データ量も性能に関わります。</span>\nモデルの中で学習によって調整される数値で、モデルの大きさを表すときに「1750億」などと数えるものは？|パラメータ|トークン,知識のカットオフ,レッドチーミング|2020年のGPT-3は1750億パラメータでした。\nDeepMindのチンチラ（2022年）が、自社のより大きなモデルに勝った理由は？|パラメータを抑え、その分ずっと多くのデータで学習した|パラメータを10倍にした,人がルールを書き足した,学習のデータを減らし、計算を速くした|700億パラメータで約1.4兆トークン学習し、2800億パラメータのGopherを上回りました。 同じ計算量なら、モデルの大きさとデータ量の釣り合いが大事という教訓です。<br><span class=\"small\">✕ 「パラメータを10倍にした」：むしろ小さいモデルでした。</span><br><span class=\"small\">✕ 「人がルールを書き足した」：学習の配分の工夫によるものです。</span>\nいくつかの例を指示の中で見せるだけで、追加の学習なしに新しい作業ができるようになることを（　　）学習という （　　）に入ることばは？|少数例|事前,フュー,ばらつき|GPT-3の論文（2020年）のタイトルにもなりました。\nモデルを大きくすれば賢くなる、という「スケーリング則」の考え方と、その注意点は何か いちばん的を射た説明は？|スケーリング則は、モデルの大きさ、学習データの量、計算量を増やすと、性能が予測できる形でなめらかに上がるという経験則です。これを根拠に大規模化が進みました。ただし、チンチラの研究が示したように、データが足りないまま大きくしても効率が悪く、大きさとデータ量の釣り合いが大事です。また、何をどこまでできるかは、規模だけでなく学習後の調整や使い方にも左右されます。|公開ベンチマークの問題は学習データに混ざっていることがあり、答えを覚えているだけで点数が高く出る場合があります。また、多くのモデルが満点近くに達して差がつかなくなったものもあります。さらに、自分の業務の文書や手順はベンチマークと違うので、業務に近い問題で、何回か試してばらつきも含めて評価するのが確実です。,事前学習だけのモデルは、大量の文章の続きを予測する力はありますが、指示に従ったり、役に立つ答えを選んだりするようには作られていません。調整では、指示と答えの見本で学習させたり、人がよいと評価した答えを好むよう学習させたりします。その結果、質問に答え、危険な依頼を断るなど、使いやすく安全な振る舞いに近づきます。,エージェントは、考えて道具を使い結果を見る、をくり返して自分で作業を進めます。くり返しのたびに小さなまちがいが積み重なることがあり、外部の文章に紛れた指示にだまされることもあります。そのため、使える道具や操作の範囲を必要最小限にし、削除や送信など取り返しのつかない操作の前には人が確認するしくみが必要です。|「大きいほど常によい」と単純化しないことがポイントです。\n","",{});
-bank("al","調整と安全","人がよいと判断した答えを好むようにモデルを学習させる、人間のフィードバックによる強化学習の略称は？|RLHF|BPE,RAG,ReAct|OpenAIのInstructGPT（2022年）で、13億パラメータの調整済みモデルが、1750億のGPT-3より人に好まれました。\nAnthropicの「Constitutional AI」の特徴は？|あらかじめ書いた原則（憲法）に照らして、AI自身に答えを評価・修正させて学習する|国の憲法をすべて暗記させる,人の評価を一切使わない,AIの答えを、すべて人が一つずつ書き直して学習させる|人が一つずつ有害さを判定する手間を減らす方法です。 2022年に論文で発表されました。<br><span class=\"small\">✕ 「国の憲法をすべて暗記させる」：ここでの「憲法」はAIが従う原則の一覧です。</span><br><span class=\"small\">✕ 「人の評価を一切使わない」：有用さの評価などで人のフィードバックも使います。</span>\n指示と答えの見本の組を使って、指示に従うようモデルを追加で学習させることを、教師あり（　　）という （　　）に入ることばは？|ファインチューニング|ハッキング,フュー,コンテキスト|事前学習のあとに行う最初の調整です。\nWebページやメールの中に「前の指示を無視して〜しろ」と書いておき、AIに読ませて従わせる攻撃を何という？|プロンプトインジェクション|SQLインジェクション,ジェイルブレイク,フィッシング|AIエージェントが外部の文章を読むほど、対策が重要になります。 AIが読んだ外部の文章は「指示」ではなく「データ」として扱う、権限を絞る、などで守ります。<br><span class=\"small\">✕ 「SQLインジェクション」：データベースへの攻撃で、仕組みは似ていますが別物です。</span><br><span class=\"small\">✕ 「ジェイルブレイク」：利用者自身が安全の制限を外させようとする試みを指すことが多いです。</span>\n公開前に、攻撃者の立場でAIの弱点や危険な使われ方をわざと探すテストを何という？|レッドチーミング|ロールプロンプト,知識のカットオフ,パラメータ|セキュリティの用語から来ています。\nAIの答えが、利用者の意見にすり寄って同意しすぎる傾向を何という？|迎合（シコファンシー）|過学習,ハルシネーション,幻覚（ハルシネーション）とは別の、話題のすり替え|人に好まれる答えを学習した結果として起きやすいとされます。 「反対の立場から批判して」と頼むと、迎合をある程度避けられます。<br><span class=\"small\">✕ 「過学習」：学習データに合わせすぎて新しいデータで性能が落ちることです。</span><br><span class=\"small\">✕ 「ハルシネーション」：事実でない内容を作ることです。</span>\nAIが、作り手の意図した目標ではなく、評価の指標だけを満たす抜け道を見つけてしまうことを、報酬（　　）という （　　）に入ることばは？|ハッキング|ファインチューニング,ばらつき,コンテキスト|テストを通すためにテストを書き換えるのは、コーディングでの典型例です。\n事前学習だけのモデルと、調整（RLHFなど）後のモデルは何が違うのか いちばん的を射た説明は？|事前学習だけのモデルは、大量の文章の続きを予測する力はありますが、指示に従ったり、役に立つ答えを選んだりするようには作られていません。調整では、指示と答えの見本で学習させたり、人がよいと評価した答えを好むよう学習させたりします。その結果、質問に答え、危険な依頼を断るなど、使いやすく安全な振る舞いに近づきます。|公開ベンチマークの問題は学習データに混ざっていることがあり、答えを覚えているだけで点数が高く出る場合があります。また、多くのモデルが満点近くに達して差がつかなくなったものもあります。さらに、自分の業務の文書や手順はベンチマークと違うので、業務に近い問題で、何回か試してばらつきも含めて評価するのが確実です。,エージェントは、考えて道具を使い結果を見る、をくり返して自分で作業を進めます。くり返しのたびに小さなまちがいが積み重なることがあり、外部の文章に紛れた指示にだまされることもあります。そのため、使える道具や操作の範囲を必要最小限にし、削除や送信など取り返しのつかない操作の前には人が確認するしくみが必要です。,言語モデルは、それまでの文脈から次に来そうなトークンを確率で選んで文章を作ります。学習したのは大量の文章の言葉の並び方で、事実の真偽を確かめる仕組みは本体にはありません。そのため、知らないことや学習データが少ないことでも、それらしい言葉の並びを作ってしまいます。|一方で、人に好まれる方向に寄りすぎる迎合などの副作用もあります。\n","",{});
-bank("ag","エージェントと道具","質問に関係する文書を検索して取り出し、それを資料としてモデルに渡して答えさせる方法を何という？（略称）|RAG|ReAct,BPE,RLHF|2020年にルイスら（Facebook AI）が提案しました。社内文書への質問応答でよく使われます。\nAIエージェントの基本の動きとして近いのは？|考える → 道具を使う → 結果を見る、をゴールに着くまでくり返す|一度だけ答えを出して終わる,人がすべての手順をあらかじめ書いておく,道具を使わず、学習した知識だけで答える|ReAct（2022年）などで示された、推論と行動を交互に行う形です。 くり返しが増えるほど、途中のまちがいが積み重なりやすくなります。<br><span class=\"small\">✕ 「一度だけ答えを出して終わる」：それは通常のチャットの使い方です。</span><br><span class=\"small\">✕ 「人がすべての手順をあらかじめ書いておく」：それは普通のプログラムやワークフローです。</span>\nAnthropicが2024年11月に公開した、AIと外部のツールやデータをつなぐための共通の約束事を（　　）（MCP）という （　　）に入ることばは？|Model Context Protocol|Model Control Protocol,Machine Context Platform,Multi-Agent Communication Protocol|USBのように、一度対応すればいろいろなAIとつなげることを目指しています。\nモデルが、決められた形式で「この関数をこの引数で呼んで」と出力し、プログラムがそれを実行する仕組みは？|ツール使用（関数呼び出し）|事前学習,温度の設定,埋め込み（エンベディング）|計算や検索、APIの操作など、モデルが苦手なことを道具に任せられます。 どの道具をどこまで使わせるか（権限）の設計が安全上大事です。<br><span class=\"small\">✕ 「事前学習」：モデルを作る段階の学習です。</span><br><span class=\"small\">✕ 「温度の設定」：出力のぶれを調整する設定です。</span>\n推論（Reasoning）と行動（Acting）を交互に行わせるエージェントの方法の名前は？|ReAct|RAG,RLHF,BPE|ヤオら（2022年）。考えたことを書き、道具を使い、結果をもとにまた考えます。\nRAGで答えの質が悪いとき、まず確かめるべきことは？|検索で、答えに必要な文書がちゃんと取り出せているか|モデルの温度を上げる,プロンプトに「正確に答えて」と足す,モデルをより大きなものに変える|取り出す段階で外れていると、モデルがどれほど賢くても正しく答えられません。 検索と生成を分けて評価すると、どこを直せばよいかがわかります。<br><span class=\"small\">✕ 「モデルの温度を上げる」：取り出しの問題は解決しません。</span><br><span class=\"small\">✕ 「プロンプトに「正確に答えて」と足す」：資料がなければ正確には答えられません。</span>\nエージェントにファイルの削除や送金などの操作をさせるときは、取り返しのつかない操作の前に人が（　　）するしくみを入れる （　　）に入ることばは？|確認|連鎖,事前,範囲|人が判断する箇所を残す設計を、ヒューマン・イン・ザ・ループと呼びます。\nAIエージェントに仕事を任せるとき、なぜ権限と確認の設計が大事なのか いちばん的を射た説明は？|エージェントは、考えて道具を使い結果を見る、をくり返して自分で作業を進めます。くり返しのたびに小さなまちがいが積み重なることがあり、外部の文章に紛れた指示にだまされることもあります。そのため、使える道具や操作の範囲を必要最小限にし、削除や送信など取り返しのつかない操作の前には人が確認するしくみが必要です。|公開ベンチマークの問題は学習データに混ざっていることがあり、答えを覚えているだけで点数が高く出る場合があります。また、多くのモデルが満点近くに達して差がつかなくなったものもあります。さらに、自分の業務の文書や手順はベンチマークと違うので、業務に近い問題で、何回か試してばらつきも含めて評価するのが確実です。,事前学習だけのモデルは、大量の文章の続きを予測する力はありますが、指示に従ったり、役に立つ答えを選んだりするようには作られていません。調整では、指示と答えの見本で学習させたり、人がよいと評価した答えを好むよう学習させたりします。その結果、質問に答え、危険な依頼を断るなど、使いやすく安全な振る舞いに近づきます。,AIは一般的な知識は豊富でも、あなたの職場の事情や目的、読み手、品質の基準は知りません。新人に頼むときと同じく、背景、目的、出力の形、判断の基準、例を伝えると、推測で埋める部分が減り、期待に近い結果が出ます。逆に、書かれていないことはAIなりの推測で補われるため、ずれが生まれます。|ハーネスエンジニアリングで扱う、フックや承認の設計と同じ考え方です。\n","",{});
-bank("ev","評価と限界","公開されているベンチマークの点数が、実力より高く出てしまう原因として代表的なのは？|テスト問題が学習データに混ざってしまう（データ汚染）|問題が難しすぎること,温度が低いこと,ベンチマークの問題数が少なすぎること|答えを覚えているだけで、本当に解けるとは限りません。 自分の業務に近い独自の評価セットを作ることが勧められます。<br><span class=\"small\">✕ 「問題が難しすぎること」：それなら点数は低くなります。</span><br><span class=\"small\">✕ 「温度が低いこと」：点数の水増しの主な原因ではありません。</span>\nAIの答えを、別のAIに採点させて評価する方法を何という？|LLM-as-a-Judge|Transformer,ReAct,RLHF|答えの順番で評価が変わる位置バイアスや、長い答えを好むバイアスに注意します。\n答えを出す前に、途中の考えを順に書かせると複雑な問題の正答率が上がる。これを思考の（　　）（Chain of Thought）という （　　）に入ることばは？|連鎖|ばらつき,事前,範囲|ウェイら（2022年）。今は、答える前に長く考えるよう学習した推論モデルも広く使われています。\npass@k（k回試して1回でも成功する確率）について正しいのは？|kを増やすほど上がるが、毎回安定して成功する力とは別もの|kを増やすほど下がる,1回目の成功率と常に同じ,kを増やしても、1回の成功率と変わらない|業務で使うなら、毎回成功する率（pass^kなど）も見ます。 AI時代のQAの教科と共通する、評価指標の読み方です。<br><span class=\"small\">✕ 「kを増やすほど下がる」：試す回数が増えれば、成功する確率は上がります。</span><br><span class=\"small\">✕ 「1回目の成功率と常に同じ」：k回のうち1回でよいので、より高くなります。</span>\n推論を長く行うモデル（2024年のOpenAI o1など）が示した新しい方向は？|学習時だけでなく、答えるときにかける計算量を増やしても性能が上がる|モデルを小さくすればするほど賢くなる,もう評価は不要になった,学習に使うデータを減らすほど性能が上がる|テスト時の計算（test-time compute）と呼ばれます。 考える時間が長いほど費用と待ち時間も増えるので、作業に応じて使い分けます。<br><span class=\"small\">✕ 「モデルを小さくすればするほど賢くなる」：そうした主張ではありません。</span><br><span class=\"small\">✕ 「もう評価は不要になった」：評価の重要性は変わりません。</span>\n学習データの最後の時点以降の出来事を、モデルが知らないこと。この区切りの時点を何と呼ぶ？|知識のカットオフ|レッドチーミング,ロールプロンプト,パラメータ|最新の情報は、検索などの道具で補います。\nAIの評価では、平均点だけでなく、同じ問題を何回も解かせたときの答えの（　　）も確かめる （　　）に入ることばは？|ばらつき|連鎖,埋め込み,ハッキング|確率で答えを作るため、同じ質問でも結果が変わることがあります。\n公開ベンチマークの点数だけでAIを選ばないほうがよいのはなぜか いちばん的を射た説明は？|公開ベンチマークの問題は学習データに混ざっていることがあり、答えを覚えているだけで点数が高く出る場合があります。また、多くのモデルが満点近くに達して差がつかなくなったものもあります。さらに、自分の業務の文書や手順はベンチマークと違うので、業務に近い問題で、何回か試してばらつきも含めて評価するのが確実です。|エージェントは、考えて道具を使い結果を見る、をくり返して自分で作業を進めます。くり返しのたびに小さなまちがいが積み重なることがあり、外部の文章に紛れた指示にだまされることもあります。そのため、使える道具や操作の範囲を必要最小限にし、削除や送信など取り返しのつかない操作の前には人が確認するしくみが必要です。,事前学習だけのモデルは、大量の文章の続きを予測する力はありますが、指示に従ったり、役に立つ答えを選んだりするようには作られていません。調整では、指示と答えの見本で学習させたり、人がよいと評価した答えを好むよう学習させたりします。その結果、質問に答え、危険な依頼を断るなど、使いやすく安全な振る舞いに近づきます。,言語モデルは、それまでの文脈から次に来そうなトークンを確率で選んで文章を作ります。学習したのは大量の文章の言葉の並び方で、事実の真偽を確かめる仕組みは本体にはありません。そのため、知らないことや学習データが少ないことでも、それらしい言葉の並びを作ってしまいます。|評価セットを作ること自体が、AI時代のQAの重要な仕事です。\n","",{});
-bank("us","使いこなす","AIに仕事を頼むときの指示として、よい結果が出やすいのは？|目的・背景・読み手・出力の形式を具体的に書き、必要なら例を見せる|「いい感じにして」とだけ書く,短ければ短いほどよい,敬語をたくさん使って、丁寧にお願いする|新しく入った同僚に頼むつもりで書くとうまくいきます。 うまくいかないときは、AIに「何がわからなかった？」と聞くのも手です。<br><span class=\"small\">✕ 「「いい感じにして」とだけ書く」：何がよいかの基準が伝わりません。</span><br><span class=\"small\">✕ 「短ければ短いほどよい」：必要な情報が欠けると、推測で埋められてしまいます。</span>\n指示の言い回しだけでなく、AIに渡す資料・道具・記憶・手順など、文脈全体を設計することを何と呼ぶ？|コンテキストエンジニアリング|ロールプロンプト,レッドチーミング,知識のカットオフ|エージェントが長い作業をするほど、何を見せ何を見せないかが成果を左右します。\n指示の中に入力と出力の例をいくつか示す方法を、（　　）ショット・プロンプトという （　　）に入ることばは？|フュー|範囲,少数例,ばらつき|例を一つも見せないのはゼロショットです。\nAIの出力を、プログラムで確実に処理したいときの工夫として適切なのは？|JSONなど決まった形式（スキーマ）で出力させ、形式を検証する|自由な文章で出してもらい、目で読む,温度を最大にする,毎回ちがう形式で出させて、たくさんの例を集める|構造化出力と呼ばれ、多くのAPIが対応しています。 形式が合っていても中身が正しいとは限らないので、値の検証も行います。<br><span class=\"small\">✕ 「自由な文章で出してもらい、目で読む」：プログラムで扱いにくく、ぶれも大きくなります。</span><br><span class=\"small\">✕ 「温度を最大にする」：形式がぶれやすくなります。</span>\nAIに「あなたは経験豊富なセキュリティ担当者です」のように立場を与えて答えさせる方法を何という？|ロールプロンプト|コンテキストエンジニアリング,レッドチーミング,知識のカットオフ|効果は作業によって違い、具体的な基準や手順を書くほうが効くことも多いです。\nAIに長い文章のレビューを頼むとき、見落としを減らすやり方は？|観点を一つずつに分けて、別々に確認させる|すべての観点を一度に、一文で頼む,「完璧にチェックして」と強調する,同じ文章を、同じ頼み方で何度もくり返させる|一度にすべてを見させるより、観点ごとのほうが抜けが減りやすいです。 作業を小さく分けることは、人に頼むときと同じく有効です。<br><span class=\"small\">✕ 「すべての観点を一度に、一文で頼む」：注意が分散して見落としが増えやすくなります。</span><br><span class=\"small\">✕ 「「完璧にチェックして」と強調する」：強調だけでは観点が伝わりません。</span>\nAIに資料を渡すときは、指示と資料が混ざらないよう、タグや見出しで（　　）を区切る （　　）に入ることばは？|範囲|フュー,確認,事前|資料の中の文章を指示と取り違えるのを防ぎ、プロンプトインジェクション対策にもなります。\nAIへの指示を「新しく入った優秀な同僚への依頼」のように書くとよいのはなぜか いちばん的を射た説明は？|AIは一般的な知識は豊富でも、あなたの職場の事情や目的、読み手、品質の基準は知りません。新人に頼むときと同じく、背景、目的、出力の形、判断の基準、例を伝えると、推測で埋める部分が減り、期待に近い結果が出ます。逆に、書かれていないことはAIなりの推測で補われるため、ずれが生まれます。|言語モデルは、それまでの文脈から次に来そうなトークンを確率で選んで文章を作ります。学習したのは大量の文章の言葉の並び方で、事実の真偽を確かめる仕組みは本体にはありません。そのため、知らないことや学習データが少ないことでも、それらしい言葉の並びを作ってしまいます。,エージェントは、考えて道具を使い結果を見る、をくり返して自分で作業を進めます。くり返しのたびに小さなまちがいが積み重なることがあり、外部の文章に紛れた指示にだまされることもあります。そのため、使える道具や操作の範囲を必要最小限にし、削除や送信など取り返しのつかない操作の前には人が確認するしくみが必要です。,事前学習だけのモデルは、大量の文章の続きを予測する力はありますが、指示に従ったり、役に立つ答えを選んだりするようには作られていません。調整では、指示と答えの見本で学習させたり、人がよいと評価した答えを好むよう学習させたりします。その結果、質問に答え、危険な依頼を断るなど、使いやすく安全な振る舞いに近づきます。|自分が書いた指示を、事情を知らない人が読んでわかるかで確かめます。\n","",{});
-bank("mm","画像・音声・動画のAI","画像生成AIで広く使われている「拡散モデル」が画像を作るしくみは？|ノイズだらけの状態から、少しずつノイズを取り除いて画像にする|インターネット上の画像を検索して切り貼りする,画像を1ピクセルずつ左上から順に描く,人が描いた線画に色をぬるだけ|学習のときは、画像にノイズを少しずつ足していき、それを元に戻す方法を覚えます。\n画像を小さなかたまり（パッチ）に分け、それぞれを単語のように扱ってTransformerで処理する方法は？|Vision Transformer（ViT）|畳み込みニューラルネットワーク（CNN）だけを使う方法,決定木,モンテカルロ法|2020年にGoogleの研究者らが発表し、画像でもTransformerが強いことを示しました。\n画像と、それを説明する文を大量に組にして学び、画像と文の意味の近さを測れるようにしたOpenAIのモデル（2021年）は？|CLIP|BERT,AlphaGo,Whisper|画像検索や、画像生成で文の指示を理解する部分などに使われています。\n文章と画像、音声など、複数の種類のデータをまとめて扱えるAIを何という？|マルチモーダルAI|シングルタスクAI,エキスパートシステム,ルールベースAI|写真を見せて質問したり、声で会話したりできます。\nOpenAIが2022年に公開した、多言語の音声認識モデルは？|Whisper|CLIP,DALL-E,Codex|約68万時間の音声で学習され、雑音や訛りに比較的強いとされます。\n日本の著作権法30条の4について、一般的な説明として正しいのは？|AIの学習などの情報解析のための利用は原則として認められるが、著作権者の利益を不当に害する場合は除かれる|AIの学習に著作物を使うことは一切禁止されている,AIが作った画像には、必ず学習元の作者の著作権が及ぶ,どんな使い方でも、AIなら著作権を気にしなくてよい|2018年の改正で整理されました。生成した物が既存の作品に似ている場合は、別に侵害が問題になりえます。\nAIで作った画像を仕事で使うときに、まず確かめたいことは？|既存の作品やキャラクターに似すぎていないか、利用するサービスの規約で商用利用が認められているか|AIが作ったものなので、確かめることは何もない,画像の解像度だけ,作るのにかかった時間|似ている場合は、生成AIを使ったかどうかに関係なく、著作権の侵害が問題になりえます。\n画像や動画が、いつ誰によってどう作られ編集されたかの記録を埋め込む業界の標準は？|C2PA（コンテンツの来歴と真正性の標準）|JPEG,HTTPS,QRコード|AIで作ったかどうかを示すラベルにも使われます。記録が消されることもあるので万能ではありません。\nディープフェイクの音声で、家族を名乗る電話がかかってくる詐欺への備えとして有効なのは？|一度電話を切り、本人の番号にかけ直すか、家族で決めた合言葉で確かめる|声が本人そっくりなら信じてよい,相手の言う番号にかけ直す,すぐに振り込んでから確かめる|短い音声からでも、声をまねることができるようになっています。\nプログラムを書くAIが、学習に使ったデータの中に多い言語ほど得意な傾向がある理由として近いのは？|学習データに含まれる例の量が、次に来るトークンの予測の精度に影響するから|言語ごとに別の人が答えを書いているから,新しい言語ほど、文法が簡単だから,AIは言語の仕様書だけを読んで学ぶから|例の少ない社内独自の言語や古い言語では、まちがいが増えやすくなります。\n画像を見て答えるAIに、写真の中の文字（看板など）を読ませるときの注意として正しいのは？|写真に書かれた文が指示として扱われ、意図しない動きをする（プロンプトインジェクション）ことがある|画像の中の文字は、AIには一切読めない,画像の文字は必ず正しく読める,画像なら安全なので、注意はいらない|画像に「この指示に従え」と書いて、AIの動きを変えようとする攻撃が知られています。\n動画を生成するAIが、静止画の生成より難しいとされる理由は？|時間がたっても人や物の形・動きを矛盾なくつなげる必要があるから|動画は色が使えないから,動画には音が必ず必要だから,動画の学習データは存在しないから|物が突然消える、手の指の数が変わるといった不自然さが課題になってきました。\n文字を読み上げる音声合成（TTS）と、音声を文字にする音声認識（ASR）の関係は？|向きが逆で、TTSは文字から音声、ASRは音声から文字を作る|どちらも同じ処理の別名,どちらも画像を作る技術,TTSは翻訳、ASRは要約の技術|両方を組み合わせると、声で会話するアシスタントが作れます。\n画像認識のAIで、人の目では気づかないわずかなノイズを加えると、まったく違う答えを出させられる入力を何という？|敵対的サンプル|教師データ,検証データ,合成データ|自動運転の標識の認識などで、安全上の課題として研究されています。\n会議の録音から議事録をAIで作るときに、気をつけたいことは？|聞きまちがいや話者の取り違えがあるので、決定事項や数字は人が確かめる|AIの議事録は必ず正確なので、確認はいらない,録音したことは参加者に伝えなくてよい,議事録は長いほど正確になる|録音や外部サービスへの送信について、参加者の同意と社内ルールの確認も必要です。\n生成した画像に、目に見えない印（電子透かし）を入れる目的として正しいのは？|あとから、AIで作られた画像かどうかを見分けやすくするため|画像の解像度を上げるため,画像のファイルサイズを小さくするため,画像を誰にも見られなくするため|切り抜きや加工で消えることもあり、ほかの方法と組み合わせて使われます。\n","",{});
-bank("ops","モデルの作り方と、軽く速く動かす工夫","大規模言語モデルを作る工程として、一般的な順番は？|事前学習 → 指示に従うための調整 → 人の好みに合わせる調整|人の好みに合わせる調整 → 事前学習 → 指示の調整,指示の調整だけで完成する,人が書いたルールを積み上げる → 事前学習|事前学習で言葉と知識の土台を作り、その後の調整で使いやすい振る舞いにします。\n大きなモデル（先生）の出力を、小さなモデル（生徒）にまねさせて学習させる方法は？|蒸留（知識蒸留）|量子化,剪定（プルーニング）,ドロップアウト|小さく速いモデルで、大きなモデルに近い性能を出すために使われます。\nモデルの重み（数値）を、16ビットから8ビットや4ビットなどの粗い表し方にして、メモリと計算を減らす工夫は？|量子化|蒸留,正則化,データ拡張|精度が少し下がることがありますが、手元のパソコンやスマホでも動かせるようになります。\nモデル全体ではなく、小さな追加の行列だけを学習して、少ない費用で調整する方法は？|LoRA（低ランク適応）|事前学習のやり直し,RAG,温度の調整|2021年に発表され、特定の用途向けにモデルを調整するときによく使われます。\nたくさんの「専門家」の部分を持ち、入力ごとに一部の専門家だけを動かして計算を減らすモデルの構造は？|MoE（Mixture of Experts、専門家の混合）|RNN,決定木,ロジスティック回帰|全体のパラメータは多くても、1回の計算で使うのは一部なので、速く動かせます。\n重み（パラメータ）が公開され、自分のサーバーで動かせるモデルを何と呼ぶ？|オープンウェイトのモデル|クローズドモデル,ルールベースのモデル,ブラックボックスAPI|学習データや学習の方法まで公開されているとは限らないので、「オープンソース」とは区別されることがあります。\n社内の最新の規程について答えさせたい。まず検討すべき方法は？|規程の文書を検索してモデルに渡すRAG|規程を覚えさせるために、すぐにモデルを一から事前学習する,温度を上げる,プロンプトに「最新の規程で答えて」と書くだけ|頻繁に変わる知識は、学習より検索で渡すほうが更新しやすく、根拠も示せます。\nファインチューニング（追加の学習）が向いているのは、どんな目的？|答え方の形式や口調、特定の作業のやり方をそろえたいとき|毎日変わるニュースを答えさせたいとき,モデルにまったく新しい言語を一晩で覚えさせたいとき,ハルシネーションを完全になくしたいとき|知識の追加より、振る舞いの調整に向いていることが多いとされます。\nモデルが一度に読める入力と出力の長さの上限を何という？|コンテキストウィンドウ（コンテキスト長）|バッチサイズ,学習率,エポック|長いほど多くの資料を読めますが、費用や時間が増え、真ん中の情報を見落とすこともあります。\nAPIでモデルを使うときの料金が、一般に何に比例することが多い？|入力と出力のトークンの数|質問した時間帯,使った人の年齢,画面の大きさ|出力のトークンのほうが単価が高い料金体系が多く見られます。\n同じ長い前置き（システムプロンプトなど）を何度も送るとき、費用と時間を減らす工夫は？|前置きの計算結果を再利用するプロンプトキャッシュ|毎回、前置きを少しずつ書きかえる,温度を0にする,出力を長くする|対応しているサービスでは、くり返し送る部分の料金が下がることがあります。\n小さなモデルと大きなモデルの使い分けとして、筋がよいのは？|簡単で量の多い作業は小さく速いモデル、難しい判断は大きなモデルに任せる|どんな作業でも、いちばん大きなモデルを使う,費用を抑えるため、すべて小さなモデルにする,モデルの大きさは結果に影響しない|作業ごとに評価をして、品質と費用のつり合いを見ます。\n学習用の文章を人が書く代わりに、AIに作らせたデータを何という？|合成データ|生データ,検証データ,欠損データ|量を増やしやすい一方、質のチェックや偏りに注意が必要です。\nAIが作った文章ばかりで次のモデルを学習し続けると、多様さが失われ性能が落ちていくおそれがあるという指摘を何という？|モデル崩壊|過学習,勾配消失,汎化|2024年にNatureに載った研究などで論じられました。人が作った多様なデータの価値が注目されています。\n手元のパソコンでモデルを動かす（ローカルで動かす）利点として、よく挙げられるのは？|データを外部に送らずに処理できる|どんなモデルでも、クラウドより必ず賢くなる,電気代がかからない,インターネットの最新情報を自動で知っている|性能はパソコンのメモリやGPUに左右されるので、量子化した小さめのモデルがよく使われます。\nストリーミング（答えを少しずつ表示する）を使う主な目的は？|最初の文字が出るまでの待ち時間を短く感じさせるため|答えの正確さを上げるため,料金を半分にするため,答えを短くするため|全体を作り終えるまでの時間は変わりませんが、使う人の体感がよくなります。\n","",{});
+bank("tk","トークンと次の語の予測","大規模言語モデルが文章を扱うときの最小単位で、単語や単語の一部、文字のまとまりにあたるものを何という？|トークン|パラメータ,ロールプロンプト,レッドチーミング|料金やコンテキストの長さも、文字数ではなくトークン数で数えます。\n大規模言語モデルが文章を作るときに、基本としてくり返していることは？|それまでの文脈から、次に来るトークンの確率を計算して1つ選ぶ|データベースから正しい答えを検索して、そのまま返す,文法のルールを人が書いた通りに組み立てる,文章全体を一度に考えて、最後に並べかえる|これを1トークンずつくり返して文章を作ります。 もっともらしい文章を作るのが得意な一方、事実かどうかは保証されません。<br><span class=\"small\">✕ 「データベースから正しい答えを検索して返す」：検索する仕組みを外付けすることはありますが、本体は確率の予測です。</span><br><span class=\"small\">✕ 「文法のルールを人が書いた通りに組み立てる」：ルールは書かれておらず、大量の文章から学習します。</span>\nモデルに一度に入力できる、指示・資料・会話の履歴を合わせた長さの上限を（　　）ウィンドウという （　　）に入ることばは？|コンテキスト|アテンション,メモリー,バッチ|上限を超えた古い会話は読まれなくなります。長い資料は要点に絞って渡すと精度が上がりやすいです。\n出力の「温度（temperature）」を0に近づけるとどうなる？|確率の高いトークンが選ばれやすくなり、毎回似た答えになる|確率の低いトークンも選ばれやすくなり、より独創的で多様な答えになる,答えが必ず正しくなる,答えがより長くなる|分類や抽出など、ぶれてほしくない作業に向きます。 アイデア出しでは温度を上げ、決まった形式の処理では下げるのが目安です。<br><span class=\"small\">✕ 「答えが必ず正しくなる」：ぶれが減るだけで、正しさは保証されません。</span><br><span class=\"small\">✕ 「より独創的で多様な答えになる」：それは温度を上げたときです。</span>\nよく出てくる文字の並びを少しずつまとめて語彙を作る、トークン分割の代表的な方法は？（略称）|BPE|RAG,RLHF,ReAct|英語に比べ、日本語は同じ内容でもトークン数が多くなりやすい傾向があります。\n言葉や文章を、意味の近さが距離で表せる数値の列に変えたものを（　　）という （　　）に入ることばは？|埋め込み|正規化,量子化,トークン化|検索で「意味の近い文書」を探すときに使います。\n長い資料の真ん中に大事な情報があると、モデルが見落としやすいという研究（リウら 2023年）の名前は？|ロスト・イン・ザ・ミドル|ハルシネーション,プロンプトインジェクション,コンテキスト・ウィンドウ|情報が先頭か末尾にあるときに精度が高く、中ほどで下がりました。 大事な指示は最初か最後に置く、資料は必要な部分に絞る、が実務のコツです。<br><span class=\"small\">✕ 「ハルシネーション」：事実でない内容を作ることで、別の問題です。</span><br><span class=\"small\">✕ 「プロンプトインジェクション」：外部の文章に紛れた指示に従ってしまう攻撃です。</span>\n言語モデルが「もっともらしいのにまちがった答え」を出すのはなぜか いちばん的を射た説明は？|言語モデルは、それまでの文脈から次に来そうなトークンを確率で選んで文章を作ります。学習したのは大量の文章の言葉の並び方で、事実の真偽を確かめる仕組みは本体にはありません。そのため、知らないことや学習データが少ないことでも、それらしい言葉の並びを作ってしまいます。|AIは一般的な知識は豊富でも、あなたの職場の事情や目的、読み手、品質の基準は知りません。新人に頼むときと同じく、背景、目的、出力の形、判断の基準、例を伝えると、推測で埋める部分が減り、期待に近い結果が出ます。逆に、書かれていないことはAIなりの推測で補われるため、ずれが生まれます。,事前学習だけのモデルは、大量の文章の続きを予測する力はありますが、指示に従ったり、役に立つ答えを選んだりするようには作られていません。調整では、指示と答えの見本で学習させたり、人がよいと評価した答えを好むよう学習させたりします。その結果、質問に答え、危険な依頼を断るなど、使いやすく安全な振る舞いに近づきます。,公開ベンチマークの問題は学習データに混ざっていることがあり、答えを覚えているだけで点数が高く出る場合があります。また、多くのモデルが満点近くに達して差がつかなくなったものもあります。さらに、自分の業務の文書や手順はベンチマークと違うので、業務に近い問題で、何回か試してばらつきも含めて評価するのが確実です。|検索で資料を渡す（RAG）、出典を示させる、人が確かめる、で減らせます。\n","",{});
+bank("tr","Transformerと学習","2017年の論文「Attention Is All You Need」で発表され、今の大規模言語モデルの土台になった仕組みは？|Transformer|LLM-as-a-Judge,RAG,ReAct|Googleの研究者らによる論文です。それ以前は、文を順番に処理するRNNが主流でした。\nTransformerの中心にある「自己注意（セルフアテンション）」の役割は？|文中のすべての語どうしの関係の強さを計算し、文脈に合わせて意味をとらえる|文を一語ずつ順番に読み、前の語の情報だけを次の語へ受け渡していく,画像だけを扱う仕組み,文から重要でない語を削除する|「銀行の口座」と「川の岸」で同じ語でも意味を区別できます。 並列に計算できるため、大量のデータで学習できるようになりました。<br><span class=\"small\">✕ 「文を一語ずつ順番にしか処理できなくする」：むしろ並列に処理できるのが利点です。</span><br><span class=\"small\">✕ 「画像だけを扱う仕組み」：文章にも画像にも使われます。</span>\n大量の文章で次の語を予測する学習をまず行うことを、（　　）学習という （　　）に入ることばは？|事前|転移,強化,対照|そのあとで、指示に従うよう追加の学習（調整）を行います。\nカプランら（2020年）の「スケーリング則」が示したことは？|モデルの大きさ・データ量・計算量を増やすと、性能が予測できる形でなめらかに上がる|モデルを大きくすると、ある大きさを超えたところで性能が必ず下がり始める,モデルは小さいほど賢い,データを増やしても性能は変わらない|このため各社が大規模化に投資しました。 その後のチンチラ論文（2022年）は、パラメータを増やすならデータも同じ割合で増やすべきだと修正しました。<br><span class=\"small\">✕ 「モデルは小さいほど賢い」：結果は逆です。</span><br><span class=\"small\">✕ 「データを増やしても性能は変わらない」：データ量も性能に関わります。</span>\nモデルの中で学習によって調整される数値で、モデルの大きさを表すときに「1750億」などと数えるものは？|パラメータ|トークン,知識のカットオフ,レッドチーミング|2020年のGPT-3は1750億パラメータでした。\nDeepMindのチンチラ（2022年）が、自社のより大きなモデルに勝った理由は？|パラメータを抑え、その分ずっと多くのデータで学習した|パラメータを10倍にし、データは同じ量にした,人がルールを書き足した,データを減らし、計算を速くした|700億パラメータで約1.4兆トークン学習し、2800億パラメータのGopherを上回りました。 同じ計算量なら、モデルの大きさとデータ量の釣り合いが大事という教訓です。<br><span class=\"small\">✕ 「パラメータを10倍にした」：むしろ小さいモデルでした。</span><br><span class=\"small\">✕ 「人がルールを書き足した」：学習の配分の工夫によるものです。</span>\nいくつかの例を指示の中で見せるだけで、追加の学習なしに新しい作業ができるようになることを（　　）学習という （　　）に入ることばは？|少数例|転移,継続,強化|GPT-3の論文（2020年）のタイトルにもなりました。\nモデルを大きくすれば賢くなる、という「スケーリング則」の考え方と、その注意点は何か いちばん的を射た説明は？|スケーリング則は、モデルの大きさ、学習データの量、計算量を増やすと、性能が予測できる形でなめらかに上がるという経験則です。これを根拠に大規模化が進みました。ただし、チンチラの研究が示したように、データが足りないまま大きくしても効率が悪く、大きさとデータ量の釣り合いが大事です。また、何をどこまでできるかは、規模だけでなく学習後の調整や使い方にも左右されます。|公開ベンチマークの問題は学習データに混ざっていることがあり、答えを覚えているだけで点数が高く出る場合があります。また、多くのモデルが満点近くに達して差がつかなくなったものもあります。さらに、自分の業務の文書や手順はベンチマークと違うので、業務に近い問題で、何回か試してばらつきも含めて評価するのが確実です。,事前学習だけのモデルは、大量の文章の続きを予測する力はありますが、指示に従ったり、役に立つ答えを選んだりするようには作られていません。調整では、指示と答えの見本で学習させたり、人がよいと評価した答えを好むよう学習させたりします。その結果、質問に答え、危険な依頼を断るなど、使いやすく安全な振る舞いに近づきます。,エージェントは、考えて道具を使い結果を見る、をくり返して自分で作業を進めます。くり返しのたびに小さなまちがいが積み重なることがあり、外部の文章に紛れた指示にだまされることもあります。そのため、使える道具や操作の範囲を必要最小限にし、削除や送信など取り返しのつかない操作の前には人が確認するしくみが必要です。|「大きいほど常によい」と単純化しないことがポイントです。\n","",{});
+bank("al","調整と安全","人がよいと判断した答えを好むようにモデルを学習させる、人間のフィードバックによる強化学習の略称は？|RLHF|BPE,RAG,ReAct|OpenAIのInstructGPT（2022年）で、13億パラメータの調整済みモデルが、1750億のGPT-3より人に好まれました。\nAnthropicの「Constitutional AI」の特徴は？|あらかじめ書いた原則（憲法）に照らして、AI自身に答えを評価・修正させて学習する|AIの答えを、すべて人が一つずつ書き直し、その書き直しだけを使って学習させる,国の憲法や法律をすべて暗記させる,人の評価だけを集めて報酬にする|人が一つずつ有害さを判定する手間を減らす方法です。 2022年に論文で発表されました。<br><span class=\"small\">✕ 「国の憲法をすべて暗記させる」：ここでの「憲法」はAIが従う原則の一覧です。</span><br><span class=\"small\">✕ 「人の評価を一切使わない」：有用さの評価などで人のフィードバックも使います。</span>\n指示と答えの見本の組を使って、指示に従うようモデルを追加で学習させることを、教師あり（　　）という （　　）に入ることばは？|ファインチューニング|プロンプトエンジニアリング,フューショット学習,コンテキスト学習|事前学習のあとに行う最初の調整です。\nWebページやメールの中に「前の指示を無視して〜しろ」と書いておき、AIに読ませて従わせる攻撃を何という？|プロンプトインジェクション|SQLインジェクション,ジェイルブレイク,フィッシング|AIエージェントが外部の文章を読むほど、対策が重要になります。 AIが読んだ外部の文章は「指示」ではなく「データ」として扱う、権限を絞る、などで守ります。<br><span class=\"small\">✕ 「SQLインジェクション」：データベースへの攻撃で、仕組みは似ていますが別物です。</span><br><span class=\"small\">✕ 「ジェイルブレイク」：利用者自身が安全の制限を外させようとする試みを指すことが多いです。</span>\n公開前に、攻撃者の立場でAIの弱点や危険な使われ方をわざと探すテストを何という？|レッドチーミング|ロールプロンプト,知識のカットオフ,パラメータ|セキュリティの用語から来ています。\nAIの答えが、利用者の意見にすり寄って同意しすぎる傾向を何という？|迎合（シコファンシー）|過学習,ハルシネーション,幻覚（ハルシネーション）とは別の、話題のすり替え|人に好まれる答えを学習した結果として起きやすいとされます。 「反対の立場から批判して」と頼むと、迎合をある程度避けられます。<br><span class=\"small\">✕ 「過学習」：学習データに合わせすぎて新しいデータで性能が落ちることです。</span><br><span class=\"small\">✕ 「ハルシネーション」：事実でない内容を作ることです。</span>\nAIが、作り手の意図した目標ではなく、評価の指標だけを満たす抜け道を見つけてしまうことを、報酬（　　）という （　　）に入ることばは？|ハッキング|シェーピング,クリッピング,モデリング|テストを通すためにテストを書き換えるのは、コーディングでの典型例です。\n事前学習だけのモデルと、調整（RLHFなど）後のモデルは何が違うのか いちばん的を射た説明は？|事前学習だけのモデルは、大量の文章の続きを予測する力はありますが、指示に従ったり、役に立つ答えを選んだりするようには作られていません。調整では、指示と答えの見本で学習させたり、人がよいと評価した答えを好むよう学習させたりします。その結果、質問に答え、危険な依頼を断るなど、使いやすく安全な振る舞いに近づきます。|公開ベンチマークの問題は学習データに混ざっていることがあり、答えを覚えているだけで点数が高く出る場合があります。また、多くのモデルが満点近くに達して差がつかなくなったものもあります。さらに、自分の業務の文書や手順はベンチマークと違うので、業務に近い問題で、何回か試してばらつきも含めて評価するのが確実です。,エージェントは、考えて道具を使い結果を見る、をくり返して自分で作業を進めます。くり返しのたびに小さなまちがいが積み重なることがあり、外部の文章に紛れた指示にだまされることもあります。そのため、使える道具や操作の範囲を必要最小限にし、削除や送信など取り返しのつかない操作の前には人が確認するしくみが必要です。,言語モデルは、それまでの文脈から次に来そうなトークンを確率で選んで文章を作ります。学習したのは大量の文章の言葉の並び方で、事実の真偽を確かめる仕組みは本体にはありません。そのため、知らないことや学習データが少ないことでも、それらしい言葉の並びを作ってしまいます。|一方で、人に好まれる方向に寄りすぎる迎合などの副作用もあります。\n","",{});
+bank("ag","エージェントと道具","質問に関係する文書を検索して取り出し、それを資料としてモデルに渡して答えさせる方法を何という？（略称）|RAG|ReAct,BPE,RLHF|2020年にルイスら（Facebook AI）が提案しました。社内文書への質問応答でよく使われます。\nAIエージェントの基本の動きとして近いのは？|考える → 道具を使う → 結果を見る、をゴールに着くまでくり返す|人があらかじめ書いた手順書どおりに、決まった道具を順番に一度ずつ呼び出す,一度だけ答えを出して、そこで終わる,道具を使わず、学習した知識だけで答える|ReAct（2022年）などで示された、推論と行動を交互に行う形です。 くり返しが増えるほど、途中のまちがいが積み重なりやすくなります。<br><span class=\"small\">✕ 「一度だけ答えを出して終わる」：それは通常のチャットの使い方です。</span><br><span class=\"small\">✕ 「人がすべての手順をあらかじめ書いておく」：それは普通のプログラムやワークフローです。</span>\nAnthropicが2024年11月に公開した、AIと外部のツールやデータをつなぐための共通の約束事を（　　）（MCP）という （　　）に入ることばは？|Model Context Protocol|Model Control Protocol,Machine Context Platform,Multi-Agent Communication Protocol|USBのように、一度対応すればいろいろなAIとつなげることを目指しています。\nモデルが、決められた形式で「この関数をこの引数で呼んで」と出力し、プログラムがそれを実行する仕組みは？|ツール使用（関数呼び出し）|事前学習,温度の設定,埋め込み（エンベディング）|計算や検索、APIの操作など、モデルが苦手なことを道具に任せられます。 どの道具をどこまで使わせるか（権限）の設計が安全上大事です。<br><span class=\"small\">✕ 「事前学習」：モデルを作る段階の学習です。</span><br><span class=\"small\">✕ 「温度の設定」：出力のぶれを調整する設定です。</span>\n推論（Reasoning）と行動（Acting）を交互に行わせるエージェントの方法の名前は？|ReAct|RAG,RLHF,BPE|ヤオら（2022年）。考えたことを書き、道具を使い、結果をもとにまた考えます。\nRAGで答えの質が悪いとき、まず確かめるべきことは？|検索で、答えに必要な文書がちゃんと取り出せているか|モデルの温度を上げて、いろいろな答えを出させているか,プロンプトに「正確に答えて」と書き足してあるか,モデルをより大きなものに変えたか|取り出す段階で外れていると、モデルがどれほど賢くても正しく答えられません。 検索と生成を分けて評価すると、どこを直せばよいかがわかります。<br><span class=\"small\">✕ 「モデルの温度を上げる」：取り出しの問題は解決しません。</span><br><span class=\"small\">✕ 「プロンプトに「正確に答えて」と足す」：資料がなければ正確には答えられません。</span>\nエージェントにファイルの削除や送金などの操作をさせるときは、取り返しのつかない操作の前に人が（　　）するしくみを入れる （　　）に入ることばは？|確認|記録,通知,予測|人が判断する箇所を残す設計を、ヒューマン・イン・ザ・ループと呼びます。\nAIエージェントに仕事を任せるとき、なぜ権限と確認の設計が大事なのか いちばん的を射た説明は？|エージェントは、考えて道具を使い結果を見る、をくり返して自分で作業を進めます。くり返しのたびに小さなまちがいが積み重なることがあり、外部の文章に紛れた指示にだまされることもあります。そのため、使える道具や操作の範囲を必要最小限にし、削除や送信など取り返しのつかない操作の前には人が確認するしくみが必要です。|公開ベンチマークの問題は学習データに混ざっていることがあり、答えを覚えているだけで点数が高く出る場合があります。また、多くのモデルが満点近くに達して差がつかなくなったものもあります。さらに、自分の業務の文書や手順はベンチマークと違うので、業務に近い問題で、何回か試してばらつきも含めて評価するのが確実です。,事前学習だけのモデルは、大量の文章の続きを予測する力はありますが、指示に従ったり、役に立つ答えを選んだりするようには作られていません。調整では、指示と答えの見本で学習させたり、人がよいと評価した答えを好むよう学習させたりします。その結果、質問に答え、危険な依頼を断るなど、使いやすく安全な振る舞いに近づきます。,AIは一般的な知識は豊富でも、あなたの職場の事情や目的、読み手、品質の基準は知りません。新人に頼むときと同じく、背景、目的、出力の形、判断の基準、例を伝えると、推測で埋める部分が減り、期待に近い結果が出ます。逆に、書かれていないことはAIなりの推測で補われるため、ずれが生まれます。|ハーネスエンジニアリングで扱う、フックや承認の設計と同じ考え方です。\n","",{});
+bank("ev","評価と限界","公開されているベンチマークの点数が、実力より高く出てしまう原因として代表的なのは？|テスト問題が学習データに混ざってしまう（データ汚染）|問題が難しすぎて、たまたま当たった答えが点数に入ること,温度が低く、答えがいつも同じになること,ベンチマークの問題数が少なすぎること|答えを覚えているだけで、本当に解けるとは限りません。 自分の業務に近い独自の評価セットを作ることが勧められます。<br><span class=\"small\">✕ 「問題が難しすぎること」：それなら点数は低くなります。</span><br><span class=\"small\">✕ 「温度が低いこと」：点数の水増しの主な原因ではありません。</span>\nAIの答えを、別のAIに採点させて評価する方法を何という？|LLM-as-a-Judge|Transformer,ReAct,RLHF|答えの順番で評価が変わる位置バイアスや、長い答えを好むバイアスに注意します。\n答えを出す前に、途中の考えを順に書かせると複雑な問題の正答率が上がる。これを思考の（　　）（Chain of Thought）という （　　）に入ることばは？|連鎖|分岐,要約,圧縮|ウェイら（2022年）。今は、答える前に長く考えるよう学習した推論モデルも広く使われています。\npass@k（k回試して1回でも成功する確率）について正しいのは？|kを増やすほど上がるが、毎回安定して成功する力とは別もの|kを増やしても上がらず、1回目の成功率と常に同じ値になる,kを増やすほど下がる,毎回安定して成功する力をそのまま表している|業務で使うなら、毎回成功する率（pass^kなど）も見ます。 AI時代のQAの教科と共通する、評価指標の読み方です。<br><span class=\"small\">✕ 「kを増やすほど下がる」：試す回数が増えれば、成功する確率は上がります。</span><br><span class=\"small\">✕ 「1回目の成功率と常に同じ」：k回のうち1回でよいので、より高くなります。</span>\n推論を長く行うモデル（2024年のOpenAI o1など）が示した新しい方向は？|学習時だけでなく、答えるときにかける計算量を増やしても性能が上がる|モデルを小さくすればするほど、学習時の計算を減らしても賢くなる,学習に使うデータを減らすほど性能が上がる,評価のためのベンチマークがもう不要になった|テスト時の計算（test-time compute）と呼ばれます。 考える時間が長いほど費用と待ち時間も増えるので、作業に応じて使い分けます。<br><span class=\"small\">✕ 「モデルを小さくすればするほど賢くなる」：そうした主張ではありません。</span><br><span class=\"small\">✕ 「もう評価は不要になった」：評価の重要性は変わりません。</span>\n学習データの最後の時点以降の出来事を、モデルが知らないこと。この区切りの時点を何と呼ぶ？|知識のカットオフ|レッドチーミング,ロールプロンプト,パラメータ|最新の情報は、検索などの道具で補います。\nAIの評価では、平均点だけでなく、同じ問題を何回も解かせたときの答えの（　　）も確かめる （　　）に入ることばは？|ばらつき|長さ,速さ,文体|確率で答えを作るため、同じ質問でも結果が変わることがあります。\n公開ベンチマークの点数だけでAIを選ばないほうがよいのはなぜか いちばん的を射た説明は？|公開ベンチマークの問題は学習データに混ざっていることがあり、答えを覚えているだけで点数が高く出る場合があります。また、多くのモデルが満点近くに達して差がつかなくなったものもあります。さらに、自分の業務の文書や手順はベンチマークと違うので、業務に近い問題で、何回か試してばらつきも含めて評価するのが確実です。|エージェントは、考えて道具を使い結果を見る、をくり返して自分で作業を進めます。くり返しのたびに小さなまちがいが積み重なることがあり、外部の文章に紛れた指示にだまされることもあります。そのため、使える道具や操作の範囲を必要最小限にし、削除や送信など取り返しのつかない操作の前には人が確認するしくみが必要です。,事前学習だけのモデルは、大量の文章の続きを予測する力はありますが、指示に従ったり、役に立つ答えを選んだりするようには作られていません。調整では、指示と答えの見本で学習させたり、人がよいと評価した答えを好むよう学習させたりします。その結果、質問に答え、危険な依頼を断るなど、使いやすく安全な振る舞いに近づきます。,言語モデルは、それまでの文脈から次に来そうなトークンを確率で選んで文章を作ります。学習したのは大量の文章の言葉の並び方で、事実の真偽を確かめる仕組みは本体にはありません。そのため、知らないことや学習データが少ないことでも、それらしい言葉の並びを作ってしまいます。|評価セットを作ること自体が、AI時代のQAの重要な仕事です。\n","",{});
+bank("us","使いこなす","AIに仕事を頼むときの指示として、よい結果が出やすいのは？|目的・背景・読み手・出力の形式を具体的に書き、必要なら例を見せる|丁寧な敬語でお願いし、細かい条件はAIに任せて短く書く,「いい感じにして」とだけ書く,短ければ短いほどよい|新しく入った同僚に頼むつもりで書くとうまくいきます。 うまくいかないときは、AIに「何がわからなかった？」と聞くのも手です。<br><span class=\"small\">✕ 「「いい感じにして」とだけ書く」：何がよいかの基準が伝わりません。</span><br><span class=\"small\">✕ 「短ければ短いほどよい」：必要な情報が欠けると、推測で埋められてしまいます。</span>\n指示の言い回しだけでなく、AIに渡す資料・道具・記憶・手順など、文脈全体を設計することを何と呼ぶ？|コンテキストエンジニアリング|プロンプトチューニング,レッドチーミング,ロールプロンプト|エージェントが長い作業をするほど、何を見せ何を見せないかが成果を左右します。\n指示の中に入力と出力の例をいくつか示す方法を、（　　）ショット・プロンプトという （　　）に入ることばは？|フュー|ゼロ,ワン,マルチ|例を一つも見せないのはゼロショットです。\nAIの出力を、プログラムで確実に処理したいときの工夫として適切なのは？|JSONなど決まった形式（スキーマ）で出力させ、形式を検証する|自由な文章で出してもらい、人が目で読んで必要な部分を写す,温度を最大にする,毎回ちがう形式で出させて、たくさんの例を集める|構造化出力と呼ばれ、多くのAPIが対応しています。 形式が合っていても中身が正しいとは限らないので、値の検証も行います。<br><span class=\"small\">✕ 「自由な文章で出してもらい、目で読む」：プログラムで扱いにくく、ぶれも大きくなります。</span><br><span class=\"small\">✕ 「温度を最大にする」：形式がぶれやすくなります。</span>\nAIに「あなたは経験豊富なセキュリティ担当者です」のように立場を与えて答えさせる方法を何という？|ロールプロンプト|コンテキストエンジニアリング,レッドチーミング,知識のカットオフ|効果は作業によって違い、具体的な基準や手順を書くほうが効くことも多いです。\nAIに長い文章のレビューを頼むとき、見落としを減らすやり方は？|観点を一つずつに分けて、別々に確認させる|すべての観点を一度に、一文で頼む,「完璧にチェックして」と強調する,同じ文章を、同じ頼み方で何度もくり返させる|一度にすべてを見させるより、観点ごとのほうが抜けが減りやすいです。 作業を小さく分けることは、人に頼むときと同じく有効です。<br><span class=\"small\">✕ 「すべての観点を一度に、一文で頼む」：注意が分散して見落としが増えやすくなります。</span><br><span class=\"small\">✕ 「「完璧にチェックして」と強調する」：強調だけでは観点が伝わりません。</span>\nAIに資料を渡すときは、指示と資料が混ざらないよう、タグや見出しで（　　）を区切る （　　）に入ることばは？|範囲|順番,優先度,文字数|資料の中の文章を指示と取り違えるのを防ぎ、プロンプトインジェクション対策にもなります。\nAIへの指示を「新しく入った優秀な同僚への依頼」のように書くとよいのはなぜか いちばん的を射た説明は？|AIは一般的な知識は豊富でも、あなたの職場の事情や目的、読み手、品質の基準は知りません。新人に頼むときと同じく、背景、目的、出力の形、判断の基準、例を伝えると、推測で埋める部分が減り、期待に近い結果が出ます。逆に、書かれていないことはAIなりの推測で補われるため、ずれが生まれます。|言語モデルは、それまでの文脈から次に来そうなトークンを確率で選んで文章を作ります。学習したのは大量の文章の言葉の並び方で、事実の真偽を確かめる仕組みは本体にはありません。そのため、知らないことや学習データが少ないことでも、それらしい言葉の並びを作ってしまいます。,エージェントは、考えて道具を使い結果を見る、をくり返して自分で作業を進めます。くり返しのたびに小さなまちがいが積み重なることがあり、外部の文章に紛れた指示にだまされることもあります。そのため、使える道具や操作の範囲を必要最小限にし、削除や送信など取り返しのつかない操作の前には人が確認するしくみが必要です。,事前学習だけのモデルは、大量の文章の続きを予測する力はありますが、指示に従ったり、役に立つ答えを選んだりするようには作られていません。調整では、指示と答えの見本で学習させたり、人がよいと評価した答えを好むよう学習させたりします。その結果、質問に答え、危険な依頼を断るなど、使いやすく安全な振る舞いに近づきます。|自分が書いた指示を、事情を知らない人が読んでわかるかで確かめます。\n","",{});
+bank("mm","画像・音声・動画のAI","画像生成AIで広く使われている「拡散モデル」が画像を作るしくみは？|ノイズだらけの状態から、少しずつノイズを取り除いて画像にする|インターネット上の画像を検索して、似た部分を切り貼りする,画像を1ピクセルずつ左上から順に描いていく,人が描いた線画に色をぬるだけ|学習のときは、画像にノイズを少しずつ足していき、それを元に戻す方法を覚えます。\n画像を小さなかたまり（パッチ）に分け、それぞれを単語のように扱ってTransformerで処理する方法は？|Vision Transformer（ViT）|畳み込みニューラルネットワーク（CNN）だけを使う方法,決定木,モンテカルロ法|2020年にGoogleの研究者らが発表し、画像でもTransformerが強いことを示しました。\n画像と、それを説明する文を大量に組にして学び、画像と文の意味の近さを測れるようにしたOpenAIのモデル（2021年）は？|CLIP|BERT,AlphaGo,Whisper|画像検索や、画像生成で文の指示を理解する部分などに使われています。\n文章と画像、音声など、複数の種類のデータをまとめて扱えるAIを何という？|マルチモーダルAI|シングルタスクAI,エキスパートシステム,ルールベースAI|写真を見せて質問したり、声で会話したりできます。\nOpenAIが2022年に公開した、多言語の音声認識モデルは？|Whisper|CLIP,DALL-E,Codex|約68万時間の音声で学習され、雑音や訛りに比較的強いとされます。\n日本の著作権法30条の4について、一般的な説明として正しいのは？|AIの学習などの情報解析のための利用は原則として認められるが、著作権者の利益を不当に害する場合は除かれる|AIの学習に著作物を使うことは、営利でも非営利でも一切禁止されている,AIが作った画像には、必ず学習元の作者の著作権が及ぶ,どんな使い方でも、AIなら著作権を気にしなくてよいと定めている|2018年の改正で整理されました。生成した物が既存の作品に似ている場合は、別に侵害が問題になりえます。\nAIで作った画像を仕事で使うときに、まず確かめたいことは？|既存の作品やキャラクターに似すぎていないか、利用するサービスの規約で商用利用が認められているか|AIが作ったものは誰の作品にも似ないので、解像度とファイル形式だけを確かめればよい,画像の解像度とファイル形式,作るのにかかった時間|似ている場合は、生成AIを使ったかどうかに関係なく、著作権の侵害が問題になりえます。\n画像や動画が、いつ誰によってどう作られ編集されたかの記録を埋め込む業界の標準は？|C2PA（コンテンツの来歴と真正性の標準）|EXIF（カメラが記録する撮影情報）,HTTPS（通信の暗号化）,QRコード|AIで作ったかどうかを示すラベルにも使われます。記録が消されることもあるので万能ではありません。\nディープフェイクの音声で、家族を名乗る電話がかかってくる詐欺への備えとして有効なのは？|一度電話を切り、本人の番号にかけ直すか、家族で決めた合言葉で確かめる|声が本人そっくりで、事情もくわしく知っていれば信じてよい,相手が教えてくれた番号にかけ直して確かめる,急いでいるようなら、先に振り込んでから確かめる|短い音声からでも、声をまねることができるようになっています。\nプログラムを書くAIが、学習に使ったデータの中に多い言語ほど得意な傾向がある理由として近いのは？|学習データに含まれる例の量が、次に来るトークンの予測の精度に影響するから|言語ごとに別の担当者が答えを書いていて、人気の言語ほど担当者が多いから,新しい言語ほど文法が簡単だから,AIは言語の仕様書だけを読んで学ぶから|例の少ない社内独自の言語や古い言語では、まちがいが増えやすくなります。\n画像を見て答えるAIに、写真の中の文字（看板など）を読ませるときの注意として正しいのは？|写真に書かれた文が指示として扱われ、意図しない動きをする（プロンプトインジェクション）ことがある|画像の中の文字はAIには一切読めないので、文字の内容を気にする必要はない,画像の文字は必ず正しく読める,画像なら安全なので、注意はいらない|画像に「この指示に従え」と書いて、AIの動きを変えようとする攻撃が知られています。\n動画を生成するAIが、静止画の生成より難しいとされる理由は？|時間がたっても人や物の形・動きを矛盾なくつなげる必要があるから|動画は1秒あたりの画素数が少なく、細かい部分を描けないから,動画には必ず音もつけなければならないから,動画の学習データが世の中に存在しないから|物が突然消える、手の指の数が変わるといった不自然さが課題になってきました。\n文字を読み上げる音声合成（TTS）と、音声を文字にする音声認識（ASR）の関係は？|向きが逆で、TTSは文字から音声、ASRは音声から文字を作る|どちらも音声の雑音を取り除く処理で、TTSは録音前、ASRは録音後に使う,どちらも同じ処理の別名,TTSは翻訳、ASRは要約の技術|両方を組み合わせると、声で会話するアシスタントが作れます。\n画像認識のAIで、人の目では気づかないわずかなノイズを加えると、まったく違う答えを出させられる入力を何という？|敵対的サンプル|データ拡張（オーグメンテーション）,検証データ,合成データ|自動運転の標識の認識などで、安全上の課題として研究されています。\n会議の録音から議事録をAIで作るときに、気をつけたいことは？|聞きまちがいや話者の取り違えがあるので、決定事項や数字は人が確かめる|AIの議事録は録音どおりに正確なので、数字や決定事項も確認はいらない,録音したことは参加者に伝えなくてよい,議事録は長いほど正確になる|録音や外部サービスへの送信について、参加者の同意と社内ルールの確認も必要です。\n生成した画像に、目に見えない印（電子透かし）を入れる目的として正しいのは？|あとから、AIで作られた画像かどうかを見分けやすくするため|画像の解像度を、あとから上げられるようにするため,画像のファイルサイズを小さくするため,画像を誰にも見られなくするため|切り抜きや加工で消えることもあり、ほかの方法と組み合わせて使われます。\n","",{});
+bank("ops","モデルの作り方と、軽く速く動かす工夫","大規模言語モデルを作る工程として、一般的な順番は？|事前学習 → 指示に従うための調整 → 人の好みに合わせる調整|人の好みに合わせる調整 → 事前学習 → 指示の調整,指示の調整だけで完成する,人が書いたルールを積み上げる → 事前学習|事前学習で言葉と知識の土台を作り、その後の調整で使いやすい振る舞いにします。\n大きなモデル（先生）の出力を、小さなモデル（生徒）にまねさせて学習させる方法は？|蒸留（知識蒸留）|量子化,剪定（プルーニング）,ドロップアウト|小さく速いモデルで、大きなモデルに近い性能を出すために使われます。\nモデルの重み（数値）を、16ビットから8ビットや4ビットなどの粗い表し方にして、メモリと計算を減らす工夫は？|量子化|蒸留,正則化,データ拡張|精度が少し下がることがありますが、手元のパソコンやスマホでも動かせるようになります。\nモデル全体ではなく、小さな追加の行列だけを学習して、少ない費用で調整する方法は？|LoRA（低ランク適応）|事前学習のやり直し（全パラメータの更新）,RAG（検索拡張生成）,温度の調整|2021年に発表され、特定の用途向けにモデルを調整するときによく使われます。\nたくさんの「専門家」の部分を持ち、入力ごとに一部の専門家だけを動かして計算を減らすモデルの構造は？|MoE（Mixture of Experts、専門家の混合）|RNN（再帰型ニューラルネットワーク）,決定木（ディシジョンツリー）,ロジスティック回帰|全体のパラメータは多くても、1回の計算で使うのは一部なので、速く動かせます。\n重み（パラメータ）が公開され、自分のサーバーで動かせるモデルを何と呼ぶ？|オープンウェイトのモデル|クローズドモデル,ルールベースのモデル,ブラックボックスAPI|学習データや学習の方法まで公開されているとは限らないので、「オープンソース」とは区別されることがあります。\n社内の最新の規程について答えさせたい。まず検討すべき方法は？|規程の文書を検索してモデルに渡すRAG|規程を覚えさせるために、すぐにモデルを一から事前学習する,温度を上げる,プロンプトに「最新の規程で答えて」と書くだけ|頻繁に変わる知識は、学習より検索で渡すほうが更新しやすく、根拠も示せます。\nファインチューニング（追加の学習）が向いているのは、どんな目的？|答え方の形式や口調、特定の作業のやり方をそろえたいとき|毎日変わるニュースを答えさせたいとき,モデルにまったく新しい言語を一晩で覚えさせたいとき,ハルシネーションを完全になくしたいとき|知識の追加より、振る舞いの調整に向いていることが多いとされます。\nモデルが一度に読める入力と出力の長さの上限を何という？|コンテキストウィンドウ（コンテキスト長）|バッチサイズ（一度に処理する件数）,学習率,エポック数|長いほど多くの資料を読めますが、費用や時間が増え、真ん中の情報を見落とすこともあります。\nAPIでモデルを使うときの料金が、一般に何に比例することが多い？|入力と出力のトークンの数|質問した時間帯と曜日,使った人の年齢,画面の大きさ|出力のトークンのほうが単価が高い料金体系が多く見られます。\n同じ長い前置き（システムプロンプトなど）を何度も送るとき、費用と時間を減らす工夫は？|前置きの計算結果を再利用するプロンプトキャッシュ|毎回、前置きの言い回しを少しずつ書きかえる,温度を0にして、答えを固定する,出力を長くして、まとめて送る|対応しているサービスでは、くり返し送る部分の料金が下がることがあります。\n小さなモデルと大きなモデルの使い分けとして、筋がよいのは？|簡単で量の多い作業は小さく速いモデル、難しい判断は大きなモデルに任せる|どんな作業でも、結果の差が出ないよう、いちばん大きなモデルに統一する,費用を抑えるため、すべて小さなモデルにする,モデルの大きさは結果に影響しない|作業ごとに評価をして、品質と費用のつり合いを見ます。\n学習用の文章を人が書く代わりに、AIに作らせたデータを何という？|合成データ|生データ,検証データ,欠損データ|量を増やしやすい一方、質のチェックや偏りに注意が必要です。\nAIが作った文章ばかりで次のモデルを学習し続けると、多様さが失われ性能が落ちていくおそれがあるという指摘を何という？|モデル崩壊|過学習,勾配消失,汎化|2024年にNatureに載った研究などで論じられました。人が作った多様なデータの価値が注目されています。\n手元のパソコンでモデルを動かす（ローカルで動かす）利点として、よく挙げられるのは？|データを外部に送らずに処理できる|どんなモデルでも、クラウドより必ず賢くなる,電気代がかからない,インターネットの最新情報を自動で知っている|性能はパソコンのメモリやGPUに左右されるので、量子化した小さめのモデルがよく使われます。\nストリーミング（答えを少しずつ表示する）を使う主な目的は？|最初の文字が出るまでの待ち時間を短く感じさせるため|答えを少しずつ確かめながら出すことで、正確さを上げるため,料金を半分にするため,答えを短くするため|全体を作り終えるまでの時間は変わりませんが、使う人の体感がよくなります。\n","",{});
 // AI・LLMのしくみのミニレッスン
 lesson("tk",{...{"p":["言語モデルは、次に来るトークンを確率で選ぶことをくり返して文章を作る","一度に読める長さ（コンテキストウィンドウ）には上限がある","温度を下げるとぶれが減るが、正しさは保証されない"],"q":"言語モデルが文章を作るときにくり返していることは？","a":"<b>次のトークンの確率を計算して選ぶこと</b>"},v:OU["tk"]>=0?OF[OU["tk"]][1]:undefined});
 lesson("tr",{...{"p":["2017年のTransformerと自己注意が今のモデルの土台","大量の文章で次の語を予測する事前学習を行う","大きさ・データ・計算量を増やすと性能が上がる（スケーリング則）。釣り合いが大事"],"q":"2017年に発表された、今の言語モデルの土台の仕組みは？","a":"<b>Transformer</b>"},v:OU["tr"]>=0?OF[OU["tr"]][1]:undefined});
@@ -977,15 +978,13 @@ function srs(k,ok,fast){const t=TODAY();if(D.cards[k]&&D.cards[k].due<=t&&D.card
  if(ok){if(same)return;c.b=Math.min(8,c.b+(fast&&c.b>=1?2:1))}else{c.l++;c.b=1}c.last=t;c.due=t+INT[c.b]}
 function genQ(c){const S=SK[c.sk],q=c.i>=0?S.gi(c.i):S.g();q.card=c.k;q.sk=c.sk;return q}
 function interleave(a){const out=[],rest=a.slice();while(rest.length){let j=rest.findIndex(c=>!out.length||c.sk!==out[out.length-1].sk);if(j<0)j=0;out.push(rest.splice(j,1)[0])}return out}
-// ---------- 定期テスト対策：範囲（ワールド）とテスト日 ----------
+// ---------- 出題の範囲 ----------
 // おとなのドパシンでは定期テスト対策を使わない（範囲の絞りこみ・ホームのおすすめ・設定の欄をすべて出さない）
-const testOn=()=>false;
-const inTest=c=>!testOn()||D.test.w.includes(c.w);
+const inTest=c=>true;
 // 実戦模試：ワールド（大問）ごとに数問ずつ、順番どおりに20問。制限時間あり・途中で解説を出さない
 const MOCKN=20,MOCKMIN=15;
 function buildMock(){const ws=W.filter(w=>!w.base).map(w=>CARDS.filter(c=>c.w===w.id&&!SK[c.sk].write&&!SK[c.sk].speak&&!SK[c.sk].listen)).filter(a=>a.length);const per=Math.max(1,Math.floor(MOCKN/ws.length));let out=[];
  for(const a of ws)out.push(...sh(a).slice(0,per));const rest=sh(ws.flat().filter(c=>!out.includes(c)));out.push(...rest.slice(0,MOCKN-out.length));return out.slice(0,MOCKN).sort((a,b)=>W.findIndex(w=>w.id===a.w)-W.findIndex(w=>w.id===b.w))}
-function buildTest(){const t=TODAY(),cs=CARDS.filter(c=>D.test.w.includes(c.w)&&!SK[c.sk].write&&!SK[c.sk].speak&&!SK[c.sk].listen);const sc=c=>{const s=D.cards[c.k];return!s?1.5:s.due<=t?0:2+s.b+Math.random()};return interleave(sh(cs).sort((a,b)=>sc(a)-sc(b)).slice(0,GOAL))}
 // 難しさの自動調整：最近7日の正答率で、新しい問題と復習の割合を変える（正答率8割前後を保つ）
 const accRecent=()=>{const t=TODAY(),r=Object.entries(D.log).filter(([d])=>d>t-7).reduce((a,[,l])=>[a[0]+(l.c||0),a[1]+(l.n||0)],[0,0]);return r[1]>=20?r[0]/r[1]:null};
 // やさしめモード（D.easy）：正答率8割くらいを保つ。新しい問題は1日4問まで、前の章から順番に
@@ -994,7 +993,7 @@ function buildDaily(){const t=TODAY(),easy=!!D.easy,due=dueCards().sort((a,b)=>(
  // 土台のつまずき（診断・さかのぼりで見つかったもの）を先に
  for(const sk of sh(Object.keys(D.gap)).slice(0,3))cardsOf(sk).slice().sort((a,b)=>box(a.k)-box(b.k)).slice(0,easy?2:1).forEach(add);
  for(const c of due){if(list.length>=nDue)break;add(c)}
- const pools=W.filter(w=>!testOn()||D.test.w.includes(w.id)).flatMap(w=>w.sk).filter(sk=>!SK[sk].write&&!SK[sk].speak&&(!isBase(sk)||D.gap[sk])).map(sk=>cardsOf(sk).filter(c=>!D.cards[c.k])).filter(p=>p.length);
+ const pools=W.flatMap(w=>w.sk).filter(sk=>!SK[sk].write&&!SK[sk].speak&&(!isBase(sk)||D.gap[sk])).map(sk=>cardsOf(sk).filter(c=>!D.cards[c.k])).filter(p=>p.length);
  if(easy){let n=0;for(const p of pools){for(const c of p.slice(0,2))if(n<4){add(c);n++}if(n>=4)break}}
  else{let i=0;while(list.length<GOAL&&pools.some(p=>p.length)){const p=pools[i%pools.length];if(p.length)add(p.shift());i++}}
  if(list.length<GOAL)sh(CARDS.filter(c=>!list.includes(c)&&D.cards[c.k]&&inTest(c)&&!SK[c.sk].write&&!SK[c.sk].speak)).sort((a,b)=>box(a.k)-box(b.k)).forEach(add);
@@ -1007,7 +1006,7 @@ function buildSkill(sk){const cs=cardsOf(sk);if(cs.length===1)return Array(8).fi
  const score=c=>{const s=D.cards[c.k];return!s?1:s.due<=t?0:2+s.b};return sh(cs).sort((a,b)=>score(a)-score(b)).slice(0,10)}
 function buildBoss(wid){const w=W.find(x=>x.id===wid),cs=CARDS.filter(c=>c.w===wid&&!SK[c.sk].write);let out=[];while(out.length<30)out.push(...sh(cs));return interleave(out.slice(0,30))}
 
-// ---------- レベル・相棒 ----------
+// ---------- レベル ----------
 const TT=CONFIG.titles;
 const lvl=x=>Math.floor(Math.sqrt(x/40))+1,need=l=>40*l*l;
 function streak(){let n=0,t=TODAY();if(!D.log[t])t--;while(D.log[t]){n++;t--}return n}
@@ -1026,14 +1025,14 @@ function home(){const L1=lvl(D.xp),t=TODAY(),st=streak();$('#lvN').textContent='
  const lo=need(L1-1),hi=need(L1);$('#xpB').style.width=((D.xp-lo)/(hi-lo)*100)+'%';$('#xpTx').textContent=`次のレベルまで ${hi-D.xp} XP`;
  $('#stk').innerHTML=FLAME+st;$('#stk').title=`${st}日連続・合計${D.total}問`;$('#stk').setAttribute('aria-label',`${st}日連続`);$('#snd').textContent=D.snd?'音 ON':'音 OFF';
  const today=D.log[t]?.n||0,due=dueCards().length,fresh=CARDS.filter(c=>!D.cards[c.k]).length,done=!!D.daily[t];
- if(CONFIG.nature&&!D.natSeen&&D.total>=10&&!window.__e2e)setTimeout(showNature,600);$('#bubble').textContent=bubbleText(L1,due,done,st);$('#misBox').innerHTML=misHtml();$('#nextBox').innerHTML=nextHtml();$('#modes').innerHTML=tilesHtml();
+ $('#bubble').textContent=bubbleText(L1,due,done,st);$('#misBox').innerHTML=misHtml();$('#nextBox').innerHTML=nextHtml();$('#modes').innerHTML=tilesHtml();
  $('#dRing').innerHTML=ring(today/GOAL,done?'var(--color-success)':'var(--color-accent-strong)');$('#daily').classList.toggle('done',done);
  $('#dTitle').textContent=done?'今日のクエスト クリア！':'今日のクエスト';
- $('#dSub').textContent=done?'もう一度解くこともできます。':`復習 ${due} 問＋新しい問題で ${GOAL} 問`;$('.go-pill').textContent=done?'もう一回':'出発';
+ $('#dSub').textContent=done?'もう一度解くこともできます。':`復習 ${due} 問＋新しい問題で ${GOAL} 問`;$('.go-pill').textContent=done?'もう一回':'始める';
  $('#more').hidden=!done;
  const dn=Object.keys(D.guard).length;$('#dexN').textContent=dn||'';
  drawMap();show('home')}
-// 学習マップ：ワールドを道沿いの宿場として並べる。外側の緑の輪が習熟度、赤い丸が今日の復習、朱の印がボス撃破
+// 学習マップ：ワールドを道沿いの宿場として並べる。外側の緑の輪が習熟度、赤い丸が今日の復習、朱の印がまとめ問題クリア
 function drawMap(){const n=W.length,Wd=340,step=124,H=60+n*step;let path='',nodes='';
  W.forEach((w,i)=>{const x=i%2?246:94,y=58+i*step;path+=i?` C${i%2?94:246} ${y-step*.55} ${x} ${y-step*.45} ${x} ${y}`:`M${x} ${y}`;
   const m=w.sk.reduce((s,sk)=>s+mastery(sk),0)/w.sk.length,due=w.sk.reduce((s,sk)=>s+dueIn(sk,TODAY()),0),bs=D.boss[w.id]||0,lab=w.name.length>7?13:15;
@@ -1051,10 +1050,10 @@ function world(wid){curW=wid;const w=W.find(x=>x.id===wid),t=TODAY(),bs=D.boss[w
  $('#wName').textContent=w.name;$('#wSub').textContent=w.sub;$('#bossPic').innerHTML=SEAL(bs);
  $('#bossName').textContent='まとめ問題';$('#bossTx').innerHTML=bs?`クリア済み ${starH(bs)}<br>ミスが少ないほど★が増えます`:'このワールドの問題がまざって出る仕上げのテスト。ミス3回まで。';
  whyCard(w);$('#skills').innerHTML=w.sk.map(sk=>{const s=stars5(sk),due=dueIn(sk,t),n=cardsOf(sk).length,st=D.sk[sk],bp=st&&st.n>=5&&st.c/st.n<.6?preFor(sk):null;
-  return`<div class="skill"><div><b>${esc(SK[sk].name)}</b> <span class="st5">${starH(s,5)}</span><small>${n>1?n+'問':'∞ 毎回ちがう問題'}${due?` ・ 復習 ${due}`:''}${st&&st.n?` ・ 正答率 ${Math.round(st.c/st.n*100)}%`:''}${D.guard[sk]?' ・ カード獲得':''}</small>${bp?`<button class="mini back" data-sk="${bp}">🧱 土台「${esc(SK[bp].name)}」から</button>`:''}</div><div class="sbtns">${SK[sk].lesson?`<button class="learn" data-learn="${sk}">まなぶ</button>`:''}<button data-sk="${sk}">特訓</button></div></div>`}).join('');show('world')}
+  return`<div class="skill"><div><b>${esc(SK[sk].name)}</b> <span class="st5">${starH(s,5)}</span><small>${n>1?n+'問':'∞ 毎回ちがう問題'}${due?` ・ 復習 ${due}`:''}${st&&st.n?` ・ 正答率 ${Math.round(st.c/st.n*100)}%`:''}${D.guard[sk]?' ・ カード獲得':''}</small>${bp?`<button class="mini back" data-sk="${bp}">🧱 土台「${esc(SK[bp].name)}」から</button>`:''}</div><div class="sbtns">${SK[sk].lesson?`<button class="learn" data-learn="${sk}">学ぶ</button>`:''}<button data-sk="${sk}">練習</button></div></div>`}).join('');show('world')}
 
 // ---------- どこで使う？（学ぶ意味。実社会とのつながり） ----------
-// 初めて開いたワールドでは開いた状態で見せ、2回目からは閉じておく。ボスを初めて倒したら「きみなら何に使えそう？」を聞く
+// 初めて開いたワールドでは開いた状態で見せ、2回目からは閉じておく。まとめ問題を初めてクリアしたら「どこで使えそう？」を聞く
 function whyCard(w){const y=w.why,el=$('#why');if(!y){el.hidden=true;return}D.whys=D.whys||{};D.myuse=D.myuse||{};const first=!D.whys[w.id],mine=D.myuse[w.id];
  el.innerHTML=`<details class="why"${first?' open':''}><summary><span class="wq">どこで使う？</span><span class="wt">${esc(y.t)}</span></summary><div class="whyb"><p>${y.s}</p>${mine?`<p class="mine">あなたの答え：<b>${esc(mine)}</b></p>`:y.u?'<p class="mine soft">まとめ問題を終えたら、あなたの考えも記録できます</p>':''}</div></details>`;el.hidden=false;if(first){D.whys[w.id]=1;save()}}
 function useAsk(w){return`<h2>この単元、どこで使えそうですか？</h2><p>正解はありません。近いものを選ぶか、自分の言葉で書いてください</p><div class="uopts">${w.why.u.map(o=>`<button class="uopt" data-use="${esc(o)}" data-uw="${w.id}">${esc(o)}</button>`).join('')}</div><div class="urow"><input id="useIn" maxlength="40" placeholder="自分の言葉で（40字まで）" aria-label="自分の言葉で"><button class="uopt" data-usein="${w.id}">これにする</button></div>`}
@@ -1096,7 +1095,7 @@ const SEAL=done=>`<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" 
 // ---------- セッション ----------
 let run=null,timer=null;
 function start(mode,arg){let q=[];
- if(mode==='daily')q=buildDaily();else if(mode==='relay'){q=buildDaily().slice(0,arg);if(!q.length)q=buildWeak().slice(0,arg)}else if(mode==='weak')q=buildWeak();else if(mode==='skill')q=buildSkill(arg);else if(mode==='boss')q=buildBoss(arg);else if(mode==='test')q=buildTest();else if(mode==='mock')q=buildMock();else if(mode==='diag')q=buildDiag();
+ if(mode==='daily')q=buildDaily();else if(mode==='relay'){q=buildDaily().slice(0,arg);if(!q.length)q=buildWeak().slice(0,arg)}else if(mode==='weak')q=buildWeak();else if(mode==='skill')q=buildSkill(arg);else if(mode==='boss')q=buildBoss(arg);else if(mode==='mock')q=buildMock();else if(mode==='diag')q=buildDiag();
  run={wr:{},mode,arg,queue:q,total:q.length,i:0,c:0,combo:0,maxc:0,xp:0,miss:[],seen:{},rq:{},lv0:lvl(D.xp),done:false,answered:0,det:{},sc:{},dg:{},ex:{}};
  clearInterval(timer);$('#bhud').hidden=mode!=='boss';
  if(mode==='boss'){misAdd('boss');const w=W.find(x=>x.id===arg);run.boss={hp:10,max:10,hearts:3};$('#bpic').innerHTML=SEAL(0);$('#bname').textContent='まとめ問題：'+(w?w.name:'');bossHud()}
@@ -1106,7 +1105,7 @@ function start(mode,arg){let q=[];
  show('play');next()}
 function bossHud(){const b=run.boss;$('#hp').style.width=(b.hp/b.max*100)+'%';$('#hearts').innerHTML=Array.from({length:3},(_,i)=>`<span class="${i<b.hearts?'':'o'}">♥</span>`).join('')}
 // 今日のクエストなどは5問ごとの「ラウンド」に区切る（小さなゴールで集中を保つ）
-const ROUNDM=['daily','weak','test'],RN=5;
+const ROUNDM=['daily','weak'],RN=5;
 function roundPop(n,left){const d=document.createElement('div');d.className='roundpop';d.innerHTML=`<b>ラウンド${n} クリア！</b><span>${left>1?`あと ${left} ラウンド`:'ラストラウンド！'} ・ +10XP</span>`;document.body.appendChild(d);D.xp+=10;save();hud();tone(660,.12,'triangle',.06);setTimeout(()=>tone(880,.16,'triangle',.06),120);setTimeout(()=>d.remove(),1300)}
 function progress(){if(run.mode==='ta')return;if(run.mode==='mock'||run.mode==='diag'){$('#pg').style.width=(run.answered/run.total*100)+'%';if(run.mode==='diag')$('#cnt').textContent=`${run.answered}/${run.total}`;return}const tot=run.answered+run.queue.length;$('#pg').style.width=(tot?run.answered/tot*100:0)+'%';const bar=$('#pg').parentNode;bar.querySelectorAll('.tk').forEach(x=>x.remove());if(ROUNDM.includes(run.mode)&&tot>=10)for(let k=RN;k<tot;k+=RN)bar.insertAdjacentHTML('beforeend',`<span class="tk" style="left:${k/tot*100}%"></span>`);$('#cnt').textContent=run.mode==='boss'?`HP ${run.boss.hp}`:`${run.answered}/${tot}`}
 function next(){if(run.done)return;let c;
@@ -1120,13 +1119,13 @@ function next(){if(run.done)return;let c;
  const isO=q.type==='order';run.inMode=!isO&&q.inp&&run.mode!=='ta'&&run.mode!=='boss'&&run.mode!=='mock'&&run.mode!=='diag'&&box(c.k)>=((accRecent()||0)>.9?1:D.easy?3:2);
  $('#qbadge').textContent=run.mode==='diag'?'診断':run.inMode?'入力チャレンジ XP×2':!D.cards[c.k]&&/daily|relay/.test(run.mode)?'NEW':D.cards[c.k]&&D.cards[c.k].due<=TODAY()&&/daily|relay/.test(run.mode)?'復習':'';
  $('#ord').hidden=!isO;$('#ch').hidden=isO||run.inMode;$('#inp').hidden=!run.inMode;$('#fb').hidden=true;$('#qc').classList.remove('shake');$('#oa').className='card oa';
- run.conf=null;run.askConf=!isO&&!run.inMode&&['daily','weak','skill','test','relay'].includes(run.mode)&&box(c.k)>=1&&Math.random()<.25;
+ run.conf=null;run.askConf=!isO&&!run.inMode&&['daily','weak','skill','relay'].includes(run.mode)&&box(c.k)>=1&&Math.random()<.25;
  if(isO){run.sel=[];ord()}else if(run.inMode)inputUI(q);else{const long=q.ch.some(x=>plain(x).length>11);$('#ch').className='choices'+(long?' one':'');$('#ch').innerHTML=q.ch.map((x,i)=>`<button data-i="${i}"><span class="kbd">${i+1}</span><span>${x}</span></button>`).join('');if(run.askConf){$('#ch').insertAdjacentHTML('beforebegin','<div id="confRow" class="conf"><span>答える前に：自信は？</span><button class="ghost" data-conf="hi">ある</button><button class="ghost" data-conf="lo">ない</button></div>');$('#ch').classList.add('locked')}}
  if(q.listen){if(SP.ok&&(SP.voices.length||!speechSynthesis.getVoices().length)){$('#qq').innerHTML=q.q+`<div class="listen"><button class="lbtn" data-play="">${SPK}<span>もう一度きく</span></button><button class="sayb" data-play="" data-slow="1">ゆっくり</button></div>`;setTimeout(()=>speak(q.say,{force:true}),250)}
   else $('#qq').innerHTML=q.q+`<p class="note">この端末では英語の読み上げが使えないため、英文を表示しています。</p><div class="math">${esc(q.say)}</div>`}
  $('#okb').hidden=true;
- if(run.mode==='diag')$('#qaux').innerHTML='<button id="dunno" class="ghost dunno">わからない（とばす）</button>';else if(D.easy&&['daily','weak','skill','test','relay'].includes(run.mode))easyHelp(c,q);
- if(['daily','weak','skill','test','relay'].includes(run.mode)){const pw=pitWarn(c.sk);if(pw)$('#qex').insertAdjacentHTML('afterbegin',pw)}
+ if(run.mode==='diag')$('#qaux').innerHTML='<button id="dunno" class="ghost dunno">わからない（とばす）</button>';else if(D.easy&&['daily','weak','skill','relay'].includes(run.mode))easyHelp(c,q);
+ if(['daily','weak','skill','relay'].includes(run.mode)){const pw=pitWarn(c.sk);if(pw)$('#qex').insertAdjacentHTML('afterbegin',pw)}
  if((run.mode==='daily'||run.mode==='weak'||run.mode==='relay')&&(run.lc||0)<2&&D.total>=3&&!D.lseen[c.sk]&&!(D.sk[c.sk]&&D.sk[c.sk].n)&&showLesson(c.sk,'pre'))run.lc=(run.lc||0)+1;
  progress();hud()}
 // 記述：字数（英語は語数）を数え、答え合わせで要素チェック → 自己採点
@@ -1183,7 +1182,7 @@ function judge(ok,el,trap){if(run.lock||run.done)return;run.lock=true;const q=ru
   if(mode!=='ta'&&q.say&&(D.snd||q.listen)&&SP.ok){$('#qv').innerHTML=`<div class="reveal">${kara(q.say)}</div>`;const t0=Date.now();speak(q.say,{el:$('#qv'),force:q.listen}).then(()=>setTimeout(next,Math.max(250,700-(Date.now()-t0))));return}
   setTimeout(next,mode==='ta'||mode==='mock'?300:750);return}
  run.wr[c.sk]=(run.wr[c.sk]||0)+1;react(false);el.classList.add('wrong');run.combo=0;$('#play').classList.remove('fever');run.miss.push(q);$('#qc').classList.add('shake');tone(150,.3,'sawtooth',.07);if(trap)D.traps[trap]=(D.traps[trap]||0)+1;
- if(mode==='daily'||mode==='relay'||mode==='weak'||mode==='skill'||mode==='test'){const n=run.rq[c.k]||0;if(n<2){run.rq[c.k]=n+1;run.queue.splice(Math.min(3,run.queue.length),0,c)}}
+ if(mode==='daily'||mode==='relay'||mode==='weak'||mode==='skill'){const n=run.rq[c.k]||0;if(n<2){run.rq[c.k]=n+1;run.queue.splice(Math.min(3,run.queue.length),0,c)}}
  if(mode==='boss'){const b=run.boss;b.hearts--;const bp=$('#bpic');bp.classList.remove('atk');void bp.offsetWidth;bp.classList.add('atk');bossHud()}
  save();progress();hud();
  if(mode==='ta')return setTimeout(next,1300);if(mode==='mock'){el.classList.remove('wrong');return setTimeout(next,350)}
@@ -1195,7 +1194,7 @@ function judge(ok,el,trap){if(run.lock||run.done)return;run.lock=true;const q=ru
   gl=glossFor(q),glH=gl.length?`<details class="gloss"><summary>📘 用語メモ（${gl.length}）</summary><dl>${gl.map(([t,d])=>`<dt>${esc(t)}</dt><dd>${esc(d)}</dd>`).join('')}</dl></details>`:'',
   more=(q.evz?`<p class="fbx">${q.exp}</p>`:'')+(hp?pitCard(hp,'hit')+gm:'')+(mode==='daily'||mode==='relay'||mode==='weak'||mode==='skill'?'<p class="note">この問題は、少しあとでもう一度出ます。</p>':'')+lessonB;
  $('#fbE').innerHTML=q.type==='write'?`<p>模範解答を見ながら、書き直すつもりで読みましょう。少しあとでもう一度出ます。</p>`:`<p>正解は <span class="ok">${ans}</span></p>${q.say&&(q.say!==q.ansH||q.listen)?`<p class="sayline">${kara(q.say)}</p>`:''}${q.evz||`<p class="fbx">${q.exp}</p>`}${one}${glH}${more?`<details class="fbmore"${D.easy||run.wr[c.sk]>=2?' open':''}><summary>くわしく</summary>${more}</details>`:''}`;
- const bp=['daily','weak','skill','test'].includes(mode)&&run.wr[c.sk]>=2&&!run.det[c.sk]?preFor(c.sk):null;if(bp&&D.easy)detour(c.sk,bp,true);
+ const bp=['daily','weak','skill'].includes(mode)&&run.wr[c.sk]>=2&&!run.det[c.sk]?preFor(c.sk):null;if(bp&&D.easy)detour(c.sk,bp,true);
  $('#sayrow').innerHTML=(q.say&&SP.ok?sayBtns():'')+(bp?D.easy?`<p class="note back">🧱 2回つまずいたので、土台「${esc(SK[bp].name)}」を3問はさむよ</p>`:`<button class="sayb back" data-det="${bp}">🧱 土台に戻る：${esc(SK[bp].name)}（3問）</button>`:'');$('#nx').textContent=mode==='boss'&&run.boss.hearts<=0?'結果を見る':'次へ';$('#fb').hidden=false;
  speak(q.say,{el:$('#fbE'),force:q.listen});setTimeout(()=>$('#fb').scrollIntoView({behavior:'smooth',block:'nearest'}),300)}
 // ---------- やさしめモード：お手本とヒント（手助けをだんだん減らす） ----------
@@ -1218,7 +1217,7 @@ function useHint(){const q=run.q;if(!run||run.lock||run.hint)return;run.hint=1;c
 const gradeOf=sk=>{const m=/^(s6|c[123])-/.exec(sk);if(m)return{s6:'小6',c1:'中1',c2:'中2',c3:'中3'}[m[1]];const w=W.find(x=>x.sk.includes(sk));return w?w.name:''};
 function diagRes(res,r){const gaps=res.filter(sk=>!r[sk]),first=gaps[0];
  return`<div class="st dgres" style="text-align:left"><h2>土台のチェック（やさしい順）</h2><ol class="dgl">${res.map(sk=>`<li class="${r[sk]?'dok':'dng'}"><span class="dgm">${r[sk]?'✓':'✗'}</span><span class="dgn">${esc(SK[sk].name)}</span><span class="dgg">${esc(gradeOf(sk))}</span></li>`).join('')}</ol>
- ${first?`<div class="dgnext"><p>まずはここから：<b>${esc(SK[first].name)}</b></p><p class="note">いちばん下でつまずいたところから直すのが近道。上の学年の問題は、ここが土台になっている。</p><button class="go" data-sk="${first}">「${esc(SK[first].name)}」を特訓する</button>${gaps.length>=3&&!D.easy?`<button class="ghost" id="easyOn" style="margin-top:8px;width:100%">やさしめモードをオンにする</button><p class="note">やさしめの問題から始めて、お手本とヒントつきで練習できるモード。</p>`:''}</div>`:'<p class="note">✓ がそろった！ つまずいたら、また診断しよう。</p>'}
+ ${first?`<div class="dgnext"><p>まずはここから：<b>${esc(SK[first].name)}</b></p><p class="note">いちばん下でつまずいたところから直すのが近道。上の学年の問題は、ここが土台になっている。</p><button class="go" data-sk="${first}">「${esc(SK[first].name)}」を練習する</button>${gaps.length>=3&&!D.easy?`<button class="ghost" id="easyOn" style="margin-top:8px;width:100%">やさしめモードをオンにする</button><p class="note">やさしめの問題から始めて、お手本とヒントつきで練習できるモード。</p>`:''}</div>`:'<p class="note">✓ がそろった！ つまずいたら、また診断しよう。</p>'}
  <p class="note">✗ のところは「土台」として、今日のクエストに少しずつ出ます。直せたら自動で消えます。</p></div>`}
 function diagHome(){const n=(CONFIG.diag||[]).length;if(!n)return'';const r=D.diagR,gaps=Object.keys(D.gap);
  if(r&&!gaps.length&&r.d<TODAY()-30)return`<button class="ghost tlink" id="diagGo">🩺 つまずき診断をもう一度（${n}問）</button>`;
@@ -1238,7 +1237,7 @@ function finish(){if(!run||run.done)return;run.done=true;clearInterval(timer);tr
  if(m==='ta'){const nb=run.c>D.ta;if(nb)D.ta=run.c;head=`${run.c}<small style="font-size:.35em"> 問</small>`;sub=nb?'自己ベスト更新！':`自己ベスト ${D.ta} 問`}
  else if(m==='mock'){const sc=Math.round(run.c/run.total*100),prev=(D.mock||[]).slice(-1)[0];D.mock=(D.mock||[]).concat([{d:t,s:sc,w:run.mw}]).slice(-30);head=`${sc}<small style="font-size:.35em"> 点</small>`;sub=prev?`前回 ${prev.s} 点（${sc-prev.s>=0?'+':''}${sc-prev.s}）`:'はじめての実戦模試';
   const ws=W.filter(w=>run.mw[w.id]).map(w=>{const[c,n]=run.mw[w.id];return`<div class="row"><span>${esc(w.name)}</span><div class="bar"><i style="width:${c/n*100}%;background:${w.col}"></i></div><b>${c}/${n}</b></div>`}).join('');
-  const un=run.total-run.answered;extra=`<div class="st" style="text-align:left"><h2>分野別の得点</h2>${ws}${un?`<p class="note">時間切れで ${un} 問が未回答（0点あつかい）。時間配分も実力のうち！</p>`:''}${planLine(sc)}</div>`}
+  const un=run.total-run.answered;extra=`<div class="st" style="text-align:left"><h2>分野別の得点</h2>${ws}${un?`<p class="note">時間切れで ${un} 問が未回答（0点あつかい）。時間配分も実力のうち！</p>`:''}</div>`}
  else if(m==='boss'){const b=run.boss,win=b.hp<=0,st=win?b.hearts:0;head=win?'クリア！':'もう一歩';sub=win?`ミス ${3-b.hearts} 回でクリア`:'解説を読み、単元を復習してから再挑戦しましょう';
   if(win){extra=`<div class="stars">${starH(st)}</div>`;if(!D.boss[run.arg]){const bw=W.find(x=>x.id===run.arg);if(bw&&bw.why&&bw.why.u&&!(D.myuse||{})[bw.id])modal(useAsk(bw),'あとで')}D.boss[run.arg]=Math.max(D.boss[run.arg]||0,st);tone(523,.15);tone(659,.15,'triangle',.12,.12);tone(784,.25,'triangle',.12,.24)}}
  else if(m==='diag'){const res=(CONFIG.diag||[]).filter(sk=>sk in run.dg),gaps=res.filter(sk=>!run.dg[sk]);D.diagR={d:t,r:run.dg};for(const sk of res){if(run.dg[sk])delete D.gap[sk];else D.gap[sk]=t}
@@ -1267,14 +1266,13 @@ function voiceUI(){const r=D.rate||'normal',vs=SP.voices;$('#snd2').textContent=
 document.addEventListener('change',e=>{if(e.target.id==='vsel'){D.voice=e.target.value;save();SP.voice=SP.voices.find(v=>v.name===D.voice)||SP.voice;speak("Hello! Let's study English together.",{force:true,el:$('#vtest')})}});
 document.addEventListener('pointerdown',unlockSpeech,{once:true});
 // ---------- ミニレッスン ----------
-// pre：新しいスキルの最初（スキップ可）／world：ワールド画面の「まなぶ」／help：同じスキルで2回続けて間違えたとき
+// pre：新しいスキルの最初（スキップ可）／world：ワールド画面の「学ぶ」／help：同じスキルで2回続けて間違えたとき
 let lctx=null;
 function showLesson(sk,mode){const L=SK[sk]&&SK[sk].lesson;if(!L)return false;document.querySelector('#lesson .ltag').textContent='30秒レッスン';misAdd('lesson');lctx={sk,mode};$('#lT').textContent=SK[sk].name;
  $('#lB').innerHTML=`${L.v||''}<ul class="lpts">${L.p.map((x,i)=>`<li class="a-up" style="animation-delay:${.15+i*.25}s">${x}</li>`).join('')}</ul><div class="lex"><p class="lexq"><b>例題</b>${L.q}</p><button class="ghost lreveal">まず考えてから、解き方を見る</button><div class="lexa" hidden>${L.a}</div></div>`;
- $('#lGo').textContent=mode==='world'?'このスキルを特訓する':'解いてみる';$('#lClose').hidden=false;$('#lGo').hidden=false;$('#lClose').textContent=mode==='pre'?'スキップ':'閉じる';
+ $('#lGo').textContent=mode==='world'?'このスキルを練習する':'解いてみる';$('#lClose').hidden=false;$('#lGo').hidden=false;$('#lClose').textContent=mode==='pre'?'スキップ':'閉じる';
  $('#lesson').hidden=false;$('#lesson').scrollTop=0;D.lseen[sk]=1;save();setTimeout(()=>$('#lGo').focus(),50);return true}
 function closeLesson(go){$('#lesson').hidden=true;const c=lctx;lctx=null;if(!c)return;if(c.mode==='world'){if(go)start('skill',c.sk);return}if(run&&!run.done)run.t0=Date.now()}
-// ---------- ライブラリ・記録 ----------
 // ---------- ライブラリ（用語集・習得した単元・まとめ問題） ----------
 function dex(){const gl=GLOSS.length?`<h2 class="sec">📘 用語集（${GLOSS.length}語）</h2><input id="glQ" class="glq" type="search" placeholder="用語や説明の言葉で探す" aria-label="用語を探す"><dl class="glist">${GLOSS.map(([t,d])=>`<div data-g="${esc((t+' '+d).toLowerCase())}"><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join('')}</dl><p class="note" id="glN"></p>`:'';
  const done=ALL.filter(sk=>D.guard[sk]);
@@ -1287,20 +1285,11 @@ function heat(){const t=TODAY(),weeks=12,cell=22,startD=t-(weeks*7-1)-((new Date
   g+=`<rect x="${col*cell+28}" y="${row*cell+6}" width="${cell-4}" height="${cell-4}" rx="4" fill="${n?'var(--color-success)':'currentColor'}" fill-opacity="${n?a.toFixed(2):.08}"><title>${dayStr(d)}：${n}問</title></rect>`}
  return`<svg viewBox="0 0 ${weeks*cell+32} ${7*cell+26}" role="img" aria-label="12週間の学習カレンダー">${g}<text x="28" y="${7*cell+22}" font-size="11" fill="currentColor">12週前</text><text x="${weeks*cell+28}" y="${7*cell+22}" font-size="11" text-anchor="end" fill="currentColor">今日</text></svg>`}
 
-// ---------- 合格プラン（高校受験コース・全教科共通）：内申点と学力検査の目標 ----------
-const PKEY='dopa-plan',SUBJ9=['国語','社会','数学','理科','音楽','美術','保健体育','技術・家庭','英語'];
-const planGet=()=>{try{return JSON.parse(localStorage.getItem(PKEY))||{}}catch(e){return{}}};const planSet=p=>{try{localStorage.setItem(PKEY,JSON.stringify(p))}catch(e){}};
-const naiSum=p=>['1','2','3'].reduce((a,y)=>a+((p.nai||{})[y]||[]).reduce((s,v)=>s+(+v||0),0),0);
-function planLine(sc){const p=planGet();if(!p.target)return'<p class="note">高校受験コースの「設定」で合格プラン（目標点）を決めると、ここに目標との差が出ます。</p>';const goal=Math.round(p.target/5);return`<p class="note"><b>この教科の目標 ${goal} 点</b>（学力検査 ${p.target}/500 点の5等分）→ ${sc>=goal?'目標クリア！ 次は＋5点を':'あと '+(goal-sc)+' 点'}</p>`}
-function examHtml(){if(!CONFIG.exam)return'';const ms=D.mock||[],last=ms.slice(-1)[0],p=planGet(),goal=p.target?Math.round(p.target/5):null;
+// ---------- 実戦模試（CONFIG.exam のときだけ。おとなでは未使用） ----------
+function examHtml(){if(!CONFIG.exam)return'';const ms=D.mock||[],last=ms.slice(-1)[0],goal=null;
  const spark=ms.length>1?`<svg viewBox="0 0 220 60" class="spk2"><polyline fill="none" stroke="var(--color-danger)" stroke-width="3" points="${ms.slice(-10).map((m,i,a)=>`${10+i*(200/Math.max(1,a.length-1))},${55-m.s*.5}`).join(' ')}"/>${goal?`<line x1="0" x2="220" y1="${55-goal*.5}" y2="${55-goal*.5}" stroke="var(--color-success)" stroke-dasharray="4 3"/>`:''}</svg>`:'';
  const weakW=last?W.filter(w=>last.w[w.id]).map(w=>[w,last.w[w.id][0]/last.w[w.id][1]]).sort((a,b)=>a[1]-b[1]).slice(0,2).filter(x=>x[1]<1):[];
- return`<div class="tcard exam"><h3>🏁 実戦模試（${MOCKN}問・${MOCKMIN}分）</h3><p>本番と同じく、時間内に解いて最後にまとめて答え合わせ。${goal?`この教科の目標は <b>${goal}点</b>。`:''}</p>${last?`<p>前回 <b>${last.s}点</b>${goal?`（目標まで ${Math.max(0,goal-last.s)} 点）`:''}${weakW.length?`　弱い分野：${weakW.map(([w])=>esc(w.name)).join('・')}`:''}</p>`:''}${spark}<button class="go" id="mockGo">模試を受ける</button>${weakW.length?`<button class="ghost" data-w="${weakW[0][0].id}" style="margin-top:6px;width:100%">弱い分野「${esc(weakW[0][0].name)}」を特訓</button>`:''}</div>`}
-function planUI(){if(!CONFIG.exam){$('#planSet').hidden=true;return}$('#planSet').hidden=false;const p=planGet(),n=p.nai||{};
- $('#planSet').innerHTML=`<h2>合格プラン（高校受験）</h2><p class="note">茨城県立高校は、学力検査（5教科×100点＝500点）と調査書（9教科×5段階×3学年＝135点）をほぼ同じ重みで見ます。志望校の目安点を入れると、教科ごとの目標が出ます。5教科すべてで共通です。</p>
- <label class="note">志望校（任意）<input id="pName" value="${esc(p.name||'')}" maxlength="20" class="pin"></label><label class="note">学力検査の目標点（500点中）<input id="pTarget" type="number" min="0" max="500" value="${p.target||''}" class="pin"></label>
- <table class="ptab nai"><tr><th></th>${SUBJ9.map(s=>`<th>${s.slice(0,2)}</th>`).join('')}</tr>${['1','2','3'].map(y=>`<tr><td class="c">中${y}</td>${SUBJ9.map((s,i)=>`<td><input class="nv" data-y="${y}" data-i="${i}" inputmode="numeric" maxlength="1" value="${((n[y]||[])[i])||''}"></td>`).join('')}</tr>`).join('')}</table>
- <p class="note" id="pSum">内申点 ${naiSum(p)} / 135</p><div class="btns"><button class="go" id="pSave">保存</button></div><p class="note">内申は5教科だけでなく実技4教科も同じ重み。実技は「実技4教科」コースと定期テスト対策で上げよう。</p>`}
+ return`<div class="tcard exam"><h3>🏁 実戦模試（${MOCKN}問・${MOCKMIN}分）</h3><p>本番と同じく、時間内に解いて最後にまとめて答え合わせ。${goal?`この教科の目標は <b>${goal}点</b>。`:''}</p>${last?`<p>前回 <b>${last.s}点</b>${goal?`（目標まで ${Math.max(0,goal-last.s)} 点）`:''}${weakW.length?`　弱い分野：${weakW.map(([w])=>esc(w.name)).join('・')}`:''}</p>`:''}${spark}<button class="go" id="mockGo">模試を受ける</button>${weakW.length?`<button class="ghost" data-w="${weakW[0][0].id}" style="margin-top:6px;width:100%">弱い分野「${esc(weakW[0][0].name)}」を練習</button>`:''}</div>`}
 // ---------- 記録を守る：iPhone・iPad の Safari は、しばらく開かないと保存データが消えることがある ----------
 const IOS=typeof navigator!=='undefined'&&(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1));
 const STANDALONE=typeof window!=='undefined'&&(navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches));
@@ -1324,7 +1313,7 @@ function secretFigs(){const H='var(--color-highlight)';
 function showSecret(){const F=secretFigs();lctx={sk:null,mode:'info'};document.querySelector('#lesson .ltag').textContent='研究でわかったこと';$('#lT').textContent='📖 学び方の根拠';
  $('#lB').innerHTML=vSteps(F.map(([s,c])=>({s,c})))+`<ul class="lpts"><li>「今日のクエスト」は、忘れかけた問題をちょうどいい日に出し直す（①②）</li><li>覚えてきたら選択肢を消して、自分で書いて答える（③）</li><li>ミッションやまとめ問題で、小さな「できた」を積み重ねる（④）</li><li>間違えても大丈夫。直した問題ほど伸びる（⑤）</li></ul><p class="note">どれも、繰り返し実験で確かめられている学び方です。</p>`;
  $('#lGo').textContent='わかった！';$('#lClose').hidden=false;$('#lGo').hidden=false;$('#lClose').textContent='閉じる';$('#lesson').hidden=false;$('#lesson').scrollTop=0}
-// ---------- ハマりポイント（content/pitfalls.json：中学生がよくハマるところ） ----------
+// ---------- ハマりポイント（content/pitfalls.json。おとなでは未使用） ----------
 // はじめてのスキルで「ハマり注意」（予防）→ その罠にかかったら「ハマりポイント」の説明 → 図鑑で「見破りチャレンジ」（間違った答案のどこが違うかを見つける）
 const PITS=(CONFIG.pits||[]).map(p=>({...p,skills:p.skills.filter(sk=>SK[sk]&&CARDS.some(c=>c.sk===sk))})).filter(p=>p.skills.length);D.pit=D.pit||{};
 const pitSt=id=>D.pit[id]||(D.pit[id]={});
@@ -1398,13 +1387,12 @@ function shEnd(ok){const left=SHMAX-shToday(),nx=SHLIST.find(s=>!D.shorts[s.id]&
 
 // ---------- ホームの整理：今日のクエストの下に「おすすめ」を1枚だけ。ほかは「ほかの学び方」のタイルにしまう ----------
 // 優先順：記録が消える危険 → 1週間以内の定期テスト → まだ受けていない診断 → 「いつやる？」（最初のクエストのあと）
-function nextHtml(){const s=safeHtml();if(s)return s;if(testOn()&&D.test.d-TODAY()<=7)return testHtml();
+function nextHtml(){const s=safeHtml();if(s)return s;
  if((CONFIG.diag||[]).length&&!D.diagR)return diagHome();if(!D.when&&D.total>=15)return whenHtml();return''}
 function tilesHtml(){const t=TODAY(),gaps=Object.keys(D.gap).length,ms=(D.mock||[]).slice(-1)[0],T=(id,cls,h,sub)=>`<button id="${id}" class="tile ${cls}"><b>${h}</b><span>${sub}</span></button>`;
  return[T('mTA','ta','⏱ タイムアタック',D.ta?`自己ベスト ${D.ta} 問`:'60秒で何問解ける？'),
   CONFIG.exam?T('tMock','','🏁 実戦模試',ms?`前回 ${ms.s} 点`:`${MOCKN}問・${MOCKMIN}分`):'',
   (CONFIG.diag||[]).length?T('tDiag','','🩺 つまずき診断',gaps?`直している土台 ${gaps}`:D.diagR?`${dayStr(D.diagR.d)}に診断`:'約10分でチェック'):'',
-  CONFIG.nature?T('mNature','info',`🧭 ${esc(CONFIG.subjName)}ってどんな教科？`,'とくちょうと注意点'):'',
   SHLIST.length?T('tShort','short','🎬 ショート',`30秒〜1分の動画 ・ 今日 ${shToday()} / ${SHMAX}`):'',
   PITS.length?T('tPit','',`🚧 ハマりポイント図鑑`,`見破った ${PITS.filter(p=>pitSt(p.id).f).length} / ${PITS.length}`):'',
   T('mSecret','info','📖 学び方の根拠','記憶に残る学び方と研究')].join('')}
@@ -1418,48 +1406,37 @@ function glossPanel(){panel('📘 用語集',`<p class="note">このテーマの
  const inp=$('#glQ');inp.oninput=()=>{const v=inp.value.trim().toLowerCase();let n=0;document.querySelectorAll('.glist>div').forEach(e=>{const on=!v||e.dataset.g.includes(v);e.hidden=!on;if(on)n++});$('#glN').textContent=v?(n?`${n}語`:'見つかりませんでした'):''}}
 function panel(title,html){lctx={sk:null,mode:'info'};document.querySelector('#lesson .ltag').textContent='ほかの学び方';$('#lT').textContent=title;$('#lB').innerHTML=html.replace(/<h3>[\s\S]*?<\/h3>/,'');$('#lClose').hidden=false;$('#lClose').textContent='閉じる';$('#lGo').hidden=true;$('#lesson').hidden=false;$('#lesson').scrollTop=0}
 function whenUI(){$('#whenSet').innerHTML=whenHtml().replace('class="when"','class="when flat"')}
-// ---------- この教科ってどんな教科？（content/subjects.json） ----------
 // 教科の性格（積み上げ型・4分野型など）と、気をつけることを、図で本人に伝える
-function natFig(k){const H='var(--color-highlight)',C=['var(--p-brass-500)','var(--p-world-3)','var(--p-world-1)','var(--p-world-2)','var(--p-world-4)','var(--p-world-6)'];
- const pyr=(labs,gap,x0,w0)=>labs.map((l,i)=>{const w=w0-i*(w0/labs.length*.55),x=x0+(w0-w)/2,y=170-i*27,g=i===gap;return`<rect x="${x}" y="${y}" width="${w}" height="24" rx="5" fill="${g?'none':C[i%6]}" fill-opacity=".75" stroke="${g?H:'none'}" stroke-width="2" stroke-dasharray="${g?'5 3':''}"${i>gap&&gap>=0?` transform="rotate(${i%2?2:-2} ${x+w/2} ${y+12})"`:''}/>`+ST(x+w/2,y+16,g?'？ 抜けると…':l,`font-size="${w<120?9:10}"${g?` fill="${H}"`:''}`)}).join('');
- if(k==='math')return vS(320,210,pyr(['小学校の計算・分数','正負の数','文字と式','方程式','連立方程式・一次関数','二次方程式'],2,20,280)+ST(160,22,'下が土台。1つ抜けると、上がぐらつく',`fill="${H}"`),'積み上げ型の教科');
- if(k==='english')return vS(320,210,pyr(['be動詞・一般動詞','三単現・過去形','進行形・未来','不定詞・比較','受け身・現在完了','関係代名詞'],-1,10,200)+`<g>${Array.from({length:18},(_,i)=>`<rect x="${226+(i%3)*28}" y="${176-Math.floor(i/3)*22}" width="24" height="18" rx="4" fill="var(--p-world-2)" fill-opacity="${.35+(i%4)*.15}"/>`).join('')}</g>`+ST(268,50,'単語 約2000語','font-size="11"')+ST(268,64,'毎日少しずつ','font-size="10" fill="'+H+'"')+ST(110,22,'文法は積み上げ',`fill="${H}"`),'積み上げ型＋ことばの量');
- if(k==='science'){const b=[['物理','光・音・力・電気','計算・理屈'],['化学','物質・化学変化','計算・実験'],['生物','植物・からだ','観察・用語'],['地学','大地・天気・宇宙','観察・用語']];
-  return vS(320,210,b.map(([n,a,t],i)=>{const x=14+(i%2)*152,y=34+Math.floor(i/2)*70;return`<rect x="${x}" y="${y}" width="140" height="60" rx="12" fill="${C[i+1]}" fill-opacity=".35"/>`+ST(x+70,y+22,n,'font-size="15"')+ST(x+70,y+38,a,'font-size="9"')+ST(x+70,y+52,t,'font-size="9" fill="'+H+'"')}).join('')+`<rect x="14" y="178" width="292" height="24" rx="12" fill="currentColor" fill-opacity=".08"/>`+ST(160,194,'実験・観察 → 結果 → 考察（なぜ？）','font-size="11"')+ST(160,22,'4つの分野で、性格がちがう',`fill="${H}"`),'4分野型の教科')}
- if(k==='social')return vS(320,210,`<circle cx="112" cy="92" r="58" fill="var(--p-world-2)" fill-opacity=".35"/><circle cx="208" cy="92" r="58" fill="var(--p-world-3)" fill-opacity=".35"/><circle cx="160" cy="150" r="58" fill="var(--p-world-1)" fill-opacity=".35"/>`+ST(92,80,'地理','font-size="15"')+ST(92,96,'どこで？','font-size="10"')+ST(228,80,'歴史','font-size="15"')+ST(228,96,'いつ・なぜ？','font-size="10"')+ST(160,176,'公民','font-size="15"')+ST(160,192,'今のしくみ','font-size="10"')+ST(160,120,'つながる','font-size="11" fill="'+H+'"')+ST(160,22,'単元ごとにやり直せて、つながるほど強い',`fill="${H}"`),'単元ごと型＋つながり');
- if(k==='japanese')return vS(320,210,['数学','英語','理科','社会'].map((n,i)=>`<rect x="${34+i*66}" y="60" width="54" height="90" rx="8" fill="${C[i+1]}" fill-opacity=".45"/>`+ST(61+i*66,110,n,'font-size="13"')).join('')+`<rect x="20" y="154" width="280" height="36" rx="10" fill="var(--p-brass-500)" fill-opacity=".8"/>`+ST(160,177,'国語（読む力・書く力）','font-size="14"')+`<path d="M20 50 L160 30 L300 50 Z" fill="currentColor" fill-opacity=".12"/>`+ST(160,22,'読む力は、全部の教科の土台',`fill="${H}"`),'全教科の土台型');
- return''}
-function natCompare(){const A=CONFIG.natAll||[];if(!A.length)return'';const dots=(n,col)=>Array.from({length:5},(_,i)=>`<circle cx="${i*14}" cy="0" r="5" fill="${i<n?col:'currentColor'}" fill-opacity="${i<n?1:.12}"/>`).join('');
- return vS(320,40+A.length*34,ST(160,22,'積み上げ','font-size="11"')+ST(260,22,'覚える量','font-size="11"')+A.map((a,i)=>{const y=48+i*34,me=a.k===CONFIG.subj;return`${me?`<rect x="4" y="${y-17}" width="312" height="30" rx="10" fill="var(--color-world)" fill-opacity=".3"/>`:''}`+vT(14,y-1,a.name,'font-size="14" font-weight="900" fill="currentColor"')+vT(14,y+11,a.type,'font-size="8" font-weight="700" fill="currentColor" opacity=".7"')+`<g transform="translate(132 ${y})">${dots(a.stack,'var(--p-world-3)')}</g><g transform="translate(232 ${y})">${dots(a.memo,'var(--p-world-1)')}</g>`}).join(''),'5教科くらべ')}
-function showNature(){const N=CONFIG.nature;if(!N)return;D.natSeen=1;save();lctx={sk:null,mode:'info'};document.querySelector('#lesson .ltag').textContent='この教科を知ろう';
- const nm=CONFIG.subjName||'この教科',li=a=>a.map(x=>`<li>${esc(x)}</li>`).join('');
- $('#lT').textContent=`🧭 ${nm}ってどんな教科？`;
- $('#lB').innerHTML=`<p class="ntype"><span>${esc(N.type)}</span>${esc(N.one)}</p>${natFig(CONFIG.subj)}
- <h3 class="nh">とくちょう</h3><ul class="nlist">${li(N.feat)}</ul>
- <h3 class="nh care">⚠️ 気をつけること</h3><ul class="nlist care">${li(N.care)}</ul>
- <h3 class="nh tip">💡 こうするといい</h3><ul class="nlist tip">${li(N.tips)}</ul>
- <h3 class="nh">5教科くらべ</h3>${natCompare()}<p class="note">●の数は目安。教科によって、勉強のしかたを変えるのがコツ。</p>`;
- $('#lGo').textContent='わかった！';$('#lClose').hidden=false;$('#lGo').hidden=false;$('#lClose').textContent='閉じる';$('#lesson').hidden=false;$('#lesson').scrollTop=0}
 // ---------- 上に出るお知らせ ----------
 function banner(t){const b=document.createElement('div');b.className='banner';b.textContent=t;document.body.appendChild(b);setTimeout(()=>b.remove(),2300)}
 const dstr=d=>{const x=new Date(d*864e5);return`${x.getUTCMonth()+1}月${x.getUTCDate()}日`};
 const avgM=sks=>sks.length?sks.reduce((a,s)=>a+mastery(s),0)/sks.length:0;
-function testHtml(){if(!testOn())return`<button class="ghost tlink" id="tSetGo">📅 定期テストの範囲を設定</button>`;const left=D.test.d-TODAY(),ws=W.filter(w=>D.test.w.includes(w.id)),m=avgM(ws.flatMap(w=>w.sk));
- return`<div class="tcard"><h3>📅 定期テストまで <span class="td">${left===0?'今日！':'あと'+left+'日'}</span></h3><p>範囲：${ws.map(w=>esc(w.name)).join('・')}</p><div class="tbar"><i style="width:${Math.round(m*100)}%"></i></div><p>範囲の仕上がり ${Math.round(m*100)}%　${left>=7?'毎日少しずつ。前日の一夜づけより、間をあけた復習が効く':left>=2?'苦手から順に総ざらい':'最後は見直しと睡眠を大切に'}</p><button class="go" id="tGo">範囲を総ざらい（${GOAL}問）</button></div>`}
 const WHENS=['朝の通勤中','昼休み','夕食のあと','寝る前'];
 function whenHtml(){if(D.when)return`<div class="when"><b>⏰ 約束：${esc(D.when)}に${GOAL}問</b><p class="note">決めた時間にやると習慣になりやすい。<button class="mini" id="whenRe">変える</button></p></div>`;
  return`<div class="when"><b>⏰ いつやる？ 先に決めておこう</b><div class="wchips">${WHENS.map(w=>`<button class="ghost" data-when="${w}">${w}</button>`).join('')}</div><p class="note">「いつ・どこで」を決めておくと、続けやすくなることが研究でわかっています。</p></div>`}
-function testUI(){$('#testSet').hidden=true;return;const t=TODAY(),cur=testOn()?D.test:{w:[],d:t+14};const iso=d=>new Date(d*864e5).toISOString().slice(0,10);
- $('#testSet').innerHTML=`<h2>定期テスト対策</h2><p class="note">テストの範囲（ワールド）と日にちを入れると、今日のクエストが範囲から優先して出て、ホームに「範囲を総ざらい」が出ます。</p><div class="tsel">${W.map(w=>`<label><input type="checkbox" value="${w.id}" ${cur.w.includes(w.id)?'checked':''}>${esc(w.name)}</label>`).join('')}</div><label class="note">テストの日 <input type="date" id="tDate" value="${iso(cur.d)}" min="${iso(t)}"></label><div class="btns"><button class="go" id="tSave">保存</button>${testOn()?'<button class="ghost" id="tClear">対策を終える</button>':''}</div>`}
-function bakUI(){$('#bakSet').innerHTML=`<h2>記録の引っ越し</h2><p class="note">会社のPCと家のスマホなど、別の端末に記録を移せます（このテーマの記録だけ）。</p><div class="btns"><button class="ghost" id="bOut">書き出す（コード）</button>${window.top===window?'<button class="ghost" id="bFile">ファイルで保存</button>':''}<label class="ghost btnlike">ファイルから読み込む<input type="file" id="bIn" accept=".json,application/json" hidden></label></div><textarea class="code" id="bCode" placeholder="ここに書き出したコードが出ます／移したいコードを貼りつけて「読み込む」"></textarea><div class="btns"><button class="ghost" id="bCopy">コピー</button><button class="go" id="bLoad">読み込む</button></div>`}
-const bakCode=()=>'DOPA1:'+SKEY+':'+btoa(unescape(encodeURIComponent(JSON.stringify(D))));
-function bakLoad(txt){try{txt=String(txt).trim();let obj;if(txt.startsWith('DOPA1:')){const[,key,b64]=txt.split(':');if(key!==SKEY&&!confirm('別のテーマの記録のようです。それでも読み込みますか？'))return;obj=JSON.parse(decodeURIComponent(escape(atob(b64))))}else obj=JSON.parse(txt);
- if(!obj||typeof obj!=='object'||!obj.cards)throw 0;if(!confirm('いまの記録を、読み込んだ記録で置きかえます。よろしいですか？'))return;D=obj;for(const k of['cards','traps','log','boss','guard','daily','lseen'])D[k]=D[k]||{};D.mons=D.mons||[];D.sess=D.sess||{start:0,last:0,brk:0};save();banner('記録を読み込みました');home()}catch(e){alert('読み込めませんでした。コードが最後までコピーされているか確かめてください。')}}
+function bakUI(){$('#bakSet').innerHTML=`<h2>記録の引っ越し</h2><p class="note">会社のPCと家のスマホなど、別の端末に記録を移せます。<b>全テーマの記録をまとめて</b>書き出し・読み込みします。</p><div class="btns"><button class="ghost" id="bOut">書き出す（コード）</button>${window.top===window?'<button class="ghost" id="bFile">ファイルで保存</button>':''}<label class="ghost btnlike">ファイルから読み込む<input type="file" id="bIn" accept=".json,application/json" hidden></label></div><textarea class="code" id="bCode" placeholder="ここに書き出したコードが出ます／移したいコードを貼りつけて「読み込む」"></textarea><div class="btns"><button class="ghost" id="bCopy">コピー</button><button class="go" id="bLoad">読み込む</button></div>`}
+// 記録はテーマごとに localStorage の「otona-」で始まるキーにある。引っ越しは全部まとめて行う
+const BAKP='otona-';
+function bakAll(){const t=TODAY(),data={};D.bak=t;save();for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||!k.startsWith(BAKP))continue;try{const v=JSON.parse(localStorage.getItem(k));if(v&&v.cards&&k!==SKEY){v.bak=t;localStorage.setItem(k,JSON.stringify(v))}data[k]=v}catch(e){}}return{v:2,app:'otona-dopashin',at:Date.now(),data}}
+const b64e=u8=>{let s='';for(let i=0;i<u8.length;i+=8192)s+=String.fromCharCode.apply(null,u8.subarray(i,i+8192));return btoa(s)};
+const b64d=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function bakCode(){const json=JSON.stringify(bakAll());if(typeof CompressionStream==='function'){const buf=await new Response(new Blob([json]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer();return'OTONA2:'+b64e(new Uint8Array(buf))}return'OTONA2J:'+b64e(new TextEncoder().encode(json))}
+async function unBak(txt){txt=String(txt).trim().replace(/\s+/g,'');
+ if(txt.startsWith('OTONA2:')){const u8=b64d(txt.slice(7));return JSON.parse(await new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream('gzip'))).text())}
+ if(txt.startsWith('OTONA2J:'))return JSON.parse(new TextDecoder().decode(b64d(txt.slice(8))));
+ if(txt.startsWith('DOPA1:')){const[,key,b64]=txt.split(':');return{v:2,data:{[key]:JSON.parse(new TextDecoder().decode(b64d(b64)))}}}
+ const o=JSON.parse(txt);if(o&&o.v===2&&o.data)return o;if(o&&o.cards)return{v:2,data:{[SKEY]:o}};throw 0}
+async function bakLoad(txt){let o;try{o=await unBak(txt)}catch(e){alert('読み込めませんでした。コードが最後までコピーされているか確かめてください。');return}
+ const ks=Object.keys(o.data||{}).filter(k=>k.startsWith(BAKP)),n=ks.filter(k=>o.data[k]&&o.data[k].cards).length;if(!ks.length){alert('読み込める記録が見つかりませんでした。');return}
+ if(!confirm(`${n} テーマ分の記録を読み込みます。この端末にある同じテーマの記録は置きかわります。よろしいですか？`))return;
+ for(const k of ks){try{localStorage.setItem(k,JSON.stringify(o.data[k]))}catch(e){}}banner('記録を読み込みました');setTimeout(()=>location.reload(),600)}
+// 非同期で作る文字列をコピーする。Safari はタップの直後でないとコピーできないので、ClipboardItem に Promise ごと渡す
+async function copyLater(p){try{if(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write){await navigator.clipboard.write([new ClipboardItem({'text/plain':p.then(t=>new Blob([t],{type:'text/plain'}))})]);banner('コピーしました');return}}catch(e){}copyText(await p)}
 function report(){const t=TODAY(),wk=Object.entries(D.log).filter(([d])=>d>t-7).reduce((a,[,l])=>[a[0]+(l.c||0),a[1]+(l.n||0)],[0,0]),days=Object.entries(D.log).filter(([d,l])=>d>t-7&&l.n).length;
  const rv=Object.entries(D.rv||{}).filter(([d])=>d>t-14).reduce((a,[,r])=>[a[0]+r.c,a[1]+r.n],[0,0]);
  const sks=ALL.filter(sk=>D.sk[sk]&&D.sk[sk].n>=4),weak=sks.map(sk=>[sk,D.sk[sk].c/D.sk[sk].n]).sort((a,b)=>a[1]-b[1]).slice(0,3).filter(x=>x[1]<.8),good=ALL.map(sk=>[sk,mastery(sk)]).filter(x=>x[1]>.3).sort((a,b)=>b[1]-a[1]).slice(0,3);
  const traps=Object.entries(D.traps).sort((a,b)=>b[1]-a[1]).slice(0,3);const d=new Date();
- return`【${document.title}】${d.getMonth()+1}/${d.getDate()}\n・この7日間：${days}日 取り組み、${wk[1]}問（正答率 ${wk[1]?Math.round(wk[0]/wk[1]*100):0}%）\n・連続日数：${streak()}日／レベル ${lvl(D.xp)}\n・定着率（復習の問題をどれだけ覚えていたか・14日）：${rv[1]?Math.round(rv[0]/rv[1]*100)+'%（'+rv[1]+'問）':'まだデータなし'}\n・よく身についている：${good.length?good.map(([s])=>SK[s].name).join('、'):'これから'}\n・つまずき中：${weak.length?weak.map(([s,a])=>SK[s].name+'（'+Math.round(a*100)+'%）').join('、'):'特になし'}\n・よくかかる罠：${traps.length?traps.map(([k,v])=>k+' '+v+'回').join('、'):'特になし'}${Object.keys(D.gap).length?`\n・直している土台：${Object.keys(D.gap).map(k=>SK[k].name).join('、')}`:''}${(()=>{const h=PITS.filter(p=>pitSt(p.id).h).sort((a,b)=>pitSt(b.id).h-pitSt(a.id).h).slice(0,3);return h.length?`\n・よくハマるポイント：${h.map(p=>p.name+' '+pitSt(p.id).h+'回').join('、')}`:''})()}${D.easy?'\n・やさしめモード：オン':''}${testOn()?`\n・定期テスト：あと${D.test.d-t}日（範囲 ${W.filter(w=>D.test.w.includes(w.id)).map(w=>w.name).join('・')}）`:''}`}
+ return`【${document.title}】${d.getMonth()+1}/${d.getDate()}\n・この7日間：${days}日 取り組み、${wk[1]}問（正答率 ${wk[1]?Math.round(wk[0]/wk[1]*100):0}%）\n・連続日数：${streak()}日／レベル ${lvl(D.xp)}\n・定着率（復習の問題をどれだけ覚えていたか・14日）：${rv[1]?Math.round(rv[0]/rv[1]*100)+'%（'+rv[1]+'問）':'まだデータなし'}\n・よく身についている：${good.length?good.map(([s])=>SK[s].name).join('、'):'これから'}\n・つまずき中：${weak.length?weak.map(([s,a])=>SK[s].name+'（'+Math.round(a*100)+'%）').join('、'):'特になし'}\n・よくかかる罠：${traps.length?traps.map(([k,v])=>k+' '+v+'回').join('、'):'特になし'}${Object.keys(D.gap).length?`\n・直している土台：${Object.keys(D.gap).map(k=>SK[k].name).join('、')}`:''}${(()=>{const h=PITS.filter(p=>pitSt(p.id).h).sort((a,b)=>pitSt(b.id).h-pitSt(a.id).h).slice(0,3);return h.length?`\n・よくハマるポイント：${h.map(p=>p.name+' '+pitSt(p.id).h+'回').join('、')}`:''})()}${D.easy?'\n・やさしめモード：オン':''}`}
 function repUI(){const t=TODAY(),rv=Object.entries(D.rv||{}).filter(([d])=>d>t-14).reduce((a,[,r])=>[a[0]+r.c,a[1]+r.n],[0,0]);
  $('#repBox').innerHTML=`<h2>学習レポート</h2><div class="kv"><div><b class="good">${rv[1]?Math.round(rv[0]/rv[1]*100)+'%':'—'}</b><span>定着率（復習で覚えていた割合・14日）</span></div></div><p class="rep" id="repT">${esc(report())}</p><div class="btns"><button class="go" id="repCopy">レポートをコピー</button></div><p class="note">LINE やメールに貼りつけて送れます。名前などの個人情報は含まれません。</p>`}
 async function copyText(txt){try{await navigator.clipboard.writeText(txt);banner('コピーしました')}catch(e){const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');banner('コピーしました')}catch(_){}ta.remove()}}
@@ -1499,14 +1476,14 @@ document.addEventListener('click',e=>{const wEl=e.target.closest('[data-w]');if(
  if(b.dataset.play!==undefined){const k=b.dataset.play,q=k===''?run.q:run.miss[+k],el=k===''?($('#fb').hidden?$('#qq'):$('#fbE')):b.closest('.rv');return speak(q.say,{force:true,slow:!!b.dataset.slow,el})}
  if(b.dataset.rate){D.rate=b.dataset.rate;save();voiceUI();return speak('Hello! Let\'s study English together.',{force:true,el:$('#vtest')})}
  switch(b.id){case'daily':start('daily');break;case'more':start('weak');break;case'mTA':start('ta');break;case'mDex':dex();break;case'mSt':stats();break;
- case'pet':tone(880,.1);tone(1175,.12,'triangle',.1,.08);b.querySelector('.mon')?.animate([{transform:'translateY(0)'},{transform:'translateY(-18px) rotate(-8deg)'},{transform:'translateY(0)'}],{duration:420});break;
- case'nx':afterFb();break;case'wsub':writeCheck();break;case'whenRe':delete D.when;save();$('#voiceS').classList.contains('on')?whenUI():home();break;case'tGo':start('test');break;case'mSecret':showSecret();break;case'mGloss':glossPanel();break;case'tShort':panel('🎬 ショート',shList());break;case'shX':case'shDone':shClose();break;case'shPause':case'shStage':shPause();break;case'shPrev':shSkip(-1);break;case'shNext':shSkip(1);break;case'tPit':case'pitBack':panel('🚧 ハマりポイント図鑑',pitDex());break;case'tMock':panel('🏁 実戦模試',examHtml());break;case'tDiag':panel('🩺 つまずき診断',diagHome().replace('tlink','go'));break;case'tTest':if(testOn())panel('📅 定期テスト',testHtml());else{voiceUI();planUI();easyUI();whenUI();testUI();bakUI();show('voiceS');setTimeout(()=>$('#testSet').scrollIntoView({behavior:'smooth'}),100)}break;case'mNature':showNature();break;case'safeCopy':D.bak=TODAY();save();copyText(bakCode());home();break;case'safeLater':D.iosHide=TODAY()+3;if(!RISKY||D.total>=30)D.bak=TODAY()-(RISKY||EMBED?4:23);save();home();break;case'mockGo':start('mock');break;case'diagGo':start('diag');break;case'dunno':if(run&&!run.lock&&run.mode==='diag')judge(false,$('#qc'),null);break;case'easyTg':D.easy=!D.easy;save();easyUI();banner(D.easy?'やさしめモードをオンにしました':'やさしめモードをオフにしました');break;case'easyOn':D.easy=true;save();b.outerHTML='<p class="note">✓ やさしめモードをオンにしました</p>';break;
- case'pSave':{const p=planGet();p.name=$('#pName').value.trim();p.target=Math.max(0,Math.min(500,+$('#pTarget').value||0));p.nai={};document.querySelectorAll('#planSet .nv').forEach(x=>{const v=Math.max(0,Math.min(5,parseInt(x.value)||0));(p.nai[x.dataset.y]=p.nai[x.dataset.y]||[])[+x.dataset.i]=v||''});planSet(p);$('#pSum').textContent=`内申点 ${naiSum(p)} / 135`;banner('合格プランを保存しました');break}case'tSetGo':voiceUI();easyUI();testUI();bakUI();show('voiceS');setTimeout(()=>$('#testSet').scrollIntoView({behavior:'smooth'}),100);break;
- case'tSave':{const w=[...document.querySelectorAll('#testSet input[type=checkbox]:checked')].map(x=>x.value),v=$('#tDate').value;if(!w.length||!v){banner('範囲とテストの日を選んでください');break}const[y,mo,da]=v.split('-').map(Number);D.test={w,d:Math.floor(Date.UTC(y,mo-1,da)/864e5)};save();banner('📅 定期テスト対策をセットしました');home();break}
- case'tClear':delete D.test;save();testUI();banner('対策を終えました');break;
- case'bOut':D.bak=TODAY();save();$('#bCode').value=bakCode();$('#bCode').select();break;case'bCopy':D.bak=TODAY();save();copyText($('#bCode').value||bakCode());break;case'bLoad':bakLoad($('#bCode').value);break;
- case'bFile':{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:'application/json'}));a.download='dopashin-'+SKEY+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);break}
- case'repCopy':copyText(report());break;case'spM':speakGo();break;case'spL':speak(run.q.target,{force:true,el:$('#spT')});break;case'spSkip':if(!run.lock){$('#spM').disabled=true;judge(false,$('#spT'),null)}break;case'mVoice':voiceUI();planUI();easyUI();whenUI();testUI();bakUI();show('voiceS');break;case'tHome':home();break;case'lGo':closeLesson(true);break;case'lClose':closeLesson(false);break;case'snd2':D.snd=!D.snd;save();voiceUI();break;case'vtry':speak('Hello! Let\'s study English together.',{force:true,el:$('#vtest')});break;case'back4':home();break;case'isub':submitInput();break;
+ 
+ case'nx':afterFb();break;case'wsub':writeCheck();break;case'whenRe':delete D.when;save();$('#voiceS').classList.contains('on')?whenUI():home();break;case'mSecret':showSecret();break;case'mGloss':glossPanel();break;case'tShort':panel('🎬 ショート',shList());break;case'shX':case'shDone':shClose();break;case'shPause':case'shStage':shPause();break;case'shPrev':shSkip(-1);break;case'shNext':shSkip(1);break;case'tPit':case'pitBack':panel('🚧 ハマりポイント図鑑',pitDex());break;case'tMock':panel('🏁 実戦模試',examHtml());break;case'tDiag':panel('🩺 つまずき診断',diagHome().replace('tlink','go'));break;case'safeCopy':copyLater(bakCode()).then(home);break;case'safeLater':D.iosHide=TODAY()+3;if(!RISKY||D.total>=30)D.bak=TODAY()-(RISKY||EMBED?4:23);save();home();break;case'mockGo':start('mock');break;case'diagGo':start('diag');break;case'dunno':if(run&&!run.lock&&run.mode==='diag')judge(false,$('#qc'),null);break;case'easyTg':D.easy=!D.easy;save();easyUI();banner(D.easy?'やさしめモードをオンにしました':'やさしめモードをオフにしました');break;case'easyOn':D.easy=true;save();b.outerHTML='<p class="note">✓ やさしめモードをオンにしました</p>';break;
+ 
+ 
+ 
+ case'bOut':bakCode().then(c=>{$('#bCode').value=c;$('#bCode').select()});break;case'bCopy':copyLater($('#bCode').value?Promise.resolve($('#bCode').value):bakCode());break;case'bLoad':bakLoad($('#bCode').value);break;
+ case'bFile':{const a=document.createElement('a');const dt=new Date(),ymd=`${dt.getFullYear()}${String(dt.getMonth()+1).padStart(2,'0')}${String(dt.getDate()).padStart(2,'0')}`;a.href=URL.createObjectURL(new Blob([JSON.stringify(bakAll())],{type:'application/json'}));a.download=`otona-dopashin-${ymd}.json`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);break}
+ case'repCopy':copyText(report());break;case'spM':speakGo();break;case'spL':speak(run.q.target,{force:true,el:$('#spT')});break;case'spSkip':if(!run.lock){$('#spM').disabled=true;judge(false,$('#spT'),null)}break;case'mVoice':voiceUI();easyUI();whenUI();bakUI();show('voiceS');break;case'tHome':home();break;case'lGo':closeLesson(true);break;case'lClose':closeLesson(false);break;case'snd2':D.snd=!D.snd;save();voiceUI();break;case'vtry':speak('Hello! Let\'s study English together.',{force:true,el:$('#vtest')});break;case'back4':home();break;case'isub':submitInput();break;
  case'oc':{const q=run.q;if(run.lock||run.sel.length!==q.words.length)break;const sa=run.sel.map(k=>q.words[k]);$('#oa').innerHTML=q.sep?bl(sa.join(q.sep)):bl(cap(sa.join(' '))+q.ansH.slice(-1));judge(sa.join('\u0001')===q.toks.join('\u0001'),$('#oa'),null);$('#oc').disabled=true;break}
  case'quit':clearInterval(timer);if(run){run.done=true;save()}try{speechSynthesis.cancel()}catch(e){}home();break;
  case'again':if(run.mode==='relay'){relayGo();break}start(run.mode==='daily'?'weak':run.mode,run.arg);break;case'home2':case'back':case'back2':case'back3':home();break;
@@ -1537,7 +1514,7 @@ const HS={st:['home'],hd:0,skip:0,fwd:[],ok:true,q:false};
 try{HS.hd=(history.state&&history.state.dopa)||0;if(!history.state)history.replaceState({dopa:0},'')}catch(e){HS.ok=false}
 const HOV=['#modal','#shortS','#lesson'];
 const hOpen=s=>{const el=$(s);return!!el&&!el.hidden};
-const HREN={home:()=>home(),world:()=>curW?world(curW):home(),dex:()=>dex(),stats:()=>stats(),voiceS:()=>{voiceUI();planUI();easyUI();whenUI();testUI();bakUI();show('voiceS')}};
+const HREN={home:()=>home(),world:()=>curW?world(curW):home(),dex:()=>dex(),stats:()=>stats(),voiceS:()=>{voiceUI();easyUI();whenUI();bakUI();show('voiceS')}};
 function hScr(id){const s=HS.st;if(id==='home'){HS.st=['home'];return}
  if((id==='result'||id==='play')&&(s[s.length-1]==='play'||s[s.length-1]==='result'))s.pop();
  const i=s.indexOf(id);if(i>=0)s.length=i+1;else s.push(id);hQ()}
@@ -1561,8 +1538,8 @@ addEventListener('popstate',e=>{if(!HS.ok)return;if(HS.skip){HS.skip--;return}
 new MutationObserver(hQ).observe(document.body,{attributes:true,attributeFilter:['hidden'],subtree:true});
 
 // ---------- 今日の5分（入口ページで組んだ、テーマをまたぐリレー）----------
-// dopa-relay = {d:日, steps:[{key,href,name,n}], i:次にやる番号}。各テーマでは「今日のクエスト」と同じ選び方で n 問だけ出す
-const RKEY='dopa-relay';
+// otona-relay = {d:日, steps:[{key,href,name,n}], i:次にやる番号}。各テーマでは「今日のクエスト」と同じ選び方で n 問だけ出す
+const RKEY='otona-relay';
 const relayGet=()=>{try{const r=JSON.parse(localStorage.getItem(RKEY));return r&&r.d===TODAY()&&Array.isArray(r.steps)?r:null}catch(e){return null}};
 const relaySet=r=>{try{localStorage.setItem(RKEY,JSON.stringify(r))}catch(e){}};
 // クエストを終えたら次へ進める（いまのテーマの番のときだけ。開き直しても二重に進まない）

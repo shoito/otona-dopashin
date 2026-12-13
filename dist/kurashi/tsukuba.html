@@ -143,13 +143,13 @@ button:disabled{opacity:.45;cursor:default}
 .icon{min-height:40px;padding:var(--space-1) var(--space-3);font-size:var(--fs-s);background:var(--color-scrim-light);color:var(--color-on-strong);box-shadow:none;border-radius:var(--radius-pill)}
 .band .tag{margin:var(--space-1) 0 0;font-size:var(--fs-s);color:var(--band-fg-muted)}
 .portal{display:inline-block;margin-top:var(--space-1);font-size:var(--fs-s);font-weight:700;color:var(--color-accent)}
-.partner{display:grid;grid-template-columns:120px minmax(0,1fr);gap:var(--space-3);align-items:center;margin-top:var(--space-3)}
-.pet{width:120px;height:120px;padding:0;background:none;box-shadow:none;min-height:0}
-.pet .mon{width:120px;height:120px;animation:bob 3s ease-in-out infinite}
+
+
+
 @keyframes bob{50%{transform:translateY(-4px)}}
 .bubble{position:relative;margin:0;background:var(--color-surface);color:var(--color-text);border-radius:var(--radius-l);padding:var(--space-3) var(--space-4);font-weight:700;font-size:var(--fs-base);line-height:1.55}
 .bubble::before{content:"";position:absolute;left:-8px;top:22px;border:8px solid transparent;border-right-color:var(--color-on-strong);border-left:0}
-.petname{margin:var(--space-2) 0 0 var(--space-1);font-size:var(--fs-xs);color:var(--band-fg-muted)}
+
 .lvrow{display:flex;align-items:baseline;gap:var(--space-3);margin-top:var(--space-4);flex-wrap:wrap}.lvrow .dg{font-size:var(--fs-2xl);color:var(--color-on-strong)}
 .lvt{font-weight:var(--fw-bold)}.xptx{margin-left:auto;font-size:var(--fs-xs);color:var(--band-fg-muted)}
 .xpbar{height:10px;border-radius:var(--radius-pill);background:var(--color-scrim-light);overflow:hidden;margin-top:var(--space-2)}.xpbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--color-accent),var(--color-accent));border-radius:var(--radius-pill);transition:width .5s}
@@ -183,7 +183,7 @@ button:disabled{opacity:.45;cursor:default}
 .tag{margin:0;font-size:var(--fs-s);color:var(--color-text-muted);font-weight:700}
 .wname{font-size:clamp(24px,7.5vw,34px);white-space:nowrap}
 .bosscard{display:grid;grid-template-columns:120px minmax(0,1fr);gap:var(--space-3);align-items:center;padding:var(--space-4);border-radius:var(--radius-l);background:var(--band-bg);color:var(--band-fg)}
-.bosspic .mon{width:120px;height:120px}
+
 .bossinfo b{font-size:var(--fs-l);font-weight:var(--fw-bold)}.bossinfo p{margin:var(--space-1) 0 var(--space-3);font-size:var(--fs-s);color:var(--band-fg-muted)}
 .skill{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--space-2) var(--space-3);align-items:center;padding:var(--space-4) var(--space-5);margin-bottom:var(--space-3);background:var(--color-surface);border-radius:var(--radius-l);box-shadow:none}
 .skill b{font-size:var(--fs-base)}.skill small{display:block;color:var(--color-text-muted);font-size:var(--fs-xs);font-weight:700}
@@ -196,8 +196,8 @@ button:disabled{opacity:.45;cursor:default}
 .bar{height:14px;border-radius:var(--radius-pill);background:var(--color-surface-sunken);overflow:hidden;flex:1}
 .bar i{display:block;height:100%;width:0;background:var(--color-success);border-radius:var(--radius-pill);transition:width .4s}
 #cnt{font-size:var(--fs-base);white-space:nowrap;color:var(--color-text-muted)}
-.minipet{width:44px;height:44px;flex:none}.minipet .mon{width:44px;height:44px}
-.minipet.yay .mon{animation:yay .5s}.minipet.oops .mon{animation:oops .5s}
+
+
 @keyframes yay{40%{transform:translateY(-10px) scale(1.08)}}@keyframes oops{25%,75%{transform:rotate(-10deg)}50%{transform:rotate(10deg)}}
 .dots{display:flex;flex-wrap:wrap;gap:var(--space-1);margin:var(--space-2) 0 0;min-height:8px}.dots i{width:8px;height:8px;border-radius:50%;background:var(--color-success)}.dots i.x{background:var(--color-danger)}
 .hud{display:flex;justify-content:space-between;align-items:center;min-height:36px;margin:var(--space-1) 0}
@@ -242,7 +242,7 @@ sup{font-size:.6em}
 @keyframes cf{to{transform:translate(var(--x),var(--y)) rotate(400deg);opacity:0}}
 /* ボス */
 .bhud{display:grid;grid-template-columns:88px minmax(0,1fr);gap:var(--space-3);align-items:center;margin-top:var(--space-3);background:var(--band-bg);color:var(--color-on-strong);border-radius:var(--radius-l);padding:var(--space-2) var(--space-3)}
-.bpic .mon{width:88px;height:88px}.bpic.hit .mon{animation:hit .35s}.bpic.atk .mon{animation:atk .4s}
+
 @keyframes hit{25%{transform:translateX(8px) rotate(6deg);filter:brightness(1.8)}75%{transform:translateX(-5px)}}
 @keyframes atk{40%{transform:scale(1.2) translateY(6px)}}
 .bstat b{font-size:var(--fs-base)}.bar.hp{height:14px;margin:var(--space-2) 0;background:var(--color-scrim-light)}.bar.hp i{background:var(--color-danger)}
@@ -270,7 +270,7 @@ sup{font-size:.6em}
 .lbtn{display:flex;flex-direction:column;align-items:center;gap:var(--space-1);min-width:140px;min-height:96px;background:var(--color-accent);color:var(--color-on-accent);box-shadow:none;border-radius:var(--radius-l)}.lbtn .spk{width:40px;height:40px}
 /* ---------- 結果 ---------- */
 .res{text-align:center;padding:var(--space-8) var(--space-5);background:var(--band-bg);color:var(--band-fg);border-radius:var(--radius-l);position:relative;overflow:hidden}
-.res .mon{width:130px;height:130px}
+
 .res .big{font-size:clamp(52px,16vw,80px);line-height:1}
 .res .stars{font-size:var(--fs-4xl);margin:var(--space-2) 0;color:var(--color-accent)}
 .res p{font-weight:700;margin:var(--space-2) 0}.res .note{color:var(--band-fg-muted)}
@@ -280,13 +280,12 @@ sup{font-size:.6em}
 /* ---------- モーダル ---------- */
 .modal{position:fixed;inset:0;background:var(--color-overlay);display:grid;place-items:center;padding:var(--page-pad);z-index:40}
 .mbox{max-width:420px;width:100%;padding:var(--space-6);text-align:center;background:var(--color-surface);border-radius:var(--radius-l);animation:pop .35s}
-.mbox .mon{width:170px;height:170px}.mbox h2{font-size:var(--fs-2xl)}.mbox p{font-weight:700;margin:var(--space-2) 0}
-.rar{display:inline-block;padding:2px var(--space-3);border-radius:var(--radius-pill);font-weight:var(--fw-bold);font-size:var(--fs-xs);color:var(--color-on-accent)}
-.rar.N{background:var(--color-surface-sunken)}.rar.R{background:var(--color-info-soft)}.rar.SR{background:linear-gradient(90deg,var(--color-accent-soft),var(--color-accent-soft),var(--color-accent-soft))}.rar.BOSS{background:var(--color-danger-soft)}.rar.G{background:var(--color-success-soft)}
-/* ---------- 図鑑・記録・設定 ---------- */
-.dexg{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:var(--space-3)}
-.dx{padding:var(--space-2);text-align:center;background:var(--color-surface);border-radius:var(--radius-l)}.dx .mon{width:100%;height:auto;aspect-ratio:1}.dx b{display:block;font-size:var(--fs-s)}.dx small{display:block;font-size:var(--fs-2xs);color:var(--color-text-muted)}
-.dx.lock .mon{filter:grayscale(1) brightness(.4);opacity:.25}
+.mbox h2{font-size:var(--fs-2xl)}.mbox p{font-weight:700;margin:var(--space-2) 0}
+
+
+
+
+
 .st{padding:var(--space-4);margin-bottom:var(--space-4);background:var(--color-surface);border-radius:var(--radius-l)}.st h2{font-size:var(--fs-l);margin-bottom:var(--space-2)}
 .heat svg{width:100%;height:auto;display:block}
 .row{display:grid;grid-template-columns:8.5em minmax(0,1fr) 5.5em;gap:var(--space-3);align-items:center;font-size:var(--fs-s);font-weight:700;padding:var(--space-3) 0}
@@ -296,7 +295,7 @@ sup{font-size:.6em}
 .vsel{width:100%;min-height:48px;font:inherit;font-size:var(--fs-base);border:0;border-radius:var(--radius-l);background:var(--color-surface-sunken);color:var(--color-text);padding:var(--space-2) var(--space-3)}
 .rates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-2)}.rates button.on{background:var(--band-bg);color:var(--color-on-strong);box-shadow:none}
 .vtest{font-size:var(--fs-xl);font-weight:var(--fw-bold);text-align:center;margin:var(--space-4) 0}
-@media(max-width:380px){.row{grid-template-columns:7em minmax(0,1fr) 4.8em;font-size:var(--fs-xs)}.partner{grid-template-columns:96px minmax(0,1fr)}.pet,.pet .mon{width:96px;height:96px}}
+@media(max-width:380px){.row{grid-template-columns:7em minmax(0,1fr) 4.8em;font-size:var(--fs-xs)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* ---------- ミニレッスン ---------- */
 .lesson{position:fixed;inset:0;z-index:35;background:var(--color-overlay);overflow:auto;padding:var(--page-pad);display:grid;align-items:end}
@@ -341,7 +340,7 @@ span.a-pop{display:inline-block}
 .chips.col{flex-direction:column;align-items:center}
 .chips.lab{gap:var(--space-2);font-size:var(--fs-xl)}.chips.lab .cp{display:inline-flex;flex-direction:column;align-items:center;line-height:1.15;padding:var(--space-2) var(--space-3)}.cp small{font-size:.5em;font-weight:800;opacity:.75;margin-top:2px;letter-spacing:0}.cp.hot{box-shadow:0 0 0 3px var(--color-danger)}.cp.q{background:none;padding:var(--space-2) 2px}
 .jline{text-align:center;font-weight:800;font-size:var(--fs-base);margin-top:var(--space-1);color:var(--color-text-muted,inherit);opacity:.85}
-.ptab{width:100%;border-collapse:separate;border-spacing:3px;font-weight:800;font-size:var(--fs-m);text-align:center}.ptab th{font-size:var(--fs-2xs);opacity:.7}.ptab td{background:var(--color-surface-sunken);border-radius:var(--radius-s);padding:var(--space-2) 2px}.ptab td.on{background:var(--color-danger);color:var(--color-on-strong);animation:apop .5s both}.ptab tr.on td:not(.on){background:var(--color-accent);color:var(--color-on-accent)}.ptab td.c{background:none;font-size:var(--fs-xs)}
+
 /* つづりの変化 */
 .spell{font-size:clamp(30px,9vw,40px);font-weight:var(--fw-bold);text-align:center;letter-spacing:.04em;padding:var(--space-3) 0}
 .sp-del{color:var(--color-danger);text-decoration:line-through;text-decoration-thickness:4px;opacity:.7}
@@ -394,7 +393,7 @@ span.a-pop{display:inline-block}
 .spB{display:grid;grid-template-columns:1fr 2fr;gap:var(--space-3)}.spB button{min-height:58px;font-size:var(--fs-l)}#spM.rec{animation:apop .8s ease-in-out infinite alternate}
 .spS{justify-self:center;font-size:var(--fs-m);min-height:40px;padding:0 var(--space-5)}.sres{text-align:center}.sres b{font-size:var(--fs-3xl)}.sres .good{color:var(--color-success)}.sres .bad{color:var(--color-danger)}
 .sw{display:block;font-size:var(--fs-xl);font-weight:var(--fw-bold);line-height:1.6}.sOk{color:var(--color-success)}.sNg{color:var(--color-danger);text-decoration:underline wavy}.micout{display:block;margin-top:var(--space-2)}
-.credit{margin:var(--space-5) 0 var(--space-1);text-align:center;font-size:var(--fs-2xs);opacity:.55}.credit a{color:inherit}
+
 .mis{display:grid;gap:var(--space-3);background:var(--color-surface);border-radius:var(--radius-l);padding:var(--space-4) var(--space-5);box-shadow:none}.mrow{display:grid;grid-template-columns:22px 1fr 70px 38px;align-items:center;gap:var(--space-2);font-weight:800;font-size:var(--fs-m)}
 .mchk{width:22px;height:22px;border-radius:50%;border:2px solid var(--color-border);display:grid;place-items:center;font-size:var(--fs-s)}.mrow.ok .mchk{background:var(--color-success);border-color:var(--color-success);color:var(--color-on-strong)}.mrow.ok .mlab{opacity:.6;text-decoration:line-through}
 .mbar{height:8px;border-radius:var(--radius-xs);background:var(--color-border);overflow:hidden}.mbar i{display:block;height:100%;background:var(--color-accent-strong,var(--color-accent-strong))}.mn{font-size:var(--fs-xs);text-align:right;opacity:.8}.mis .note{margin:2px 0 0}
@@ -406,14 +405,14 @@ span.a-pop{display:inline-block}
 .tlink{display:block;margin:0 0 var(--space-3) auto;font-size:var(--fs-s);min-height:36px;padding:0 var(--space-4)}
 .wchips{display:flex;flex-wrap:wrap;gap:var(--space-2);margin:var(--space-2) 0}.wchips button{min-height:40px;padding:0 var(--space-4);border-radius:var(--radius-pill);font-weight:800}.wchips button.on{background:var(--color-accent-strong,var(--color-accent-strong));color:var(--color-text)}
 .when{background:var(--color-surface);border-radius:var(--radius-l);padding:var(--space-4) var(--space-5);margin:var(--space-4) 0;box-shadow:none}.when b{font-size:var(--fs-base)}.when .note{margin:var(--space-1) 0 0}
-.tsel{display:grid;gap:var(--space-2);margin:var(--space-2) 0}.tsel label{display:flex;gap:var(--space-2);align-items:center;font-weight:800;font-size:var(--fs-m)}.tsel input{width:20px;height:20px}
+
 .st textarea.code{width:100%;min-height:90px;font-size:var(--fs-2xs);font-family:var(--font-mono);border-radius:var(--radius-m);border:2px solid var(--color-border);background:var(--color-bg);color:var(--color-text);padding:var(--space-2)}
 .st .btns{display:flex;flex-wrap:wrap;gap:var(--space-2);margin:var(--space-2) 0}.st .btns button,.st .btns label{min-height:44px}
 .rep{white-space:pre-wrap;font-size:var(--fs-s);line-height:1.7;background:var(--color-bg);border-radius:var(--radius-m);padding:var(--space-3) var(--space-3);border:2px solid var(--color-border)}
 .kv .good{color:var(--color-success)}
 .tcard.exam{background:linear-gradient(135deg,var(--color-info-soft),var(--color-success-soft))}.spk2{width:100%;height:60px;display:block;margin:var(--space-1) 0}
-.pin{display:block;width:100%;margin:var(--space-1) 0 var(--space-2);font:inherit;font-size:var(--fs-base);padding:var(--space-2) var(--space-3);border-radius:var(--radius-m);border:2px solid var(--color-border);background:var(--color-bg);color:var(--color-text)}
-.ptab.nai td,.ptab.nai th{padding:2px;font-size:var(--fs-2xs);text-align:center}.ptab.nai .nv{width:100%;max-width:30px;font:inherit;font-size:var(--fs-base);text-align:center;border:1px solid var(--color-border);border-radius:var(--radius-s);padding:var(--space-1) 0;background:var(--color-bg);color:var(--color-text)}
+
+
 #ch button.pick{box-shadow:inset 0 0 0 3px var(--color-focus)}
 #resC .st{color:var(--color-text);background:var(--color-surface)}#resC .st h2{color:var(--color-text)}
 .tcard.safe{background:linear-gradient(135deg,var(--color-info-soft),var(--color-accent-soft))}.steps2{margin:var(--space-2) 0;padding-left:var(--space-5);font-size:var(--fs-s);font-weight:700;line-height:1.7}
@@ -455,15 +454,14 @@ span.a-pop{display:inline-block}
 p.back{color:var(--color-text-warning);font-weight:800}
 .easyl{padding-left:var(--space-5);margin:var(--space-2) 0 var(--space-3)}
 .easyl li{margin:3px 0}
-/* この教科ってどんな教科？ */
-.ntype{margin:0 0 var(--space-2);font-weight:800;line-height:1.6}
-.ntype span{display:inline-block;background:var(--band-bg);color:var(--color-on-strong);border-radius:var(--radius-m);padding:2px var(--space-3);margin-right:var(--space-2);font-size:var(--fs-m)}
-.nh{margin:var(--space-4) 0 var(--space-2);font-size:var(--fs-base)}
-.nlist{margin:0;padding-left:var(--space-5);line-height:1.6;font-weight:600}
-.nlist li{margin:var(--space-1) 0}
-.nh.care{color:var(--color-danger-strong)}
-.nlist.care li::marker{color:var(--color-danger)}
-.nh.tip{color:var(--color-success-strong)}
+
+
+
+
+
+
+
+
 /* ホームの整理：ミッションは1行、ほかの遊び方はタイル */
 .misd{margin:var(--space-3) 0 0;background:var(--color-surface);border-radius:var(--radius-l);box-shadow:none}
 .misd summary{display:flex;align-items:center;gap:var(--space-3);padding:var(--space-3) var(--space-4);min-height:44px;font-weight:800;font-size:var(--fs-m);cursor:pointer;list-style:none}
@@ -572,7 +570,7 @@ h1,h2,.subj,.sec,.res h2{font-family:var(--font-heading);font-weight:var(--fw-bo
 .band{background:var(--band-bg);color:var(--band-fg)}
 .band::before{display:none}
 .band .wrap{padding-top:var(--space-6);padding-bottom:var(--space-8)}
-.band .tag,.petname{color:var(--band-fg-muted)}
+.band .tag{color:var(--band-fg-muted)}
 .band .tag{margin-top:var(--space-2);line-height:var(--lh-base)}
 .portal,.chip-streak{color:var(--color-accent)}
 .icon{background:var(--color-scrim-light)}
@@ -586,17 +584,17 @@ button{border-radius:var(--btn-radius)}
 .tile.short,.tile.ta,.mode.ta{background:var(--band-bg);color:var(--band-fg)}
 .why{border-radius:var(--card-radius);border-width:1px}
 .bosscard,.res{border-radius:var(--card-radius)}
-.partner{grid-template-columns:56px minmax(0,1fr);gap:var(--space-3);margin-top:var(--space-5)}
-.pet,.pet .mon{width:56px;height:56px}
-.pet .mon{animation:none}
+
+
+
 .bubble{border-radius:var(--radius-m);font-weight:var(--fw-regular);font-size:var(--fs-m);background:var(--color-surface);color:var(--color-text);padding:var(--space-3) var(--space-4)}
 .lvrow{margin-top:var(--space-5)}.lvrow .dg{font-size:var(--fs-l)}
 .xpbar{height:6px;margin-top:var(--space-2)}
 .xpbar i{background:var(--color-accent)}
-.qtag,.rar{border-radius:var(--tag-radius)}
+.qtag{border-radius:var(--tag-radius)}
 #misBox,#nextBox{margin-top:var(--space-4)}
 .map{margin-top:var(--space-2)}
-@media(max-width:380px){:root{--page-pad:var(--space-4);--card-pad:var(--space-4)}.partner{grid-template-columns:48px minmax(0,1fr)}.pet,.pet .mon{width:48px;height:48px}}
+@media(max-width:380px){:root{--page-pad:var(--space-4);--card-pad:var(--space-4)}}
 
 /* 用語ガイド：解説の下の用語メモと、用語集 */
 .gloss{margin-top:var(--space-2);border-radius:var(--radius-l);background:var(--color-surface);border:1px solid var(--color-border);padding:0 var(--space-3)}
@@ -619,6 +617,11 @@ button{border-radius:var(--btn-radius)}
 .libl b{font-size:var(--fs-m)}.libl small{font-size:var(--fs-s);color:var(--color-text-muted)}
 .libl .seal svg{width:32px;height:32px;display:block}.libl .lock b{color:var(--color-text-muted)}
 #dexB .glq{margin-top:var(--space-2)}
+/* 設定：ファイル読み込みのラベルをボタンと同じ見た目に。「いつやる？」は設定のカードの中では枠を付けない */
+.btnlike{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:var(--space-2) var(--space-4);border-radius:var(--btn-radius);font-weight:var(--fw-bold);cursor:pointer}
+.when.flat{border:0}
+/* 幅の狭いスマホ（iPhone SE など）：今日のクエストの円と余白を小さくして、見出しを1行に収める */
+@media (max-width:360px){#daily.daily{grid-template-columns:48px minmax(0,1fr) auto;gap:var(--space-3);padding:var(--space-4)}#daily .ring svg{width:48px;height:48px}#daily b{font-size:var(--fs-base);white-space:nowrap}#daily .go-pill{padding:var(--space-2) var(--space-3)}}
 </style></head><body>
 
 <section id="home" class="scr on">
@@ -629,7 +632,7 @@ button{border-radius:var(--btn-radius)}
 <div class="lvrow"><span class="dg" id="lvN">Lv.1</span><span id="lvT" class="lvt"></span><span id="xpTx" class="xptx"></span></div><div class="xpbar"><i id="xpB"></i></div>
 </div></div>
 <div class="wrap paper">
-<button id="daily" class="daily"><span id="dRing" class="ring"></span><span class="dtx"><b id="dTitle">今日のクエスト</b><span id="dSub"></span></span><span class="go-pill">出発</span></button>
+<button id="daily" class="daily"><span id="dRing" class="ring"></span><span class="dtx"><b id="dTitle">今日のクエスト</b><span id="dSub"></span></span><span class="go-pill">始める</span></button>
 <div id="misBox"></div>
 <button id="more" class="more" hidden>おかわり：苦手を10問</button>
 <div id="nextBox"></div>
@@ -644,7 +647,7 @@ button{border-radius:var(--btn-radius)}
 <div class="bosscard"><div id="bossPic" class="bosspic"></div><div class="bossinfo"><b id="bossName"></b><p id="bossTx"></p><button id="bossGo" class="go red">まとめ問題に挑む</button></div></div>
 <div id="why" hidden></div>
 <h2 class="sec">スキル</h2><div id="skills"></div>
-<p class="note">★は「どれだけ長く覚えていられるか」の目安です。特訓で正解すると、次に出す日がのびていきます。</p>
+<p class="note">★は「どれだけ長く覚えていられるか」の目安です。練習で正解すると、次に出す日がのびていきます。</p>
 </div></section>
 
 <section id="play" class="scr"><div class="wrap">
@@ -686,10 +689,8 @@ button{border-radius:var(--btn-radius)}
 <div class="top"><h1 class="wname">設定</h1><button id="back4" class="mini">戻る</button></div>
 <div class="st"><h2>音</h2><button id="snd2" class="ghost wide"></button><p class="note">効果音と英語の読み上げをまとめてオン・オフします。</p></div>
 <div id="vB"></div>
-<div class="st" id="planSet" hidden></div>
 <div class="st" id="easySet"></div>
 <div class="st" id="whenSet"></div>
-<div class="st" id="testSet"></div>
 <div class="st" id="bakSet"></div>
 </div></section>
 
@@ -892,8 +893,8 @@ for(const id of Object.keys(OU))BVIZ[id]=(q)=>{const m=OQ[id]||{};return oFig(q 
 
 bank("hist","都市の成り立ちとノーベル賞","筑波研究学園都市が作られた主な目的として正しいのは？|東京の過密を和らげ、高い水準の研究・教育の拠点を作ること|オリンピックの競技会場と選手村を作ること,工場を集めて、製品の輸出を増やすこと,首都の機能を、東京から移すこと|国の試験研究機関などを計画的に移した国家プロジェクトです。\n茨城県によると、筑波研究学園都市に集まる国などの研究・教育機関の数は？|29|5,100,300|移転の計画当初は43機関でしたが、統合などで現在は29機関です。民間の研究所も多く、約2万人の研究者が働いています。\n1985年につくばで開かれた国際博覧会は？|国際科学技術博覧会（つくば科学万博）|日本万国博覧会（大阪万博）,国際花と緑の博覧会（花の万博）,2005年日本国際博覧会（愛・地球博）|「TSUKUBA」の名前が世界に広まるきっかけになりました。会場の跡地の一部は、科学万博記念公園になっています。\nつくばエクスプレス（TX）が開業したのは何年？|2005年|1985年,1995年,2015年|秋葉原とつくばを最速約45分で結び、都心からの通勤や研究者の行き来が大きく便利になりました。\nつくば市が、周辺の町村の合併で誕生したのは何年？|1987年|1963年,1973年,2005年|大穂町、豊里町、谷田部町、桜村が合併して生まれました。その後、筑波町と茎崎町も加わりました。\n筑波大学の前身となった大学は？|東京教育大学|東京帝国大学,東京工業大学,東京高等師範学校だけ|1973年に、新しい構想の大学として開学しました。東京教育大学の源流には、東京高等師範学校があります。\n東京教育大学の学長も務め、「くりこみ理論」などで1965年にノーベル物理学賞を受けたのは？|朝永振一郎|湯川秀樹,江崎玲於奈,小柴昌俊|量子電磁力学の発展への貢献が評価されました。筑波大学には、朝永を記念する展示があります。\nトンネルダイオード（エサキダイオード）の発明で1973年にノーベル物理学賞を受け、のちに筑波大学の学長を務めたのは？|江崎玲於奈|朝永振一郎,白川英樹,益川敏英|電子が壁をすり抜ける量子力学のトンネル効果を、半導体で示しました。\n電気を通すプラスチック（導電性高分子）の発見と開発で2000年にノーベル化学賞を受けた、筑波大学ゆかりの研究者は？|白川英樹|吉野彰,野依良治,田中耕一|電気を通さないと思われていたプラスチックに、電気を通せることを示しました。タッチパネルや電池などに使われています。\n2008年にノーベル物理学賞を受けた小林誠・益川敏英の理論が予言した、自然界の基本的な粒子の種類の数（クォーク）は？|6種類|2種類,3種類,12種類|当時は3種類しか見つかっていませんでした。この理論は、つくばの加速器を使った実験などで確かめられました。\n筑波研究学園都市で、2016年に開かれた国際会議は？|G7茨城・つくば科学技術大臣会合|G7首脳会議（主要国の首脳が集まるサミット）,冬季オリンピック・パラリンピック,国連気候変動枠組条約締約国会議（COP）|2019年には、G20茨城つくば貿易・デジタル経済大臣会合も開かれました。\nつくば市が2022年に指定された、先端技術で未来の暮らしを先取りする特区は？|スーパーシティ型国家戦略特区|経済特区（外国企業の誘致のための特区）,観光立国特区（観光客を呼びこむための特区）,首都機能移転特区（首都の機能を移す特区）|住民参加のもと、行政手続きや移動、医療などに新しい技術を取り入れる取り組みが進められています。\nつくばの研究機関が研究する科学の幅として、正しいのは？|宇宙、物理、地質、農業、建築、環境、材料など、非常に幅広い|研究されているのは、宇宙開発に関わる分野だけ,研究されているのは、農業と食品に関わる分野だけ,研究されているのは、医療と薬に関わる分野だけ|国の研究機関が分野ごとに移ってきたため、多くの分野が一つの街に集まっています。\n筑波大学の山海嘉之らが開発し、大学発ベンチャーで実用化された、体の動きを助けるロボットスーツの名前は？|HAL|ASIMO,AIBO,Pepper|皮膚の表面に表れる微弱な信号を読み取り、動きを助けます。医療やリハビリの現場で使われています。\n","",{});
 bank("inst","研究機関めぐり","産業技術総合研究所（産総研）がつくばで公開している、岩石や鉱物、地質図を展示する施設は？|地質標本館|国立科学博物館,地図と測量の科学館,サイエンス・スクエアつくばだけ|日本列島の成り立ちや、地震、火山、資源などについて、実物の標本と地質図で学べます。\n国土地理院の本院がつくばにあり、併設されている展示施設は？|地図と測量の科学館|地質標本館,つくばエキスポセンター,筑波宇宙センター展示館|日本列島の大きな球体模型や、測量の歴史を伝える展示があります。\n日本の地図の位置の基準となる「日本経緯度原点」がある場所は？|東京都港区（麻布台）|茨城県つくば市（国土地理院の本院の中）,京都府京都市（古い都の中心）,兵庫県明石市（日本の標準時の子午線上）|国土地理院の本院はつくばにありますが、経緯度原点は東京にあります。高さの基準の「日本水準原点」も東京の千代田区にあります。\n全国に約1,300か所設置され、衛星の電波を受けて地面のわずかな動きを測る、国土地理院の観測点を何という？|電子基準点|三角点（山頂などにある測量の目印の石）,水準点（高さの基準になる目印）,地震計（揺れを記録する装置）|GNSS（GPSなど）を使い、地震や火山活動による地面の動きをとらえます。測量の基準としても使われます。\n国立研究開発法人防災科学技術研究所（防災科研）が運用する、全国の地震などの観測網に含まれるのは？|高感度地震観測網（Hi-net）|アメダス（気象庁の地域気象観測システム）,気象レーダー（雨雲の分布をとらえる）,GPS衛星（位置を測るための人工衛星）|陸と海の観測網をまとめて運用し、地震の研究や緊急地震速報などに役立てています。\nつくば市の高層気象台で、1920年代に上空の強い西風（ジェット気流）を世界で初めて観測した気象学者は？|大石和三郎|岡田武松（中央気象台の台長）,寺田寅彦（随筆でも知られる物理学者）,藤田哲也（竜巻の強さの尺度を作った）|観測結果をエスペラント語で発表したため、当時は世界にあまり知られなかったと言われます。高層気象台は1920年に開設されました。\n国立環境研究所などが関わる、宇宙から温室効果ガスを観測する日本の衛星は？|いぶき（GOSAT）|ひまわり（気象衛星）,はやぶさ（小惑星探査機）,だいち（陸域観測技術衛星）|2009年に打ち上げられ、二酸化炭素やメタンの濃度を宇宙から観測しています。後継機も打ち上げられています。\nつくばにある国立科学博物館の施設で、絶滅が心配される植物の保全なども行っているのは？|筑波実験植物園|上野の本館,新宿御苑,小石川植物園|世界の多様な植物を、気候帯ごとに見られます。季節ごとに企画展も開かれています。\n物質・材料研究機構（NIMS）の主な研究分野は？|新しい材料（金属・セラミックス・半導体など）の研究|宇宙ロケットの開発と打ち上げ,農作物の品種改良と栽培技術,気象の観測と天気予報の発表|電池、磁石、構造材料など、さまざまな産業を支える材料の研究を行う国の研究機関です。\n農研機構（農業・食品産業技術総合研究機構）について正しいのは？|本部がつくばにあり、作物の品種開発や農業技術の研究を行っている|宇宙開発を主に行い、ロケットを打ち上げている,つくばには施設がなく、すべて地方にある,研究機関ではなく、民間の食品会社である|ブドウの「シャインマスカット」など、身近な品種も農研機構の研究から生まれています。\nつくばの研究機関の多くが、年に一度、施設を一般に公開する時期として知られるのは？|4月の科学技術週間のころ|年末の大晦日から正月三が日にかけて,お盆の時期だけ（8月中旬）,一般公開は、どの機関も一切していない|科学技術週間に合わせて公開する機関が多くあります。機関ごとに別の時期に公開日を設けることもあるので、事前に確かめましょう。\nつくば駅の近くにある、科学に親しめる展示とプラネタリウムを持つ施設は？|つくばエキスポセンター|日本科学未来館（東京都江東区）,国立天文台（東京都三鷹市）,名古屋市科学館（愛知県名古屋市）|つくば科学万博の際に作られた施設です。屋外には、実物大のH-IIロケットの模型が展示されています。\n茨城県東海村にあり、つくばの研究機関ではないものは？|J-PARC（大強度陽子加速器施設）|KEKの筑波キャンパス（SuperKEKBがある）,JAXA筑波宇宙センター（「きぼう」の運用）,産総研のつくばセンター（地質標本館がある）|J-PARCはKEKと日本原子力研究開発機構が共同で運営していますが、場所は東海村です。\n建築研究所や土木研究所など、つくばの建設系の研究機関が研究していることとして当てはまるのは？|地震に強い建物や橋、道路などの安全性|宇宙飛行士の訓練と、宇宙での健康管理,新しい薬の開発と、治験の実施,毎日の天気予報の作成と発表|大きな実験施設で、構造物の強さや災害への備えを研究しています。\n","",{});
-bank("jaxa","JAXA筑波宇宙センター","JAXA筑波宇宙センターで運用管制を行っている、国際宇宙ステーションの日本の実験棟は？|きぼう|こうのとり,はやぶさ,ひまわり|宇宙飛行士が実験を行う船内や、宇宙空間に実験装置をさらす船外の設備があります。つくばから24時間体制で見守っています。\n国際宇宙ステーション（ISS）が回っている高さは、地上からおよそ何km？|約400km|約40km,約4000km,約36000km|約90分で地球を1周します。気象衛星ひまわりのような静止衛星は、約36,000kmの高さにあります。\n日本の大型ロケット（H3など）を主に打ち上げている場所は？|種子島宇宙センター（鹿児島県）|筑波宇宙センター（茨城県）,相模原キャンパス（神奈川県）,内之浦宇宙空間観測所（鹿児島県）|南の海に面し、地球の自転の勢いを利用しやすいなどの利点があります。\n小惑星リュウグウから試料を持ち帰った探査機「はやぶさ2」の運用の中心となった拠点は？|JAXA宇宙科学研究所（相模原）|筑波宇宙センター（茨城県つくば市）,種子島宇宙センター（鹿児島県）,国立天文台（東京都三鷹市）|つくばは主に有人宇宙活動や人工衛星の拠点で、宇宙科学の探査機の運用は相模原が中心です。\n筑波宇宙センターの役割に含まれるのは？|日本人宇宙飛行士の選抜や訓練|ロケットの打ち上げ,気象予報の発表,天体望遠鏡での夜間観測会だけ|無重力に近い状態での作業の訓練や、健康管理の研究なども行われます。\n筑波宇宙センターの前身として、1972年に開設されたときの組織は？|宇宙開発事業団（NASDA）|宇宙科学研究所（ISAS）,国立天文台,気象庁|2003年に、宇宙科学研究所、航空宇宙技術研究所と統合して、宇宙航空研究開発機構（JAXA）になりました。\n人工衛星を打ち上げる前に、宇宙の環境を地上で再現して行う試験に含まれないのは？|海水に長期間沈める試験|真空と温度の変化に耐えるかの試験,打ち上げの振動に耐えるかの試験,音の振動に耐えるかの試験|宇宙は真空で、日なたと日かげで温度差が大きく、打ち上げのときは激しい振動と音にさらされます。\n宇宙ステーションの中で物が浮いて見える理由として、正しいのは？|ステーション全体が地球に向かって落ち続けている（自由落下している）から|宇宙には重力がまったくないので、重さがなくなるから,空気がないので、物の重さが消えてしまうから,ステーションが、重力を打ち消す特別な装置を持っているから|高さ約400kmでも、重力は地上の約9割あります。横に速く進みながら落ち続けているため、中の物は浮いて見えます。\n「きぼう」の船外にある、実験装置を宇宙空間に直接さらす設備を何と呼ぶ？|船外実験プラットフォーム|船内保管室（物資をしまう部屋）,ロボットアーム（物をつかんで動かす腕）,エアロック（船内と船外を行き来する部屋）|宇宙の真空や放射線の中で、材料や観測装置の実験を行えます。\nISSで行われている実験で、重力がほとんどない環境を生かした研究の例は？|タンパク質の結晶を地上より整った形で作る|海の波が、どのようにできて伝わるかの研究,台風が日本に上陸するときの、進路の研究,地震の揺れが、建物にどう伝わるかの研究|重力による対流や沈殿が起きにくいため、質の良い結晶ができやすく、薬の開発などに役立てられます。\n夜空を見上げて、ISSが肉眼で見えるのはどんなとき？|日の入り後や日の出前に、ISSに太陽の光が当たっているとき|真昼に、太陽が空の真上にあるとき,真夜中であれば、いつでも見える,雨の日の、雲が厚いときだけ|地上は暗く、上空のISSには日が当たっている時間帯に、明るい点が数分かけて動いていくように見えます。JAXAなどのサイトで見える時刻を調べられます。\n地球を回る人工衛星が増えすぎて問題になっている、役目を終えた衛星やロケットの破片などを何という？|スペースデブリ（宇宙ごみ）|流れ星（宇宙のちりが大気で燃える光）,オーロラ（太陽からの粒子で空が光る）,太陽フレア（太陽の表面の爆発）|高速でぶつかると大きな被害になります。デブリを取り除く技術の開発に、日本の企業も取り組んでいます。\n地球の周りで、同じ周期で地球の自転と一緒に回るため、地上から止まって見える衛星の軌道を何という？|静止軌道|低軌道,極軌道,太陽同期軌道|赤道の上空約36,000kmです。気象衛星や放送衛星に使われます。\n小型の衛星をたくさん打ち上げ、全体で通信などのサービスを提供する仕組みを何という？|衛星コンステレーション|宇宙エレベーター（地上と宇宙を結ぶ昇降機）,スペースプレーン（滑走路から宇宙へ行く機体）,静止衛星網（静止軌道の大型衛星だけで運用）|低い軌道を回る多数の衛星で、地球全体をつなぐ通信サービスなどが広がっています。\n","",{});
-bank("kek","加速器と素粒子","KEKの正式な名前は？|高エネルギー加速器研究機構|宇宙航空研究開発機構（JAXA）,理化学研究所（理研）,産業技術総合研究所（産総研）|大学共同利用機関法人で、国内外の研究者が加速器などを使って研究しています。\nKEKの加速器SuperKEKBで衝突させている粒子は？|電子と陽電子|陽子と陽子,中性子と中性子,光と光|陽電子は電子の反粒子です。スイスのCERNのLHCは、主に陽子どうしをぶつけています。\nSuperKEKBが世界記録を更新した「ルミノシティ」とは何を表す数値？|粒子がどれだけ頻繁に衝突するかの度合い|加速器のリングの長さ（周の長さ）,加速した粒子が進む速さ,加速器を動かすのにかかる電気料金|衝突の頻度が高いほど、めったに起きない現象を多く観測できます。2020年に、それまでの記録を更新しました。\nBelle II実験などが探っている大きな謎は？|宇宙の始まりに同じだけあったはずの物質と反物質のうち、なぜ物質だけが残ったのか|空が青く、夕焼けが赤く見えるのはなぜか,地震はなぜ、どのようにして起きるのか,月はなぜ満ち欠けして見えるのか|物質と反物質のふるまいのわずかな違い（CP対称性の破れ）が手がかりと考えられています。\n小林・益川理論が予言した「CP対称性の破れ」を、2001年ごろに実験で確かめた、つくばのKEKの実験は？|Belle（ベル）実験|スーパーカミオカンデ,アルマ望遠鏡,すばる望遠鏡|米国のBaBar実験とともに確かめました。この成果が、2008年のノーベル物理学賞につながりました。\n粒子とまったく同じ質量で、電荷などが反対の粒子を何という？|反粒子|素粒子,中間子,クォーク|電子の反粒子が陽電子です。粒子と反粒子が出会うと、消えてエネルギーに変わります。\nKEKの放射光施設「フォトンファクトリー」で使われる、とても明るい光はどうやって作られる？|光に近い速さで走る電子の向きを、磁石で曲げたときに出る|大きな鏡で太陽の光を集めて、強くする,たくさんのレーザーポインターを並べて、光を重ねる,強い電球をたくさん並べて、明るく灯す|X線などの強い光で、物質の原子の並びやタンパク質の形を調べられます。薬の開発にも使われています。\n物質を細かく分けていったときの、これ以上分けられないとされる基本的な粒子を何という？|素粒子|分子（原子が結びついたもの）,原子（原子核と電子からできている）,細胞（生き物の体をつくる単位）|クォークや電子、ニュートリノなどが素粒子です。陽子や中性子は、クォークからできています。\n陽子や中性子を作っている素粒子は？|クォーク|電子,光子,ニュートリノ|陽子はアップクォーク2つとダウンクォーク1つ、中性子はアップ1つとダウン2つからできています。\n加速器が「巨大な顕微鏡」と呼ばれることがある理由は？|エネルギーを高くするほど、より小さな構造を調べられるから|中に大きなレンズがあり、光を集めて拡大しているから,全体の形が、顕微鏡にそっくりだから,生き物の細胞を観察するための装置だから|エネルギーが高いほど波長が短くなり、小さなものを見分けられます。\nKEKで1986年に完成し、当時世界最高のエネルギーの電子・陽電子衝突型加速器だったものは？|トリスタン（TRISTAN）|LHC（大型ハドロン衝突型加速器・スイス）,J-PARC（大強度陽子加速器施設・東海村）,SPring-8（大型放射光施設・兵庫県）|トップクォークの探索などで成果を上げました。そのトンネルが、KEKB、SuperKEKBへと引き継がれました。\n素粒子のうち、質量の起源に関わるとされ、2012年にCERNのLHCで発見された粒子は？|ヒッグス粒子|陽電子,ニュートリノ,グルーオン|日本の研究者もLHCの実験に参加しています。予言したヒッグスとアングレールは2013年にノーベル物理学賞を受けました。\n素粒子の研究で、宇宙の始まりの様子がわかる理由は？|加速器で高いエネルギーの状態を作ると、生まれたばかりの宇宙に近い状態を再現できるから|加速器の中から、遠くの宇宙を直接のぞいて見られるから,宇宙からは粒子が届かないので、地上で作るしかないから,加速器は地上ではなく、宇宙空間に作られているから|宇宙は始まりの直後、とても熱くエネルギーの高い状態だったと考えられています。\nKEKが一般向けに開いている展示施設で、加速器や素粒子の研究を学べるのは？|KEKコミュニケーションプラザ|地図と測量の科学館（国土地理院）,地質標本館（産総研）,筑波実験植物園（国立科学博物館）|加速器の仕組みや研究の成果を、模型や展示で紹介しています。見学ツアーが行われることもあります。\n","",{});
+bank("jaxa","JAXA筑波宇宙センター","JAXA筑波宇宙センターで運用管制を行っている、国際宇宙ステーションの日本の実験棟は？|きぼう|こうのとり,はやぶさ,ひまわり|宇宙飛行士が実験を行う船内や、宇宙空間に実験装置をさらす船外の設備があります。つくばから24時間体制で見守っています。\n国際宇宙ステーション（ISS）が回っている高さは、地上からおよそ何km？|約400km|約40km,約4000km,約36000km|約90分で地球を1周します。気象衛星ひまわりのような静止衛星は、約36,000kmの高さにあります。\n日本の大型ロケット（H3など）を主に打ち上げている場所は？|種子島宇宙センター（鹿児島県）|筑波宇宙センター（茨城県）,相模原キャンパス（神奈川県）,内之浦宇宙空間観測所（鹿児島県）|南の海に面し、地球の自転の勢いを利用しやすいなどの利点があります。\n小惑星リュウグウから試料を持ち帰った探査機「はやぶさ2」の運用の中心となった拠点は？|JAXA宇宙科学研究所（相模原）|筑波宇宙センター（茨城県つくば市）,種子島宇宙センター（鹿児島県）,国立天文台（東京都三鷹市）|つくばは主に有人宇宙活動や人工衛星の拠点で、宇宙科学の探査機の運用は相模原が中心です。\n筑波宇宙センターの役割に含まれるのは？|日本人宇宙飛行士の選抜や訓練|ロケットの打ち上げ,気象予報の発表,天体望遠鏡での夜間観測会だけ|無重力に近い状態での作業の訓練や、健康管理の研究なども行われます。\n筑波宇宙センターの前身として、1972年に開設されたときの組織は？|宇宙開発事業団（NASDA）|宇宙科学研究所（ISAS）,国立天文台,気象庁|2003年に、宇宙科学研究所、航空宇宙技術研究所と統合して、宇宙航空研究開発機構（JAXA）になりました。\n人工衛星を打ち上げる前に、宇宙の環境を地上で再現して行う試験に含まれないのは？|海水に長期間沈める試験|真空と温度の変化に耐えるかの試験,打ち上げの振動に耐えるかの試験,音の振動に耐えるかの試験|宇宙は真空で、日なたと日かげで温度差が大きく、打ち上げのときは激しい振動と音にさらされます。\n宇宙ステーションの中で物が浮いて見える理由として、正しいのは？|ステーション全体が地球に向かって落ち続けている（自由落下している）から|宇宙には重力がまったくないので、重さがなくなるから,空気がないので、物の重さが消えてしまうから,ステーションが、重力を打ち消す特別な装置を持っているから|高さ約400kmでも、重力は地上の約9割あります。横に速く進みながら落ち続けているため、中の物は浮いて見えます。\n「きぼう」の船外にある、実験装置を宇宙空間に直接さらす設備を何と呼ぶ？|船外実験プラットフォーム|船内保管室（物資をしまう部屋）,ロボットアーム（物をつかんで動かす腕）,エアロック（船内と船外を行き来する部屋）|宇宙の真空や放射線の中で、材料や観測装置の実験を行えます。\nISSで行われている実験で、重力がほとんどない環境を生かした研究の例は？|タンパク質の結晶を地上より整った形で作る|海の波が、どのようにできて伝わるかの研究,台風が日本に上陸するときの、進路の研究,地震の揺れが、建物にどう伝わるかの研究|重力による対流や沈殿が起きにくいため、質の良い結晶ができやすく、薬の開発などに役立てられます。\n夜空を見上げて、ISSが肉眼で見えるのはどんなとき？|日の入り後や日の出前に、ISSに太陽の光が当たっているとき|真昼に、太陽が空の真上にあって明るいとき,真夜中であれば、いつでも見える,雨の日の、雲が厚いときだけ|地上は暗く、上空のISSには日が当たっている時間帯に、明るい点が数分かけて動いていくように見えます。JAXAなどのサイトで見える時刻を調べられます。\n地球を回る人工衛星が増えすぎて問題になっている、役目を終えた衛星やロケットの破片などを何という？|スペースデブリ（宇宙ごみ）|流れ星（宇宙のちりが大気で燃える光）,オーロラ（太陽からの粒子で空が光る）,太陽フレア（太陽の表面の爆発）|高速でぶつかると大きな被害になります。デブリを取り除く技術の開発に、日本の企業も取り組んでいます。\n地球の周りで、同じ周期で地球の自転と一緒に回るため、地上から止まって見える衛星の軌道を何という？|静止軌道|低軌道,極軌道,太陽同期軌道|赤道の上空約36,000kmです。気象衛星や放送衛星に使われます。\n小型の衛星をたくさん打ち上げ、全体で通信などのサービスを提供する仕組みを何という？|衛星コンステレーション|宇宙エレベーター（地上と宇宙を結ぶ昇降機）,スペースプレーン（滑走路から宇宙へ行く機体）,静止衛星網（静止軌道の大型衛星だけで運用）|低い軌道を回る多数の衛星で、地球全体をつなぐ通信サービスなどが広がっています。\n","",{});
+bank("kek","加速器と素粒子","KEKの正式な名前は？|高エネルギー加速器研究機構|宇宙航空研究開発機構（JAXA）,理化学研究所（理研）,産業技術総合研究所（産総研）|大学共同利用機関法人で、国内外の研究者が加速器などを使って研究しています。\nKEKの加速器SuperKEKBで衝突させている粒子は？|電子と陽電子|陽子と陽子,中性子と中性子,光と光|陽電子は電子の反粒子です。スイスのCERNのLHCは、主に陽子どうしをぶつけています。\nSuperKEKBが世界記録を更新した「ルミノシティ」とは何を表す数値？|粒子がどれだけ頻繁に衝突するかの度合い|加速器のリングの長さ（周の長さ）,加速した粒子が進む速さ,加速器を動かすのにかかる電気料金|衝突の頻度が高いほど、めったに起きない現象を多く観測できます。2020年に、それまでの記録を更新しました。\nBelle II実験などが探っている大きな謎は？|宇宙の始まりに同じだけあったはずの物質と反物質のうち、なぜ物質だけが残ったのか|空が青く、夕焼けが赤く見えるのはなぜか,地震はなぜ、どのようにして起きるのか,月はなぜ満ち欠けして見えるのか|物質と反物質のふるまいのわずかな違い（CP対称性の破れ）が手がかりと考えられています。\n小林・益川理論が予言した「CP対称性の破れ」を、2001年ごろに実験で確かめた、つくばのKEKの実験は？|Belle（ベル）実験|スーパーカミオカンデ,アルマ望遠鏡,すばる望遠鏡|米国のBaBar実験とともに確かめました。この成果が、2008年のノーベル物理学賞につながりました。\n粒子とまったく同じ質量で、電荷などが反対の粒子を何という？|反粒子|素粒子,中間子,クォーク|電子の反粒子が陽電子です。粒子と反粒子が出会うと、消えてエネルギーに変わります。\nKEKの放射光施設「フォトンファクトリー」で使われる、とても明るい光はどうやって作られる？|光に近い速さで走る電子の向きを、磁石で曲げたときに出る|大きな鏡で太陽の光を集めて、強くする,たくさんのレーザーポインターを並べて、光を重ねる,強い電球をたくさん並べて、明るく灯す|X線などの強い光で、物質の原子の並びやタンパク質の形を調べられます。薬の開発にも使われています。\n物質を細かく分けていったときの、これ以上分けられないとされる基本的な粒子を何という？|素粒子|分子（原子が結びついたもの）,原子（原子核と電子からできている）,細胞（生き物の体をつくる単位）|クォークや電子、ニュートリノなどが素粒子です。陽子や中性子は、クォークからできています。\n陽子や中性子を作っている素粒子は？|クォーク|電子,光子,ニュートリノ|陽子はアップクォーク2つとダウンクォーク1つ、中性子はアップ1つとダウン2つからできています。\n加速器が「巨大な顕微鏡」と呼ばれることがある理由は？|エネルギーを高くするほど、より小さな構造を調べられるから|中に大きなレンズがあり、光を集めて拡大しているから,全体の形が、顕微鏡にそっくりだから,生き物の細胞を観察するための装置だから|エネルギーが高いほど波長が短くなり、小さなものを見分けられます。\nKEKで1986年に完成し、当時世界最高のエネルギーの電子・陽電子衝突型加速器だったものは？|トリスタン（TRISTAN）|LHC（大型ハドロン衝突型加速器・スイス）,J-PARC（大強度陽子加速器施設・東海村）,SPring-8（大型放射光施設・兵庫県）|トップクォークの探索などで成果を上げました。そのトンネルが、KEKB、SuperKEKBへと引き継がれました。\n素粒子のうち、質量の起源に関わるとされ、2012年にCERNのLHCで発見された粒子は？|ヒッグス粒子|陽電子,ニュートリノ,グルーオン|日本の研究者もLHCの実験に参加しています。予言したヒッグスとアングレールは2013年にノーベル物理学賞を受けました。\n素粒子の研究で、宇宙の始まりの様子がわかる理由は？|加速器で高いエネルギーの状態を作ると、生まれたばかりの宇宙に近い状態を再現できるから|加速器の中から、遠くの宇宙の始まりを望遠鏡のように直接のぞいて見られるから,宇宙からは粒子が届かないので、地上で作るしかないから,加速器は宇宙空間に作られているから|宇宙は始まりの直後、とても熱くエネルギーの高い状態だったと考えられています。\nKEKが一般向けに開いている展示施設で、加速器や素粒子の研究を学べるのは？|KEKコミュニケーションプラザ|地図と測量の科学館（国土地理院）,地質標本館（産総研）,筑波実験植物園（国立科学博物館）|加速器の仕組みや研究の成果を、模型や展示で紹介しています。見学ツアーが行われることもあります。\n","",{});
 bank("geo","筑波山と大地の成り立ち","筑波山について正しいのは？|火山ではなく、地下深くでできた岩石が地表に現れた山|今も噴火の可能性がある、活動中の火山,富士山と同じ時期の噴火でできた火山,大昔の人が土を盛って作った、人工の山|マグマが地下深くでゆっくり冷えて固まった深成岩が、長い時間をかけて地表に現れたものです。\n筑波山の山頂付近の岩石として正しいのは？|斑れい岩|安山岩（灰色の火山岩）,玄武岩（黒っぽい火山岩）,石灰岩（サンゴなどからできた堆積岩）|斑れい岩は黒っぽい深成岩です。ふもとには白っぽい花崗岩が広がっています。\n筑波山の二つの峰の名前と、高いほうの峰の標高は？|男体山と女体山。女体山が877mで高い|東峰と西峰。東峰が1000m,男体山と女体山。男体山が1200m,北峰と南峰。南峰が500m|男体山は871mです。ケーブルカーやロープウェイで山頂近くまで行けます。\n日本百名山の中で、筑波山について言われることは？|百名山の中で標高が最も低い|百名山の中で最も高い,百名山には選ばれていない,百名山の中で唯一の火山|深田久弥は、古くから歌に詠まれてきた歴史の深さなどを評価して選んだとされます。\n「西の富士、東の筑波」という言葉が表していることは？|関東平野から見える、富士山と並ぶ象徴的な山であること|富士山と筑波山の標高が、ほぼ同じであること,富士山と筑波山が、どちらも火山であること,富士山と筑波山が、同じ県の中にあること|平野の中にそびえるため、遠くからもよく見え、古くから信仰と歌の山とされてきました。\nゆっくり冷えてできた深成岩の特徴は？|鉱物の結晶が大きく、粒がそろって見える|急に冷えたので、結晶がほとんど見えないほど細かい,ガスが抜けた穴が、たくさんあいている,砂や泥のように、層になって重なっている|地表近くで急に冷えた火山岩は、細かい粒の中に大きな結晶が散らばるつくりになります。\n茨城県南部の地下で地震が多い理由として考えられていることは？|複数のプレートが重なり合う複雑な場所にあるから|近くに活動中の火山がたくさんあるから,海から遠く、地盤がとても固いから,地下に大きな空洞が多く、崩れやすいから|北米プレートの下に、太平洋プレートとフィリピン海プレートが沈みこんでいます。\n地震の揺れの大きさを表す「震度」と、地震そのものの規模を表す「マグニチュード」の関係として正しいのは？|マグニチュードが同じでも、場所によって震度は違う|マグニチュードと震度は同じもの,震度が大きいほど必ずマグニチュードが大きい,マグニチュードは場所ごとに違う|震源からの距離や地盤によって揺れ方は変わります。マグニチュードが1大きいと、エネルギーは約32倍です。\n関東平野の地面の下に厚く積もっているのは？|砂や泥などがたまってできた、比較的新しい地層|筑波山と同じ花崗岩だけが、厚く広がっている,大昔の火山から流れ出た溶岩が、厚く固まっている,氷河時代の氷が、今も地下に残っている|柔らかい地盤は、地震のときに揺れが大きくなりやすいことがあります。\nつくばの研究機関などが関わる「地質図」とは？|どんな岩石や地層がどこに分布しているかを、色分けして示した地図|道路や建物、地名を示した、ふつうの地図,気温や降水量の分布を示した、天気の地図,市区町村ごとの人口を示した、統計の地図|地震や土砂災害への備え、資源探し、土木工事などに欠かせない基礎資料です。産総研は日本全国の地質図を作っています。\n筑波山のふもとの花崗岩が、石材として知られている名前は？|真壁石（まかべいし）|大谷石（栃木県で採れる凝灰岩）,十和田石（秋田県で採れる凝灰岩）,伊豆石（静岡県で採れる石材）|茨城県桜川市の真壁地区などで産出し、墓石や建物の石材に使われます。御影石は花崗岩の石材の一般的な呼び名でもあります。\n緊急地震速報が、大きな揺れの前に届く仕組みとして正しいのは？|先に届く小さな揺れ（P波）を観測して、後から来る大きな揺れ（S波）を予測する|地震が起きる前に、前ぶれの現象から予知して発表する,大きな揺れ（S波）が届いたのを確かめてから発表する,動物のふだんと違う行動を観測して、発表する|P波はS波より速く伝わります。震源に近いと、速報が揺れに間に合わないこともあります。\n筑波山に伝わる「がまの油」売りの口上で知られる、がまの油とはもともと何？|傷薬などとして売られた軟膏|天ぷらなどに使われた、料理用の油,行灯（あんどん）の灯りに使われた燃料,体や着物を洗うのに使われた石けん|江戸時代からの口上が、今も伝統芸能として受け継がれています。\n地層や岩石から過去の環境を読み解くときの考え方「現在は過去の鍵」が意味することは？|今起きている自然の働きを調べると、過去に起きたことがわかる|過去の出来事は、今の自然とは関係がない,過去がわからないように、未来も予測できない,地層は上にあるものほど古い|今の川や海での砂や泥の積もり方を知ると、昔の地層ができた環境を推測できます。通常、地層は下ほど古くなります。\n","",{});
 bank("bio","空と植物と環境","高層気象観測で使われる、気温や湿度、気圧を測る装置を吊るして気球で飛ばす観測機器は？|ラジオゾンデ|アメダス（地域気象観測システム）,百葉箱（地上の気温を測る箱）,ウィンドプロファイラ（地上から風を測る）|観測結果は電波で地上に送られます。世界各地で同じ時刻に飛ばし、天気予報に役立てています。\n偏西風の中で特に強い流れ（ジェット気流）が、日本の天気に与える影響として正しいのは？|低気圧や高気圧の動きや、梅雨前線の位置などに影響する|上空の高いところを流れるだけで、地上の天気にはまったく影響しない,上空の強い風が地面を押して、地震を引き起こす,月の引力と同じように、潮の満ち引きを決めている|ジェット気流の蛇行は、猛暑や寒波の原因にもなります。\n飛行機が日本から米国へ向かうとき、帰りより行きの時間が短くなりやすい理由は？|上空の強い西風（ジェット気流）に乗れるから|地球の自転で、行きのほうが米国が近づいてくるから,行きのほうが燃料を多く積み、速く飛べるから,行きの航路のほうが、法律で短く決められているから|東へ向かうときは追い風、西へ向かうときは向かい風になりやすいためです。\n植物園が担う役割として当てはまるのは？|絶滅のおそれのある植物の保全や研究|珍しい植物を育てて、販売することだけ,病害虫を防ぐための、農薬の開発と製造,植物の様子から、毎日の天気予報を発表すること|種子を保存したり、増やして元の場所に戻したりする取り組みも行われています。\n植物が光を使って、二酸化炭素と水から養分を作るはたらきを何という？|光合成|呼吸（酸素を使って養分を分解する）,発酵（微生物が物質を変化させる）,蒸散（葉から水を水蒸気として出す）|このとき酸素も作られます。森林は、二酸化炭素を吸収する役割を持っています。\n地球温暖化の主な原因とされる、大気中で増えている温室効果ガスの代表は？|二酸化炭素|酸素（空気の約2割）,窒素（空気の約8割）,アルゴン（空気の約1%）|ほかにメタンや一酸化二窒素なども温室効果ガスです。地上の観測所と人工衛星の両方から、濃度が観測されています。\n外国から持ちこまれ、地域の生態系に悪い影響を与える生き物を何という？|外来種（侵略的外来種）|在来種（もとからその地域にいる生き物）,固有種（その地域にしかいない生き物）,絶滅危惧種（絶滅のおそれがある生き物）|日本では外来生物法で、特に影響の大きいものを特定外来生物として、飼育や放出を規制しています。\nある地域に、さまざまな生き物が、さまざまなつながりの中で暮らしていることを何という？|生物多様性|食物連鎖だけ,単一栽培,人口密度|種の多様性、遺伝子の多様性、生態系の多様性の3つのレベルで考えられます。\n「シャインマスカット」を開発した国の研究機関は？|農研機構（農業・食品産業技術総合研究機構）|JAXA（宇宙航空研究開発機構）,産総研（産業技術総合研究所）,国土地理院（地図と測量の国の機関）|皮ごと食べられ、種がない品種として人気になりました。苗木の海外流出が問題になり、品種を守る法律も強化されました。\n気象衛星「ひまわり」が観測している主なものは？|宇宙から見た雲や水蒸気の様子|地面の下にある地層の重なりと、その分布,海の底の地形と、深さの分布,都市の中の、人や車の移動の様子|静止軌道から日本付近を常に観測し、台風の監視や天気予報に使われています。\n雷が光ってから音が聞こえるまでに時間差があるのはなぜ？|光の速さに比べて、音の伝わる速さがずっと遅いから|音のほうが、途中で雲や空気に吸収されて遅れるから,光のほうが、雲に反射してから遅れて届くから,雷は二回落ちていて、一回目は光だけ、二回目は音だけだから|音は1秒に約340m進むので、光ってから3秒後に音が聞こえたら、約1km離れていると見積もれます。\n秋に木の葉が赤や黄色に色づくしくみとして正しいのは？|緑の色素（クロロフィル）が分解され、黄色の色素が見えたり、赤い色素が新しく作られたりする|葉が夏の強い日差しで日焼けして、赤くなる,寒くなると、根から赤や黄色の水を吸い上げる,秋に増える虫が、葉の色を染めていく|昼夜の寒暖の差が大きく、日当たりの良い場所ほど、色づきが鮮やかになりやすいとされます。\nつくばのような研究学園都市に、緑地や公園が多く計画された理由として考えられるのは？|研究と生活の環境を良くするため、計画的に緑を配置したから|地盤が弱く、建物を建てられない土地が多かったから,緑地にしておくと、土地の税金がかからなかったから,特に計画はなく、偶然そうなっただけだから|研究学園地区は、研究施設、住宅、公園、道路などを計画的に配置して作られました。歩行者専用の道路（ペデストリアンデッキ）も特徴です。\n季節の生き物の様子（サクラの開花、ウグイスの初鳴きなど）を記録する気象庁の観測は？|生物季節観測|高層気象観測,地震観測,海洋観測|気候の変化が生き物に与える影響を知る手がかりになります。2021年から、観測する種目が大きく減らされました。\n","",{});
 // つくばで知る科学のミニレッスン
@@ -969,15 +970,13 @@ function srs(k,ok,fast){const t=TODAY();if(D.cards[k]&&D.cards[k].due<=t&&D.card
  if(ok){if(same)return;c.b=Math.min(8,c.b+(fast&&c.b>=1?2:1))}else{c.l++;c.b=1}c.last=t;c.due=t+INT[c.b]}
 function genQ(c){const S=SK[c.sk],q=c.i>=0?S.gi(c.i):S.g();q.card=c.k;q.sk=c.sk;return q}
 function interleave(a){const out=[],rest=a.slice();while(rest.length){let j=rest.findIndex(c=>!out.length||c.sk!==out[out.length-1].sk);if(j<0)j=0;out.push(rest.splice(j,1)[0])}return out}
-// ---------- 定期テスト対策：範囲（ワールド）とテスト日 ----------
+// ---------- 出題の範囲 ----------
 // おとなのドパシンでは定期テスト対策を使わない（範囲の絞りこみ・ホームのおすすめ・設定の欄をすべて出さない）
-const testOn=()=>false;
-const inTest=c=>!testOn()||D.test.w.includes(c.w);
+const inTest=c=>true;
 // 実戦模試：ワールド（大問）ごとに数問ずつ、順番どおりに20問。制限時間あり・途中で解説を出さない
 const MOCKN=20,MOCKMIN=15;
 function buildMock(){const ws=W.filter(w=>!w.base).map(w=>CARDS.filter(c=>c.w===w.id&&!SK[c.sk].write&&!SK[c.sk].speak&&!SK[c.sk].listen)).filter(a=>a.length);const per=Math.max(1,Math.floor(MOCKN/ws.length));let out=[];
  for(const a of ws)out.push(...sh(a).slice(0,per));const rest=sh(ws.flat().filter(c=>!out.includes(c)));out.push(...rest.slice(0,MOCKN-out.length));return out.slice(0,MOCKN).sort((a,b)=>W.findIndex(w=>w.id===a.w)-W.findIndex(w=>w.id===b.w))}
-function buildTest(){const t=TODAY(),cs=CARDS.filter(c=>D.test.w.includes(c.w)&&!SK[c.sk].write&&!SK[c.sk].speak&&!SK[c.sk].listen);const sc=c=>{const s=D.cards[c.k];return!s?1.5:s.due<=t?0:2+s.b+Math.random()};return interleave(sh(cs).sort((a,b)=>sc(a)-sc(b)).slice(0,GOAL))}
 // 難しさの自動調整：最近7日の正答率で、新しい問題と復習の割合を変える（正答率8割前後を保つ）
 const accRecent=()=>{const t=TODAY(),r=Object.entries(D.log).filter(([d])=>d>t-7).reduce((a,[,l])=>[a[0]+(l.c||0),a[1]+(l.n||0)],[0,0]);return r[1]>=20?r[0]/r[1]:null};
 // やさしめモード（D.easy）：正答率8割くらいを保つ。新しい問題は1日4問まで、前の章から順番に
@@ -986,7 +985,7 @@ function buildDaily(){const t=TODAY(),easy=!!D.easy,due=dueCards().sort((a,b)=>(
  // 土台のつまずき（診断・さかのぼりで見つかったもの）を先に
  for(const sk of sh(Object.keys(D.gap)).slice(0,3))cardsOf(sk).slice().sort((a,b)=>box(a.k)-box(b.k)).slice(0,easy?2:1).forEach(add);
  for(const c of due){if(list.length>=nDue)break;add(c)}
- const pools=W.filter(w=>!testOn()||D.test.w.includes(w.id)).flatMap(w=>w.sk).filter(sk=>!SK[sk].write&&!SK[sk].speak&&(!isBase(sk)||D.gap[sk])).map(sk=>cardsOf(sk).filter(c=>!D.cards[c.k])).filter(p=>p.length);
+ const pools=W.flatMap(w=>w.sk).filter(sk=>!SK[sk].write&&!SK[sk].speak&&(!isBase(sk)||D.gap[sk])).map(sk=>cardsOf(sk).filter(c=>!D.cards[c.k])).filter(p=>p.length);
  if(easy){let n=0;for(const p of pools){for(const c of p.slice(0,2))if(n<4){add(c);n++}if(n>=4)break}}
  else{let i=0;while(list.length<GOAL&&pools.some(p=>p.length)){const p=pools[i%pools.length];if(p.length)add(p.shift());i++}}
  if(list.length<GOAL)sh(CARDS.filter(c=>!list.includes(c)&&D.cards[c.k]&&inTest(c)&&!SK[c.sk].write&&!SK[c.sk].speak)).sort((a,b)=>box(a.k)-box(b.k)).forEach(add);
@@ -999,7 +998,7 @@ function buildSkill(sk){const cs=cardsOf(sk);if(cs.length===1)return Array(8).fi
  const score=c=>{const s=D.cards[c.k];return!s?1:s.due<=t?0:2+s.b};return sh(cs).sort((a,b)=>score(a)-score(b)).slice(0,10)}
 function buildBoss(wid){const w=W.find(x=>x.id===wid),cs=CARDS.filter(c=>c.w===wid&&!SK[c.sk].write);let out=[];while(out.length<30)out.push(...sh(cs));return interleave(out.slice(0,30))}
 
-// ---------- レベル・相棒 ----------
+// ---------- レベル ----------
 const TT=CONFIG.titles;
 const lvl=x=>Math.floor(Math.sqrt(x/40))+1,need=l=>40*l*l;
 function streak(){let n=0,t=TODAY();if(!D.log[t])t--;while(D.log[t]){n++;t--}return n}
@@ -1018,14 +1017,14 @@ function home(){const L1=lvl(D.xp),t=TODAY(),st=streak();$('#lvN').textContent='
  const lo=need(L1-1),hi=need(L1);$('#xpB').style.width=((D.xp-lo)/(hi-lo)*100)+'%';$('#xpTx').textContent=`次のレベルまで ${hi-D.xp} XP`;
  $('#stk').innerHTML=FLAME+st;$('#stk').title=`${st}日連続・合計${D.total}問`;$('#stk').setAttribute('aria-label',`${st}日連続`);$('#snd').textContent=D.snd?'音 ON':'音 OFF';
  const today=D.log[t]?.n||0,due=dueCards().length,fresh=CARDS.filter(c=>!D.cards[c.k]).length,done=!!D.daily[t];
- if(CONFIG.nature&&!D.natSeen&&D.total>=10&&!window.__e2e)setTimeout(showNature,600);$('#bubble').textContent=bubbleText(L1,due,done,st);$('#misBox').innerHTML=misHtml();$('#nextBox').innerHTML=nextHtml();$('#modes').innerHTML=tilesHtml();
+ $('#bubble').textContent=bubbleText(L1,due,done,st);$('#misBox').innerHTML=misHtml();$('#nextBox').innerHTML=nextHtml();$('#modes').innerHTML=tilesHtml();
  $('#dRing').innerHTML=ring(today/GOAL,done?'var(--color-success)':'var(--color-accent-strong)');$('#daily').classList.toggle('done',done);
  $('#dTitle').textContent=done?'今日のクエスト クリア！':'今日のクエスト';
- $('#dSub').textContent=done?'もう一度解くこともできます。':`復習 ${due} 問＋新しい問題で ${GOAL} 問`;$('.go-pill').textContent=done?'もう一回':'出発';
+ $('#dSub').textContent=done?'もう一度解くこともできます。':`復習 ${due} 問＋新しい問題で ${GOAL} 問`;$('.go-pill').textContent=done?'もう一回':'始める';
  $('#more').hidden=!done;
  const dn=Object.keys(D.guard).length;$('#dexN').textContent=dn||'';
  drawMap();show('home')}
-// 学習マップ：ワールドを道沿いの宿場として並べる。外側の緑の輪が習熟度、赤い丸が今日の復習、朱の印がボス撃破
+// 学習マップ：ワールドを道沿いの宿場として並べる。外側の緑の輪が習熟度、赤い丸が今日の復習、朱の印がまとめ問題クリア
 function drawMap(){const n=W.length,Wd=340,step=124,H=60+n*step;let path='',nodes='';
  W.forEach((w,i)=>{const x=i%2?246:94,y=58+i*step;path+=i?` C${i%2?94:246} ${y-step*.55} ${x} ${y-step*.45} ${x} ${y}`:`M${x} ${y}`;
   const m=w.sk.reduce((s,sk)=>s+mastery(sk),0)/w.sk.length,due=w.sk.reduce((s,sk)=>s+dueIn(sk,TODAY()),0),bs=D.boss[w.id]||0,lab=w.name.length>7?13:15;
@@ -1043,10 +1042,10 @@ function world(wid){curW=wid;const w=W.find(x=>x.id===wid),t=TODAY(),bs=D.boss[w
  $('#wName').textContent=w.name;$('#wSub').textContent=w.sub;$('#bossPic').innerHTML=SEAL(bs);
  $('#bossName').textContent='まとめ問題';$('#bossTx').innerHTML=bs?`クリア済み ${starH(bs)}<br>ミスが少ないほど★が増えます`:'このワールドの問題がまざって出る仕上げのテスト。ミス3回まで。';
  whyCard(w);$('#skills').innerHTML=w.sk.map(sk=>{const s=stars5(sk),due=dueIn(sk,t),n=cardsOf(sk).length,st=D.sk[sk],bp=st&&st.n>=5&&st.c/st.n<.6?preFor(sk):null;
-  return`<div class="skill"><div><b>${esc(SK[sk].name)}</b> <span class="st5">${starH(s,5)}</span><small>${n>1?n+'問':'∞ 毎回ちがう問題'}${due?` ・ 復習 ${due}`:''}${st&&st.n?` ・ 正答率 ${Math.round(st.c/st.n*100)}%`:''}${D.guard[sk]?' ・ カード獲得':''}</small>${bp?`<button class="mini back" data-sk="${bp}">🧱 土台「${esc(SK[bp].name)}」から</button>`:''}</div><div class="sbtns">${SK[sk].lesson?`<button class="learn" data-learn="${sk}">まなぶ</button>`:''}<button data-sk="${sk}">特訓</button></div></div>`}).join('');show('world')}
+  return`<div class="skill"><div><b>${esc(SK[sk].name)}</b> <span class="st5">${starH(s,5)}</span><small>${n>1?n+'問':'∞ 毎回ちがう問題'}${due?` ・ 復習 ${due}`:''}${st&&st.n?` ・ 正答率 ${Math.round(st.c/st.n*100)}%`:''}${D.guard[sk]?' ・ カード獲得':''}</small>${bp?`<button class="mini back" data-sk="${bp}">🧱 土台「${esc(SK[bp].name)}」から</button>`:''}</div><div class="sbtns">${SK[sk].lesson?`<button class="learn" data-learn="${sk}">学ぶ</button>`:''}<button data-sk="${sk}">練習</button></div></div>`}).join('');show('world')}
 
 // ---------- どこで使う？（学ぶ意味。実社会とのつながり） ----------
-// 初めて開いたワールドでは開いた状態で見せ、2回目からは閉じておく。ボスを初めて倒したら「きみなら何に使えそう？」を聞く
+// 初めて開いたワールドでは開いた状態で見せ、2回目からは閉じておく。まとめ問題を初めてクリアしたら「どこで使えそう？」を聞く
 function whyCard(w){const y=w.why,el=$('#why');if(!y){el.hidden=true;return}D.whys=D.whys||{};D.myuse=D.myuse||{};const first=!D.whys[w.id],mine=D.myuse[w.id];
  el.innerHTML=`<details class="why"${first?' open':''}><summary><span class="wq">どこで使う？</span><span class="wt">${esc(y.t)}</span></summary><div class="whyb"><p>${y.s}</p>${mine?`<p class="mine">あなたの答え：<b>${esc(mine)}</b></p>`:y.u?'<p class="mine soft">まとめ問題を終えたら、あなたの考えも記録できます</p>':''}</div></details>`;el.hidden=false;if(first){D.whys[w.id]=1;save()}}
 function useAsk(w){return`<h2>この単元、どこで使えそうですか？</h2><p>正解はありません。近いものを選ぶか、自分の言葉で書いてください</p><div class="uopts">${w.why.u.map(o=>`<button class="uopt" data-use="${esc(o)}" data-uw="${w.id}">${esc(o)}</button>`).join('')}</div><div class="urow"><input id="useIn" maxlength="40" placeholder="自分の言葉で（40字まで）" aria-label="自分の言葉で"><button class="uopt" data-usein="${w.id}">これにする</button></div>`}
@@ -1088,7 +1087,7 @@ const SEAL=done=>`<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" 
 // ---------- セッション ----------
 let run=null,timer=null;
 function start(mode,arg){let q=[];
- if(mode==='daily')q=buildDaily();else if(mode==='relay'){q=buildDaily().slice(0,arg);if(!q.length)q=buildWeak().slice(0,arg)}else if(mode==='weak')q=buildWeak();else if(mode==='skill')q=buildSkill(arg);else if(mode==='boss')q=buildBoss(arg);else if(mode==='test')q=buildTest();else if(mode==='mock')q=buildMock();else if(mode==='diag')q=buildDiag();
+ if(mode==='daily')q=buildDaily();else if(mode==='relay'){q=buildDaily().slice(0,arg);if(!q.length)q=buildWeak().slice(0,arg)}else if(mode==='weak')q=buildWeak();else if(mode==='skill')q=buildSkill(arg);else if(mode==='boss')q=buildBoss(arg);else if(mode==='mock')q=buildMock();else if(mode==='diag')q=buildDiag();
  run={wr:{},mode,arg,queue:q,total:q.length,i:0,c:0,combo:0,maxc:0,xp:0,miss:[],seen:{},rq:{},lv0:lvl(D.xp),done:false,answered:0,det:{},sc:{},dg:{},ex:{}};
  clearInterval(timer);$('#bhud').hidden=mode!=='boss';
  if(mode==='boss'){misAdd('boss');const w=W.find(x=>x.id===arg);run.boss={hp:10,max:10,hearts:3};$('#bpic').innerHTML=SEAL(0);$('#bname').textContent='まとめ問題：'+(w?w.name:'');bossHud()}
@@ -1098,7 +1097,7 @@ function start(mode,arg){let q=[];
  show('play');next()}
 function bossHud(){const b=run.boss;$('#hp').style.width=(b.hp/b.max*100)+'%';$('#hearts').innerHTML=Array.from({length:3},(_,i)=>`<span class="${i<b.hearts?'':'o'}">♥</span>`).join('')}
 // 今日のクエストなどは5問ごとの「ラウンド」に区切る（小さなゴールで集中を保つ）
-const ROUNDM=['daily','weak','test'],RN=5;
+const ROUNDM=['daily','weak'],RN=5;
 function roundPop(n,left){const d=document.createElement('div');d.className='roundpop';d.innerHTML=`<b>ラウンド${n} クリア！</b><span>${left>1?`あと ${left} ラウンド`:'ラストラウンド！'} ・ +10XP</span>`;document.body.appendChild(d);D.xp+=10;save();hud();tone(660,.12,'triangle',.06);setTimeout(()=>tone(880,.16,'triangle',.06),120);setTimeout(()=>d.remove(),1300)}
 function progress(){if(run.mode==='ta')return;if(run.mode==='mock'||run.mode==='diag'){$('#pg').style.width=(run.answered/run.total*100)+'%';if(run.mode==='diag')$('#cnt').textContent=`${run.answered}/${run.total}`;return}const tot=run.answered+run.queue.length;$('#pg').style.width=(tot?run.answered/tot*100:0)+'%';const bar=$('#pg').parentNode;bar.querySelectorAll('.tk').forEach(x=>x.remove());if(ROUNDM.includes(run.mode)&&tot>=10)for(let k=RN;k<tot;k+=RN)bar.insertAdjacentHTML('beforeend',`<span class="tk" style="left:${k/tot*100}%"></span>`);$('#cnt').textContent=run.mode==='boss'?`HP ${run.boss.hp}`:`${run.answered}/${tot}`}
 function next(){if(run.done)return;let c;
@@ -1112,13 +1111,13 @@ function next(){if(run.done)return;let c;
  const isO=q.type==='order';run.inMode=!isO&&q.inp&&run.mode!=='ta'&&run.mode!=='boss'&&run.mode!=='mock'&&run.mode!=='diag'&&box(c.k)>=((accRecent()||0)>.9?1:D.easy?3:2);
  $('#qbadge').textContent=run.mode==='diag'?'診断':run.inMode?'入力チャレンジ XP×2':!D.cards[c.k]&&/daily|relay/.test(run.mode)?'NEW':D.cards[c.k]&&D.cards[c.k].due<=TODAY()&&/daily|relay/.test(run.mode)?'復習':'';
  $('#ord').hidden=!isO;$('#ch').hidden=isO||run.inMode;$('#inp').hidden=!run.inMode;$('#fb').hidden=true;$('#qc').classList.remove('shake');$('#oa').className='card oa';
- run.conf=null;run.askConf=!isO&&!run.inMode&&['daily','weak','skill','test','relay'].includes(run.mode)&&box(c.k)>=1&&Math.random()<.25;
+ run.conf=null;run.askConf=!isO&&!run.inMode&&['daily','weak','skill','relay'].includes(run.mode)&&box(c.k)>=1&&Math.random()<.25;
  if(isO){run.sel=[];ord()}else if(run.inMode)inputUI(q);else{const long=q.ch.some(x=>plain(x).length>11);$('#ch').className='choices'+(long?' one':'');$('#ch').innerHTML=q.ch.map((x,i)=>`<button data-i="${i}"><span class="kbd">${i+1}</span><span>${x}</span></button>`).join('');if(run.askConf){$('#ch').insertAdjacentHTML('beforebegin','<div id="confRow" class="conf"><span>答える前に：自信は？</span><button class="ghost" data-conf="hi">ある</button><button class="ghost" data-conf="lo">ない</button></div>');$('#ch').classList.add('locked')}}
  if(q.listen){if(SP.ok&&(SP.voices.length||!speechSynthesis.getVoices().length)){$('#qq').innerHTML=q.q+`<div class="listen"><button class="lbtn" data-play="">${SPK}<span>もう一度きく</span></button><button class="sayb" data-play="" data-slow="1">ゆっくり</button></div>`;setTimeout(()=>speak(q.say,{force:true}),250)}
   else $('#qq').innerHTML=q.q+`<p class="note">この端末では英語の読み上げが使えないため、英文を表示しています。</p><div class="math">${esc(q.say)}</div>`}
  $('#okb').hidden=true;
- if(run.mode==='diag')$('#qaux').innerHTML='<button id="dunno" class="ghost dunno">わからない（とばす）</button>';else if(D.easy&&['daily','weak','skill','test','relay'].includes(run.mode))easyHelp(c,q);
- if(['daily','weak','skill','test','relay'].includes(run.mode)){const pw=pitWarn(c.sk);if(pw)$('#qex').insertAdjacentHTML('afterbegin',pw)}
+ if(run.mode==='diag')$('#qaux').innerHTML='<button id="dunno" class="ghost dunno">わからない（とばす）</button>';else if(D.easy&&['daily','weak','skill','relay'].includes(run.mode))easyHelp(c,q);
+ if(['daily','weak','skill','relay'].includes(run.mode)){const pw=pitWarn(c.sk);if(pw)$('#qex').insertAdjacentHTML('afterbegin',pw)}
  if((run.mode==='daily'||run.mode==='weak'||run.mode==='relay')&&(run.lc||0)<2&&D.total>=3&&!D.lseen[c.sk]&&!(D.sk[c.sk]&&D.sk[c.sk].n)&&showLesson(c.sk,'pre'))run.lc=(run.lc||0)+1;
  progress();hud()}
 // 記述：字数（英語は語数）を数え、答え合わせで要素チェック → 自己採点
@@ -1175,7 +1174,7 @@ function judge(ok,el,trap){if(run.lock||run.done)return;run.lock=true;const q=ru
   if(mode!=='ta'&&q.say&&(D.snd||q.listen)&&SP.ok){$('#qv').innerHTML=`<div class="reveal">${kara(q.say)}</div>`;const t0=Date.now();speak(q.say,{el:$('#qv'),force:q.listen}).then(()=>setTimeout(next,Math.max(250,700-(Date.now()-t0))));return}
   setTimeout(next,mode==='ta'||mode==='mock'?300:750);return}
  run.wr[c.sk]=(run.wr[c.sk]||0)+1;react(false);el.classList.add('wrong');run.combo=0;$('#play').classList.remove('fever');run.miss.push(q);$('#qc').classList.add('shake');tone(150,.3,'sawtooth',.07);if(trap)D.traps[trap]=(D.traps[trap]||0)+1;
- if(mode==='daily'||mode==='relay'||mode==='weak'||mode==='skill'||mode==='test'){const n=run.rq[c.k]||0;if(n<2){run.rq[c.k]=n+1;run.queue.splice(Math.min(3,run.queue.length),0,c)}}
+ if(mode==='daily'||mode==='relay'||mode==='weak'||mode==='skill'){const n=run.rq[c.k]||0;if(n<2){run.rq[c.k]=n+1;run.queue.splice(Math.min(3,run.queue.length),0,c)}}
  if(mode==='boss'){const b=run.boss;b.hearts--;const bp=$('#bpic');bp.classList.remove('atk');void bp.offsetWidth;bp.classList.add('atk');bossHud()}
  save();progress();hud();
  if(mode==='ta')return setTimeout(next,1300);if(mode==='mock'){el.classList.remove('wrong');return setTimeout(next,350)}
@@ -1187,7 +1186,7 @@ function judge(ok,el,trap){if(run.lock||run.done)return;run.lock=true;const q=ru
   gl=glossFor(q),glH=gl.length?`<details class="gloss"><summary>📘 用語メモ（${gl.length}）</summary><dl>${gl.map(([t,d])=>`<dt>${esc(t)}</dt><dd>${esc(d)}</dd>`).join('')}</dl></details>`:'',
   more=(q.evz?`<p class="fbx">${q.exp}</p>`:'')+(hp?pitCard(hp,'hit')+gm:'')+(mode==='daily'||mode==='relay'||mode==='weak'||mode==='skill'?'<p class="note">この問題は、少しあとでもう一度出ます。</p>':'')+lessonB;
  $('#fbE').innerHTML=q.type==='write'?`<p>模範解答を見ながら、書き直すつもりで読みましょう。少しあとでもう一度出ます。</p>`:`<p>正解は <span class="ok">${ans}</span></p>${q.say&&(q.say!==q.ansH||q.listen)?`<p class="sayline">${kara(q.say)}</p>`:''}${q.evz||`<p class="fbx">${q.exp}</p>`}${one}${glH}${more?`<details class="fbmore"${D.easy||run.wr[c.sk]>=2?' open':''}><summary>くわしく</summary>${more}</details>`:''}`;
- const bp=['daily','weak','skill','test'].includes(mode)&&run.wr[c.sk]>=2&&!run.det[c.sk]?preFor(c.sk):null;if(bp&&D.easy)detour(c.sk,bp,true);
+ const bp=['daily','weak','skill'].includes(mode)&&run.wr[c.sk]>=2&&!run.det[c.sk]?preFor(c.sk):null;if(bp&&D.easy)detour(c.sk,bp,true);
  $('#sayrow').innerHTML=(q.say&&SP.ok?sayBtns():'')+(bp?D.easy?`<p class="note back">🧱 2回つまずいたので、土台「${esc(SK[bp].name)}」を3問はさむよ</p>`:`<button class="sayb back" data-det="${bp}">🧱 土台に戻る：${esc(SK[bp].name)}（3問）</button>`:'');$('#nx').textContent=mode==='boss'&&run.boss.hearts<=0?'結果を見る':'次へ';$('#fb').hidden=false;
  speak(q.say,{el:$('#fbE'),force:q.listen});setTimeout(()=>$('#fb').scrollIntoView({behavior:'smooth',block:'nearest'}),300)}
 // ---------- やさしめモード：お手本とヒント（手助けをだんだん減らす） ----------
@@ -1210,7 +1209,7 @@ function useHint(){const q=run.q;if(!run||run.lock||run.hint)return;run.hint=1;c
 const gradeOf=sk=>{const m=/^(s6|c[123])-/.exec(sk);if(m)return{s6:'小6',c1:'中1',c2:'中2',c3:'中3'}[m[1]];const w=W.find(x=>x.sk.includes(sk));return w?w.name:''};
 function diagRes(res,r){const gaps=res.filter(sk=>!r[sk]),first=gaps[0];
  return`<div class="st dgres" style="text-align:left"><h2>土台のチェック（やさしい順）</h2><ol class="dgl">${res.map(sk=>`<li class="${r[sk]?'dok':'dng'}"><span class="dgm">${r[sk]?'✓':'✗'}</span><span class="dgn">${esc(SK[sk].name)}</span><span class="dgg">${esc(gradeOf(sk))}</span></li>`).join('')}</ol>
- ${first?`<div class="dgnext"><p>まずはここから：<b>${esc(SK[first].name)}</b></p><p class="note">いちばん下でつまずいたところから直すのが近道。上の学年の問題は、ここが土台になっている。</p><button class="go" data-sk="${first}">「${esc(SK[first].name)}」を特訓する</button>${gaps.length>=3&&!D.easy?`<button class="ghost" id="easyOn" style="margin-top:8px;width:100%">やさしめモードをオンにする</button><p class="note">やさしめの問題から始めて、お手本とヒントつきで練習できるモード。</p>`:''}</div>`:'<p class="note">✓ がそろった！ つまずいたら、また診断しよう。</p>'}
+ ${first?`<div class="dgnext"><p>まずはここから：<b>${esc(SK[first].name)}</b></p><p class="note">いちばん下でつまずいたところから直すのが近道。上の学年の問題は、ここが土台になっている。</p><button class="go" data-sk="${first}">「${esc(SK[first].name)}」を練習する</button>${gaps.length>=3&&!D.easy?`<button class="ghost" id="easyOn" style="margin-top:8px;width:100%">やさしめモードをオンにする</button><p class="note">やさしめの問題から始めて、お手本とヒントつきで練習できるモード。</p>`:''}</div>`:'<p class="note">✓ がそろった！ つまずいたら、また診断しよう。</p>'}
  <p class="note">✗ のところは「土台」として、今日のクエストに少しずつ出ます。直せたら自動で消えます。</p></div>`}
 function diagHome(){const n=(CONFIG.diag||[]).length;if(!n)return'';const r=D.diagR,gaps=Object.keys(D.gap);
  if(r&&!gaps.length&&r.d<TODAY()-30)return`<button class="ghost tlink" id="diagGo">🩺 つまずき診断をもう一度（${n}問）</button>`;
@@ -1230,7 +1229,7 @@ function finish(){if(!run||run.done)return;run.done=true;clearInterval(timer);tr
  if(m==='ta'){const nb=run.c>D.ta;if(nb)D.ta=run.c;head=`${run.c}<small style="font-size:.35em"> 問</small>`;sub=nb?'自己ベスト更新！':`自己ベスト ${D.ta} 問`}
  else if(m==='mock'){const sc=Math.round(run.c/run.total*100),prev=(D.mock||[]).slice(-1)[0];D.mock=(D.mock||[]).concat([{d:t,s:sc,w:run.mw}]).slice(-30);head=`${sc}<small style="font-size:.35em"> 点</small>`;sub=prev?`前回 ${prev.s} 点（${sc-prev.s>=0?'+':''}${sc-prev.s}）`:'はじめての実戦模試';
   const ws=W.filter(w=>run.mw[w.id]).map(w=>{const[c,n]=run.mw[w.id];return`<div class="row"><span>${esc(w.name)}</span><div class="bar"><i style="width:${c/n*100}%;background:${w.col}"></i></div><b>${c}/${n}</b></div>`}).join('');
-  const un=run.total-run.answered;extra=`<div class="st" style="text-align:left"><h2>分野別の得点</h2>${ws}${un?`<p class="note">時間切れで ${un} 問が未回答（0点あつかい）。時間配分も実力のうち！</p>`:''}${planLine(sc)}</div>`}
+  const un=run.total-run.answered;extra=`<div class="st" style="text-align:left"><h2>分野別の得点</h2>${ws}${un?`<p class="note">時間切れで ${un} 問が未回答（0点あつかい）。時間配分も実力のうち！</p>`:''}</div>`}
  else if(m==='boss'){const b=run.boss,win=b.hp<=0,st=win?b.hearts:0;head=win?'クリア！':'もう一歩';sub=win?`ミス ${3-b.hearts} 回でクリア`:'解説を読み、単元を復習してから再挑戦しましょう';
   if(win){extra=`<div class="stars">${starH(st)}</div>`;if(!D.boss[run.arg]){const bw=W.find(x=>x.id===run.arg);if(bw&&bw.why&&bw.why.u&&!(D.myuse||{})[bw.id])modal(useAsk(bw),'あとで')}D.boss[run.arg]=Math.max(D.boss[run.arg]||0,st);tone(523,.15);tone(659,.15,'triangle',.12,.12);tone(784,.25,'triangle',.12,.24)}}
  else if(m==='diag'){const res=(CONFIG.diag||[]).filter(sk=>sk in run.dg),gaps=res.filter(sk=>!run.dg[sk]);D.diagR={d:t,r:run.dg};for(const sk of res){if(run.dg[sk])delete D.gap[sk];else D.gap[sk]=t}
@@ -1259,14 +1258,13 @@ function voiceUI(){const r=D.rate||'normal',vs=SP.voices;$('#snd2').textContent=
 document.addEventListener('change',e=>{if(e.target.id==='vsel'){D.voice=e.target.value;save();SP.voice=SP.voices.find(v=>v.name===D.voice)||SP.voice;speak("Hello! Let's study English together.",{force:true,el:$('#vtest')})}});
 document.addEventListener('pointerdown',unlockSpeech,{once:true});
 // ---------- ミニレッスン ----------
-// pre：新しいスキルの最初（スキップ可）／world：ワールド画面の「まなぶ」／help：同じスキルで2回続けて間違えたとき
+// pre：新しいスキルの最初（スキップ可）／world：ワールド画面の「学ぶ」／help：同じスキルで2回続けて間違えたとき
 let lctx=null;
 function showLesson(sk,mode){const L=SK[sk]&&SK[sk].lesson;if(!L)return false;document.querySelector('#lesson .ltag').textContent='30秒レッスン';misAdd('lesson');lctx={sk,mode};$('#lT').textContent=SK[sk].name;
  $('#lB').innerHTML=`${L.v||''}<ul class="lpts">${L.p.map((x,i)=>`<li class="a-up" style="animation-delay:${.15+i*.25}s">${x}</li>`).join('')}</ul><div class="lex"><p class="lexq"><b>例題</b>${L.q}</p><button class="ghost lreveal">まず考えてから、解き方を見る</button><div class="lexa" hidden>${L.a}</div></div>`;
- $('#lGo').textContent=mode==='world'?'このスキルを特訓する':'解いてみる';$('#lClose').hidden=false;$('#lGo').hidden=false;$('#lClose').textContent=mode==='pre'?'スキップ':'閉じる';
+ $('#lGo').textContent=mode==='world'?'このスキルを練習する':'解いてみる';$('#lClose').hidden=false;$('#lGo').hidden=false;$('#lClose').textContent=mode==='pre'?'スキップ':'閉じる';
  $('#lesson').hidden=false;$('#lesson').scrollTop=0;D.lseen[sk]=1;save();setTimeout(()=>$('#lGo').focus(),50);return true}
 function closeLesson(go){$('#lesson').hidden=true;const c=lctx;lctx=null;if(!c)return;if(c.mode==='world'){if(go)start('skill',c.sk);return}if(run&&!run.done)run.t0=Date.now()}
-// ---------- ライブラリ・記録 ----------
 // ---------- ライブラリ（用語集・習得した単元・まとめ問題） ----------
 function dex(){const gl=GLOSS.length?`<h2 class="sec">📘 用語集（${GLOSS.length}語）</h2><input id="glQ" class="glq" type="search" placeholder="用語や説明の言葉で探す" aria-label="用語を探す"><dl class="glist">${GLOSS.map(([t,d])=>`<div data-g="${esc((t+' '+d).toLowerCase())}"><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join('')}</dl><p class="note" id="glN"></p>`:'';
  const done=ALL.filter(sk=>D.guard[sk]);
@@ -1279,20 +1277,11 @@ function heat(){const t=TODAY(),weeks=12,cell=22,startD=t-(weeks*7-1)-((new Date
   g+=`<rect x="${col*cell+28}" y="${row*cell+6}" width="${cell-4}" height="${cell-4}" rx="4" fill="${n?'var(--color-success)':'currentColor'}" fill-opacity="${n?a.toFixed(2):.08}"><title>${dayStr(d)}：${n}問</title></rect>`}
  return`<svg viewBox="0 0 ${weeks*cell+32} ${7*cell+26}" role="img" aria-label="12週間の学習カレンダー">${g}<text x="28" y="${7*cell+22}" font-size="11" fill="currentColor">12週前</text><text x="${weeks*cell+28}" y="${7*cell+22}" font-size="11" text-anchor="end" fill="currentColor">今日</text></svg>`}
 
-// ---------- 合格プラン（高校受験コース・全教科共通）：内申点と学力検査の目標 ----------
-const PKEY='dopa-plan',SUBJ9=['国語','社会','数学','理科','音楽','美術','保健体育','技術・家庭','英語'];
-const planGet=()=>{try{return JSON.parse(localStorage.getItem(PKEY))||{}}catch(e){return{}}};const planSet=p=>{try{localStorage.setItem(PKEY,JSON.stringify(p))}catch(e){}};
-const naiSum=p=>['1','2','3'].reduce((a,y)=>a+((p.nai||{})[y]||[]).reduce((s,v)=>s+(+v||0),0),0);
-function planLine(sc){const p=planGet();if(!p.target)return'<p class="note">高校受験コースの「設定」で合格プラン（目標点）を決めると、ここに目標との差が出ます。</p>';const goal=Math.round(p.target/5);return`<p class="note"><b>この教科の目標 ${goal} 点</b>（学力検査 ${p.target}/500 点の5等分）→ ${sc>=goal?'目標クリア！ 次は＋5点を':'あと '+(goal-sc)+' 点'}</p>`}
-function examHtml(){if(!CONFIG.exam)return'';const ms=D.mock||[],last=ms.slice(-1)[0],p=planGet(),goal=p.target?Math.round(p.target/5):null;
+// ---------- 実戦模試（CONFIG.exam のときだけ。おとなでは未使用） ----------
+function examHtml(){if(!CONFIG.exam)return'';const ms=D.mock||[],last=ms.slice(-1)[0],goal=null;
  const spark=ms.length>1?`<svg viewBox="0 0 220 60" class="spk2"><polyline fill="none" stroke="var(--color-danger)" stroke-width="3" points="${ms.slice(-10).map((m,i,a)=>`${10+i*(200/Math.max(1,a.length-1))},${55-m.s*.5}`).join(' ')}"/>${goal?`<line x1="0" x2="220" y1="${55-goal*.5}" y2="${55-goal*.5}" stroke="var(--color-success)" stroke-dasharray="4 3"/>`:''}</svg>`:'';
  const weakW=last?W.filter(w=>last.w[w.id]).map(w=>[w,last.w[w.id][0]/last.w[w.id][1]]).sort((a,b)=>a[1]-b[1]).slice(0,2).filter(x=>x[1]<1):[];
- return`<div class="tcard exam"><h3>🏁 実戦模試（${MOCKN}問・${MOCKMIN}分）</h3><p>本番と同じく、時間内に解いて最後にまとめて答え合わせ。${goal?`この教科の目標は <b>${goal}点</b>。`:''}</p>${last?`<p>前回 <b>${last.s}点</b>${goal?`（目標まで ${Math.max(0,goal-last.s)} 点）`:''}${weakW.length?`　弱い分野：${weakW.map(([w])=>esc(w.name)).join('・')}`:''}</p>`:''}${spark}<button class="go" id="mockGo">模試を受ける</button>${weakW.length?`<button class="ghost" data-w="${weakW[0][0].id}" style="margin-top:6px;width:100%">弱い分野「${esc(weakW[0][0].name)}」を特訓</button>`:''}</div>`}
-function planUI(){if(!CONFIG.exam){$('#planSet').hidden=true;return}$('#planSet').hidden=false;const p=planGet(),n=p.nai||{};
- $('#planSet').innerHTML=`<h2>合格プラン（高校受験）</h2><p class="note">茨城県立高校は、学力検査（5教科×100点＝500点）と調査書（9教科×5段階×3学年＝135点）をほぼ同じ重みで見ます。志望校の目安点を入れると、教科ごとの目標が出ます。5教科すべてで共通です。</p>
- <label class="note">志望校（任意）<input id="pName" value="${esc(p.name||'')}" maxlength="20" class="pin"></label><label class="note">学力検査の目標点（500点中）<input id="pTarget" type="number" min="0" max="500" value="${p.target||''}" class="pin"></label>
- <table class="ptab nai"><tr><th></th>${SUBJ9.map(s=>`<th>${s.slice(0,2)}</th>`).join('')}</tr>${['1','2','3'].map(y=>`<tr><td class="c">中${y}</td>${SUBJ9.map((s,i)=>`<td><input class="nv" data-y="${y}" data-i="${i}" inputmode="numeric" maxlength="1" value="${((n[y]||[])[i])||''}"></td>`).join('')}</tr>`).join('')}</table>
- <p class="note" id="pSum">内申点 ${naiSum(p)} / 135</p><div class="btns"><button class="go" id="pSave">保存</button></div><p class="note">内申は5教科だけでなく実技4教科も同じ重み。実技は「実技4教科」コースと定期テスト対策で上げよう。</p>`}
+ return`<div class="tcard exam"><h3>🏁 実戦模試（${MOCKN}問・${MOCKMIN}分）</h3><p>本番と同じく、時間内に解いて最後にまとめて答え合わせ。${goal?`この教科の目標は <b>${goal}点</b>。`:''}</p>${last?`<p>前回 <b>${last.s}点</b>${goal?`（目標まで ${Math.max(0,goal-last.s)} 点）`:''}${weakW.length?`　弱い分野：${weakW.map(([w])=>esc(w.name)).join('・')}`:''}</p>`:''}${spark}<button class="go" id="mockGo">模試を受ける</button>${weakW.length?`<button class="ghost" data-w="${weakW[0][0].id}" style="margin-top:6px;width:100%">弱い分野「${esc(weakW[0][0].name)}」を練習</button>`:''}</div>`}
 // ---------- 記録を守る：iPhone・iPad の Safari は、しばらく開かないと保存データが消えることがある ----------
 const IOS=typeof navigator!=='undefined'&&(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1));
 const STANDALONE=typeof window!=='undefined'&&(navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches));
@@ -1316,7 +1305,7 @@ function secretFigs(){const H='var(--color-highlight)';
 function showSecret(){const F=secretFigs();lctx={sk:null,mode:'info'};document.querySelector('#lesson .ltag').textContent='研究でわかったこと';$('#lT').textContent='📖 学び方の根拠';
  $('#lB').innerHTML=vSteps(F.map(([s,c])=>({s,c})))+`<ul class="lpts"><li>「今日のクエスト」は、忘れかけた問題をちょうどいい日に出し直す（①②）</li><li>覚えてきたら選択肢を消して、自分で書いて答える（③）</li><li>ミッションやまとめ問題で、小さな「できた」を積み重ねる（④）</li><li>間違えても大丈夫。直した問題ほど伸びる（⑤）</li></ul><p class="note">どれも、繰り返し実験で確かめられている学び方です。</p>`;
  $('#lGo').textContent='わかった！';$('#lClose').hidden=false;$('#lGo').hidden=false;$('#lClose').textContent='閉じる';$('#lesson').hidden=false;$('#lesson').scrollTop=0}
-// ---------- ハマりポイント（content/pitfalls.json：中学生がよくハマるところ） ----------
+// ---------- ハマりポイント（content/pitfalls.json。おとなでは未使用） ----------
 // はじめてのスキルで「ハマり注意」（予防）→ その罠にかかったら「ハマりポイント」の説明 → 図鑑で「見破りチャレンジ」（間違った答案のどこが違うかを見つける）
 const PITS=(CONFIG.pits||[]).map(p=>({...p,skills:p.skills.filter(sk=>SK[sk]&&CARDS.some(c=>c.sk===sk))})).filter(p=>p.skills.length);D.pit=D.pit||{};
 const pitSt=id=>D.pit[id]||(D.pit[id]={});
@@ -1390,13 +1379,12 @@ function shEnd(ok){const left=SHMAX-shToday(),nx=SHLIST.find(s=>!D.shorts[s.id]&
 
 // ---------- ホームの整理：今日のクエストの下に「おすすめ」を1枚だけ。ほかは「ほかの学び方」のタイルにしまう ----------
 // 優先順：記録が消える危険 → 1週間以内の定期テスト → まだ受けていない診断 → 「いつやる？」（最初のクエストのあと）
-function nextHtml(){const s=safeHtml();if(s)return s;if(testOn()&&D.test.d-TODAY()<=7)return testHtml();
+function nextHtml(){const s=safeHtml();if(s)return s;
  if((CONFIG.diag||[]).length&&!D.diagR)return diagHome();if(!D.when&&D.total>=15)return whenHtml();return''}
 function tilesHtml(){const t=TODAY(),gaps=Object.keys(D.gap).length,ms=(D.mock||[]).slice(-1)[0],T=(id,cls,h,sub)=>`<button id="${id}" class="tile ${cls}"><b>${h}</b><span>${sub}</span></button>`;
  return[T('mTA','ta','⏱ タイムアタック',D.ta?`自己ベスト ${D.ta} 問`:'60秒で何問解ける？'),
   CONFIG.exam?T('tMock','','🏁 実戦模試',ms?`前回 ${ms.s} 点`:`${MOCKN}問・${MOCKMIN}分`):'',
   (CONFIG.diag||[]).length?T('tDiag','','🩺 つまずき診断',gaps?`直している土台 ${gaps}`:D.diagR?`${dayStr(D.diagR.d)}に診断`:'約10分でチェック'):'',
-  CONFIG.nature?T('mNature','info',`🧭 ${esc(CONFIG.subjName)}ってどんな教科？`,'とくちょうと注意点'):'',
   SHLIST.length?T('tShort','short','🎬 ショート',`30秒〜1分の動画 ・ 今日 ${shToday()} / ${SHMAX}`):'',
   PITS.length?T('tPit','',`🚧 ハマりポイント図鑑`,`見破った ${PITS.filter(p=>pitSt(p.id).f).length} / ${PITS.length}`):'',
   T('mSecret','info','📖 学び方の根拠','記憶に残る学び方と研究')].join('')}
@@ -1410,48 +1398,37 @@ function glossPanel(){panel('📘 用語集',`<p class="note">このテーマの
  const inp=$('#glQ');inp.oninput=()=>{const v=inp.value.trim().toLowerCase();let n=0;document.querySelectorAll('.glist>div').forEach(e=>{const on=!v||e.dataset.g.includes(v);e.hidden=!on;if(on)n++});$('#glN').textContent=v?(n?`${n}語`:'見つかりませんでした'):''}}
 function panel(title,html){lctx={sk:null,mode:'info'};document.querySelector('#lesson .ltag').textContent='ほかの学び方';$('#lT').textContent=title;$('#lB').innerHTML=html.replace(/<h3>[\s\S]*?<\/h3>/,'');$('#lClose').hidden=false;$('#lClose').textContent='閉じる';$('#lGo').hidden=true;$('#lesson').hidden=false;$('#lesson').scrollTop=0}
 function whenUI(){$('#whenSet').innerHTML=whenHtml().replace('class="when"','class="when flat"')}
-// ---------- この教科ってどんな教科？（content/subjects.json） ----------
 // 教科の性格（積み上げ型・4分野型など）と、気をつけることを、図で本人に伝える
-function natFig(k){const H='var(--color-highlight)',C=['var(--p-brass-500)','var(--p-world-3)','var(--p-world-1)','var(--p-world-2)','var(--p-world-4)','var(--p-world-6)'];
- const pyr=(labs,gap,x0,w0)=>labs.map((l,i)=>{const w=w0-i*(w0/labs.length*.55),x=x0+(w0-w)/2,y=170-i*27,g=i===gap;return`<rect x="${x}" y="${y}" width="${w}" height="24" rx="5" fill="${g?'none':C[i%6]}" fill-opacity=".75" stroke="${g?H:'none'}" stroke-width="2" stroke-dasharray="${g?'5 3':''}"${i>gap&&gap>=0?` transform="rotate(${i%2?2:-2} ${x+w/2} ${y+12})"`:''}/>`+ST(x+w/2,y+16,g?'？ 抜けると…':l,`font-size="${w<120?9:10}"${g?` fill="${H}"`:''}`)}).join('');
- if(k==='math')return vS(320,210,pyr(['小学校の計算・分数','正負の数','文字と式','方程式','連立方程式・一次関数','二次方程式'],2,20,280)+ST(160,22,'下が土台。1つ抜けると、上がぐらつく',`fill="${H}"`),'積み上げ型の教科');
- if(k==='english')return vS(320,210,pyr(['be動詞・一般動詞','三単現・過去形','進行形・未来','不定詞・比較','受け身・現在完了','関係代名詞'],-1,10,200)+`<g>${Array.from({length:18},(_,i)=>`<rect x="${226+(i%3)*28}" y="${176-Math.floor(i/3)*22}" width="24" height="18" rx="4" fill="var(--p-world-2)" fill-opacity="${.35+(i%4)*.15}"/>`).join('')}</g>`+ST(268,50,'単語 約2000語','font-size="11"')+ST(268,64,'毎日少しずつ','font-size="10" fill="'+H+'"')+ST(110,22,'文法は積み上げ',`fill="${H}"`),'積み上げ型＋ことばの量');
- if(k==='science'){const b=[['物理','光・音・力・電気','計算・理屈'],['化学','物質・化学変化','計算・実験'],['生物','植物・からだ','観察・用語'],['地学','大地・天気・宇宙','観察・用語']];
-  return vS(320,210,b.map(([n,a,t],i)=>{const x=14+(i%2)*152,y=34+Math.floor(i/2)*70;return`<rect x="${x}" y="${y}" width="140" height="60" rx="12" fill="${C[i+1]}" fill-opacity=".35"/>`+ST(x+70,y+22,n,'font-size="15"')+ST(x+70,y+38,a,'font-size="9"')+ST(x+70,y+52,t,'font-size="9" fill="'+H+'"')}).join('')+`<rect x="14" y="178" width="292" height="24" rx="12" fill="currentColor" fill-opacity=".08"/>`+ST(160,194,'実験・観察 → 結果 → 考察（なぜ？）','font-size="11"')+ST(160,22,'4つの分野で、性格がちがう',`fill="${H}"`),'4分野型の教科')}
- if(k==='social')return vS(320,210,`<circle cx="112" cy="92" r="58" fill="var(--p-world-2)" fill-opacity=".35"/><circle cx="208" cy="92" r="58" fill="var(--p-world-3)" fill-opacity=".35"/><circle cx="160" cy="150" r="58" fill="var(--p-world-1)" fill-opacity=".35"/>`+ST(92,80,'地理','font-size="15"')+ST(92,96,'どこで？','font-size="10"')+ST(228,80,'歴史','font-size="15"')+ST(228,96,'いつ・なぜ？','font-size="10"')+ST(160,176,'公民','font-size="15"')+ST(160,192,'今のしくみ','font-size="10"')+ST(160,120,'つながる','font-size="11" fill="'+H+'"')+ST(160,22,'単元ごとにやり直せて、つながるほど強い',`fill="${H}"`),'単元ごと型＋つながり');
- if(k==='japanese')return vS(320,210,['数学','英語','理科','社会'].map((n,i)=>`<rect x="${34+i*66}" y="60" width="54" height="90" rx="8" fill="${C[i+1]}" fill-opacity=".45"/>`+ST(61+i*66,110,n,'font-size="13"')).join('')+`<rect x="20" y="154" width="280" height="36" rx="10" fill="var(--p-brass-500)" fill-opacity=".8"/>`+ST(160,177,'国語（読む力・書く力）','font-size="14"')+`<path d="M20 50 L160 30 L300 50 Z" fill="currentColor" fill-opacity=".12"/>`+ST(160,22,'読む力は、全部の教科の土台',`fill="${H}"`),'全教科の土台型');
- return''}
-function natCompare(){const A=CONFIG.natAll||[];if(!A.length)return'';const dots=(n,col)=>Array.from({length:5},(_,i)=>`<circle cx="${i*14}" cy="0" r="5" fill="${i<n?col:'currentColor'}" fill-opacity="${i<n?1:.12}"/>`).join('');
- return vS(320,40+A.length*34,ST(160,22,'積み上げ','font-size="11"')+ST(260,22,'覚える量','font-size="11"')+A.map((a,i)=>{const y=48+i*34,me=a.k===CONFIG.subj;return`${me?`<rect x="4" y="${y-17}" width="312" height="30" rx="10" fill="var(--color-world)" fill-opacity=".3"/>`:''}`+vT(14,y-1,a.name,'font-size="14" font-weight="900" fill="currentColor"')+vT(14,y+11,a.type,'font-size="8" font-weight="700" fill="currentColor" opacity=".7"')+`<g transform="translate(132 ${y})">${dots(a.stack,'var(--p-world-3)')}</g><g transform="translate(232 ${y})">${dots(a.memo,'var(--p-world-1)')}</g>`}).join(''),'5教科くらべ')}
-function showNature(){const N=CONFIG.nature;if(!N)return;D.natSeen=1;save();lctx={sk:null,mode:'info'};document.querySelector('#lesson .ltag').textContent='この教科を知ろう';
- const nm=CONFIG.subjName||'この教科',li=a=>a.map(x=>`<li>${esc(x)}</li>`).join('');
- $('#lT').textContent=`🧭 ${nm}ってどんな教科？`;
- $('#lB').innerHTML=`<p class="ntype"><span>${esc(N.type)}</span>${esc(N.one)}</p>${natFig(CONFIG.subj)}
- <h3 class="nh">とくちょう</h3><ul class="nlist">${li(N.feat)}</ul>
- <h3 class="nh care">⚠️ 気をつけること</h3><ul class="nlist care">${li(N.care)}</ul>
- <h3 class="nh tip">💡 こうするといい</h3><ul class="nlist tip">${li(N.tips)}</ul>
- <h3 class="nh">5教科くらべ</h3>${natCompare()}<p class="note">●の数は目安。教科によって、勉強のしかたを変えるのがコツ。</p>`;
- $('#lGo').textContent='わかった！';$('#lClose').hidden=false;$('#lGo').hidden=false;$('#lClose').textContent='閉じる';$('#lesson').hidden=false;$('#lesson').scrollTop=0}
 // ---------- 上に出るお知らせ ----------
 function banner(t){const b=document.createElement('div');b.className='banner';b.textContent=t;document.body.appendChild(b);setTimeout(()=>b.remove(),2300)}
 const dstr=d=>{const x=new Date(d*864e5);return`${x.getUTCMonth()+1}月${x.getUTCDate()}日`};
 const avgM=sks=>sks.length?sks.reduce((a,s)=>a+mastery(s),0)/sks.length:0;
-function testHtml(){if(!testOn())return`<button class="ghost tlink" id="tSetGo">📅 定期テストの範囲を設定</button>`;const left=D.test.d-TODAY(),ws=W.filter(w=>D.test.w.includes(w.id)),m=avgM(ws.flatMap(w=>w.sk));
- return`<div class="tcard"><h3>📅 定期テストまで <span class="td">${left===0?'今日！':'あと'+left+'日'}</span></h3><p>範囲：${ws.map(w=>esc(w.name)).join('・')}</p><div class="tbar"><i style="width:${Math.round(m*100)}%"></i></div><p>範囲の仕上がり ${Math.round(m*100)}%　${left>=7?'毎日少しずつ。前日の一夜づけより、間をあけた復習が効く':left>=2?'苦手から順に総ざらい':'最後は見直しと睡眠を大切に'}</p><button class="go" id="tGo">範囲を総ざらい（${GOAL}問）</button></div>`}
 const WHENS=['朝の通勤中','昼休み','夕食のあと','寝る前'];
 function whenHtml(){if(D.when)return`<div class="when"><b>⏰ 約束：${esc(D.when)}に${GOAL}問</b><p class="note">決めた時間にやると習慣になりやすい。<button class="mini" id="whenRe">変える</button></p></div>`;
  return`<div class="when"><b>⏰ いつやる？ 先に決めておこう</b><div class="wchips">${WHENS.map(w=>`<button class="ghost" data-when="${w}">${w}</button>`).join('')}</div><p class="note">「いつ・どこで」を決めておくと、続けやすくなることが研究でわかっています。</p></div>`}
-function testUI(){$('#testSet').hidden=true;return;const t=TODAY(),cur=testOn()?D.test:{w:[],d:t+14};const iso=d=>new Date(d*864e5).toISOString().slice(0,10);
- $('#testSet').innerHTML=`<h2>定期テスト対策</h2><p class="note">テストの範囲（ワールド）と日にちを入れると、今日のクエストが範囲から優先して出て、ホームに「範囲を総ざらい」が出ます。</p><div class="tsel">${W.map(w=>`<label><input type="checkbox" value="${w.id}" ${cur.w.includes(w.id)?'checked':''}>${esc(w.name)}</label>`).join('')}</div><label class="note">テストの日 <input type="date" id="tDate" value="${iso(cur.d)}" min="${iso(t)}"></label><div class="btns"><button class="go" id="tSave">保存</button>${testOn()?'<button class="ghost" id="tClear">対策を終える</button>':''}</div>`}
-function bakUI(){$('#bakSet').innerHTML=`<h2>記録の引っ越し</h2><p class="note">会社のPCと家のスマホなど、別の端末に記録を移せます（このテーマの記録だけ）。</p><div class="btns"><button class="ghost" id="bOut">書き出す（コード）</button>${window.top===window?'<button class="ghost" id="bFile">ファイルで保存</button>':''}<label class="ghost btnlike">ファイルから読み込む<input type="file" id="bIn" accept=".json,application/json" hidden></label></div><textarea class="code" id="bCode" placeholder="ここに書き出したコードが出ます／移したいコードを貼りつけて「読み込む」"></textarea><div class="btns"><button class="ghost" id="bCopy">コピー</button><button class="go" id="bLoad">読み込む</button></div>`}
-const bakCode=()=>'DOPA1:'+SKEY+':'+btoa(unescape(encodeURIComponent(JSON.stringify(D))));
-function bakLoad(txt){try{txt=String(txt).trim();let obj;if(txt.startsWith('DOPA1:')){const[,key,b64]=txt.split(':');if(key!==SKEY&&!confirm('別のテーマの記録のようです。それでも読み込みますか？'))return;obj=JSON.parse(decodeURIComponent(escape(atob(b64))))}else obj=JSON.parse(txt);
- if(!obj||typeof obj!=='object'||!obj.cards)throw 0;if(!confirm('いまの記録を、読み込んだ記録で置きかえます。よろしいですか？'))return;D=obj;for(const k of['cards','traps','log','boss','guard','daily','lseen'])D[k]=D[k]||{};D.mons=D.mons||[];D.sess=D.sess||{start:0,last:0,brk:0};save();banner('記録を読み込みました');home()}catch(e){alert('読み込めませんでした。コードが最後までコピーされているか確かめてください。')}}
+function bakUI(){$('#bakSet').innerHTML=`<h2>記録の引っ越し</h2><p class="note">会社のPCと家のスマホなど、別の端末に記録を移せます。<b>全テーマの記録をまとめて</b>書き出し・読み込みします。</p><div class="btns"><button class="ghost" id="bOut">書き出す（コード）</button>${window.top===window?'<button class="ghost" id="bFile">ファイルで保存</button>':''}<label class="ghost btnlike">ファイルから読み込む<input type="file" id="bIn" accept=".json,application/json" hidden></label></div><textarea class="code" id="bCode" placeholder="ここに書き出したコードが出ます／移したいコードを貼りつけて「読み込む」"></textarea><div class="btns"><button class="ghost" id="bCopy">コピー</button><button class="go" id="bLoad">読み込む</button></div>`}
+// 記録はテーマごとに localStorage の「otona-」で始まるキーにある。引っ越しは全部まとめて行う
+const BAKP='otona-';
+function bakAll(){const t=TODAY(),data={};D.bak=t;save();for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||!k.startsWith(BAKP))continue;try{const v=JSON.parse(localStorage.getItem(k));if(v&&v.cards&&k!==SKEY){v.bak=t;localStorage.setItem(k,JSON.stringify(v))}data[k]=v}catch(e){}}return{v:2,app:'otona-dopashin',at:Date.now(),data}}
+const b64e=u8=>{let s='';for(let i=0;i<u8.length;i+=8192)s+=String.fromCharCode.apply(null,u8.subarray(i,i+8192));return btoa(s)};
+const b64d=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function bakCode(){const json=JSON.stringify(bakAll());if(typeof CompressionStream==='function'){const buf=await new Response(new Blob([json]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer();return'OTONA2:'+b64e(new Uint8Array(buf))}return'OTONA2J:'+b64e(new TextEncoder().encode(json))}
+async function unBak(txt){txt=String(txt).trim().replace(/\s+/g,'');
+ if(txt.startsWith('OTONA2:')){const u8=b64d(txt.slice(7));return JSON.parse(await new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream('gzip'))).text())}
+ if(txt.startsWith('OTONA2J:'))return JSON.parse(new TextDecoder().decode(b64d(txt.slice(8))));
+ if(txt.startsWith('DOPA1:')){const[,key,b64]=txt.split(':');return{v:2,data:{[key]:JSON.parse(new TextDecoder().decode(b64d(b64)))}}}
+ const o=JSON.parse(txt);if(o&&o.v===2&&o.data)return o;if(o&&o.cards)return{v:2,data:{[SKEY]:o}};throw 0}
+async function bakLoad(txt){let o;try{o=await unBak(txt)}catch(e){alert('読み込めませんでした。コードが最後までコピーされているか確かめてください。');return}
+ const ks=Object.keys(o.data||{}).filter(k=>k.startsWith(BAKP)),n=ks.filter(k=>o.data[k]&&o.data[k].cards).length;if(!ks.length){alert('読み込める記録が見つかりませんでした。');return}
+ if(!confirm(`${n} テーマ分の記録を読み込みます。この端末にある同じテーマの記録は置きかわります。よろしいですか？`))return;
+ for(const k of ks){try{localStorage.setItem(k,JSON.stringify(o.data[k]))}catch(e){}}banner('記録を読み込みました');setTimeout(()=>location.reload(),600)}
+// 非同期で作る文字列をコピーする。Safari はタップの直後でないとコピーできないので、ClipboardItem に Promise ごと渡す
+async function copyLater(p){try{if(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write){await navigator.clipboard.write([new ClipboardItem({'text/plain':p.then(t=>new Blob([t],{type:'text/plain'}))})]);banner('コピーしました');return}}catch(e){}copyText(await p)}
 function report(){const t=TODAY(),wk=Object.entries(D.log).filter(([d])=>d>t-7).reduce((a,[,l])=>[a[0]+(l.c||0),a[1]+(l.n||0)],[0,0]),days=Object.entries(D.log).filter(([d,l])=>d>t-7&&l.n).length;
  const rv=Object.entries(D.rv||{}).filter(([d])=>d>t-14).reduce((a,[,r])=>[a[0]+r.c,a[1]+r.n],[0,0]);
  const sks=ALL.filter(sk=>D.sk[sk]&&D.sk[sk].n>=4),weak=sks.map(sk=>[sk,D.sk[sk].c/D.sk[sk].n]).sort((a,b)=>a[1]-b[1]).slice(0,3).filter(x=>x[1]<.8),good=ALL.map(sk=>[sk,mastery(sk)]).filter(x=>x[1]>.3).sort((a,b)=>b[1]-a[1]).slice(0,3);
  const traps=Object.entries(D.traps).sort((a,b)=>b[1]-a[1]).slice(0,3);const d=new Date();
- return`【${document.title}】${d.getMonth()+1}/${d.getDate()}\n・この7日間：${days}日 取り組み、${wk[1]}問（正答率 ${wk[1]?Math.round(wk[0]/wk[1]*100):0}%）\n・連続日数：${streak()}日／レベル ${lvl(D.xp)}\n・定着率（復習の問題をどれだけ覚えていたか・14日）：${rv[1]?Math.round(rv[0]/rv[1]*100)+'%（'+rv[1]+'問）':'まだデータなし'}\n・よく身についている：${good.length?good.map(([s])=>SK[s].name).join('、'):'これから'}\n・つまずき中：${weak.length?weak.map(([s,a])=>SK[s].name+'（'+Math.round(a*100)+'%）').join('、'):'特になし'}\n・よくかかる罠：${traps.length?traps.map(([k,v])=>k+' '+v+'回').join('、'):'特になし'}${Object.keys(D.gap).length?`\n・直している土台：${Object.keys(D.gap).map(k=>SK[k].name).join('、')}`:''}${(()=>{const h=PITS.filter(p=>pitSt(p.id).h).sort((a,b)=>pitSt(b.id).h-pitSt(a.id).h).slice(0,3);return h.length?`\n・よくハマるポイント：${h.map(p=>p.name+' '+pitSt(p.id).h+'回').join('、')}`:''})()}${D.easy?'\n・やさしめモード：オン':''}${testOn()?`\n・定期テスト：あと${D.test.d-t}日（範囲 ${W.filter(w=>D.test.w.includes(w.id)).map(w=>w.name).join('・')}）`:''}`}
+ return`【${document.title}】${d.getMonth()+1}/${d.getDate()}\n・この7日間：${days}日 取り組み、${wk[1]}問（正答率 ${wk[1]?Math.round(wk[0]/wk[1]*100):0}%）\n・連続日数：${streak()}日／レベル ${lvl(D.xp)}\n・定着率（復習の問題をどれだけ覚えていたか・14日）：${rv[1]?Math.round(rv[0]/rv[1]*100)+'%（'+rv[1]+'問）':'まだデータなし'}\n・よく身についている：${good.length?good.map(([s])=>SK[s].name).join('、'):'これから'}\n・つまずき中：${weak.length?weak.map(([s,a])=>SK[s].name+'（'+Math.round(a*100)+'%）').join('、'):'特になし'}\n・よくかかる罠：${traps.length?traps.map(([k,v])=>k+' '+v+'回').join('、'):'特になし'}${Object.keys(D.gap).length?`\n・直している土台：${Object.keys(D.gap).map(k=>SK[k].name).join('、')}`:''}${(()=>{const h=PITS.filter(p=>pitSt(p.id).h).sort((a,b)=>pitSt(b.id).h-pitSt(a.id).h).slice(0,3);return h.length?`\n・よくハマるポイント：${h.map(p=>p.name+' '+pitSt(p.id).h+'回').join('、')}`:''})()}${D.easy?'\n・やさしめモード：オン':''}`}
 function repUI(){const t=TODAY(),rv=Object.entries(D.rv||{}).filter(([d])=>d>t-14).reduce((a,[,r])=>[a[0]+r.c,a[1]+r.n],[0,0]);
  $('#repBox').innerHTML=`<h2>学習レポート</h2><div class="kv"><div><b class="good">${rv[1]?Math.round(rv[0]/rv[1]*100)+'%':'—'}</b><span>定着率（復習で覚えていた割合・14日）</span></div></div><p class="rep" id="repT">${esc(report())}</p><div class="btns"><button class="go" id="repCopy">レポートをコピー</button></div><p class="note">LINE やメールに貼りつけて送れます。名前などの個人情報は含まれません。</p>`}
 async function copyText(txt){try{await navigator.clipboard.writeText(txt);banner('コピーしました')}catch(e){const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');banner('コピーしました')}catch(_){}ta.remove()}}
@@ -1491,14 +1468,14 @@ document.addEventListener('click',e=>{const wEl=e.target.closest('[data-w]');if(
  if(b.dataset.play!==undefined){const k=b.dataset.play,q=k===''?run.q:run.miss[+k],el=k===''?($('#fb').hidden?$('#qq'):$('#fbE')):b.closest('.rv');return speak(q.say,{force:true,slow:!!b.dataset.slow,el})}
  if(b.dataset.rate){D.rate=b.dataset.rate;save();voiceUI();return speak('Hello! Let\'s study English together.',{force:true,el:$('#vtest')})}
  switch(b.id){case'daily':start('daily');break;case'more':start('weak');break;case'mTA':start('ta');break;case'mDex':dex();break;case'mSt':stats();break;
- case'pet':tone(880,.1);tone(1175,.12,'triangle',.1,.08);b.querySelector('.mon')?.animate([{transform:'translateY(0)'},{transform:'translateY(-18px) rotate(-8deg)'},{transform:'translateY(0)'}],{duration:420});break;
- case'nx':afterFb();break;case'wsub':writeCheck();break;case'whenRe':delete D.when;save();$('#voiceS').classList.contains('on')?whenUI():home();break;case'tGo':start('test');break;case'mSecret':showSecret();break;case'mGloss':glossPanel();break;case'tShort':panel('🎬 ショート',shList());break;case'shX':case'shDone':shClose();break;case'shPause':case'shStage':shPause();break;case'shPrev':shSkip(-1);break;case'shNext':shSkip(1);break;case'tPit':case'pitBack':panel('🚧 ハマりポイント図鑑',pitDex());break;case'tMock':panel('🏁 実戦模試',examHtml());break;case'tDiag':panel('🩺 つまずき診断',diagHome().replace('tlink','go'));break;case'tTest':if(testOn())panel('📅 定期テスト',testHtml());else{voiceUI();planUI();easyUI();whenUI();testUI();bakUI();show('voiceS');setTimeout(()=>$('#testSet').scrollIntoView({behavior:'smooth'}),100)}break;case'mNature':showNature();break;case'safeCopy':D.bak=TODAY();save();copyText(bakCode());home();break;case'safeLater':D.iosHide=TODAY()+3;if(!RISKY||D.total>=30)D.bak=TODAY()-(RISKY||EMBED?4:23);save();home();break;case'mockGo':start('mock');break;case'diagGo':start('diag');break;case'dunno':if(run&&!run.lock&&run.mode==='diag')judge(false,$('#qc'),null);break;case'easyTg':D.easy=!D.easy;save();easyUI();banner(D.easy?'やさしめモードをオンにしました':'やさしめモードをオフにしました');break;case'easyOn':D.easy=true;save();b.outerHTML='<p class="note">✓ やさしめモードをオンにしました</p>';break;
- case'pSave':{const p=planGet();p.name=$('#pName').value.trim();p.target=Math.max(0,Math.min(500,+$('#pTarget').value||0));p.nai={};document.querySelectorAll('#planSet .nv').forEach(x=>{const v=Math.max(0,Math.min(5,parseInt(x.value)||0));(p.nai[x.dataset.y]=p.nai[x.dataset.y]||[])[+x.dataset.i]=v||''});planSet(p);$('#pSum').textContent=`内申点 ${naiSum(p)} / 135`;banner('合格プランを保存しました');break}case'tSetGo':voiceUI();easyUI();testUI();bakUI();show('voiceS');setTimeout(()=>$('#testSet').scrollIntoView({behavior:'smooth'}),100);break;
- case'tSave':{const w=[...document.querySelectorAll('#testSet input[type=checkbox]:checked')].map(x=>x.value),v=$('#tDate').value;if(!w.length||!v){banner('範囲とテストの日を選んでください');break}const[y,mo,da]=v.split('-').map(Number);D.test={w,d:Math.floor(Date.UTC(y,mo-1,da)/864e5)};save();banner('📅 定期テスト対策をセットしました');home();break}
- case'tClear':delete D.test;save();testUI();banner('対策を終えました');break;
- case'bOut':D.bak=TODAY();save();$('#bCode').value=bakCode();$('#bCode').select();break;case'bCopy':D.bak=TODAY();save();copyText($('#bCode').value||bakCode());break;case'bLoad':bakLoad($('#bCode').value);break;
- case'bFile':{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:'application/json'}));a.download='dopashin-'+SKEY+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);break}
- case'repCopy':copyText(report());break;case'spM':speakGo();break;case'spL':speak(run.q.target,{force:true,el:$('#spT')});break;case'spSkip':if(!run.lock){$('#spM').disabled=true;judge(false,$('#spT'),null)}break;case'mVoice':voiceUI();planUI();easyUI();whenUI();testUI();bakUI();show('voiceS');break;case'tHome':home();break;case'lGo':closeLesson(true);break;case'lClose':closeLesson(false);break;case'snd2':D.snd=!D.snd;save();voiceUI();break;case'vtry':speak('Hello! Let\'s study English together.',{force:true,el:$('#vtest')});break;case'back4':home();break;case'isub':submitInput();break;
+ 
+ case'nx':afterFb();break;case'wsub':writeCheck();break;case'whenRe':delete D.when;save();$('#voiceS').classList.contains('on')?whenUI():home();break;case'mSecret':showSecret();break;case'mGloss':glossPanel();break;case'tShort':panel('🎬 ショート',shList());break;case'shX':case'shDone':shClose();break;case'shPause':case'shStage':shPause();break;case'shPrev':shSkip(-1);break;case'shNext':shSkip(1);break;case'tPit':case'pitBack':panel('🚧 ハマりポイント図鑑',pitDex());break;case'tMock':panel('🏁 実戦模試',examHtml());break;case'tDiag':panel('🩺 つまずき診断',diagHome().replace('tlink','go'));break;case'safeCopy':copyLater(bakCode()).then(home);break;case'safeLater':D.iosHide=TODAY()+3;if(!RISKY||D.total>=30)D.bak=TODAY()-(RISKY||EMBED?4:23);save();home();break;case'mockGo':start('mock');break;case'diagGo':start('diag');break;case'dunno':if(run&&!run.lock&&run.mode==='diag')judge(false,$('#qc'),null);break;case'easyTg':D.easy=!D.easy;save();easyUI();banner(D.easy?'やさしめモードをオンにしました':'やさしめモードをオフにしました');break;case'easyOn':D.easy=true;save();b.outerHTML='<p class="note">✓ やさしめモードをオンにしました</p>';break;
+ 
+ 
+ 
+ case'bOut':bakCode().then(c=>{$('#bCode').value=c;$('#bCode').select()});break;case'bCopy':copyLater($('#bCode').value?Promise.resolve($('#bCode').value):bakCode());break;case'bLoad':bakLoad($('#bCode').value);break;
+ case'bFile':{const a=document.createElement('a');const dt=new Date(),ymd=`${dt.getFullYear()}${String(dt.getMonth()+1).padStart(2,'0')}${String(dt.getDate()).padStart(2,'0')}`;a.href=URL.createObjectURL(new Blob([JSON.stringify(bakAll())],{type:'application/json'}));a.download=`otona-dopashin-${ymd}.json`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);break}
+ case'repCopy':copyText(report());break;case'spM':speakGo();break;case'spL':speak(run.q.target,{force:true,el:$('#spT')});break;case'spSkip':if(!run.lock){$('#spM').disabled=true;judge(false,$('#spT'),null)}break;case'mVoice':voiceUI();easyUI();whenUI();bakUI();show('voiceS');break;case'tHome':home();break;case'lGo':closeLesson(true);break;case'lClose':closeLesson(false);break;case'snd2':D.snd=!D.snd;save();voiceUI();break;case'vtry':speak('Hello! Let\'s study English together.',{force:true,el:$('#vtest')});break;case'back4':home();break;case'isub':submitInput();break;
  case'oc':{const q=run.q;if(run.lock||run.sel.length!==q.words.length)break;const sa=run.sel.map(k=>q.words[k]);$('#oa').innerHTML=q.sep?bl(sa.join(q.sep)):bl(cap(sa.join(' '))+q.ansH.slice(-1));judge(sa.join('\u0001')===q.toks.join('\u0001'),$('#oa'),null);$('#oc').disabled=true;break}
  case'quit':clearInterval(timer);if(run){run.done=true;save()}try{speechSynthesis.cancel()}catch(e){}home();break;
  case'again':if(run.mode==='relay'){relayGo();break}start(run.mode==='daily'?'weak':run.mode,run.arg);break;case'home2':case'back':case'back2':case'back3':home();break;
@@ -1529,7 +1506,7 @@ const HS={st:['home'],hd:0,skip:0,fwd:[],ok:true,q:false};
 try{HS.hd=(history.state&&history.state.dopa)||0;if(!history.state)history.replaceState({dopa:0},'')}catch(e){HS.ok=false}
 const HOV=['#modal','#shortS','#lesson'];
 const hOpen=s=>{const el=$(s);return!!el&&!el.hidden};
-const HREN={home:()=>home(),world:()=>curW?world(curW):home(),dex:()=>dex(),stats:()=>stats(),voiceS:()=>{voiceUI();planUI();easyUI();whenUI();testUI();bakUI();show('voiceS')}};
+const HREN={home:()=>home(),world:()=>curW?world(curW):home(),dex:()=>dex(),stats:()=>stats(),voiceS:()=>{voiceUI();easyUI();whenUI();bakUI();show('voiceS')}};
 function hScr(id){const s=HS.st;if(id==='home'){HS.st=['home'];return}
  if((id==='result'||id==='play')&&(s[s.length-1]==='play'||s[s.length-1]==='result'))s.pop();
  const i=s.indexOf(id);if(i>=0)s.length=i+1;else s.push(id);hQ()}
@@ -1553,8 +1530,8 @@ addEventListener('popstate',e=>{if(!HS.ok)return;if(HS.skip){HS.skip--;return}
 new MutationObserver(hQ).observe(document.body,{attributes:true,attributeFilter:['hidden'],subtree:true});
 
 // ---------- 今日の5分（入口ページで組んだ、テーマをまたぐリレー）----------
-// dopa-relay = {d:日, steps:[{key,href,name,n}], i:次にやる番号}。各テーマでは「今日のクエスト」と同じ選び方で n 問だけ出す
-const RKEY='dopa-relay';
+// otona-relay = {d:日, steps:[{key,href,name,n}], i:次にやる番号}。各テーマでは「今日のクエスト」と同じ選び方で n 問だけ出す
+const RKEY='otona-relay';
 const relayGet=()=>{try{const r=JSON.parse(localStorage.getItem(RKEY));return r&&r.d===TODAY()&&Array.isArray(r.steps)?r:null}catch(e){return null}};
 const relaySet=r=>{try{localStorage.setItem(RKEY,JSON.stringify(r))}catch(e){}};
 // クエストを終えたら次へ進める（いまのテーマの番のときだけ。開き直しても二重に進まない）

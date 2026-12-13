@@ -143,13 +143,13 @@ button:disabled{opacity:.45;cursor:default}
 .icon{min-height:40px;padding:var(--space-1) var(--space-3);font-size:var(--fs-s);background:var(--color-scrim-light);color:var(--color-on-strong);box-shadow:none;border-radius:var(--radius-pill)}
 .band .tag{margin:var(--space-1) 0 0;font-size:var(--fs-s);color:var(--band-fg-muted)}
 .portal{display:inline-block;margin-top:var(--space-1);font-size:var(--fs-s);font-weight:700;color:var(--color-accent)}
-.partner{display:grid;grid-template-columns:120px minmax(0,1fr);gap:var(--space-3);align-items:center;margin-top:var(--space-3)}
-.pet{width:120px;height:120px;padding:0;background:none;box-shadow:none;min-height:0}
-.pet .mon{width:120px;height:120px;animation:bob 3s ease-in-out infinite}
+
+
+
 @keyframes bob{50%{transform:translateY(-4px)}}
 .bubble{position:relative;margin:0;background:var(--color-surface);color:var(--color-text);border-radius:var(--radius-l);padding:var(--space-3) var(--space-4);font-weight:700;font-size:var(--fs-base);line-height:1.55}
 .bubble::before{content:"";position:absolute;left:-8px;top:22px;border:8px solid transparent;border-right-color:var(--color-on-strong);border-left:0}
-.petname{margin:var(--space-2) 0 0 var(--space-1);font-size:var(--fs-xs);color:var(--band-fg-muted)}
+
 .lvrow{display:flex;align-items:baseline;gap:var(--space-3);margin-top:var(--space-4);flex-wrap:wrap}.lvrow .dg{font-size:var(--fs-2xl);color:var(--color-on-strong)}
 .lvt{font-weight:var(--fw-bold)}.xptx{margin-left:auto;font-size:var(--fs-xs);color:var(--band-fg-muted)}
 .xpbar{height:10px;border-radius:var(--radius-pill);background:var(--color-scrim-light);overflow:hidden;margin-top:var(--space-2)}.xpbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--color-accent),var(--color-accent));border-radius:var(--radius-pill);transition:width .5s}
@@ -183,7 +183,7 @@ button:disabled{opacity:.45;cursor:default}
 .tag{margin:0;font-size:var(--fs-s);color:var(--color-text-muted);font-weight:700}
 .wname{font-size:clamp(24px,7.5vw,34px);white-space:nowrap}
 .bosscard{display:grid;grid-template-columns:120px minmax(0,1fr);gap:var(--space-3);align-items:center;padding:var(--space-4);border-radius:var(--radius-l);background:var(--band-bg);color:var(--band-fg)}
-.bosspic .mon{width:120px;height:120px}
+
 .bossinfo b{font-size:var(--fs-l);font-weight:var(--fw-bold)}.bossinfo p{margin:var(--space-1) 0 var(--space-3);font-size:var(--fs-s);color:var(--band-fg-muted)}
 .skill{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--space-2) var(--space-3);align-items:center;padding:var(--space-4) var(--space-5);margin-bottom:var(--space-3);background:var(--color-surface);border-radius:var(--radius-l);box-shadow:none}
 .skill b{font-size:var(--fs-base)}.skill small{display:block;color:var(--color-text-muted);font-size:var(--fs-xs);font-weight:700}
@@ -196,8 +196,8 @@ button:disabled{opacity:.45;cursor:default}
 .bar{height:14px;border-radius:var(--radius-pill);background:var(--color-surface-sunken);overflow:hidden;flex:1}
 .bar i{display:block;height:100%;width:0;background:var(--color-success);border-radius:var(--radius-pill);transition:width .4s}
 #cnt{font-size:var(--fs-base);white-space:nowrap;color:var(--color-text-muted)}
-.minipet{width:44px;height:44px;flex:none}.minipet .mon{width:44px;height:44px}
-.minipet.yay .mon{animation:yay .5s}.minipet.oops .mon{animation:oops .5s}
+
+
 @keyframes yay{40%{transform:translateY(-10px) scale(1.08)}}@keyframes oops{25%,75%{transform:rotate(-10deg)}50%{transform:rotate(10deg)}}
 .dots{display:flex;flex-wrap:wrap;gap:var(--space-1);margin:var(--space-2) 0 0;min-height:8px}.dots i{width:8px;height:8px;border-radius:50%;background:var(--color-success)}.dots i.x{background:var(--color-danger)}
 .hud{display:flex;justify-content:space-between;align-items:center;min-height:36px;margin:var(--space-1) 0}
@@ -242,7 +242,7 @@ sup{font-size:.6em}
 @keyframes cf{to{transform:translate(var(--x),var(--y)) rotate(400deg);opacity:0}}
 /* ボス */
 .bhud{display:grid;grid-template-columns:88px minmax(0,1fr);gap:var(--space-3);align-items:center;margin-top:var(--space-3);background:var(--band-bg);color:var(--color-on-strong);border-radius:var(--radius-l);padding:var(--space-2) var(--space-3)}
-.bpic .mon{width:88px;height:88px}.bpic.hit .mon{animation:hit .35s}.bpic.atk .mon{animation:atk .4s}
+
 @keyframes hit{25%{transform:translateX(8px) rotate(6deg);filter:brightness(1.8)}75%{transform:translateX(-5px)}}
 @keyframes atk{40%{transform:scale(1.2) translateY(6px)}}
 .bstat b{font-size:var(--fs-base)}.bar.hp{height:14px;margin:var(--space-2) 0;background:var(--color-scrim-light)}.bar.hp i{background:var(--color-danger)}
@@ -270,7 +270,7 @@ sup{font-size:.6em}
 .lbtn{display:flex;flex-direction:column;align-items:center;gap:var(--space-1);min-width:140px;min-height:96px;background:var(--color-accent);color:var(--color-on-accent);box-shadow:none;border-radius:var(--radius-l)}.lbtn .spk{width:40px;height:40px}
 /* ---------- 結果 ---------- */
 .res{text-align:center;padding:var(--space-8) var(--space-5);background:var(--band-bg);color:var(--band-fg);border-radius:var(--radius-l);position:relative;overflow:hidden}
-.res .mon{width:130px;height:130px}
+
 .res .big{font-size:clamp(52px,16vw,80px);line-height:1}
 .res .stars{font-size:var(--fs-4xl);margin:var(--space-2) 0;color:var(--color-accent)}
 .res p{font-weight:700;margin:var(--space-2) 0}.res .note{color:var(--band-fg-muted)}
@@ -280,13 +280,12 @@ sup{font-size:.6em}
 /* ---------- モーダル ---------- */
 .modal{position:fixed;inset:0;background:var(--color-overlay);display:grid;place-items:center;padding:var(--page-pad);z-index:40}
 .mbox{max-width:420px;width:100%;padding:var(--space-6);text-align:center;background:var(--color-surface);border-radius:var(--radius-l);animation:pop .35s}
-.mbox .mon{width:170px;height:170px}.mbox h2{font-size:var(--fs-2xl)}.mbox p{font-weight:700;margin:var(--space-2) 0}
-.rar{display:inline-block;padding:2px var(--space-3);border-radius:var(--radius-pill);font-weight:var(--fw-bold);font-size:var(--fs-xs);color:var(--color-on-accent)}
-.rar.N{background:var(--color-surface-sunken)}.rar.R{background:var(--color-info-soft)}.rar.SR{background:linear-gradient(90deg,var(--color-accent-soft),var(--color-accent-soft),var(--color-accent-soft))}.rar.BOSS{background:var(--color-danger-soft)}.rar.G{background:var(--color-success-soft)}
-/* ---------- 図鑑・記録・設定 ---------- */
-.dexg{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:var(--space-3)}
-.dx{padding:var(--space-2);text-align:center;background:var(--color-surface);border-radius:var(--radius-l)}.dx .mon{width:100%;height:auto;aspect-ratio:1}.dx b{display:block;font-size:var(--fs-s)}.dx small{display:block;font-size:var(--fs-2xs);color:var(--color-text-muted)}
-.dx.lock .mon{filter:grayscale(1) brightness(.4);opacity:.25}
+.mbox h2{font-size:var(--fs-2xl)}.mbox p{font-weight:700;margin:var(--space-2) 0}
+
+
+
+
+
 .st{padding:var(--space-4);margin-bottom:var(--space-4);background:var(--color-surface);border-radius:var(--radius-l)}.st h2{font-size:var(--fs-l);margin-bottom:var(--space-2)}
 .heat svg{width:100%;height:auto;display:block}
 .row{display:grid;grid-template-columns:8.5em minmax(0,1fr) 5.5em;gap:var(--space-3);align-items:center;font-size:var(--fs-s);font-weight:700;padding:var(--space-3) 0}
@@ -296,7 +295,7 @@ sup{font-size:.6em}
 .vsel{width:100%;min-height:48px;font:inherit;font-size:var(--fs-base);border:0;border-radius:var(--radius-l);background:var(--color-surface-sunken);color:var(--color-text);padding:var(--space-2) var(--space-3)}
 .rates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-2)}.rates button.on{background:var(--band-bg);color:var(--color-on-strong);box-shadow:none}
 .vtest{font-size:var(--fs-xl);font-weight:var(--fw-bold);text-align:center;margin:var(--space-4) 0}
-@media(max-width:380px){.row{grid-template-columns:7em minmax(0,1fr) 4.8em;font-size:var(--fs-xs)}.partner{grid-template-columns:96px minmax(0,1fr)}.pet,.pet .mon{width:96px;height:96px}}
+@media(max-width:380px){.row{grid-template-columns:7em minmax(0,1fr) 4.8em;font-size:var(--fs-xs)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* ---------- ミニレッスン ---------- */
 .lesson{position:fixed;inset:0;z-index:35;background:var(--color-overlay);overflow:auto;padding:var(--page-pad);display:grid;align-items:end}
@@ -341,7 +340,7 @@ span.a-pop{display:inline-block}
 .chips.col{flex-direction:column;align-items:center}
 .chips.lab{gap:var(--space-2);font-size:var(--fs-xl)}.chips.lab .cp{display:inline-flex;flex-direction:column;align-items:center;line-height:1.15;padding:var(--space-2) var(--space-3)}.cp small{font-size:.5em;font-weight:800;opacity:.75;margin-top:2px;letter-spacing:0}.cp.hot{box-shadow:0 0 0 3px var(--color-danger)}.cp.q{background:none;padding:var(--space-2) 2px}
 .jline{text-align:center;font-weight:800;font-size:var(--fs-base);margin-top:var(--space-1);color:var(--color-text-muted,inherit);opacity:.85}
-.ptab{width:100%;border-collapse:separate;border-spacing:3px;font-weight:800;font-size:var(--fs-m);text-align:center}.ptab th{font-size:var(--fs-2xs);opacity:.7}.ptab td{background:var(--color-surface-sunken);border-radius:var(--radius-s);padding:var(--space-2) 2px}.ptab td.on{background:var(--color-danger);color:var(--color-on-strong);animation:apop .5s both}.ptab tr.on td:not(.on){background:var(--color-accent);color:var(--color-on-accent)}.ptab td.c{background:none;font-size:var(--fs-xs)}
+
 /* つづりの変化 */
 .spell{font-size:clamp(30px,9vw,40px);font-weight:var(--fw-bold);text-align:center;letter-spacing:.04em;padding:var(--space-3) 0}
 .sp-del{color:var(--color-danger);text-decoration:line-through;text-decoration-thickness:4px;opacity:.7}
@@ -394,7 +393,7 @@ span.a-pop{display:inline-block}
 .spB{display:grid;grid-template-columns:1fr 2fr;gap:var(--space-3)}.spB button{min-height:58px;font-size:var(--fs-l)}#spM.rec{animation:apop .8s ease-in-out infinite alternate}
 .spS{justify-self:center;font-size:var(--fs-m);min-height:40px;padding:0 var(--space-5)}.sres{text-align:center}.sres b{font-size:var(--fs-3xl)}.sres .good{color:var(--color-success)}.sres .bad{color:var(--color-danger)}
 .sw{display:block;font-size:var(--fs-xl);font-weight:var(--fw-bold);line-height:1.6}.sOk{color:var(--color-success)}.sNg{color:var(--color-danger);text-decoration:underline wavy}.micout{display:block;margin-top:var(--space-2)}
-.credit{margin:var(--space-5) 0 var(--space-1);text-align:center;font-size:var(--fs-2xs);opacity:.55}.credit a{color:inherit}
+
 .mis{display:grid;gap:var(--space-3);background:var(--color-surface);border-radius:var(--radius-l);padding:var(--space-4) var(--space-5);box-shadow:none}.mrow{display:grid;grid-template-columns:22px 1fr 70px 38px;align-items:center;gap:var(--space-2);font-weight:800;font-size:var(--fs-m)}
 .mchk{width:22px;height:22px;border-radius:50%;border:2px solid var(--color-border);display:grid;place-items:center;font-size:var(--fs-s)}.mrow.ok .mchk{background:var(--color-success);border-color:var(--color-success);color:var(--color-on-strong)}.mrow.ok .mlab{opacity:.6;text-decoration:line-through}
 .mbar{height:8px;border-radius:var(--radius-xs);background:var(--color-border);overflow:hidden}.mbar i{display:block;height:100%;background:var(--color-accent-strong,var(--color-accent-strong))}.mn{font-size:var(--fs-xs);text-align:right;opacity:.8}.mis .note{margin:2px 0 0}
@@ -406,14 +405,14 @@ span.a-pop{display:inline-block}
 .tlink{display:block;margin:0 0 var(--space-3) auto;font-size:var(--fs-s);min-height:36px;padding:0 var(--space-4)}
 .wchips{display:flex;flex-wrap:wrap;gap:var(--space-2);margin:var(--space-2) 0}.wchips button{min-height:40px;padding:0 var(--space-4);border-radius:var(--radius-pill);font-weight:800}.wchips button.on{background:var(--color-accent-strong,var(--color-accent-strong));color:var(--color-text)}
 .when{background:var(--color-surface);border-radius:var(--radius-l);padding:var(--space-4) var(--space-5);margin:var(--space-4) 0;box-shadow:none}.when b{font-size:var(--fs-base)}.when .note{margin:var(--space-1) 0 0}
-.tsel{display:grid;gap:var(--space-2);margin:var(--space-2) 0}.tsel label{display:flex;gap:var(--space-2);align-items:center;font-weight:800;font-size:var(--fs-m)}.tsel input{width:20px;height:20px}
+
 .st textarea.code{width:100%;min-height:90px;font-size:var(--fs-2xs);font-family:var(--font-mono);border-radius:var(--radius-m);border:2px solid var(--color-border);background:var(--color-bg);color:var(--color-text);padding:var(--space-2)}
 .st .btns{display:flex;flex-wrap:wrap;gap:var(--space-2);margin:var(--space-2) 0}.st .btns button,.st .btns label{min-height:44px}
 .rep{white-space:pre-wrap;font-size:var(--fs-s);line-height:1.7;background:var(--color-bg);border-radius:var(--radius-m);padding:var(--space-3) var(--space-3);border:2px solid var(--color-border)}
 .kv .good{color:var(--color-success)}
 .tcard.exam{background:linear-gradient(135deg,var(--color-info-soft),var(--color-success-soft))}.spk2{width:100%;height:60px;display:block;margin:var(--space-1) 0}
-.pin{display:block;width:100%;margin:var(--space-1) 0 var(--space-2);font:inherit;font-size:var(--fs-base);padding:var(--space-2) var(--space-3);border-radius:var(--radius-m);border:2px solid var(--color-border);background:var(--color-bg);color:var(--color-text)}
-.ptab.nai td,.ptab.nai th{padding:2px;font-size:var(--fs-2xs);text-align:center}.ptab.nai .nv{width:100%;max-width:30px;font:inherit;font-size:var(--fs-base);text-align:center;border:1px solid var(--color-border);border-radius:var(--radius-s);padding:var(--space-1) 0;background:var(--color-bg);color:var(--color-text)}
+
+
 #ch button.pick{box-shadow:inset 0 0 0 3px var(--color-focus)}
 #resC .st{color:var(--color-text);background:var(--color-surface)}#resC .st h2{color:var(--color-text)}
 .tcard.safe{background:linear-gradient(135deg,var(--color-info-soft),var(--color-accent-soft))}.steps2{margin:var(--space-2) 0;padding-left:var(--space-5);font-size:var(--fs-s);font-weight:700;line-height:1.7}
@@ -455,15 +454,14 @@ span.a-pop{display:inline-block}
 p.back{color:var(--color-text-warning);font-weight:800}
 .easyl{padding-left:var(--space-5);margin:var(--space-2) 0 var(--space-3)}
 .easyl li{margin:3px 0}
-/* この教科ってどんな教科？ */
-.ntype{margin:0 0 var(--space-2);font-weight:800;line-height:1.6}
-.ntype span{display:inline-block;background:var(--band-bg);color:var(--color-on-strong);border-radius:var(--radius-m);padding:2px var(--space-3);margin-right:var(--space-2);font-size:var(--fs-m)}
-.nh{margin:var(--space-4) 0 var(--space-2);font-size:var(--fs-base)}
-.nlist{margin:0;padding-left:var(--space-5);line-height:1.6;font-weight:600}
-.nlist li{margin:var(--space-1) 0}
-.nh.care{color:var(--color-danger-strong)}
-.nlist.care li::marker{color:var(--color-danger)}
-.nh.tip{color:var(--color-success-strong)}
+
+
+
+
+
+
+
+
 /* ホームの整理：ミッションは1行、ほかの遊び方はタイル */
 .misd{margin:var(--space-3) 0 0;background:var(--color-surface);border-radius:var(--radius-l);box-shadow:none}
 .misd summary{display:flex;align-items:center;gap:var(--space-3);padding:var(--space-3) var(--space-4);min-height:44px;font-weight:800;font-size:var(--fs-m);cursor:pointer;list-style:none}
@@ -572,7 +570,7 @@ h1,h2,.subj,.sec,.res h2{font-family:var(--font-heading);font-weight:var(--fw-bo
 .band{background:var(--band-bg);color:var(--band-fg)}
 .band::before{display:none}
 .band .wrap{padding-top:var(--space-6);padding-bottom:var(--space-8)}
-.band .tag,.petname{color:var(--band-fg-muted)}
+.band .tag{color:var(--band-fg-muted)}
 .band .tag{margin-top:var(--space-2);line-height:var(--lh-base)}
 .portal,.chip-streak{color:var(--color-accent)}
 .icon{background:var(--color-scrim-light)}
@@ -586,17 +584,17 @@ button{border-radius:var(--btn-radius)}
 .tile.short,.tile.ta,.mode.ta{background:var(--band-bg);color:var(--band-fg)}
 .why{border-radius:var(--card-radius);border-width:1px}
 .bosscard,.res{border-radius:var(--card-radius)}
-.partner{grid-template-columns:56px minmax(0,1fr);gap:var(--space-3);margin-top:var(--space-5)}
-.pet,.pet .mon{width:56px;height:56px}
-.pet .mon{animation:none}
+
+
+
 .bubble{border-radius:var(--radius-m);font-weight:var(--fw-regular);font-size:var(--fs-m);background:var(--color-surface);color:var(--color-text);padding:var(--space-3) var(--space-4)}
 .lvrow{margin-top:var(--space-5)}.lvrow .dg{font-size:var(--fs-l)}
 .xpbar{height:6px;margin-top:var(--space-2)}
 .xpbar i{background:var(--color-accent)}
-.qtag,.rar{border-radius:var(--tag-radius)}
+.qtag{border-radius:var(--tag-radius)}
 #misBox,#nextBox{margin-top:var(--space-4)}
 .map{margin-top:var(--space-2)}
-@media(max-width:380px){:root{--page-pad:var(--space-4);--card-pad:var(--space-4)}.partner{grid-template-columns:48px minmax(0,1fr)}.pet,.pet .mon{width:48px;height:48px}}
+@media(max-width:380px){:root{--page-pad:var(--space-4);--card-pad:var(--space-4)}}
 
 /* 用語ガイド：解説の下の用語メモと、用語集 */
 .gloss{margin-top:var(--space-2);border-radius:var(--radius-l);background:var(--color-surface);border:1px solid var(--color-border);padding:0 var(--space-3)}
@@ -619,6 +617,11 @@ button{border-radius:var(--btn-radius)}
 .libl b{font-size:var(--fs-m)}.libl small{font-size:var(--fs-s);color:var(--color-text-muted)}
 .libl .seal svg{width:32px;height:32px;display:block}.libl .lock b{color:var(--color-text-muted)}
 #dexB .glq{margin-top:var(--space-2)}
+/* 設定：ファイル読み込みのラベルをボタンと同じ見た目に。「いつやる？」は設定のカードの中では枠を付けない */
+.btnlike{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:var(--space-2) var(--space-4);border-radius:var(--btn-radius);font-weight:var(--fw-bold);cursor:pointer}
+.when.flat{border:0}
+/* 幅の狭いスマホ（iPhone SE など）：今日のクエストの円と余白を小さくして、見出しを1行に収める */
+@media (max-width:360px){#daily.daily{grid-template-columns:48px minmax(0,1fr) auto;gap:var(--space-3);padding:var(--space-4)}#daily .ring svg{width:48px;height:48px}#daily b{font-size:var(--fs-base);white-space:nowrap}#daily .go-pill{padding:var(--space-2) var(--space-3)}}
 </style></head><body>
 
 <section id="home" class="scr on">
@@ -629,7 +632,7 @@ button{border-radius:var(--btn-radius)}
 <div class="lvrow"><span class="dg" id="lvN">Lv.1</span><span id="lvT" class="lvt"></span><span id="xpTx" class="xptx"></span></div><div class="xpbar"><i id="xpB"></i></div>
 </div></div>
 <div class="wrap paper">
-<button id="daily" class="daily"><span id="dRing" class="ring"></span><span class="dtx"><b id="dTitle">今日のクエスト</b><span id="dSub"></span></span><span class="go-pill">出発</span></button>
+<button id="daily" class="daily"><span id="dRing" class="ring"></span><span class="dtx"><b id="dTitle">今日のクエスト</b><span id="dSub"></span></span><span class="go-pill">始める</span></button>
 <div id="misBox"></div>
 <button id="more" class="more" hidden>おかわり：苦手を10問</button>
 <div id="nextBox"></div>
@@ -644,7 +647,7 @@ button{border-radius:var(--btn-radius)}
 <div class="bosscard"><div id="bossPic" class="bosspic"></div><div class="bossinfo"><b id="bossName"></b><p id="bossTx"></p><button id="bossGo" class="go red">まとめ問題に挑む</button></div></div>
 <div id="why" hidden></div>
 <h2 class="sec">スキル</h2><div id="skills"></div>
-<p class="note">★は「どれだけ長く覚えていられるか」の目安です。特訓で正解すると、次に出す日がのびていきます。</p>
+<p class="note">★は「どれだけ長く覚えていられるか」の目安です。練習で正解すると、次に出す日がのびていきます。</p>
 </div></section>
 
 <section id="play" class="scr"><div class="wrap">
@@ -686,10 +689,8 @@ button{border-radius:var(--btn-radius)}
 <div class="top"><h1 class="wname">設定</h1><button id="back4" class="mini">戻る</button></div>
 <div class="st"><h2>音</h2><button id="snd2" class="ghost wide"></button><p class="note">効果音と英語の読み上げをまとめてオン・オフします。</p></div>
 <div id="vB"></div>
-<div class="st" id="planSet" hidden></div>
 <div class="st" id="easySet"></div>
 <div class="st" id="whenSet"></div>
-<div class="st" id="testSet"></div>
 <div class="st" id="bakSet"></div>
 </div></section>
 
@@ -890,12 +891,12 @@ const oFig=i=>i>=0&&OF[i]?vSteps([{s:OF[i][1],c:OF[i][0]}]):'';
 // 親の老いと介護・相続：解説の図
 for(const id of Object.keys(OU))BVIZ[id]=(q)=>{const m=OQ[id]||{};return oFig(q in m?m[q]:OU[id])};
 
-bank("ins","介護保険と要介護認定","日本の介護保険制度が始まったのは？|2000年|1973年,1989年,2012年|家族だけで抱えていた介護を、社会全体で支えるしくみとして始まりました。\n介護保険の第2号被保険者（40〜64歳）が介護サービスを使えるのは、どんな場合？|老化に関係する特定の病気（特定疾病）が原因で介護が必要になった場合|病気やけがなど、どんな理由でも介護が必要になった場合,交通事故などのけがで、介護が必要になった場合だけ,65歳の誕生日を迎えて、第1号被保険者になったときだけ|がん（末期）、関節リウマチ、初期の認知症、脳血管疾患など、16の特定疾病が定められています。\n要介護認定の区分の数は、要支援と要介護を合わせていくつ？|7段階（要支援1・2、要介護1〜5）|3段階（軽度・中度・重度）,5段階（要介護1〜5だけ）,10段階（要支援1〜3、要介護1〜7）|数字が大きいほど、必要な介護の量が多いとされます。どれにも当たらない場合は「非該当（自立）」です。\n要介護認定を申請する窓口は？|住んでいる市区町村|都道府県庁,年金事務所,かかりつけの病院|本人や家族のほか、地域包括支援センターやケアマネジャーが代わりに申請することもできます。介護される人が住む市区町村に申請します。\n要介護認定の流れで、市区町村の調査員などが自宅を訪ねて行うことは？|心身の状態や生活の様子を聞き取る認定調査|親の預金や不動産など、資産の状況を調べる,同居している家族の収入や、勤め先を調べる,家の広さや間取りを測って、図面を作る|調査の結果と主治医の意見書をもとに、コンピュータによる一次判定、専門家の介護認定審査会による二次判定が行われます。\n要介護認定の結果が出るまでの期間は、原則としてどのくらい？|申請から30日以内|申請から1週間以内,申請から半年,申請から1年|実際にはもう少しかかることもあります。結果が出る前でも、申請日にさかのぼってサービスを使える場合があります。\n介護保険サービスの利用者の自己負担は、原則として何割？|1割|3割,5割,全額|一定以上の所得がある人は2割または3割です。負担割合は、毎年送られてくる「負担割合証」で確かめられます。\n要介護度ごとに決められた、介護保険で使えるサービスの上限を超えた分の扱いは？|全額自己負担になる|国がすべて払う,翌月に繰り越せる,家族の健康保険で払う|支給限度額といいます。上限の範囲で、どのサービスをどれだけ使うかをケアプランで組み立てます。\n1か月の介護サービスの自己負担額が上限を超えたとき、超えた分が払い戻されるしくみは？|高額介護サービス費|高額療養費（医療費の自己負担の上限）,傷病手当金（病気で休んだときの給付）,介護休業給付金（家族の介護で休んだときの給付）|上限は所得によって違います。医療と介護の両方の負担が重い場合は、年単位で合算する制度（高額医療・高額介護合算療養費）もあります。\nケアプラン（介護サービスの計画）を作る専門職は？|ケアマネジャー（介護支援専門員）|理学療法士（リハビリの専門職）,薬剤師（薬の専門職）,社会保険労務士（労務と社会保険の専門家）|要介護の人は居宅介護支援事業所のケアマネジャー、要支援の人は主に地域包括支援センターが担当します。\n地域包括支援センターに配置されている専門職の組み合わせとして正しいのは？|保健師・社会福祉士・主任ケアマネジャー|医師・弁護士・税理士の三者,看護師・薬剤師・管理栄養士の三者,民生委員・警察官・消防士の三者|介護だけでなく、健康、権利を守ること（虐待や詐欺の相談）など、高齢者の暮らし全体の相談を受けます。\n離れて暮らす親の介護について相談したいとき、どこの地域包括支援センターに連絡するのがよい？|親が住んでいる地域の地域包括支援センター|介護をする自分が住んでいる地域の地域包括支援センター,担当の地域は関係ないので、どこでもいちばん近いセンター,全国の相談をまとめて受ける、国の中央センター|担当地域が決まっています。親の住所がわかれば、市区町村のサイトなどで担当のセンターを調べられます。\n2024年1月に施行された、認知症の人が尊厳を持って暮らせる社会を目指す法律は？|認知症基本法（共生社会の実現を推進するための認知症基本法）|介護保険法（介護保険の仕組みを定めた法律）,高齢者虐待防止法（虐待の防止と養護者の支援）,老人福祉法（高齢者の福祉の基本を定めた法律）|認知症の人を「支えられる側」だけでなく、自分らしく暮らす主体として位置づけています。\n入院していた親が退院するときに、介護の準備として役立つことは？|病院の医療ソーシャルワーカーや退院支援の担当者に相談する|退院の日までは、病院に任せて何も準備しない,退院が決まったら、すぐに自分の仕事を辞める,退院の前に、すぐに施設の入居契約をすませる|退院前に、介護認定の申請や、自宅での生活の準備（手すりや介護ベッドなど）の相談に乗ってもらえます。\n","",{});
-bank("place","サービスと住まい","特別養護老人ホーム（特養）に新しく入れるのは、2015年4月から原則として要介護いくつ以上の人？|要介護3以上|要支援1以上,要介護1以上,要介護5のみ|要介護1・2でも、認知症などでやむを得ない事情があれば、特例で入れる場合があります。\n介護老人保健施設（老健）の主な目的は？|リハビリなどで、自宅に戻ることを目指す|最期のときまで、長く暮らし続けることを目的とする,健康な高齢者が、旅行や保養で泊まるための施設,入院が必要な病気の手術や、救急の治療を行う|入所の期間は、比較的短いことが多い施設です。病院と自宅の間の中間施設とも呼ばれます。\n「デイサービス（通所介護）」と「デイケア（通所リハビリテーション）」の違いとして正しいのは？|デイケアは、医師の指示のもとリハビリを中心に行う|デイサービスには、夜に泊まるサービスがついている,デイケアは、職員が自宅に来て行うサービスである,二つは呼び方が違うだけで、まったく同じサービス|デイサービスは入浴や食事、交流などの日常生活の支援が中心です。デイケアには、理学療法士などの専門職がいます。\n家族が介護を休むために、要介護の人が数日間だけ施設に泊まるサービスは？|ショートステイ（短期入所）|デイサービス（日中に通う）,訪問看護（看護師が自宅に来る）,グループホーム（認知症の人が共同生活する）|家族の休息（レスパイト）や、冠婚葬祭、出張のときにも使えます。人気のある施設は早めの予約が必要です。\n認知症の人が、少人数で共同生活をしながら介護を受ける住まいは？|認知症対応型共同生活介護（グループホーム）|サービス付き高齢者向け住宅（安否確認つきの賃貸住宅）,介護老人保健施設（在宅復帰のためのリハビリ施設）,介護医療院（医療と介護が必要な人の長期療養施設）|1つのユニットは5〜9人で、家庭的な環境で生活します。原則として、その市区町村に住んでいる人が対象です。\nサービス付き高齢者向け住宅（サ高住）で、必ず提供されるサービスは？|安否確認と生活相談|24時間の医療処置,手術,すべての食事と入浴の介助|基本は賃貸住宅で、介護が必要になれば外部の介護サービスを契約して使います。介護の手厚さは住宅によって大きく違います。\n手すりの取り付けや段差の解消など、介護保険で住宅改修の費用を支給してもらうときの上限額は？|20万円（自己負担1割なら18万円が支給）|5万円（自己負担1割なら4万5千円が支給）,100万円（自己負担1割なら90万円が支給）,上限はなく、工事の全額が支給される|工事の前に申請が必要です。原則として、一人につき一度、通算で20万円までです。\n介護ベッドや車いすを、介護保険で使うときの基本的な方法は？|購入ではなく、レンタル（福祉用具貸与）|介護保険は使えないので、必ず自費で購入する,入院していた病院から、無料でもらう,中古品を自分で探して、譲ってもらうしかない|身体の状態の変化に合わせて取り替えられる利点があります。入浴や排せつに使う物など、一部は購入費が支給されます。\n「通い」を中心に、「訪問」や「泊まり」も同じ事業所で組み合わせて使えるサービスは？|小規模多機能型居宅介護|訪問入浴介護,介護老人保健施設,特定施設入居者生活介護|なじみの職員から一貫したサービスを受けられるのが特徴です。月ごとの定額制です。\n介護付き有料老人ホームと住宅型有料老人ホームの違いとして正しいのは？|介護付きはホームの職員が介護を提供し、住宅型は外部の介護サービスを別に契約して使う|住宅型のほうが職員が多く、必ず介護が手厚い,介護付きは、介護が必要な人は入居できない,二つは名前が違うだけで、サービスの中身は同じ|費用の仕組みも違います。見学や体験入居で、夜間の体制や医療との連携を確かめることが大事です。\n施設を選ぶときに、パンフレットだけでなく確かめるとよいことは？|見学して、職員の対応や入居者の様子、夜間の体制を見る|建物の新しさや、内装のきれいさだけを見る,費用がいちばん安いところを、条件を見ずに選ぶ,インターネットの広告だけを見て決める|入居一時金の返還の条件や、医療が必要になったときの対応、退去を求められる条件も、事前に確かめておきます。\n在宅での介護で、医師の指示のもと看護師が自宅に来て、医療的な処置や健康の管理を行うサービスは？|訪問看護|訪問介護,デイサービス,福祉用具貸与|点滴、床ずれの処置、薬の管理、終末期のケアなどを行います。医療保険で使う場合と介護保険で使う場合があります。\n遠くに住む親の介護で、家族が使える工夫として当てはまるのは？|ケアマネジャーとこまめに連絡し、見守りサービスや配食サービスを組み合わせる|遠距離では介護できないので、すぐに同居しないといけない,毎日実家に帰って、自分で世話をしないといけない,離職しないと、遠距離の介護はできない|遠距離介護では、地域の支援者とつながること、家族の役割分担を決めることが大事です。\n要介護の親を家族が介護するとき、介護する人の負担を減らすために大事な考え方は？|一人で抱えこまず、サービスや家族・職場の支えを組み合わせる|家族が介護をすべてやるのが当然だと考える,介護サービスを使うのは恥ずかしいことだと考える,介護する人は、休んではいけないと考える|介護する人が倒れると、介護そのものが続けられなくなります。休むこと（レスパイト）も、介護の一部です。\n","",{});
+bank("ins","介護保険と要介護認定","日本の介護保険制度が始まったのは？|2000年|1973年,1989年,2012年|家族だけで抱えていた介護を、社会全体で支えるしくみとして始まりました。\n介護保険の第2号被保険者（40〜64歳）が介護サービスを使えるのは、どんな場合？|老化に関係する特定の病気（特定疾病）が原因で介護が必要になった場合|病気やけがなど、どんな理由でも介護が必要になった場合,交通事故などのけがで、介護が必要になった場合だけ,65歳の誕生日を迎えて、第1号被保険者になったときだけ|がん（末期）、関節リウマチ、初期の認知症、脳血管疾患など、16の特定疾病が定められています。\n要介護認定の区分の数は、要支援と要介護を合わせていくつ？|7段階（要支援1・2、要介護1〜5）|3段階（軽度・中度・重度）,5段階（要介護1〜5だけ）,10段階（要支援1〜3、要介護1〜7）|数字が大きいほど、必要な介護の量が多いとされます。どれにも当たらない場合は「非該当（自立）」です。\n要介護認定を申請する窓口は？|住んでいる市区町村|都道府県庁,年金事務所,かかりつけの病院|本人や家族のほか、地域包括支援センターやケアマネジャーが代わりに申請することもできます。介護される人が住む市区町村に申請します。\n要介護認定の流れで、市区町村の調査員などが自宅を訪ねて行うことは？|心身の状態や生活の様子を聞き取る認定調査|親の預金や不動産など、資産の状況を調べる,同居している家族の収入や、勤め先を調べる,家の広さや間取りを測って、図面を作る|調査の結果と主治医の意見書をもとに、コンピュータによる一次判定、専門家の介護認定審査会による二次判定が行われます。\n要介護認定の結果が出るまでの期間は、原則としてどのくらい？|申請から30日以内|申請から1週間以内,申請から半年,申請から1年|実際にはもう少しかかることもあります。結果が出る前でも、申請日にさかのぼってサービスを使える場合があります。\n介護保険サービスの利用者の自己負担は、原則として何割？|1割|3割,5割,全額|一定以上の所得がある人は2割または3割です。負担割合は、毎年送られてくる「負担割合証」で確かめられます。\n要介護度ごとに決められた、介護保険で使えるサービスの上限を超えた分の扱いは？|全額自己負担になる|国がすべて払う,翌月に繰り越せる,家族の健康保険で払う|支給限度額といいます。上限の範囲で、どのサービスをどれだけ使うかをケアプランで組み立てます。\n1か月の介護サービスの自己負担額が上限を超えたとき、超えた分が払い戻されるしくみは？|高額介護サービス費|高額療養費（医療費の自己負担の上限）,傷病手当金（病気で休んだときの給付）,介護休業給付金（家族の介護で休んだときの給付）|上限は所得によって違います。医療と介護の両方の負担が重い場合は、年単位で合算する制度（高額医療・高額介護合算療養費）もあります。\nケアプラン（介護サービスの計画）を作る専門職は？|ケアマネジャー（介護支援専門員）|理学療法士（リハビリの専門職）,薬剤師（薬の専門職）,社会保険労務士（労務と社会保険の専門家）|要介護の人は居宅介護支援事業所のケアマネジャー、要支援の人は主に地域包括支援センターが担当します。\n地域包括支援センターに配置されている専門職の組み合わせとして正しいのは？|保健師・社会福祉士・主任ケアマネジャー|医師・弁護士・税理士の三者,看護師・薬剤師・管理栄養士の三者,民生委員・警察官・消防士の三者|介護だけでなく、健康、権利を守ること（虐待や詐欺の相談）など、高齢者の暮らし全体の相談を受けます。\n離れて暮らす親の介護について相談したいとき、どこの地域包括支援センターに連絡するのがよい？|親が住んでいる地域の地域包括支援センター|介護をする自分が住んでいる地域の地域包括支援センター,担当の地域は関係ないので、どこでもいちばん近いセンター,全国の相談をまとめて受ける、国の中央センター|担当地域が決まっています。親の住所がわかれば、市区町村のサイトなどで担当のセンターを調べられます。\n2024年1月に施行された、認知症の人が尊厳を持って暮らせる社会を目指す法律は？|認知症基本法（共生社会の実現を推進するための認知症基本法）|介護保険法（介護保険の仕組みを定めた法律）,高齢者虐待防止法（虐待の防止と養護者の支援）,老人福祉法（高齢者の福祉の基本を定めた法律）|認知症の人を「支えられる側」だけでなく、自分らしく暮らす主体として位置づけています。\n入院していた親が退院するときに、介護の準備として役立つことは？|病院の医療ソーシャルワーカーや退院支援の担当者に相談する|退院の日までは病院に任せ、家に戻ってから必要なものをそろえる,退院が決まったら、すぐに自分の仕事を辞める,退院の前に、すぐに施設の入居契約をすませる|退院前に、介護認定の申請や、自宅での生活の準備（手すりや介護ベッドなど）の相談に乗ってもらえます。\n","",{});
+bank("place","サービスと住まい","特別養護老人ホーム（特養）に新しく入れるのは、2015年4月から原則として要介護いくつ以上の人？|要介護3以上|要支援1以上,要介護1以上,要介護5のみ|要介護1・2でも、認知症などでやむを得ない事情があれば、特例で入れる場合があります。\n介護老人保健施設（老健）の主な目的は？|リハビリなどで、自宅に戻ることを目指す|最期のときまで、長く暮らし続けることを目的とする,健康な高齢者が、旅行や保養で泊まるための施設,入院が必要な病気の手術や、救急の治療を行う|入所の期間は、比較的短いことが多い施設です。病院と自宅の間の中間施設とも呼ばれます。\n「デイサービス（通所介護）」と「デイケア（通所リハビリテーション）」の違いとして正しいのは？|デイケアは、医師の指示のもとリハビリを中心に行う|デイサービスには、夜に泊まるサービスがついている,デイケアは、職員が自宅に来て行うサービスである,二つは呼び方が違うだけで、まったく同じサービス|デイサービスは入浴や食事、交流などの日常生活の支援が中心です。デイケアには、理学療法士などの専門職がいます。\n家族が介護を休むために、要介護の人が数日間だけ施設に泊まるサービスは？|ショートステイ（短期入所）|デイサービス（日中に通う）,訪問看護（看護師が自宅に来る）,グループホーム（認知症の人が共同生活する）|家族の休息（レスパイト）や、冠婚葬祭、出張のときにも使えます。人気のある施設は早めの予約が必要です。\n認知症の人が、少人数で共同生活をしながら介護を受ける住まいは？|認知症対応型共同生活介護（グループホーム）|サービス付き高齢者向け住宅（安否確認つきの賃貸住宅）,介護老人保健施設（在宅復帰のためのリハビリ施設）,介護医療院（医療と介護が必要な人の長期療養施設）|1つのユニットは5〜9人で、家庭的な環境で生活します。原則として、その市区町村に住んでいる人が対象です。\nサービス付き高齢者向け住宅（サ高住）で、必ず提供されるサービスは？|安否確認と生活相談|24時間の医療処置,手術,すべての食事と入浴の介助|基本は賃貸住宅で、介護が必要になれば外部の介護サービスを契約して使います。介護の手厚さは住宅によって大きく違います。\n手すりの取り付けや段差の解消など、介護保険で住宅改修の費用を支給してもらうときの上限額は？|20万円（自己負担1割なら18万円が支給）|5万円（自己負担1割なら4万5千円が支給）,100万円（自己負担1割なら90万円が支給）,上限はなく、工事の全額が支給される|工事の前に申請が必要です。原則として、一人につき一度、通算で20万円までです。\n介護ベッドや車いすを、介護保険で使うときの基本的な方法は？|購入ではなく、レンタル（福祉用具貸与）|介護保険は使えないので、必ず自費で購入する,入院していた病院から、無料でもらう,中古品を自分で探して、譲ってもらうしかない|身体の状態の変化に合わせて取り替えられる利点があります。入浴や排せつに使う物など、一部は購入費が支給されます。\n「通い」を中心に、「訪問」や「泊まり」も同じ事業所で組み合わせて使えるサービスは？|小規模多機能型居宅介護|訪問入浴介護,介護老人保健施設,特定施設入居者生活介護|なじみの職員から一貫したサービスを受けられるのが特徴です。月ごとの定額制です。\n介護付き有料老人ホームと住宅型有料老人ホームの違いとして正しいのは？|介護付きはホームの職員が介護を提供し、住宅型は外部の介護サービスを別に契約して使う|住宅型のほうが職員が多く配置されていて、介護付きより必ず介護が手厚い,介護付きは、介護が必要な人は入居できない,二つは名前が違うだけで、サービスの中身は同じ|費用の仕組みも違います。見学や体験入居で、夜間の体制や医療との連携を確かめることが大事です。\n施設を選ぶときに、パンフレットだけでなく確かめるとよいことは？|見学して、職員の対応や入居者の様子、夜間の体制を見る|建物の新しさや、内装のきれいさだけを見る,費用がいちばん安いところを、条件を見ずに選ぶ,インターネットの広告だけを見て決める|入居一時金の返還の条件や、医療が必要になったときの対応、退去を求められる条件も、事前に確かめておきます。\n在宅での介護で、医師の指示のもと看護師が自宅に来て、医療的な処置や健康の管理を行うサービスは？|訪問看護|訪問介護,デイサービス,福祉用具貸与|点滴、床ずれの処置、薬の管理、終末期のケアなどを行います。医療保険で使う場合と介護保険で使う場合があります。\n遠くに住む親の介護で、家族が使える工夫として当てはまるのは？|ケアマネジャーとこまめに連絡し、見守りサービスや配食サービスを組み合わせる|遠距離では介護ができないので、すぐに親を呼び寄せて同居しなければならない,毎日実家に帰って、自分で世話をしないといけない,離職しないと、遠距離の介護はできない|遠距離介護では、地域の支援者とつながること、家族の役割分担を決めることが大事です。\n要介護の親を家族が介護するとき、介護する人の負担を減らすために大事な考え方は？|一人で抱えこまず、サービスや家族・職場の支えを組み合わせる|家族が介護をすべてやるのが当然だと考える,介護サービスを使うのは恥ずかしいことだと考える,介護する人は、休んではいけないと考える|介護する人が倒れると、介護そのものが続けられなくなります。休むこと（レスパイト）も、介護の一部です。\n","",{});
 bank("leave","介護休業と両立支援","育児・介護休業法の介護休業は、対象家族1人につき通算何日まで取れる？|93日|14日,180日,1年|3回まで分けて取れます。介護の始まり、施設探し、最期のときなど、節目ごとに分けて使う考え方が勧められています。\n介護休業の期間中に、雇用保険から支給される介護休業給付金の額は？|休業前の賃金の67%|休業前の賃金の100%,休業前の賃金の30%,一律月10万円|雇用保険に入っていることなどの条件があります。会社が給与を払う場合は、減額されることがあります。\n介護休業の考え方として、厚生労働省などがすすめているのは？|自分が介護をする期間というより、介護の体制を整えるための期間として使う|介護が終わるまで、ずっと休み続けて介護に専念する期間,介護はせずに、介護する人自身が休養するための期間,仕事を辞める前の、退職の準備をするための期間|93日で介護が終わることはまれです。その間にサービスや役割分担を整え、仕事を続けられる体制を作ることが大事です。\n介護休暇は、1年に何日まで取れる？（対象家族が1人の場合）|5日|1日,10日,30日|対象家族が2人以上なら10日です。通院の付き添いや手続きなど、短い用事に使えます。\n介護休暇の取り方について、正しいのは？|1日単位のほか、時間単位でも取れる|半年前に申請しないと取れない,連続5日でまとめて取らないといけない,正社員しか取れない|2021年から時間単位での取得ができるようになりました。パートや契約社員でも、条件を満たせば取れます。\n2025年4月に施行された改正育児・介護休業法で、会社に義務づけられたことは？|介護に直面したと申し出た社員に、両立の制度を個別に知らせ、利用の意向を確かめる|介護をする社員の給与を、介護の負担に応じて上げること,介護をする社員を、実家の近くの部署に必ず配置転換すること,介護休業の上限を、93日から1年に延ばすこと|ほかに、40歳になったときなど早い段階での情報提供や、研修・相談窓口の設置などの雇用環境の整備も義務になりました。\n介護のために仕事を辞めた人（介護離職）は、2022年の総務省の調査で1年間におよそ何人？|約10万人|約1000人,約100万人,約1000万人|就業構造基本調査で約10.6万人でした。働き盛りの離職は、本人の収入や年金にも長く影響します。\n経済産業省が、仕事をしながら家族の介護をする人（ビジネスケアラー）について示した推計は？|2030年に約318万人になり、生産性の低下などで約9兆円の経済損失が生じうる|2030年には介護サービスが行き渡り、ビジネスケアラーはほぼゼロになる,全国で約1万人にとどまり、経済への影響はほとんどない,2030年には全員が離職し、ビジネスケアラーはいなくなる|介護は個人の問題だけでなく、企業経営の課題でもあると位置づけられています。\n介護をしている社員が会社に申し出ると使える「所定外労働の制限」とは？|残業を免除してもらえる制度|給与が増える制度,転勤が必ずなくなる制度,有給休暇が倍になる制度|ほかに、時間外労働の上限、深夜業の制限、短時間勤務などの措置も、申し出によって使えます。\n介護のための短時間勤務などの措置について、会社が用意すべきとされている利用の機会は？|利用開始から3年以上の間で、2回以上|社員の生涯で、1回だけ,介護が始まってから、1か月の間だけ,会社の自由で、用意しなくてもよい|短時間勤務、フレックスタイム、時差出勤、介護サービス費用の助成などから、会社が一つ以上を用意します。\n親の介護が始まったとき、職場でまずするとよいことは？|上司や人事に早めに相談し、使える制度を確かめる|職場には迷惑をかけないよう、誰にも言わずに一人で抱える,両立は難しいので、まずはすぐに退職届を出す,有給休暇をすべて使い切ってから、どうするか考える|早めに伝えるほど、仕事の調整の選択肢が増えます。2025年からは、申し出を受けた会社が制度を説明する義務があります。\n介護休業の対象となる「対象家族」に含まれるのは？|配偶者の父母|配偶者の兄弟姉妹の子,いとこ,友人|配偶者（事実婚を含む）、父母、子、配偶者の父母、祖父母、兄弟姉妹、孫が対象です。同居や扶養は条件ではありません。\n介護に関わる家族の中で、主な介護者の負担を軽くするのに役立つことは？|きょうだいなどで、お金・連絡・手続き・見守りの役割を分ける|いちばん近くに住んでいる人に、すべてを任せる,話し合いはせず、各自が気づいたことを勝手に進める,親本人には何も聞かずに、子どもたちだけで決める|近くに住む人が実際の世話、遠くに住む人がお金や手続きを担う、などの分け方があります。親本人の希望を聞くことも大事です。\n介護する家族自身の心身の健康について、大事な考え方は？|介護する人の不調は介護の続けにくさに直結するので、休息や相談の場を確保する|介護する人は、自分の健康や生活を後回しにすべきだ,つらさは誰にも話さず、家族の中だけで抱えるほうがよい,休むのは、介護がすべて終わってからにすべきだ|地域包括支援センターでは、介護する家族の相談も受けています。家族会などの集まりもあります。\n","",{});
-bank("judg","判断能力が衰えたときのお金","認知症などで判断能力が十分でない人のために、家庭裁判所が支援する人を選ぶ制度は？|法定後見制度|任意後見制度,家族信託,遺言制度|本人の判断能力の程度に応じて、後見、保佐、補助の3つの類型があります。\n2026年12月時点で施行されている法定後見の3つの類型のうち、判断能力が最も大きく失われている人のための類型は？|後見|保佐,補助,任意|判断能力の低い順に、後見、保佐、補助です。2026年6月に成立した改正民法で、後見と保佐は廃止されて補助に一元化されることになりました（施行は公布から2年6か月以内）。\n法定後見で後見人などを選ぶのは誰？|家庭裁判所|市区町村長,本人が自由に選ぶ,銀行|家族が選ばれることもありますが、弁護士や司法書士などの専門職が選ばれることも多くあります。\n任意後見制度の特徴として正しいのは？|元気なうちに、支援してほしい人と内容を自分で決めて、公正証書で契約しておく|判断能力が衰えてから、家族が話し合って支援者を決める,親の取引先の銀行が、後見人を決めて契約する,契約したその日から、すぐに財産の管理が始まる|実際に判断能力が衰えたとき、家庭裁判所が任意後見監督人を選ぶことで、契約の効力が生じます。\n親が認知症になり判断能力が大きく低下すると、親名義の預金について起きやすいことは？|本人の意思が確かめられず、引き出しや解約の手続きが難しくなる|家族であれば、誰でも窓口で自由に引き出せる,預金は自動的に国のものになり、引き出せなくなる,認知症の人の預金は、利息が上乗せされる|銀行によって対応は違いますが、本人の意思確認ができないと、取引を制限されることがあります。早めに備えておくことが大切です。\n元気なうちに、自宅などの財産の管理や処分を信頼できる家族に託す契約を何という？|家族信託（民事信託）|任意後見（後見人を自分で選ぶ契約）,生命保険（死亡時に保険金を受け取る）,遺言（亡くなったあとの財産の分け方）|託された家族が、契約で決めた目的の範囲で財産を管理します。判断能力が衰えた後も、契約の内容に沿って管理を続けられます。\n成年後見人の仕事に含まれないのは？|本人に代わって、本人の結婚や養子縁組を決める|本人の預金や財産を管理する,介護サービスの契約を本人に代わって結ぶ,家庭裁判所に財産の状況を報告する|結婚や遺言のような、本人だけが決められる身分上の行為は、後見人の権限に含まれません。\n2026年6月に成立した改正民法で、成年後見制度はどう変わることになった？|後見・保佐を廃止して補助に一元化し、必要な事柄について必要な間だけ使えるようにする|成年後見制度そのものを廃止し、家族が自由に財産を管理できるようにする,後見人には必ず家族を選び、専門職は選ばないことにする,一度始めたら、生涯やめられないことを法律ではっきり定めた|これまでは、一度始めると判断能力が回復しない限りやめられず、使いにくいと指摘されていました。不動産の売却など目的を終えたら利用をやめられる形を目指します。施行は公布（2026年6月24日）から2年6か月以内です。\n高齢の親が、不要な高額商品を契約させられる被害を防ぐのに役立つことは？|家族がこまめに連絡をとり、困ったときの相談先（消費者ホットライン188など）を共有する|親に相談せず、親の電話や携帯電話を勝手に解約する,親の契約には、家族は一切関わらないようにする,契約のことは家族に話さないよう、親に言っておく|訪問販売などは、クーリング・オフで契約を解除できる場合があります。成年後見を使っている場合は、後見人が契約を取り消せることもあります。\n認知症の初期に、本人を交えて話し合っておくとよいこととして当てはまるのは？|お金の管理、住まい、医療やケアについての本人の希望|本人には何も知らせずに、家族だけで今後のことを決めておく,財産を、すぐにすべて家族の名義に書き換えておく,病気が進んでも、治療は一切しないと決めておく|本人の意思を尊重するために、話せるうちに聞いておくことが大事です。人生の最終段階の医療については「人生会議（ACP）」とも呼ばれます。\n自分の財産や希望を書き残しておく「エンディングノート」について正しいのは？|家族への伝言や情報の整理には役立つが、遺言としての法的な効力はない|書いておけば、遺言と同じ法的な効力がある,公証人の認証を受けないと、書くことができない,書いておくと、相続税が安くなる|財産の分け方を法的に決めたい場合は、民法の形式に沿った遺言書を作る必要があります。\n親が元気なうちに、銀行の口座や保険、ネットのアカウントについて家族で確認しておく理由は？|亡くなったり判断能力が衰えたりしたとき、どこに何があるかわからないと手続きが大きく遅れるから|家族で確認しておくと、相続税の計算が安くなるから,法律で、毎年家族に報告することが義務づけられているから,銀行や保険会社が、家族の確認を契約の条件にしているから|特にネット銀行や証券、サブスクの契約は、紙の通知がなく家族が気づきにくい「デジタル遺品」になりがちです。\n銀行の全国銀行協会が示した、認知症の顧客の預金の扱いについての考え方に近いのは？|本人の医療費など、本人のための支払いであれば、親族による引き出しに柔軟に応じる余地がある|認知症の人の預金は、家族からの引き出しを一切認めない,家族であれば、誰でもいくらでも自由に引き出してよい,認知症と診断されると、口座は自動的に閉じられる|2021年に考え方が示されましたが、実際の対応は銀行ごとに違います。事前に代理人の届け出をしておける銀行もあります。\n任意後見契約を結んでも、すぐには効力が生じない理由は？|本人の判断能力が衰えたあと、家庭裁判所が任意後見監督人を選んで初めて効力が生じるから|契約から10年たたないと、効力が生じない決まりだから,財産を管理するには、銀行の許可が別に必要だから,本人が亡くなってから、効力が生じる契約だから|元気なうちの財産管理を頼みたい場合は、任意後見契約とあわせて、財産管理の委任契約を結んでおく方法があります。\n","",{});
-bank("inh","相続の基本と相続税","法定相続人について正しいのは？|配偶者は常に相続人になる|配偶者は子がいると相続人にならない,長男だけが相続人になる,同居している家族だけが相続人になる|配偶者以外は、子、父母などの直系尊属、兄弟姉妹の順で、先の順位の人がいれば後の順位の人は相続人になりません。\n相続人が配偶者と子2人のとき、子1人あたりの法定相続分は？|4分の1|2分の1,3分の1,6分の1|配偶者が2分の1、子が全体で2分の1です。子が2人なら、それを均等に分けて4分の1ずつになります。\n子がいない人が亡くなり、配偶者と亡くなった人の兄弟姉妹が相続人になった場合、配偶者の法定相続分は？|4分の3|2分の1,3分の2,全部|兄弟姉妹は全体で4分の1です。親が健在なら、配偶者3分の2、親3分の1になります。\n相続放棄をするための期限と手続き先は？|相続の開始を知った時から3か月以内に、家庭裁判所に申述する|亡くなってから1年以内に、住んでいる市役所に届け出る,期限はなく、いつでも取引先の銀行に伝えればよい,亡くなった翌日から10か月以内に、税務署に申告する|借金が多い場合などに使います。期限内に財産の調査が終わらないときは、期間の延長を申し立てることもできます。\n相続放棄をした人について正しいのは？|初めから相続人ではなかったものとみなされ、借金も財産も引き継がない|借金だけを引き継がずに済み、預金や不動産は受け取れる,放棄したあとでも、財産が多いとわかればいつでも取り消せる,放棄した人の子どもが、代わりに相続人になる|相続放棄をすると、代襲相続も起きません。次の順位の人が相続人になることがあるため、親族への連絡も大事です。\n相続税の基礎控除額の計算式は？|3000万円＋600万円×法定相続人の数|1000万円＋100万円×法定相続人の数,5000万円＋1000万円×法定相続人の数,一律110万円|遺産の総額がこの額以下なら、相続税はかからず、申告も原則不要です。2015年に、それまでの「5,000万円＋1,000万円×人数」から引き下げられました。\n相続税の申告と納付の期限は？|亡くなったことを知った日の翌日から10か月以内|亡くなったことを知った日から3か月以内,亡くなった年の翌年の3月15日まで（確定申告と同じ）,亡くなった日から5年以内|遺産の分け方が決まっていなくても、期限までに申告が必要です。後から修正することもできます。\n配偶者が相続した財産について、相続税の「配偶者の税額軽減」で税がかからない範囲は？|1億6000万円か、配偶者の法定相続分のどちらか多い額まで|110万円まで（贈与税の基礎控除と同じ額）,1000万円か、配偶者の法定相続分のどちらか少ない額まで,配偶者だけを特別に扱う特例はなく、他の相続人と同じ|適用を受けるには、税がゼロになる場合でも申告が必要です。ただし、次に配偶者が亡くなったときの相続（二次相続）の税も考えて分け方を決めることが勧められます。\n亡くなった人が住んでいた自宅の土地を、同居していた家族などが相続した場合に、評価額を大きく下げられる特例は？|小規模宅地等の特例（330㎡まで評価額を80%減）|住宅ローン控除（ローン残高の一定割合を差し引く）,固定資産税の減免（毎年の税を軽くする）,配偶者居住権（住み続ける権利を分けて相続する）|条件を満たすと、相続税の負担が大きく減ります。適用には申告が必要です。\n兄弟姉妹以外の法定相続人に認められる、最低限の取り分を何という？|遺留分|寄与分,特別受益,法定相続分|遺言で「全財産を一人に」としても、他の相続人は遺留分を金銭で請求できます（遺留分侵害額請求）。兄弟姉妹には遺留分がありません。\n相続人が介護などで亡くなった人の財産の維持や増加に特別に貢献した場合に、多くもらえる可能性がある分を何という？|寄与分|遺留分,代襲相続分,基礎控除|2019年からは、相続人ではない親族（たとえば長男の妻）が介護に尽くした場合に、金銭を請求できる「特別寄与料」の制度もできました。\n遺言がない場合、遺産をどう分けるかを決める方法は？|相続人全員で話し合う（遺産分割協議）|長男などの跡を継ぐ人が、一人で決める,亡くなった人が住んでいた市役所が決める,相続人の多数決で、過半数の賛成で決める|全員の合意が必要です。まとまらない場合は、家庭裁判所の調停や審判で決めます。\n親が亡くなった後、配偶者が自宅に住み続けられるようにするために、2020年にできた権利は？|配偶者居住権|借地権（他人の土地を借りて建物を建てる権利）,地上権（他人の土地を使う物権）,抵当権（借金の担保として不動産を押さえる権利）|自宅の権利を「住む権利」と「所有権」に分け、配偶者は住む権利を相続して、ほかの財産も受け取りやすくなります。\n相続で受け取った財産の中に、借金などのマイナスの財産が含まれている場合の扱いは？|借金も含めて引き継ぐのが原則（放棄や限定承認をしない限り）|借金は亡くなった人だけのもので、相続されない,借金は国が肩代わりして、家族は払わなくてよい,借金は配偶者だけが引き継ぎ、子は引き継がない|限定承認は、受け取った財産の範囲で借金を払う方法で、相続人全員で、3か月以内に家庭裁判所に申し立てます。\n","",{});
-bank("will","遺言・贈与・相続登記","自筆証書遺言について、2019年1月からできるようになったことは？|財産目録をパソコンで作ったり、通帳のコピーをつけたりできる|本文も含めて、遺言書をすべてパソコンで作れる,スマホで撮った動画で、遺言を残せる,署名も押印もいらなくなった|本文は全文を自分の手で書く必要があります。押印は2026年6月成立の改正民法で任意になることが決まりました（公布から1年以内に施行）。\n自筆証書遺言を法務局に預ける「自筆証書遺言書保管制度」の利点は？|紛失や改ざんを防げ、家庭裁判所の検認が不要になる|法務局が預かるので、遺言の内容が必ず有効になる,法務局に預けると、相続税がかからなくなる,遺言を書かなくても、法務局が財産を分けてくれる|2020年7月に始まりました。法務局は形式を確かめますが、内容の有効性までは保証しません。\n公正証書遺言の作成に立ち会う証人の人数は？|2人以上|不要,1人,5人以上|公証人が作成し、原本は公証役場に保管されます。推定相続人など、証人になれない人がいます。\n自宅で見つかった自筆証書遺言（法務局に預けていないもの）は、どうする必要がある？|開封せずに、家庭裁判所で検認を受ける|見つけた人が、すぐに開けて内容を読んでよい,内容が気に入らなければ、そのまま燃やしてよい,遺言に書かれた銀行に、封をしたまま提出する|封がされた遺言を勝手に開けると、過料の対象になることがあります。検認は、遺言の状態を確かめる手続きで、有効かどうかを判断するものではありません。\n2024年4月1日から義務になった相続登記は、相続で不動産を取得したことを知った日から何年以内に申請する必要がある？|3年以内|3か月以内,10年以内,期限はない|正当な理由なく怠ると、10万円以下の過料の対象になりえます。所有者がわからない土地の増加を防ぐための改正です。\n相続登記の義務化について、2024年4月より前に相続した不動産の扱いは？|義務の対象になる（猶予期間あり）|対象外で、ずっと登記しなくてよい,すべて国のものになる,自動的に登記される|施行前の相続については、2027年3月31日までの猶予があります。\nいらない土地を相続したときに、一定の条件を満たせば国に引き取ってもらえる制度は？|相続土地国庫帰属制度|相続放棄（すべての財産を引き継がない）,限定承認（受け取った財産の範囲で借金を払う）,土地収用（公共事業のために国が買い取る）|2023年4月に始まりました。建物がないことなどの条件があり、審査手数料と10年分の管理費相当の負担金が必要です。\n生前贈与の「暦年課税」で、1人が1年間に受け取っても贈与税がかからない基礎控除額は？|110万円|50万円,500万円,2500万円|贈与する人ごとではなく、受け取る人ごとに1年間の合計で考えます。\n2024年1月1日以降の贈与から、相続財産に足し戻す対象になる、亡くなる前の暦年贈与の期間はどう変わった？|3年から7年に延びた（段階的に適用）|7年から3年に縮み、足し戻す期間が短くなった,足し戻しの制度そのものがなくなった,3年から10年に延び、すべて足し戻す|延びた4年分は、合計100万円までは足し戻さなくてよいとされます。早めに計画的に贈与するほうが有利になります。\n相続時精算課税について、2024年からの変更点は？|年110万円の基礎控除ができ、その分は相続財産に足し戻さなくてよくなった|相続時精算課税の制度そのものが廃止された,特別控除の2500万円がなくなり、基礎控除だけになった,親から子への贈与には、使えなくなった|特別控除の2,500万円とは別枠です。一度選ぶと暦年課税に戻れない点に注意が必要です。\n遺言で、遺言の内容を実際に実行する人として指定できるのは？|遺言執行者|成年後見人,任意後見監督人,民生委員|相続人の誰か、または弁護士などの専門家を指定できます。手続きが進めやすくなります。\n遺言を書き直したい場合のルールとして正しいのは？|新しい遺言を書けば、前の遺言と矛盾する部分は新しい遺言が優先される|最初に書いた遺言がいちばん優先され、後の遺言は無効になる,一度書いた遺言は、あとから変えることができない,書き直すには、相続人になる家族全員の同意が必要|日付の新しい遺言が優先されます。何度でも書き直せます。\n2026年6月に成立した改正民法で新しく作られることになった遺言の方式は？|電子データなどで作成し、法務局で保管する遺言（保管証書遺言）|スマホで撮った動画だけで残せる遺言,SNSに投稿しておけば有効になる遺言,口頭で家族に伝えるだけで有効になる遺言|システムの準備が必要なため、公布から3年以内に施行されます。それまでは、自筆証書遺言や公正証書遺言などの今の方式を使います。\n夫婦が二人で一枚の紙に一緒に書いた遺言（共同遺言）の扱いは？|民法で禁止されていて、無効になる|夫婦なら有効になる,公証人がいれば有効になる,家庭裁判所が認めれば有効になる|遺言は一人ひとりが自由に書き直せるべきだ、という考えからです。夫婦それぞれが別の遺言を書く必要があります。\n親と相続の話をするときに、関係をこじらせにくい切り出し方として考えられるのは？|財産の話からではなく、これからの暮らしや医療・介護の希望を聞くことから始める|いきなり、財産の一覧と通帳を出してもらう,きょうだいには内緒で、親に遺言を書いてもらう,親が入院して弱ってから、まとめて話す|「もしものときに困らないように」と、自分の準備の話から始めるのも一つの方法です。\n","",{});
+bank("judg","判断能力が衰えたときのお金","認知症などで判断能力が十分でない人のために、家庭裁判所が支援する人を選ぶ制度は？|法定後見制度|任意後見制度,家族信託,遺言制度|本人の判断能力の程度に応じて、後見、保佐、補助の3つの類型があります。\n2026年12月時点で施行されている法定後見の3つの類型のうち、判断能力が最も大きく失われている人のための類型は？|後見|保佐,補助,任意|判断能力の低い順に、後見、保佐、補助です。2026年6月に成立した改正民法で、後見と保佐は廃止されて補助に一元化されることになりました（施行は公布から2年6か月以内）。\n法定後見で後見人などを選ぶのは誰？|家庭裁判所|市区町村長,本人が自由に選ぶ,銀行|家族が選ばれることもありますが、弁護士や司法書士などの専門職が選ばれることも多くあります。\n任意後見制度の特徴として正しいのは？|元気なうちに、支援してほしい人と内容を自分で決めて、公正証書で契約しておく|判断能力が衰えてから、家族が話し合って支援者と内容を決める,親の取引先の銀行が、後見人を決めて契約する,契約したその日から、すぐに財産の管理が始まる|実際に判断能力が衰えたとき、家庭裁判所が任意後見監督人を選ぶことで、契約の効力が生じます。\n親が認知症になり判断能力が大きく低下すると、親名義の預金について起きやすいことは？|本人の意思が確かめられず、引き出しや解約の手続きが難しくなる|家族であれば、誰でも窓口で本人の代わりに自由に引き出せるようになる,預金は自動的に国のものになり、引き出せなくなる,認知症の人の預金は、利息が上乗せされる|銀行によって対応は違いますが、本人の意思確認ができないと、取引を制限されることがあります。早めに備えておくことが大切です。\n元気なうちに、自宅などの財産の管理や処分を信頼できる家族に託す契約を何という？|家族信託（民事信託）|任意後見（後見人を自分で選ぶ契約）,生命保険（死亡時に保険金を受け取る）,遺言（亡くなったあとの財産の分け方）|託された家族が、契約で決めた目的の範囲で財産を管理します。判断能力が衰えた後も、契約の内容に沿って管理を続けられます。\n成年後見人の仕事に含まれないのは？|本人に代わって、本人の結婚や養子縁組を決める|本人の預金や財産を管理する,介護サービスの契約を本人に代わって結ぶ,家庭裁判所に財産の状況を報告する|結婚や遺言のような、本人だけが決められる身分上の行為は、後見人の権限に含まれません。\n2026年6月に成立した改正民法で、成年後見制度はどう変わることになった？|後見・保佐を廃止して補助に一元化し、必要な事柄について必要な間だけ使えるようにする|成年後見制度そのものを廃止し、家族が自由に財産を管理できるようにする,後見人には必ず家族を選び、専門職は選ばないことにする,一度始めたら、生涯やめられないことを法律ではっきり定めた|これまでは、一度始めると判断能力が回復しない限りやめられず、使いにくいと指摘されていました。不動産の売却など目的を終えたら利用をやめられる形を目指します。施行は公布（2026年6月24日）から2年6か月以内です。\n高齢の親が、不要な高額商品を契約させられる被害を防ぐのに役立つことは？|家族がこまめに連絡をとり、困ったときの相談先（消費者ホットライン188など）を共有する|親に相談せず、親の電話や携帯電話を家族が勝手に解約してしまう,親の契約には、家族は一切関わらないようにする,契約のことは家族に話さないよう、親に言っておく|訪問販売などは、クーリング・オフで契約を解除できる場合があります。成年後見を使っている場合は、後見人が契約を取り消せることもあります。\n認知症の初期に、本人を交えて話し合っておくとよいこととして当てはまるのは？|お金の管理、住まい、医療やケアについての本人の希望|本人には何も知らせずに、家族だけで今後のことを決めておく,財産を、すぐにすべて家族の名義に書き換えておく,病気が進んでも、治療は一切しないと決めておく|本人の意思を尊重するために、話せるうちに聞いておくことが大事です。人生の最終段階の医療については「人生会議（ACP）」とも呼ばれます。\n自分の財産や希望を書き残しておく「エンディングノート」について正しいのは？|家族への伝言や情報の整理には役立つが、遺言としての法的な効力はない|書いておけば、遺言と同じ法的な効力がある,公証人の認証を受けないと、書くことができない,書いておくと、相続税が安くなる|財産の分け方を法的に決めたい場合は、民法の形式に沿った遺言書を作る必要があります。\n親が元気なうちに、銀行の口座や保険、ネットのアカウントについて家族で確認しておく理由は？|亡くなったり判断能力が衰えたりしたとき、どこに何があるかわからないと手続きが大きく遅れるから|家族で確認しておくと、相続税の計算で控除が増え、税金が安くなるから,法律で、毎年家族に報告することが義務づけられているから,銀行や保険会社が、家族の確認を契約の条件にしているから|特にネット銀行や証券、サブスクの契約は、紙の通知がなく家族が気づきにくい「デジタル遺品」になりがちです。\n銀行の全国銀行協会が示した、認知症の顧客の預金の扱いについての考え方に近いのは？|本人の医療費など、本人のための支払いであれば、親族による引き出しに柔軟に応じる余地がある|認知症の人の預金は、本人のためであっても家族からの引き出しを一切認めない,家族であれば、誰でもいくらでも自由に引き出してよい,認知症と診断されると、口座は自動的に閉じられる|2021年に考え方が示されましたが、実際の対応は銀行ごとに違います。事前に代理人の届け出をしておける銀行もあります。\n任意後見契約を結んでも、すぐには効力が生じない理由は？|本人の判断能力が衰えたあと、家庭裁判所が任意後見監督人を選んで初めて効力が生じるから|契約から10年たたないと、効力が生じない決まりになっているから,財産を管理するには、銀行の許可が別に必要だから,本人が亡くなってから、効力が生じる契約だから|元気なうちの財産管理を頼みたい場合は、任意後見契約とあわせて、財産管理の委任契約を結んでおく方法があります。\n","",{});
+bank("inh","相続の基本と相続税","法定相続人について正しいのは？|配偶者は常に相続人になる|配偶者は子がいると相続人にならない,長男だけが相続人になる,同居している家族だけが相続人になる|配偶者以外は、子、父母などの直系尊属、兄弟姉妹の順で、先の順位の人がいれば後の順位の人は相続人になりません。\n相続人が配偶者と子2人のとき、子1人あたりの法定相続分は？|4分の1|2分の1,3分の1,6分の1|配偶者が2分の1、子が全体で2分の1です。子が2人なら、それを均等に分けて4分の1ずつになります。\n子がいない人が亡くなり、配偶者と亡くなった人の兄弟姉妹が相続人になった場合、配偶者の法定相続分は？|4分の3|2分の1,3分の2,全部|兄弟姉妹は全体で4分の1です。親が健在なら、配偶者3分の2、親3分の1になります。\n相続放棄をするための期限と手続き先は？|相続の開始を知った時から3か月以内に、家庭裁判所に申述する|亡くなってから1年以内に、住んでいる市役所に届け出る,期限はなく、いつでも取引先の銀行に伝えればよい,亡くなった翌日から10か月以内に、税務署に申告する|借金が多い場合などに使います。期限内に財産の調査が終わらないときは、期間の延長を申し立てることもできます。\n相続放棄をした人について正しいのは？|初めから相続人ではなかったものとみなされ、借金も財産も引き継がない|借金だけを引き継がずに済み、預金や不動産は受け取れる,放棄したあとでも、財産が多いとわかればいつでも取り消せる,放棄した人の子どもが、代わりに相続人になる|相続放棄をすると、代襲相続も起きません。次の順位の人が相続人になることがあるため、親族への連絡も大事です。\n相続税の基礎控除額の計算式は？|3000万円＋600万円×法定相続人の数|1000万円＋100万円×法定相続人の数,5000万円＋1000万円×法定相続人の数,一律110万円|遺産の総額がこの額以下なら、相続税はかからず、申告も原則不要です。2015年に、それまでの「5,000万円＋1,000万円×人数」から引き下げられました。\n相続税の申告と納付の期限は？|亡くなったことを知った日の翌日から10か月以内|亡くなったことを知った日から3か月以内,亡くなった年の翌年の3月15日まで（確定申告と同じ）,亡くなった日から5年以内|遺産の分け方が決まっていなくても、期限までに申告が必要です。後から修正することもできます。\n配偶者が相続した財産について、相続税の「配偶者の税額軽減」で税がかからない範囲は？|1億6000万円か、配偶者の法定相続分のどちらか多い額まで|110万円まで（贈与税の基礎控除と同じ額）,1000万円か、配偶者の法定相続分のどちらか少ない額まで,配偶者だけを特別に扱う特例はなく、他の相続人と同じ|適用を受けるには、税がゼロになる場合でも申告が必要です。ただし、次に配偶者が亡くなったときの相続（二次相続）の税も考えて分け方を決めることが勧められます。\n亡くなった人が住んでいた自宅の土地を、同居していた家族などが相続した場合に、評価額を大きく下げられる特例は？|小規模宅地等の特例（330㎡まで評価額を80%減）|住宅ローン控除（ローン残高の一定割合を差し引く）,固定資産税の減免（毎年の税を軽くする）,配偶者居住権（住み続ける権利を分けて相続する）|条件を満たすと、相続税の負担が大きく減ります。適用には申告が必要です。\n兄弟姉妹以外の法定相続人に認められる、最低限の取り分を何という？|遺留分|寄与分,特別受益,法定相続分|遺言で「全財産を一人に」としても、他の相続人は遺留分を金銭で請求できます（遺留分侵害額請求）。兄弟姉妹には遺留分がありません。\n相続人が介護などで亡くなった人の財産の維持や増加に特別に貢献した場合に、多くもらえる可能性がある分を何という？|寄与分|遺留分,代襲相続分,基礎控除|2019年からは、相続人ではない親族（たとえば長男の妻）が介護に尽くした場合に、金銭を請求できる「特別寄与料」の制度もできました。\n遺言がない場合、遺産をどう分けるかを決める方法は？|相続人全員で話し合う（遺産分割協議）|長男などの跡を継ぐ人が、一人で決める,亡くなった人が住んでいた市役所が決める,相続人の多数決で、過半数の賛成で決める|全員の合意が必要です。まとまらない場合は、家庭裁判所の調停や審判で決めます。\n親が亡くなった後、配偶者が自宅に住み続けられるようにするために、2020年にできた権利は？|配偶者居住権|借地権（他人の土地を借りて建物を建てる権利）,地上権（他人の土地を使う物権）,抵当権（借金の担保として不動産を押さえる権利）|自宅の権利を「住む権利」と「所有権」に分け、配偶者は住む権利を相続して、ほかの財産も受け取りやすくなります。\n相続で受け取った財産の中に、借金などのマイナスの財産が含まれている場合の扱いは？|借金も含めて引き継ぐのが原則（放棄や限定承認をしない限り）|借金は亡くなった人だけのものなので、家族には引き継がれない,借金は国が肩代わりして、家族は払わなくてよい,借金は配偶者だけが引き継ぎ、子は引き継がない|限定承認は、受け取った財産の範囲で借金を払う方法で、相続人全員で、3か月以内に家庭裁判所に申し立てます。\n","",{});
+bank("will","遺言・贈与・相続登記","自筆証書遺言について、2019年1月からできるようになったことは？|財産目録をパソコンで作ったり、通帳のコピーをつけたりできる|本文も含めて、遺言書のすべてをパソコンで作れるようになった,スマホで撮った動画で、遺言を残せる,署名も押印もいらなくなった|本文は全文を自分の手で書く必要があります。押印は2026年6月成立の改正民法で任意になることが決まりました（公布から1年以内に施行）。\n自筆証書遺言を法務局に預ける「自筆証書遺言書保管制度」の利点は？|紛失や改ざんを防げ、家庭裁判所の検認が不要になる|法務局が預かるので、遺言の内容が必ず有効になる,法務局に預けると、相続税がかからなくなる,遺言を書かなくても、法務局が財産を分けてくれる|2020年7月に始まりました。法務局は形式を確かめますが、内容の有効性までは保証しません。\n公正証書遺言の作成に立ち会う証人の人数は？|2人以上|不要,1人,5人以上|公証人が作成し、原本は公証役場に保管されます。推定相続人など、証人になれない人がいます。\n自宅で見つかった自筆証書遺言（法務局に預けていないもの）は、どうする必要がある？|開封せずに、家庭裁判所で検認を受ける|見つけた人が、すぐに開けて内容を読んでよい,内容が気に入らなければ、そのまま燃やしてよい,遺言に書かれた銀行に、封をしたまま提出する|封がされた遺言を勝手に開けると、過料の対象になることがあります。検認は、遺言の状態を確かめる手続きで、有効かどうかを判断するものではありません。\n2024年4月1日から義務になった相続登記は、相続で不動産を取得したことを知った日から何年以内に申請する必要がある？|3年以内|3か月以内,10年以内,期限はない|正当な理由なく怠ると、10万円以下の過料の対象になりえます。所有者がわからない土地の増加を防ぐための改正です。\n相続登記の義務化について、2024年4月より前に相続した不動産の扱いは？|義務の対象になる（猶予期間あり）|対象外で、ずっと登記しなくてよい,すべて国のものになる,自動的に登記される|施行前の相続については、2027年3月31日までの猶予があります。\nいらない土地を相続したときに、一定の条件を満たせば国に引き取ってもらえる制度は？|相続土地国庫帰属制度|相続放棄（すべての財産を引き継がない）,限定承認（受け取った財産の範囲で借金を払う）,土地収用（公共事業のために国が買い取る）|2023年4月に始まりました。建物がないことなどの条件があり、審査手数料と10年分の管理費相当の負担金が必要です。\n生前贈与の「暦年課税」で、1人が1年間に受け取っても贈与税がかからない基礎控除額は？|110万円|50万円,500万円,2500万円|贈与する人ごとではなく、受け取る人ごとに1年間の合計で考えます。\n2024年1月1日以降の贈与から、相続財産に足し戻す対象になる、亡くなる前の暦年贈与の期間はどう変わった？|3年から7年に延びた（段階的に適用）|7年から3年に縮み、足し戻す期間が短くなった,足し戻しの制度そのものがなくなった,3年から10年に延び、すべて足し戻す|延びた4年分は、合計100万円までは足し戻さなくてよいとされます。早めに計画的に贈与するほうが有利になります。\n相続時精算課税について、2024年からの変更点は？|年110万円の基礎控除ができ、その分は相続財産に足し戻さなくてよくなった|相続時精算課税の制度そのものが廃止され、暦年贈与だけになった,特別控除の2500万円がなくなり、基礎控除だけになった,親から子への贈与には、使えなくなった|特別控除の2,500万円とは別枠です。一度選ぶと暦年課税に戻れない点に注意が必要です。\n遺言で、遺言の内容を実際に実行する人として指定できるのは？|遺言執行者|成年後見人,任意後見監督人,民生委員|相続人の誰か、または弁護士などの専門家を指定できます。手続きが進めやすくなります。\n遺言を書き直したい場合のルールとして正しいのは？|新しい遺言を書けば、前の遺言と矛盾する部分は新しい遺言が優先される|最初に書いた遺言がいちばん優先され、後の遺言は無効になる,一度書いた遺言は、あとから変えることができない,書き直すには、相続人になる家族全員の同意が必要|日付の新しい遺言が優先されます。何度でも書き直せます。\n2026年6月に成立した改正民法で新しく作られることになった遺言の方式は？|電子データなどで作成し、法務局で保管する遺言（保管証書遺言）|スマホで撮った動画だけで残せ、家族が保管する遺言,SNSに投稿しておけば有効になる遺言,口頭で家族に伝えるだけで有効になる遺言|システムの準備が必要なため、公布から3年以内に施行されます。それまでは、自筆証書遺言や公正証書遺言などの今の方式を使います。\n夫婦が二人で一枚の紙に一緒に書いた遺言（共同遺言）の扱いは？|民法で禁止されていて、無効になる|夫婦なら有効になる,公証人がいれば有効になる,家庭裁判所が認めれば有効になる|遺言は一人ひとりが自由に書き直せるべきだ、という考えからです。夫婦それぞれが別の遺言を書く必要があります。\n親と相続の話をするときに、関係をこじらせにくい切り出し方として考えられるのは？|財産の話からではなく、これからの暮らしや医療・介護の希望を聞くことから始める|いきなり財産の一覧と通帳を出してもらい、分け方を先に決める,きょうだいには内緒で、親に遺言を書いてもらう,親が入院して弱ってから、まとめて話す|「もしものときに困らないように」と、自分の準備の話から始めるのも一つの方法です。\n","",{});
 // 親の老いと介護・相続のミニレッスン
 lesson("ins",{...{"p":["介護保険は2000年に始まった。65歳以上が第1号、40〜64歳が第2号被保険者","サービスを使うには、市区町村に申請して要介護認定を受ける（要支援1・2、要介護1〜5）","自己負担は原則1割（所得によって2割・3割）。区分ごとに使える上限がある"],"q":"介護の困りごとを最初に相談できる、高齢者の総合相談窓口は？","a":"<b>地域包括支援センター</b>"},v:OF[OU["ins"]][1]});
 lesson("place",{...{"p":["自宅で使う：訪問介護・デイサービス・ショートステイ・福祉用具など","施設：特養（原則要介護3以上）、老健（在宅復帰のためのリハビリ）、介護付き有料老人ホームなど","住まいの選択肢：サービス付き高齢者向け住宅、認知症の人のグループホームなど"],"q":"特別養護老人ホーム（特養）に原則として入れるのは、要介護いくつ以上？","a":"<b>要介護3以上</b>"},v:OF[OU["place"]][1]});
@@ -969,15 +970,13 @@ function srs(k,ok,fast){const t=TODAY();if(D.cards[k]&&D.cards[k].due<=t&&D.card
  if(ok){if(same)return;c.b=Math.min(8,c.b+(fast&&c.b>=1?2:1))}else{c.l++;c.b=1}c.last=t;c.due=t+INT[c.b]}
 function genQ(c){const S=SK[c.sk],q=c.i>=0?S.gi(c.i):S.g();q.card=c.k;q.sk=c.sk;return q}
 function interleave(a){const out=[],rest=a.slice();while(rest.length){let j=rest.findIndex(c=>!out.length||c.sk!==out[out.length-1].sk);if(j<0)j=0;out.push(rest.splice(j,1)[0])}return out}
-// ---------- 定期テスト対策：範囲（ワールド）とテスト日 ----------
+// ---------- 出題の範囲 ----------
 // おとなのドパシンでは定期テスト対策を使わない（範囲の絞りこみ・ホームのおすすめ・設定の欄をすべて出さない）
-const testOn=()=>false;
-const inTest=c=>!testOn()||D.test.w.includes(c.w);
+const inTest=c=>true;
 // 実戦模試：ワールド（大問）ごとに数問ずつ、順番どおりに20問。制限時間あり・途中で解説を出さない
 const MOCKN=20,MOCKMIN=15;
 function buildMock(){const ws=W.filter(w=>!w.base).map(w=>CARDS.filter(c=>c.w===w.id&&!SK[c.sk].write&&!SK[c.sk].speak&&!SK[c.sk].listen)).filter(a=>a.length);const per=Math.max(1,Math.floor(MOCKN/ws.length));let out=[];
  for(const a of ws)out.push(...sh(a).slice(0,per));const rest=sh(ws.flat().filter(c=>!out.includes(c)));out.push(...rest.slice(0,MOCKN-out.length));return out.slice(0,MOCKN).sort((a,b)=>W.findIndex(w=>w.id===a.w)-W.findIndex(w=>w.id===b.w))}
-function buildTest(){const t=TODAY(),cs=CARDS.filter(c=>D.test.w.includes(c.w)&&!SK[c.sk].write&&!SK[c.sk].speak&&!SK[c.sk].listen);const sc=c=>{const s=D.cards[c.k];return!s?1.5:s.due<=t?0:2+s.b+Math.random()};return interleave(sh(cs).sort((a,b)=>sc(a)-sc(b)).slice(0,GOAL))}
 // 難しさの自動調整：最近7日の正答率で、新しい問題と復習の割合を変える（正答率8割前後を保つ）
 const accRecent=()=>{const t=TODAY(),r=Object.entries(D.log).filter(([d])=>d>t-7).reduce((a,[,l])=>[a[0]+(l.c||0),a[1]+(l.n||0)],[0,0]);return r[1]>=20?r[0]/r[1]:null};
 // やさしめモード（D.easy）：正答率8割くらいを保つ。新しい問題は1日4問まで、前の章から順番に
@@ -986,7 +985,7 @@ function buildDaily(){const t=TODAY(),easy=!!D.easy,due=dueCards().sort((a,b)=>(
  // 土台のつまずき（診断・さかのぼりで見つかったもの）を先に
  for(const sk of sh(Object.keys(D.gap)).slice(0,3))cardsOf(sk).slice().sort((a,b)=>box(a.k)-box(b.k)).slice(0,easy?2:1).forEach(add);
  for(const c of due){if(list.length>=nDue)break;add(c)}
- const pools=W.filter(w=>!testOn()||D.test.w.includes(w.id)).flatMap(w=>w.sk).filter(sk=>!SK[sk].write&&!SK[sk].speak&&(!isBase(sk)||D.gap[sk])).map(sk=>cardsOf(sk).filter(c=>!D.cards[c.k])).filter(p=>p.length);
+ const pools=W.flatMap(w=>w.sk).filter(sk=>!SK[sk].write&&!SK[sk].speak&&(!isBase(sk)||D.gap[sk])).map(sk=>cardsOf(sk).filter(c=>!D.cards[c.k])).filter(p=>p.length);
  if(easy){let n=0;for(const p of pools){for(const c of p.slice(0,2))if(n<4){add(c);n++}if(n>=4)break}}
  else{let i=0;while(list.length<GOAL&&pools.some(p=>p.length)){const p=pools[i%pools.length];if(p.length)add(p.shift());i++}}
  if(list.length<GOAL)sh(CARDS.filter(c=>!list.includes(c)&&D.cards[c.k]&&inTest(c)&&!SK[c.sk].write&&!SK[c.sk].speak)).sort((a,b)=>box(a.k)-box(b.k)).forEach(add);
@@ -999,7 +998,7 @@ function buildSkill(sk){const cs=cardsOf(sk);if(cs.length===1)return Array(8).fi
  const score=c=>{const s=D.cards[c.k];return!s?1:s.due<=t?0:2+s.b};return sh(cs).sort((a,b)=>score(a)-score(b)).slice(0,10)}
 function buildBoss(wid){const w=W.find(x=>x.id===wid),cs=CARDS.filter(c=>c.w===wid&&!SK[c.sk].write);let out=[];while(out.length<30)out.push(...sh(cs));return interleave(out.slice(0,30))}
 
-// ---------- レベル・相棒 ----------
+// ---------- レベル ----------
 const TT=CONFIG.titles;
 const lvl=x=>Math.floor(Math.sqrt(x/40))+1,need=l=>40*l*l;
 function streak(){let n=0,t=TODAY();if(!D.log[t])t--;while(D.log[t]){n++;t--}return n}
@@ -1018,14 +1017,14 @@ function home(){const L1=lvl(D.xp),t=TODAY(),st=streak();$('#lvN').textContent='
  const lo=need(L1-1),hi=need(L1);$('#xpB').style.width=((D.xp-lo)/(hi-lo)*100)+'%';$('#xpTx').textContent=`次のレベルまで ${hi-D.xp} XP`;
  $('#stk').innerHTML=FLAME+st;$('#stk').title=`${st}日連続・合計${D.total}問`;$('#stk').setAttribute('aria-label',`${st}日連続`);$('#snd').textContent=D.snd?'音 ON':'音 OFF';
  const today=D.log[t]?.n||0,due=dueCards().length,fresh=CARDS.filter(c=>!D.cards[c.k]).length,done=!!D.daily[t];
- if(CONFIG.nature&&!D.natSeen&&D.total>=10&&!window.__e2e)setTimeout(showNature,600);$('#bubble').textContent=bubbleText(L1,due,done,st);$('#misBox').innerHTML=misHtml();$('#nextBox').innerHTML=nextHtml();$('#modes').innerHTML=tilesHtml();
+ $('#bubble').textContent=bubbleText(L1,due,done,st);$('#misBox').innerHTML=misHtml();$('#nextBox').innerHTML=nextHtml();$('#modes').innerHTML=tilesHtml();
  $('#dRing').innerHTML=ring(today/GOAL,done?'var(--color-success)':'var(--color-accent-strong)');$('#daily').classList.toggle('done',done);
  $('#dTitle').textContent=done?'今日のクエスト クリア！':'今日のクエスト';
- $('#dSub').textContent=done?'もう一度解くこともできます。':`復習 ${due} 問＋新しい問題で ${GOAL} 問`;$('.go-pill').textContent=done?'もう一回':'出発';
+ $('#dSub').textContent=done?'もう一度解くこともできます。':`復習 ${due} 問＋新しい問題で ${GOAL} 問`;$('.go-pill').textContent=done?'もう一回':'始める';
  $('#more').hidden=!done;
  const dn=Object.keys(D.guard).length;$('#dexN').textContent=dn||'';
  drawMap();show('home')}
-// 学習マップ：ワールドを道沿いの宿場として並べる。外側の緑の輪が習熟度、赤い丸が今日の復習、朱の印がボス撃破
+// 学習マップ：ワールドを道沿いの宿場として並べる。外側の緑の輪が習熟度、赤い丸が今日の復習、朱の印がまとめ問題クリア
 function drawMap(){const n=W.length,Wd=340,step=124,H=60+n*step;let path='',nodes='';
  W.forEach((w,i)=>{const x=i%2?246:94,y=58+i*step;path+=i?` C${i%2?94:246} ${y-step*.55} ${x} ${y-step*.45} ${x} ${y}`:`M${x} ${y}`;
   const m=w.sk.reduce((s,sk)=>s+mastery(sk),0)/w.sk.length,due=w.sk.reduce((s,sk)=>s+dueIn(sk,TODAY()),0),bs=D.boss[w.id]||0,lab=w.name.length>7?13:15;
@@ -1043,10 +1042,10 @@ function world(wid){curW=wid;const w=W.find(x=>x.id===wid),t=TODAY(),bs=D.boss[w
  $('#wName').textContent=w.name;$('#wSub').textContent=w.sub;$('#bossPic').innerHTML=SEAL(bs);
  $('#bossName').textContent='まとめ問題';$('#bossTx').innerHTML=bs?`クリア済み ${starH(bs)}<br>ミスが少ないほど★が増えます`:'このワールドの問題がまざって出る仕上げのテスト。ミス3回まで。';
  whyCard(w);$('#skills').innerHTML=w.sk.map(sk=>{const s=stars5(sk),due=dueIn(sk,t),n=cardsOf(sk).length,st=D.sk[sk],bp=st&&st.n>=5&&st.c/st.n<.6?preFor(sk):null;
-  return`<div class="skill"><div><b>${esc(SK[sk].name)}</b> <span class="st5">${starH(s,5)}</span><small>${n>1?n+'問':'∞ 毎回ちがう問題'}${due?` ・ 復習 ${due}`:''}${st&&st.n?` ・ 正答率 ${Math.round(st.c/st.n*100)}%`:''}${D.guard[sk]?' ・ カード獲得':''}</small>${bp?`<button class="mini back" data-sk="${bp}">🧱 土台「${esc(SK[bp].name)}」から</button>`:''}</div><div class="sbtns">${SK[sk].lesson?`<button class="learn" data-learn="${sk}">まなぶ</button>`:''}<button data-sk="${sk}">特訓</button></div></div>`}).join('');show('world')}
+  return`<div class="skill"><div><b>${esc(SK[sk].name)}</b> <span class="st5">${starH(s,5)}</span><small>${n>1?n+'問':'∞ 毎回ちがう問題'}${due?` ・ 復習 ${due}`:''}${st&&st.n?` ・ 正答率 ${Math.round(st.c/st.n*100)}%`:''}${D.guard[sk]?' ・ カード獲得':''}</small>${bp?`<button class="mini back" data-sk="${bp}">🧱 土台「${esc(SK[bp].name)}」から</button>`:''}</div><div class="sbtns">${SK[sk].lesson?`<button class="learn" data-learn="${sk}">学ぶ</button>`:''}<button data-sk="${sk}">練習</button></div></div>`}).join('');show('world')}
 
 // ---------- どこで使う？（学ぶ意味。実社会とのつながり） ----------
-// 初めて開いたワールドでは開いた状態で見せ、2回目からは閉じておく。ボスを初めて倒したら「きみなら何に使えそう？」を聞く
+// 初めて開いたワールドでは開いた状態で見せ、2回目からは閉じておく。まとめ問題を初めてクリアしたら「どこで使えそう？」を聞く
 function whyCard(w){const y=w.why,el=$('#why');if(!y){el.hidden=true;return}D.whys=D.whys||{};D.myuse=D.myuse||{};const first=!D.whys[w.id],mine=D.myuse[w.id];
  el.innerHTML=`<details class="why"${first?' open':''}><summary><span class="wq">どこで使う？</span><span class="wt">${esc(y.t)}</span></summary><div class="whyb"><p>${y.s}</p>${mine?`<p class="mine">あなたの答え：<b>${esc(mine)}</b></p>`:y.u?'<p class="mine soft">まとめ問題を終えたら、あなたの考えも記録できます</p>':''}</div></details>`;el.hidden=false;if(first){D.whys[w.id]=1;save()}}
 function useAsk(w){return`<h2>この単元、どこで使えそうですか？</h2><p>正解はありません。近いものを選ぶか、自分の言葉で書いてください</p><div class="uopts">${w.why.u.map(o=>`<button class="uopt" data-use="${esc(o)}" data-uw="${w.id}">${esc(o)}</button>`).join('')}</div><div class="urow"><input id="useIn" maxlength="40" placeholder="自分の言葉で（40字まで）" aria-label="自分の言葉で"><button class="uopt" data-usein="${w.id}">これにする</button></div>`}
@@ -1088,7 +1087,7 @@ const SEAL=done=>`<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" 
 // ---------- セッション ----------
 let run=null,timer=null;
 function start(mode,arg){let q=[];
- if(mode==='daily')q=buildDaily();else if(mode==='relay'){q=buildDaily().slice(0,arg);if(!q.length)q=buildWeak().slice(0,arg)}else if(mode==='weak')q=buildWeak();else if(mode==='skill')q=buildSkill(arg);else if(mode==='boss')q=buildBoss(arg);else if(mode==='test')q=buildTest();else if(mode==='mock')q=buildMock();else if(mode==='diag')q=buildDiag();
+ if(mode==='daily')q=buildDaily();else if(mode==='relay'){q=buildDaily().slice(0,arg);if(!q.length)q=buildWeak().slice(0,arg)}else if(mode==='weak')q=buildWeak();else if(mode==='skill')q=buildSkill(arg);else if(mode==='boss')q=buildBoss(arg);else if(mode==='mock')q=buildMock();else if(mode==='diag')q=buildDiag();
  run={wr:{},mode,arg,queue:q,total:q.length,i:0,c:0,combo:0,maxc:0,xp:0,miss:[],seen:{},rq:{},lv0:lvl(D.xp),done:false,answered:0,det:{},sc:{},dg:{},ex:{}};
  clearInterval(timer);$('#bhud').hidden=mode!=='boss';
  if(mode==='boss'){misAdd('boss');const w=W.find(x=>x.id===arg);run.boss={hp:10,max:10,hearts:3};$('#bpic').innerHTML=SEAL(0);$('#bname').textContent='まとめ問題：'+(w?w.name:'');bossHud()}
@@ -1098,7 +1097,7 @@ function start(mode,arg){let q=[];
  show('play');next()}
 function bossHud(){const b=run.boss;$('#hp').style.width=(b.hp/b.max*100)+'%';$('#hearts').innerHTML=Array.from({length:3},(_,i)=>`<span class="${i<b.hearts?'':'o'}">♥</span>`).join('')}
 // 今日のクエストなどは5問ごとの「ラウンド」に区切る（小さなゴールで集中を保つ）
-const ROUNDM=['daily','weak','test'],RN=5;
+const ROUNDM=['daily','weak'],RN=5;
 function roundPop(n,left){const d=document.createElement('div');d.className='roundpop';d.innerHTML=`<b>ラウンド${n} クリア！</b><span>${left>1?`あと ${left} ラウンド`:'ラストラウンド！'} ・ +10XP</span>`;document.body.appendChild(d);D.xp+=10;save();hud();tone(660,.12,'triangle',.06);setTimeout(()=>tone(880,.16,'triangle',.06),120);setTimeout(()=>d.remove(),1300)}
 function progress(){if(run.mode==='ta')return;if(run.mode==='mock'||run.mode==='diag'){$('#pg').style.width=(run.answered/run.total*100)+'%';if(run.mode==='diag')$('#cnt').textContent=`${run.answered}/${run.total}`;return}const tot=run.answered+run.queue.length;$('#pg').style.width=(tot?run.answered/tot*100:0)+'%';const bar=$('#pg').parentNode;bar.querySelectorAll('.tk').forEach(x=>x.remove());if(ROUNDM.includes(run.mode)&&tot>=10)for(let k=RN;k<tot;k+=RN)bar.insertAdjacentHTML('beforeend',`<span class="tk" style="left:${k/tot*100}%"></span>`);$('#cnt').textContent=run.mode==='boss'?`HP ${run.boss.hp}`:`${run.answered}/${tot}`}
 function next(){if(run.done)return;let c;
@@ -1112,13 +1111,13 @@ function next(){if(run.done)return;let c;
  const isO=q.type==='order';run.inMode=!isO&&q.inp&&run.mode!=='ta'&&run.mode!=='boss'&&run.mode!=='mock'&&run.mode!=='diag'&&box(c.k)>=((accRecent()||0)>.9?1:D.easy?3:2);
  $('#qbadge').textContent=run.mode==='diag'?'診断':run.inMode?'入力チャレンジ XP×2':!D.cards[c.k]&&/daily|relay/.test(run.mode)?'NEW':D.cards[c.k]&&D.cards[c.k].due<=TODAY()&&/daily|relay/.test(run.mode)?'復習':'';
  $('#ord').hidden=!isO;$('#ch').hidden=isO||run.inMode;$('#inp').hidden=!run.inMode;$('#fb').hidden=true;$('#qc').classList.remove('shake');$('#oa').className='card oa';
- run.conf=null;run.askConf=!isO&&!run.inMode&&['daily','weak','skill','test','relay'].includes(run.mode)&&box(c.k)>=1&&Math.random()<.25;
+ run.conf=null;run.askConf=!isO&&!run.inMode&&['daily','weak','skill','relay'].includes(run.mode)&&box(c.k)>=1&&Math.random()<.25;
  if(isO){run.sel=[];ord()}else if(run.inMode)inputUI(q);else{const long=q.ch.some(x=>plain(x).length>11);$('#ch').className='choices'+(long?' one':'');$('#ch').innerHTML=q.ch.map((x,i)=>`<button data-i="${i}"><span class="kbd">${i+1}</span><span>${x}</span></button>`).join('');if(run.askConf){$('#ch').insertAdjacentHTML('beforebegin','<div id="confRow" class="conf"><span>答える前に：自信は？</span><button class="ghost" data-conf="hi">ある</button><button class="ghost" data-conf="lo">ない</button></div>');$('#ch').classList.add('locked')}}
  if(q.listen){if(SP.ok&&(SP.voices.length||!speechSynthesis.getVoices().length)){$('#qq').innerHTML=q.q+`<div class="listen"><button class="lbtn" data-play="">${SPK}<span>もう一度きく</span></button><button class="sayb" data-play="" data-slow="1">ゆっくり</button></div>`;setTimeout(()=>speak(q.say,{force:true}),250)}
   else $('#qq').innerHTML=q.q+`<p class="note">この端末では英語の読み上げが使えないため、英文を表示しています。</p><div class="math">${esc(q.say)}</div>`}
  $('#okb').hidden=true;
- if(run.mode==='diag')$('#qaux').innerHTML='<button id="dunno" class="ghost dunno">わからない（とばす）</button>';else if(D.easy&&['daily','weak','skill','test','relay'].includes(run.mode))easyHelp(c,q);
- if(['daily','weak','skill','test','relay'].includes(run.mode)){const pw=pitWarn(c.sk);if(pw)$('#qex').insertAdjacentHTML('afterbegin',pw)}
+ if(run.mode==='diag')$('#qaux').innerHTML='<button id="dunno" class="ghost dunno">わからない（とばす）</button>';else if(D.easy&&['daily','weak','skill','relay'].includes(run.mode))easyHelp(c,q);
+ if(['daily','weak','skill','relay'].includes(run.mode)){const pw=pitWarn(c.sk);if(pw)$('#qex').insertAdjacentHTML('afterbegin',pw)}
  if((run.mode==='daily'||run.mode==='weak'||run.mode==='relay')&&(run.lc||0)<2&&D.total>=3&&!D.lseen[c.sk]&&!(D.sk[c.sk]&&D.sk[c.sk].n)&&showLesson(c.sk,'pre'))run.lc=(run.lc||0)+1;
  progress();hud()}
 // 記述：字数（英語は語数）を数え、答え合わせで要素チェック → 自己採点
@@ -1175,7 +1174,7 @@ function judge(ok,el,trap){if(run.lock||run.done)return;run.lock=true;const q=ru
   if(mode!=='ta'&&q.say&&(D.snd||q.listen)&&SP.ok){$('#qv').innerHTML=`<div class="reveal">${kara(q.say)}</div>`;const t0=Date.now();speak(q.say,{el:$('#qv'),force:q.listen}).then(()=>setTimeout(next,Math.max(250,700-(Date.now()-t0))));return}
   setTimeout(next,mode==='ta'||mode==='mock'?300:750);return}
  run.wr[c.sk]=(run.wr[c.sk]||0)+1;react(false);el.classList.add('wrong');run.combo=0;$('#play').classList.remove('fever');run.miss.push(q);$('#qc').classList.add('shake');tone(150,.3,'sawtooth',.07);if(trap)D.traps[trap]=(D.traps[trap]||0)+1;
- if(mode==='daily'||mode==='relay'||mode==='weak'||mode==='skill'||mode==='test'){const n=run.rq[c.k]||0;if(n<2){run.rq[c.k]=n+1;run.queue.splice(Math.min(3,run.queue.length),0,c)}}
+ if(mode==='daily'||mode==='relay'||mode==='weak'||mode==='skill'){const n=run.rq[c.k]||0;if(n<2){run.rq[c.k]=n+1;run.queue.splice(Math.min(3,run.queue.length),0,c)}}
  if(mode==='boss'){const b=run.boss;b.hearts--;const bp=$('#bpic');bp.classList.remove('atk');void bp.offsetWidth;bp.classList.add('atk');bossHud()}
  save();progress();hud();
  if(mode==='ta')return setTimeout(next,1300);if(mode==='mock'){el.classList.remove('wrong');return setTimeout(next,350)}
@@ -1187,7 +1186,7 @@ function judge(ok,el,trap){if(run.lock||run.done)return;run.lock=true;const q=ru
   gl=glossFor(q),glH=gl.length?`<details class="gloss"><summary>📘 用語メモ（${gl.length}）</summary><dl>${gl.map(([t,d])=>`<dt>${esc(t)}</dt><dd>${esc(d)}</dd>`).join('')}</dl></details>`:'',
   more=(q.evz?`<p class="fbx">${q.exp}</p>`:'')+(hp?pitCard(hp,'hit')+gm:'')+(mode==='daily'||mode==='relay'||mode==='weak'||mode==='skill'?'<p class="note">この問題は、少しあとでもう一度出ます。</p>':'')+lessonB;
  $('#fbE').innerHTML=q.type==='write'?`<p>模範解答を見ながら、書き直すつもりで読みましょう。少しあとでもう一度出ます。</p>`:`<p>正解は <span class="ok">${ans}</span></p>${q.say&&(q.say!==q.ansH||q.listen)?`<p class="sayline">${kara(q.say)}</p>`:''}${q.evz||`<p class="fbx">${q.exp}</p>`}${one}${glH}${more?`<details class="fbmore"${D.easy||run.wr[c.sk]>=2?' open':''}><summary>くわしく</summary>${more}</details>`:''}`;
- const bp=['daily','weak','skill','test'].includes(mode)&&run.wr[c.sk]>=2&&!run.det[c.sk]?preFor(c.sk):null;if(bp&&D.easy)detour(c.sk,bp,true);
+ const bp=['daily','weak','skill'].includes(mode)&&run.wr[c.sk]>=2&&!run.det[c.sk]?preFor(c.sk):null;if(bp&&D.easy)detour(c.sk,bp,true);
  $('#sayrow').innerHTML=(q.say&&SP.ok?sayBtns():'')+(bp?D.easy?`<p class="note back">🧱 2回つまずいたので、土台「${esc(SK[bp].name)}」を3問はさむよ</p>`:`<button class="sayb back" data-det="${bp}">🧱 土台に戻る：${esc(SK[bp].name)}（3問）</button>`:'');$('#nx').textContent=mode==='boss'&&run.boss.hearts<=0?'結果を見る':'次へ';$('#fb').hidden=false;
  speak(q.say,{el:$('#fbE'),force:q.listen});setTimeout(()=>$('#fb').scrollIntoView({behavior:'smooth',block:'nearest'}),300)}
 // ---------- やさしめモード：お手本とヒント（手助けをだんだん減らす） ----------
@@ -1210,7 +1209,7 @@ function useHint(){const q=run.q;if(!run||run.lock||run.hint)return;run.hint=1;c
 const gradeOf=sk=>{const m=/^(s6|c[123])-/.exec(sk);if(m)return{s6:'小6',c1:'中1',c2:'中2',c3:'中3'}[m[1]];const w=W.find(x=>x.sk.includes(sk));return w?w.name:''};
 function diagRes(res,r){const gaps=res.filter(sk=>!r[sk]),first=gaps[0];
  return`<div class="st dgres" style="text-align:left"><h2>土台のチェック（やさしい順）</h2><ol class="dgl">${res.map(sk=>`<li class="${r[sk]?'dok':'dng'}"><span class="dgm">${r[sk]?'✓':'✗'}</span><span class="dgn">${esc(SK[sk].name)}</span><span class="dgg">${esc(gradeOf(sk))}</span></li>`).join('')}</ol>
- ${first?`<div class="dgnext"><p>まずはここから：<b>${esc(SK[first].name)}</b></p><p class="note">いちばん下でつまずいたところから直すのが近道。上の学年の問題は、ここが土台になっている。</p><button class="go" data-sk="${first}">「${esc(SK[first].name)}」を特訓する</button>${gaps.length>=3&&!D.easy?`<button class="ghost" id="easyOn" style="margin-top:8px;width:100%">やさしめモードをオンにする</button><p class="note">やさしめの問題から始めて、お手本とヒントつきで練習できるモード。</p>`:''}</div>`:'<p class="note">✓ がそろった！ つまずいたら、また診断しよう。</p>'}
+ ${first?`<div class="dgnext"><p>まずはここから：<b>${esc(SK[first].name)}</b></p><p class="note">いちばん下でつまずいたところから直すのが近道。上の学年の問題は、ここが土台になっている。</p><button class="go" data-sk="${first}">「${esc(SK[first].name)}」を練習する</button>${gaps.length>=3&&!D.easy?`<button class="ghost" id="easyOn" style="margin-top:8px;width:100%">やさしめモードをオンにする</button><p class="note">やさしめの問題から始めて、お手本とヒントつきで練習できるモード。</p>`:''}</div>`:'<p class="note">✓ がそろった！ つまずいたら、また診断しよう。</p>'}
  <p class="note">✗ のところは「土台」として、今日のクエストに少しずつ出ます。直せたら自動で消えます。</p></div>`}
 function diagHome(){const n=(CONFIG.diag||[]).length;if(!n)return'';const r=D.diagR,gaps=Object.keys(D.gap);
  if(r&&!gaps.length&&r.d<TODAY()-30)return`<button class="ghost tlink" id="diagGo">🩺 つまずき診断をもう一度（${n}問）</button>`;
@@ -1230,7 +1229,7 @@ function finish(){if(!run||run.done)return;run.done=true;clearInterval(timer);tr
  if(m==='ta'){const nb=run.c>D.ta;if(nb)D.ta=run.c;head=`${run.c}<small style="font-size:.35em"> 問</small>`;sub=nb?'自己ベスト更新！':`自己ベスト ${D.ta} 問`}
  else if(m==='mock'){const sc=Math.round(run.c/run.total*100),prev=(D.mock||[]).slice(-1)[0];D.mock=(D.mock||[]).concat([{d:t,s:sc,w:run.mw}]).slice(-30);head=`${sc}<small style="font-size:.35em"> 点</small>`;sub=prev?`前回 ${prev.s} 点（${sc-prev.s>=0?'+':''}${sc-prev.s}）`:'はじめての実戦模試';
   const ws=W.filter(w=>run.mw[w.id]).map(w=>{const[c,n]=run.mw[w.id];return`<div class="row"><span>${esc(w.name)}</span><div class="bar"><i style="width:${c/n*100}%;background:${w.col}"></i></div><b>${c}/${n}</b></div>`}).join('');
-  const un=run.total-run.answered;extra=`<div class="st" style="text-align:left"><h2>分野別の得点</h2>${ws}${un?`<p class="note">時間切れで ${un} 問が未回答（0点あつかい）。時間配分も実力のうち！</p>`:''}${planLine(sc)}</div>`}
+  const un=run.total-run.answered;extra=`<div class="st" style="text-align:left"><h2>分野別の得点</h2>${ws}${un?`<p class="note">時間切れで ${un} 問が未回答（0点あつかい）。時間配分も実力のうち！</p>`:''}</div>`}
  else if(m==='boss'){const b=run.boss,win=b.hp<=0,st=win?b.hearts:0;head=win?'クリア！':'もう一歩';sub=win?`ミス ${3-b.hearts} 回でクリア`:'解説を読み、単元を復習してから再挑戦しましょう';
   if(win){extra=`<div class="stars">${starH(st)}</div>`;if(!D.boss[run.arg]){const bw=W.find(x=>x.id===run.arg);if(bw&&bw.why&&bw.why.u&&!(D.myuse||{})[bw.id])modal(useAsk(bw),'あとで')}D.boss[run.arg]=Math.max(D.boss[run.arg]||0,st);tone(523,.15);tone(659,.15,'triangle',.12,.12);tone(784,.25,'triangle',.12,.24)}}
  else if(m==='diag'){const res=(CONFIG.diag||[]).filter(sk=>sk in run.dg),gaps=res.filter(sk=>!run.dg[sk]);D.diagR={d:t,r:run.dg};for(const sk of res){if(run.dg[sk])delete D.gap[sk];else D.gap[sk]=t}
@@ -1259,14 +1258,13 @@ function voiceUI(){const r=D.rate||'normal',vs=SP.voices;$('#snd2').textContent=
 document.addEventListener('change',e=>{if(e.target.id==='vsel'){D.voice=e.target.value;save();SP.voice=SP.voices.find(v=>v.name===D.voice)||SP.voice;speak("Hello! Let's study English together.",{force:true,el:$('#vtest')})}});
 document.addEventListener('pointerdown',unlockSpeech,{once:true});
 // ---------- ミニレッスン ----------
-// pre：新しいスキルの最初（スキップ可）／world：ワールド画面の「まなぶ」／help：同じスキルで2回続けて間違えたとき
+// pre：新しいスキルの最初（スキップ可）／world：ワールド画面の「学ぶ」／help：同じスキルで2回続けて間違えたとき
 let lctx=null;
 function showLesson(sk,mode){const L=SK[sk]&&SK[sk].lesson;if(!L)return false;document.querySelector('#lesson .ltag').textContent='30秒レッスン';misAdd('lesson');lctx={sk,mode};$('#lT').textContent=SK[sk].name;
  $('#lB').innerHTML=`${L.v||''}<ul class="lpts">${L.p.map((x,i)=>`<li class="a-up" style="animation-delay:${.15+i*.25}s">${x}</li>`).join('')}</ul><div class="lex"><p class="lexq"><b>例題</b>${L.q}</p><button class="ghost lreveal">まず考えてから、解き方を見る</button><div class="lexa" hidden>${L.a}</div></div>`;
- $('#lGo').textContent=mode==='world'?'このスキルを特訓する':'解いてみる';$('#lClose').hidden=false;$('#lGo').hidden=false;$('#lClose').textContent=mode==='pre'?'スキップ':'閉じる';
+ $('#lGo').textContent=mode==='world'?'このスキルを練習する':'解いてみる';$('#lClose').hidden=false;$('#lGo').hidden=false;$('#lClose').textContent=mode==='pre'?'スキップ':'閉じる';
  $('#lesson').hidden=false;$('#lesson').scrollTop=0;D.lseen[sk]=1;save();setTimeout(()=>$('#lGo').focus(),50);return true}
 function closeLesson(go){$('#lesson').hidden=true;const c=lctx;lctx=null;if(!c)return;if(c.mode==='world'){if(go)start('skill',c.sk);return}if(run&&!run.done)run.t0=Date.now()}
-// ---------- ライブラリ・記録 ----------
 // ---------- ライブラリ（用語集・習得した単元・まとめ問題） ----------
 function dex(){const gl=GLOSS.length?`<h2 class="sec">📘 用語集（${GLOSS.length}語）</h2><input id="glQ" class="glq" type="search" placeholder="用語や説明の言葉で探す" aria-label="用語を探す"><dl class="glist">${GLOSS.map(([t,d])=>`<div data-g="${esc((t+' '+d).toLowerCase())}"><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join('')}</dl><p class="note" id="glN"></p>`:'';
  const done=ALL.filter(sk=>D.guard[sk]);
@@ -1279,20 +1277,11 @@ function heat(){const t=TODAY(),weeks=12,cell=22,startD=t-(weeks*7-1)-((new Date
   g+=`<rect x="${col*cell+28}" y="${row*cell+6}" width="${cell-4}" height="${cell-4}" rx="4" fill="${n?'var(--color-success)':'currentColor'}" fill-opacity="${n?a.toFixed(2):.08}"><title>${dayStr(d)}：${n}問</title></rect>`}
  return`<svg viewBox="0 0 ${weeks*cell+32} ${7*cell+26}" role="img" aria-label="12週間の学習カレンダー">${g}<text x="28" y="${7*cell+22}" font-size="11" fill="currentColor">12週前</text><text x="${weeks*cell+28}" y="${7*cell+22}" font-size="11" text-anchor="end" fill="currentColor">今日</text></svg>`}
 
-// ---------- 合格プラン（高校受験コース・全教科共通）：内申点と学力検査の目標 ----------
-const PKEY='dopa-plan',SUBJ9=['国語','社会','数学','理科','音楽','美術','保健体育','技術・家庭','英語'];
-const planGet=()=>{try{return JSON.parse(localStorage.getItem(PKEY))||{}}catch(e){return{}}};const planSet=p=>{try{localStorage.setItem(PKEY,JSON.stringify(p))}catch(e){}};
-const naiSum=p=>['1','2','3'].reduce((a,y)=>a+((p.nai||{})[y]||[]).reduce((s,v)=>s+(+v||0),0),0);
-function planLine(sc){const p=planGet();if(!p.target)return'<p class="note">高校受験コースの「設定」で合格プラン（目標点）を決めると、ここに目標との差が出ます。</p>';const goal=Math.round(p.target/5);return`<p class="note"><b>この教科の目標 ${goal} 点</b>（学力検査 ${p.target}/500 点の5等分）→ ${sc>=goal?'目標クリア！ 次は＋5点を':'あと '+(goal-sc)+' 点'}</p>`}
-function examHtml(){if(!CONFIG.exam)return'';const ms=D.mock||[],last=ms.slice(-1)[0],p=planGet(),goal=p.target?Math.round(p.target/5):null;
+// ---------- 実戦模試（CONFIG.exam のときだけ。おとなでは未使用） ----------
+function examHtml(){if(!CONFIG.exam)return'';const ms=D.mock||[],last=ms.slice(-1)[0],goal=null;
  const spark=ms.length>1?`<svg viewBox="0 0 220 60" class="spk2"><polyline fill="none" stroke="var(--color-danger)" stroke-width="3" points="${ms.slice(-10).map((m,i,a)=>`${10+i*(200/Math.max(1,a.length-1))},${55-m.s*.5}`).join(' ')}"/>${goal?`<line x1="0" x2="220" y1="${55-goal*.5}" y2="${55-goal*.5}" stroke="var(--color-success)" stroke-dasharray="4 3"/>`:''}</svg>`:'';
  const weakW=last?W.filter(w=>last.w[w.id]).map(w=>[w,last.w[w.id][0]/last.w[w.id][1]]).sort((a,b)=>a[1]-b[1]).slice(0,2).filter(x=>x[1]<1):[];
- return`<div class="tcard exam"><h3>🏁 実戦模試（${MOCKN}問・${MOCKMIN}分）</h3><p>本番と同じく、時間内に解いて最後にまとめて答え合わせ。${goal?`この教科の目標は <b>${goal}点</b>。`:''}</p>${last?`<p>前回 <b>${last.s}点</b>${goal?`（目標まで ${Math.max(0,goal-last.s)} 点）`:''}${weakW.length?`　弱い分野：${weakW.map(([w])=>esc(w.name)).join('・')}`:''}</p>`:''}${spark}<button class="go" id="mockGo">模試を受ける</button>${weakW.length?`<button class="ghost" data-w="${weakW[0][0].id}" style="margin-top:6px;width:100%">弱い分野「${esc(weakW[0][0].name)}」を特訓</button>`:''}</div>`}
-function planUI(){if(!CONFIG.exam){$('#planSet').hidden=true;return}$('#planSet').hidden=false;const p=planGet(),n=p.nai||{};
- $('#planSet').innerHTML=`<h2>合格プラン（高校受験）</h2><p class="note">茨城県立高校は、学力検査（5教科×100点＝500点）と調査書（9教科×5段階×3学年＝135点）をほぼ同じ重みで見ます。志望校の目安点を入れると、教科ごとの目標が出ます。5教科すべてで共通です。</p>
- <label class="note">志望校（任意）<input id="pName" value="${esc(p.name||'')}" maxlength="20" class="pin"></label><label class="note">学力検査の目標点（500点中）<input id="pTarget" type="number" min="0" max="500" value="${p.target||''}" class="pin"></label>
- <table class="ptab nai"><tr><th></th>${SUBJ9.map(s=>`<th>${s.slice(0,2)}</th>`).join('')}</tr>${['1','2','3'].map(y=>`<tr><td class="c">中${y}</td>${SUBJ9.map((s,i)=>`<td><input class="nv" data-y="${y}" data-i="${i}" inputmode="numeric" maxlength="1" value="${((n[y]||[])[i])||''}"></td>`).join('')}</tr>`).join('')}</table>
- <p class="note" id="pSum">内申点 ${naiSum(p)} / 135</p><div class="btns"><button class="go" id="pSave">保存</button></div><p class="note">内申は5教科だけでなく実技4教科も同じ重み。実技は「実技4教科」コースと定期テスト対策で上げよう。</p>`}
+ return`<div class="tcard exam"><h3>🏁 実戦模試（${MOCKN}問・${MOCKMIN}分）</h3><p>本番と同じく、時間内に解いて最後にまとめて答え合わせ。${goal?`この教科の目標は <b>${goal}点</b>。`:''}</p>${last?`<p>前回 <b>${last.s}点</b>${goal?`（目標まで ${Math.max(0,goal-last.s)} 点）`:''}${weakW.length?`　弱い分野：${weakW.map(([w])=>esc(w.name)).join('・')}`:''}</p>`:''}${spark}<button class="go" id="mockGo">模試を受ける</button>${weakW.length?`<button class="ghost" data-w="${weakW[0][0].id}" style="margin-top:6px;width:100%">弱い分野「${esc(weakW[0][0].name)}」を練習</button>`:''}</div>`}
 // ---------- 記録を守る：iPhone・iPad の Safari は、しばらく開かないと保存データが消えることがある ----------
 const IOS=typeof navigator!=='undefined'&&(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1));
 const STANDALONE=typeof window!=='undefined'&&(navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches));
@@ -1316,7 +1305,7 @@ function secretFigs(){const H='var(--color-highlight)';
 function showSecret(){const F=secretFigs();lctx={sk:null,mode:'info'};document.querySelector('#lesson .ltag').textContent='研究でわかったこと';$('#lT').textContent='📖 学び方の根拠';
  $('#lB').innerHTML=vSteps(F.map(([s,c])=>({s,c})))+`<ul class="lpts"><li>「今日のクエスト」は、忘れかけた問題をちょうどいい日に出し直す（①②）</li><li>覚えてきたら選択肢を消して、自分で書いて答える（③）</li><li>ミッションやまとめ問題で、小さな「できた」を積み重ねる（④）</li><li>間違えても大丈夫。直した問題ほど伸びる（⑤）</li></ul><p class="note">どれも、繰り返し実験で確かめられている学び方です。</p>`;
  $('#lGo').textContent='わかった！';$('#lClose').hidden=false;$('#lGo').hidden=false;$('#lClose').textContent='閉じる';$('#lesson').hidden=false;$('#lesson').scrollTop=0}
-// ---------- ハマりポイント（content/pitfalls.json：中学生がよくハマるところ） ----------
+// ---------- ハマりポイント（content/pitfalls.json。おとなでは未使用） ----------
 // はじめてのスキルで「ハマり注意」（予防）→ その罠にかかったら「ハマりポイント」の説明 → 図鑑で「見破りチャレンジ」（間違った答案のどこが違うかを見つける）
 const PITS=(CONFIG.pits||[]).map(p=>({...p,skills:p.skills.filter(sk=>SK[sk]&&CARDS.some(c=>c.sk===sk))})).filter(p=>p.skills.length);D.pit=D.pit||{};
 const pitSt=id=>D.pit[id]||(D.pit[id]={});
@@ -1390,13 +1379,12 @@ function shEnd(ok){const left=SHMAX-shToday(),nx=SHLIST.find(s=>!D.shorts[s.id]&
 
 // ---------- ホームの整理：今日のクエストの下に「おすすめ」を1枚だけ。ほかは「ほかの学び方」のタイルにしまう ----------
 // 優先順：記録が消える危険 → 1週間以内の定期テスト → まだ受けていない診断 → 「いつやる？」（最初のクエストのあと）
-function nextHtml(){const s=safeHtml();if(s)return s;if(testOn()&&D.test.d-TODAY()<=7)return testHtml();
+function nextHtml(){const s=safeHtml();if(s)return s;
  if((CONFIG.diag||[]).length&&!D.diagR)return diagHome();if(!D.when&&D.total>=15)return whenHtml();return''}
 function tilesHtml(){const t=TODAY(),gaps=Object.keys(D.gap).length,ms=(D.mock||[]).slice(-1)[0],T=(id,cls,h,sub)=>`<button id="${id}" class="tile ${cls}"><b>${h}</b><span>${sub}</span></button>`;
  return[T('mTA','ta','⏱ タイムアタック',D.ta?`自己ベスト ${D.ta} 問`:'60秒で何問解ける？'),
   CONFIG.exam?T('tMock','','🏁 実戦模試',ms?`前回 ${ms.s} 点`:`${MOCKN}問・${MOCKMIN}分`):'',
   (CONFIG.diag||[]).length?T('tDiag','','🩺 つまずき診断',gaps?`直している土台 ${gaps}`:D.diagR?`${dayStr(D.diagR.d)}に診断`:'約10分でチェック'):'',
-  CONFIG.nature?T('mNature','info',`🧭 ${esc(CONFIG.subjName)}ってどんな教科？`,'とくちょうと注意点'):'',
   SHLIST.length?T('tShort','short','🎬 ショート',`30秒〜1分の動画 ・ 今日 ${shToday()} / ${SHMAX}`):'',
   PITS.length?T('tPit','',`🚧 ハマりポイント図鑑`,`見破った ${PITS.filter(p=>pitSt(p.id).f).length} / ${PITS.length}`):'',
   T('mSecret','info','📖 学び方の根拠','記憶に残る学び方と研究')].join('')}
@@ -1410,48 +1398,37 @@ function glossPanel(){panel('📘 用語集',`<p class="note">このテーマの
  const inp=$('#glQ');inp.oninput=()=>{const v=inp.value.trim().toLowerCase();let n=0;document.querySelectorAll('.glist>div').forEach(e=>{const on=!v||e.dataset.g.includes(v);e.hidden=!on;if(on)n++});$('#glN').textContent=v?(n?`${n}語`:'見つかりませんでした'):''}}
 function panel(title,html){lctx={sk:null,mode:'info'};document.querySelector('#lesson .ltag').textContent='ほかの学び方';$('#lT').textContent=title;$('#lB').innerHTML=html.replace(/<h3>[\s\S]*?<\/h3>/,'');$('#lClose').hidden=false;$('#lClose').textContent='閉じる';$('#lGo').hidden=true;$('#lesson').hidden=false;$('#lesson').scrollTop=0}
 function whenUI(){$('#whenSet').innerHTML=whenHtml().replace('class="when"','class="when flat"')}
-// ---------- この教科ってどんな教科？（content/subjects.json） ----------
 // 教科の性格（積み上げ型・4分野型など）と、気をつけることを、図で本人に伝える
-function natFig(k){const H='var(--color-highlight)',C=['var(--p-brass-500)','var(--p-world-3)','var(--p-world-1)','var(--p-world-2)','var(--p-world-4)','var(--p-world-6)'];
- const pyr=(labs,gap,x0,w0)=>labs.map((l,i)=>{const w=w0-i*(w0/labs.length*.55),x=x0+(w0-w)/2,y=170-i*27,g=i===gap;return`<rect x="${x}" y="${y}" width="${w}" height="24" rx="5" fill="${g?'none':C[i%6]}" fill-opacity=".75" stroke="${g?H:'none'}" stroke-width="2" stroke-dasharray="${g?'5 3':''}"${i>gap&&gap>=0?` transform="rotate(${i%2?2:-2} ${x+w/2} ${y+12})"`:''}/>`+ST(x+w/2,y+16,g?'？ 抜けると…':l,`font-size="${w<120?9:10}"${g?` fill="${H}"`:''}`)}).join('');
- if(k==='math')return vS(320,210,pyr(['小学校の計算・分数','正負の数','文字と式','方程式','連立方程式・一次関数','二次方程式'],2,20,280)+ST(160,22,'下が土台。1つ抜けると、上がぐらつく',`fill="${H}"`),'積み上げ型の教科');
- if(k==='english')return vS(320,210,pyr(['be動詞・一般動詞','三単現・過去形','進行形・未来','不定詞・比較','受け身・現在完了','関係代名詞'],-1,10,200)+`<g>${Array.from({length:18},(_,i)=>`<rect x="${226+(i%3)*28}" y="${176-Math.floor(i/3)*22}" width="24" height="18" rx="4" fill="var(--p-world-2)" fill-opacity="${.35+(i%4)*.15}"/>`).join('')}</g>`+ST(268,50,'単語 約2000語','font-size="11"')+ST(268,64,'毎日少しずつ','font-size="10" fill="'+H+'"')+ST(110,22,'文法は積み上げ',`fill="${H}"`),'積み上げ型＋ことばの量');
- if(k==='science'){const b=[['物理','光・音・力・電気','計算・理屈'],['化学','物質・化学変化','計算・実験'],['生物','植物・からだ','観察・用語'],['地学','大地・天気・宇宙','観察・用語']];
-  return vS(320,210,b.map(([n,a,t],i)=>{const x=14+(i%2)*152,y=34+Math.floor(i/2)*70;return`<rect x="${x}" y="${y}" width="140" height="60" rx="12" fill="${C[i+1]}" fill-opacity=".35"/>`+ST(x+70,y+22,n,'font-size="15"')+ST(x+70,y+38,a,'font-size="9"')+ST(x+70,y+52,t,'font-size="9" fill="'+H+'"')}).join('')+`<rect x="14" y="178" width="292" height="24" rx="12" fill="currentColor" fill-opacity=".08"/>`+ST(160,194,'実験・観察 → 結果 → 考察（なぜ？）','font-size="11"')+ST(160,22,'4つの分野で、性格がちがう',`fill="${H}"`),'4分野型の教科')}
- if(k==='social')return vS(320,210,`<circle cx="112" cy="92" r="58" fill="var(--p-world-2)" fill-opacity=".35"/><circle cx="208" cy="92" r="58" fill="var(--p-world-3)" fill-opacity=".35"/><circle cx="160" cy="150" r="58" fill="var(--p-world-1)" fill-opacity=".35"/>`+ST(92,80,'地理','font-size="15"')+ST(92,96,'どこで？','font-size="10"')+ST(228,80,'歴史','font-size="15"')+ST(228,96,'いつ・なぜ？','font-size="10"')+ST(160,176,'公民','font-size="15"')+ST(160,192,'今のしくみ','font-size="10"')+ST(160,120,'つながる','font-size="11" fill="'+H+'"')+ST(160,22,'単元ごとにやり直せて、つながるほど強い',`fill="${H}"`),'単元ごと型＋つながり');
- if(k==='japanese')return vS(320,210,['数学','英語','理科','社会'].map((n,i)=>`<rect x="${34+i*66}" y="60" width="54" height="90" rx="8" fill="${C[i+1]}" fill-opacity=".45"/>`+ST(61+i*66,110,n,'font-size="13"')).join('')+`<rect x="20" y="154" width="280" height="36" rx="10" fill="var(--p-brass-500)" fill-opacity=".8"/>`+ST(160,177,'国語（読む力・書く力）','font-size="14"')+`<path d="M20 50 L160 30 L300 50 Z" fill="currentColor" fill-opacity=".12"/>`+ST(160,22,'読む力は、全部の教科の土台',`fill="${H}"`),'全教科の土台型');
- return''}
-function natCompare(){const A=CONFIG.natAll||[];if(!A.length)return'';const dots=(n,col)=>Array.from({length:5},(_,i)=>`<circle cx="${i*14}" cy="0" r="5" fill="${i<n?col:'currentColor'}" fill-opacity="${i<n?1:.12}"/>`).join('');
- return vS(320,40+A.length*34,ST(160,22,'積み上げ','font-size="11"')+ST(260,22,'覚える量','font-size="11"')+A.map((a,i)=>{const y=48+i*34,me=a.k===CONFIG.subj;return`${me?`<rect x="4" y="${y-17}" width="312" height="30" rx="10" fill="var(--color-world)" fill-opacity=".3"/>`:''}`+vT(14,y-1,a.name,'font-size="14" font-weight="900" fill="currentColor"')+vT(14,y+11,a.type,'font-size="8" font-weight="700" fill="currentColor" opacity=".7"')+`<g transform="translate(132 ${y})">${dots(a.stack,'var(--p-world-3)')}</g><g transform="translate(232 ${y})">${dots(a.memo,'var(--p-world-1)')}</g>`}).join(''),'5教科くらべ')}
-function showNature(){const N=CONFIG.nature;if(!N)return;D.natSeen=1;save();lctx={sk:null,mode:'info'};document.querySelector('#lesson .ltag').textContent='この教科を知ろう';
- const nm=CONFIG.subjName||'この教科',li=a=>a.map(x=>`<li>${esc(x)}</li>`).join('');
- $('#lT').textContent=`🧭 ${nm}ってどんな教科？`;
- $('#lB').innerHTML=`<p class="ntype"><span>${esc(N.type)}</span>${esc(N.one)}</p>${natFig(CONFIG.subj)}
- <h3 class="nh">とくちょう</h3><ul class="nlist">${li(N.feat)}</ul>
- <h3 class="nh care">⚠️ 気をつけること</h3><ul class="nlist care">${li(N.care)}</ul>
- <h3 class="nh tip">💡 こうするといい</h3><ul class="nlist tip">${li(N.tips)}</ul>
- <h3 class="nh">5教科くらべ</h3>${natCompare()}<p class="note">●の数は目安。教科によって、勉強のしかたを変えるのがコツ。</p>`;
- $('#lGo').textContent='わかった！';$('#lClose').hidden=false;$('#lGo').hidden=false;$('#lClose').textContent='閉じる';$('#lesson').hidden=false;$('#lesson').scrollTop=0}
 // ---------- 上に出るお知らせ ----------
 function banner(t){const b=document.createElement('div');b.className='banner';b.textContent=t;document.body.appendChild(b);setTimeout(()=>b.remove(),2300)}
 const dstr=d=>{const x=new Date(d*864e5);return`${x.getUTCMonth()+1}月${x.getUTCDate()}日`};
 const avgM=sks=>sks.length?sks.reduce((a,s)=>a+mastery(s),0)/sks.length:0;
-function testHtml(){if(!testOn())return`<button class="ghost tlink" id="tSetGo">📅 定期テストの範囲を設定</button>`;const left=D.test.d-TODAY(),ws=W.filter(w=>D.test.w.includes(w.id)),m=avgM(ws.flatMap(w=>w.sk));
- return`<div class="tcard"><h3>📅 定期テストまで <span class="td">${left===0?'今日！':'あと'+left+'日'}</span></h3><p>範囲：${ws.map(w=>esc(w.name)).join('・')}</p><div class="tbar"><i style="width:${Math.round(m*100)}%"></i></div><p>範囲の仕上がり ${Math.round(m*100)}%　${left>=7?'毎日少しずつ。前日の一夜づけより、間をあけた復習が効く':left>=2?'苦手から順に総ざらい':'最後は見直しと睡眠を大切に'}</p><button class="go" id="tGo">範囲を総ざらい（${GOAL}問）</button></div>`}
 const WHENS=['朝の通勤中','昼休み','夕食のあと','寝る前'];
 function whenHtml(){if(D.when)return`<div class="when"><b>⏰ 約束：${esc(D.when)}に${GOAL}問</b><p class="note">決めた時間にやると習慣になりやすい。<button class="mini" id="whenRe">変える</button></p></div>`;
  return`<div class="when"><b>⏰ いつやる？ 先に決めておこう</b><div class="wchips">${WHENS.map(w=>`<button class="ghost" data-when="${w}">${w}</button>`).join('')}</div><p class="note">「いつ・どこで」を決めておくと、続けやすくなることが研究でわかっています。</p></div>`}
-function testUI(){$('#testSet').hidden=true;return;const t=TODAY(),cur=testOn()?D.test:{w:[],d:t+14};const iso=d=>new Date(d*864e5).toISOString().slice(0,10);
- $('#testSet').innerHTML=`<h2>定期テスト対策</h2><p class="note">テストの範囲（ワールド）と日にちを入れると、今日のクエストが範囲から優先して出て、ホームに「範囲を総ざらい」が出ます。</p><div class="tsel">${W.map(w=>`<label><input type="checkbox" value="${w.id}" ${cur.w.includes(w.id)?'checked':''}>${esc(w.name)}</label>`).join('')}</div><label class="note">テストの日 <input type="date" id="tDate" value="${iso(cur.d)}" min="${iso(t)}"></label><div class="btns"><button class="go" id="tSave">保存</button>${testOn()?'<button class="ghost" id="tClear">対策を終える</button>':''}</div>`}
-function bakUI(){$('#bakSet').innerHTML=`<h2>記録の引っ越し</h2><p class="note">会社のPCと家のスマホなど、別の端末に記録を移せます（このテーマの記録だけ）。</p><div class="btns"><button class="ghost" id="bOut">書き出す（コード）</button>${window.top===window?'<button class="ghost" id="bFile">ファイルで保存</button>':''}<label class="ghost btnlike">ファイルから読み込む<input type="file" id="bIn" accept=".json,application/json" hidden></label></div><textarea class="code" id="bCode" placeholder="ここに書き出したコードが出ます／移したいコードを貼りつけて「読み込む」"></textarea><div class="btns"><button class="ghost" id="bCopy">コピー</button><button class="go" id="bLoad">読み込む</button></div>`}
-const bakCode=()=>'DOPA1:'+SKEY+':'+btoa(unescape(encodeURIComponent(JSON.stringify(D))));
-function bakLoad(txt){try{txt=String(txt).trim();let obj;if(txt.startsWith('DOPA1:')){const[,key,b64]=txt.split(':');if(key!==SKEY&&!confirm('別のテーマの記録のようです。それでも読み込みますか？'))return;obj=JSON.parse(decodeURIComponent(escape(atob(b64))))}else obj=JSON.parse(txt);
- if(!obj||typeof obj!=='object'||!obj.cards)throw 0;if(!confirm('いまの記録を、読み込んだ記録で置きかえます。よろしいですか？'))return;D=obj;for(const k of['cards','traps','log','boss','guard','daily','lseen'])D[k]=D[k]||{};D.mons=D.mons||[];D.sess=D.sess||{start:0,last:0,brk:0};save();banner('記録を読み込みました');home()}catch(e){alert('読み込めませんでした。コードが最後までコピーされているか確かめてください。')}}
+function bakUI(){$('#bakSet').innerHTML=`<h2>記録の引っ越し</h2><p class="note">会社のPCと家のスマホなど、別の端末に記録を移せます。<b>全テーマの記録をまとめて</b>書き出し・読み込みします。</p><div class="btns"><button class="ghost" id="bOut">書き出す（コード）</button>${window.top===window?'<button class="ghost" id="bFile">ファイルで保存</button>':''}<label class="ghost btnlike">ファイルから読み込む<input type="file" id="bIn" accept=".json,application/json" hidden></label></div><textarea class="code" id="bCode" placeholder="ここに書き出したコードが出ます／移したいコードを貼りつけて「読み込む」"></textarea><div class="btns"><button class="ghost" id="bCopy">コピー</button><button class="go" id="bLoad">読み込む</button></div>`}
+// 記録はテーマごとに localStorage の「otona-」で始まるキーにある。引っ越しは全部まとめて行う
+const BAKP='otona-';
+function bakAll(){const t=TODAY(),data={};D.bak=t;save();for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||!k.startsWith(BAKP))continue;try{const v=JSON.parse(localStorage.getItem(k));if(v&&v.cards&&k!==SKEY){v.bak=t;localStorage.setItem(k,JSON.stringify(v))}data[k]=v}catch(e){}}return{v:2,app:'otona-dopashin',at:Date.now(),data}}
+const b64e=u8=>{let s='';for(let i=0;i<u8.length;i+=8192)s+=String.fromCharCode.apply(null,u8.subarray(i,i+8192));return btoa(s)};
+const b64d=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function bakCode(){const json=JSON.stringify(bakAll());if(typeof CompressionStream==='function'){const buf=await new Response(new Blob([json]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer();return'OTONA2:'+b64e(new Uint8Array(buf))}return'OTONA2J:'+b64e(new TextEncoder().encode(json))}
+async function unBak(txt){txt=String(txt).trim().replace(/\s+/g,'');
+ if(txt.startsWith('OTONA2:')){const u8=b64d(txt.slice(7));return JSON.parse(await new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream('gzip'))).text())}
+ if(txt.startsWith('OTONA2J:'))return JSON.parse(new TextDecoder().decode(b64d(txt.slice(8))));
+ if(txt.startsWith('DOPA1:')){const[,key,b64]=txt.split(':');return{v:2,data:{[key]:JSON.parse(new TextDecoder().decode(b64d(b64)))}}}
+ const o=JSON.parse(txt);if(o&&o.v===2&&o.data)return o;if(o&&o.cards)return{v:2,data:{[SKEY]:o}};throw 0}
+async function bakLoad(txt){let o;try{o=await unBak(txt)}catch(e){alert('読み込めませんでした。コードが最後までコピーされているか確かめてください。');return}
+ const ks=Object.keys(o.data||{}).filter(k=>k.startsWith(BAKP)),n=ks.filter(k=>o.data[k]&&o.data[k].cards).length;if(!ks.length){alert('読み込める記録が見つかりませんでした。');return}
+ if(!confirm(`${n} テーマ分の記録を読み込みます。この端末にある同じテーマの記録は置きかわります。よろしいですか？`))return;
+ for(const k of ks){try{localStorage.setItem(k,JSON.stringify(o.data[k]))}catch(e){}}banner('記録を読み込みました');setTimeout(()=>location.reload(),600)}
+// 非同期で作る文字列をコピーする。Safari はタップの直後でないとコピーできないので、ClipboardItem に Promise ごと渡す
+async function copyLater(p){try{if(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write){await navigator.clipboard.write([new ClipboardItem({'text/plain':p.then(t=>new Blob([t],{type:'text/plain'}))})]);banner('コピーしました');return}}catch(e){}copyText(await p)}
 function report(){const t=TODAY(),wk=Object.entries(D.log).filter(([d])=>d>t-7).reduce((a,[,l])=>[a[0]+(l.c||0),a[1]+(l.n||0)],[0,0]),days=Object.entries(D.log).filter(([d,l])=>d>t-7&&l.n).length;
  const rv=Object.entries(D.rv||{}).filter(([d])=>d>t-14).reduce((a,[,r])=>[a[0]+r.c,a[1]+r.n],[0,0]);
  const sks=ALL.filter(sk=>D.sk[sk]&&D.sk[sk].n>=4),weak=sks.map(sk=>[sk,D.sk[sk].c/D.sk[sk].n]).sort((a,b)=>a[1]-b[1]).slice(0,3).filter(x=>x[1]<.8),good=ALL.map(sk=>[sk,mastery(sk)]).filter(x=>x[1]>.3).sort((a,b)=>b[1]-a[1]).slice(0,3);
  const traps=Object.entries(D.traps).sort((a,b)=>b[1]-a[1]).slice(0,3);const d=new Date();
- return`【${document.title}】${d.getMonth()+1}/${d.getDate()}\n・この7日間：${days}日 取り組み、${wk[1]}問（正答率 ${wk[1]?Math.round(wk[0]/wk[1]*100):0}%）\n・連続日数：${streak()}日／レベル ${lvl(D.xp)}\n・定着率（復習の問題をどれだけ覚えていたか・14日）：${rv[1]?Math.round(rv[0]/rv[1]*100)+'%（'+rv[1]+'問）':'まだデータなし'}\n・よく身についている：${good.length?good.map(([s])=>SK[s].name).join('、'):'これから'}\n・つまずき中：${weak.length?weak.map(([s,a])=>SK[s].name+'（'+Math.round(a*100)+'%）').join('、'):'特になし'}\n・よくかかる罠：${traps.length?traps.map(([k,v])=>k+' '+v+'回').join('、'):'特になし'}${Object.keys(D.gap).length?`\n・直している土台：${Object.keys(D.gap).map(k=>SK[k].name).join('、')}`:''}${(()=>{const h=PITS.filter(p=>pitSt(p.id).h).sort((a,b)=>pitSt(b.id).h-pitSt(a.id).h).slice(0,3);return h.length?`\n・よくハマるポイント：${h.map(p=>p.name+' '+pitSt(p.id).h+'回').join('、')}`:''})()}${D.easy?'\n・やさしめモード：オン':''}${testOn()?`\n・定期テスト：あと${D.test.d-t}日（範囲 ${W.filter(w=>D.test.w.includes(w.id)).map(w=>w.name).join('・')}）`:''}`}
+ return`【${document.title}】${d.getMonth()+1}/${d.getDate()}\n・この7日間：${days}日 取り組み、${wk[1]}問（正答率 ${wk[1]?Math.round(wk[0]/wk[1]*100):0}%）\n・連続日数：${streak()}日／レベル ${lvl(D.xp)}\n・定着率（復習の問題をどれだけ覚えていたか・14日）：${rv[1]?Math.round(rv[0]/rv[1]*100)+'%（'+rv[1]+'問）':'まだデータなし'}\n・よく身についている：${good.length?good.map(([s])=>SK[s].name).join('、'):'これから'}\n・つまずき中：${weak.length?weak.map(([s,a])=>SK[s].name+'（'+Math.round(a*100)+'%）').join('、'):'特になし'}\n・よくかかる罠：${traps.length?traps.map(([k,v])=>k+' '+v+'回').join('、'):'特になし'}${Object.keys(D.gap).length?`\n・直している土台：${Object.keys(D.gap).map(k=>SK[k].name).join('、')}`:''}${(()=>{const h=PITS.filter(p=>pitSt(p.id).h).sort((a,b)=>pitSt(b.id).h-pitSt(a.id).h).slice(0,3);return h.length?`\n・よくハマるポイント：${h.map(p=>p.name+' '+pitSt(p.id).h+'回').join('、')}`:''})()}${D.easy?'\n・やさしめモード：オン':''}`}
 function repUI(){const t=TODAY(),rv=Object.entries(D.rv||{}).filter(([d])=>d>t-14).reduce((a,[,r])=>[a[0]+r.c,a[1]+r.n],[0,0]);
  $('#repBox').innerHTML=`<h2>学習レポート</h2><div class="kv"><div><b class="good">${rv[1]?Math.round(rv[0]/rv[1]*100)+'%':'—'}</b><span>定着率（復習で覚えていた割合・14日）</span></div></div><p class="rep" id="repT">${esc(report())}</p><div class="btns"><button class="go" id="repCopy">レポートをコピー</button></div><p class="note">LINE やメールに貼りつけて送れます。名前などの個人情報は含まれません。</p>`}
 async function copyText(txt){try{await navigator.clipboard.writeText(txt);banner('コピーしました')}catch(e){const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');banner('コピーしました')}catch(_){}ta.remove()}}
@@ -1491,14 +1468,14 @@ document.addEventListener('click',e=>{const wEl=e.target.closest('[data-w]');if(
  if(b.dataset.play!==undefined){const k=b.dataset.play,q=k===''?run.q:run.miss[+k],el=k===''?($('#fb').hidden?$('#qq'):$('#fbE')):b.closest('.rv');return speak(q.say,{force:true,slow:!!b.dataset.slow,el})}
  if(b.dataset.rate){D.rate=b.dataset.rate;save();voiceUI();return speak('Hello! Let\'s study English together.',{force:true,el:$('#vtest')})}
  switch(b.id){case'daily':start('daily');break;case'more':start('weak');break;case'mTA':start('ta');break;case'mDex':dex();break;case'mSt':stats();break;
- case'pet':tone(880,.1);tone(1175,.12,'triangle',.1,.08);b.querySelector('.mon')?.animate([{transform:'translateY(0)'},{transform:'translateY(-18px) rotate(-8deg)'},{transform:'translateY(0)'}],{duration:420});break;
- case'nx':afterFb();break;case'wsub':writeCheck();break;case'whenRe':delete D.when;save();$('#voiceS').classList.contains('on')?whenUI():home();break;case'tGo':start('test');break;case'mSecret':showSecret();break;case'mGloss':glossPanel();break;case'tShort':panel('🎬 ショート',shList());break;case'shX':case'shDone':shClose();break;case'shPause':case'shStage':shPause();break;case'shPrev':shSkip(-1);break;case'shNext':shSkip(1);break;case'tPit':case'pitBack':panel('🚧 ハマりポイント図鑑',pitDex());break;case'tMock':panel('🏁 実戦模試',examHtml());break;case'tDiag':panel('🩺 つまずき診断',diagHome().replace('tlink','go'));break;case'tTest':if(testOn())panel('📅 定期テスト',testHtml());else{voiceUI();planUI();easyUI();whenUI();testUI();bakUI();show('voiceS');setTimeout(()=>$('#testSet').scrollIntoView({behavior:'smooth'}),100)}break;case'mNature':showNature();break;case'safeCopy':D.bak=TODAY();save();copyText(bakCode());home();break;case'safeLater':D.iosHide=TODAY()+3;if(!RISKY||D.total>=30)D.bak=TODAY()-(RISKY||EMBED?4:23);save();home();break;case'mockGo':start('mock');break;case'diagGo':start('diag');break;case'dunno':if(run&&!run.lock&&run.mode==='diag')judge(false,$('#qc'),null);break;case'easyTg':D.easy=!D.easy;save();easyUI();banner(D.easy?'やさしめモードをオンにしました':'やさしめモードをオフにしました');break;case'easyOn':D.easy=true;save();b.outerHTML='<p class="note">✓ やさしめモードをオンにしました</p>';break;
- case'pSave':{const p=planGet();p.name=$('#pName').value.trim();p.target=Math.max(0,Math.min(500,+$('#pTarget').value||0));p.nai={};document.querySelectorAll('#planSet .nv').forEach(x=>{const v=Math.max(0,Math.min(5,parseInt(x.value)||0));(p.nai[x.dataset.y]=p.nai[x.dataset.y]||[])[+x.dataset.i]=v||''});planSet(p);$('#pSum').textContent=`内申点 ${naiSum(p)} / 135`;banner('合格プランを保存しました');break}case'tSetGo':voiceUI();easyUI();testUI();bakUI();show('voiceS');setTimeout(()=>$('#testSet').scrollIntoView({behavior:'smooth'}),100);break;
- case'tSave':{const w=[...document.querySelectorAll('#testSet input[type=checkbox]:checked')].map(x=>x.value),v=$('#tDate').value;if(!w.length||!v){banner('範囲とテストの日を選んでください');break}const[y,mo,da]=v.split('-').map(Number);D.test={w,d:Math.floor(Date.UTC(y,mo-1,da)/864e5)};save();banner('📅 定期テスト対策をセットしました');home();break}
- case'tClear':delete D.test;save();testUI();banner('対策を終えました');break;
- case'bOut':D.bak=TODAY();save();$('#bCode').value=bakCode();$('#bCode').select();break;case'bCopy':D.bak=TODAY();save();copyText($('#bCode').value||bakCode());break;case'bLoad':bakLoad($('#bCode').value);break;
- case'bFile':{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:'application/json'}));a.download='dopashin-'+SKEY+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);break}
- case'repCopy':copyText(report());break;case'spM':speakGo();break;case'spL':speak(run.q.target,{force:true,el:$('#spT')});break;case'spSkip':if(!run.lock){$('#spM').disabled=true;judge(false,$('#spT'),null)}break;case'mVoice':voiceUI();planUI();easyUI();whenUI();testUI();bakUI();show('voiceS');break;case'tHome':home();break;case'lGo':closeLesson(true);break;case'lClose':closeLesson(false);break;case'snd2':D.snd=!D.snd;save();voiceUI();break;case'vtry':speak('Hello! Let\'s study English together.',{force:true,el:$('#vtest')});break;case'back4':home();break;case'isub':submitInput();break;
+ 
+ case'nx':afterFb();break;case'wsub':writeCheck();break;case'whenRe':delete D.when;save();$('#voiceS').classList.contains('on')?whenUI():home();break;case'mSecret':showSecret();break;case'mGloss':glossPanel();break;case'tShort':panel('🎬 ショート',shList());break;case'shX':case'shDone':shClose();break;case'shPause':case'shStage':shPause();break;case'shPrev':shSkip(-1);break;case'shNext':shSkip(1);break;case'tPit':case'pitBack':panel('🚧 ハマりポイント図鑑',pitDex());break;case'tMock':panel('🏁 実戦模試',examHtml());break;case'tDiag':panel('🩺 つまずき診断',diagHome().replace('tlink','go'));break;case'safeCopy':copyLater(bakCode()).then(home);break;case'safeLater':D.iosHide=TODAY()+3;if(!RISKY||D.total>=30)D.bak=TODAY()-(RISKY||EMBED?4:23);save();home();break;case'mockGo':start('mock');break;case'diagGo':start('diag');break;case'dunno':if(run&&!run.lock&&run.mode==='diag')judge(false,$('#qc'),null);break;case'easyTg':D.easy=!D.easy;save();easyUI();banner(D.easy?'やさしめモードをオンにしました':'やさしめモードをオフにしました');break;case'easyOn':D.easy=true;save();b.outerHTML='<p class="note">✓ やさしめモードをオンにしました</p>';break;
+ 
+ 
+ 
+ case'bOut':bakCode().then(c=>{$('#bCode').value=c;$('#bCode').select()});break;case'bCopy':copyLater($('#bCode').value?Promise.resolve($('#bCode').value):bakCode());break;case'bLoad':bakLoad($('#bCode').value);break;
+ case'bFile':{const a=document.createElement('a');const dt=new Date(),ymd=`${dt.getFullYear()}${String(dt.getMonth()+1).padStart(2,'0')}${String(dt.getDate()).padStart(2,'0')}`;a.href=URL.createObjectURL(new Blob([JSON.stringify(bakAll())],{type:'application/json'}));a.download=`otona-dopashin-${ymd}.json`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);break}
+ case'repCopy':copyText(report());break;case'spM':speakGo();break;case'spL':speak(run.q.target,{force:true,el:$('#spT')});break;case'spSkip':if(!run.lock){$('#spM').disabled=true;judge(false,$('#spT'),null)}break;case'mVoice':voiceUI();easyUI();whenUI();bakUI();show('voiceS');break;case'tHome':home();break;case'lGo':closeLesson(true);break;case'lClose':closeLesson(false);break;case'snd2':D.snd=!D.snd;save();voiceUI();break;case'vtry':speak('Hello! Let\'s study English together.',{force:true,el:$('#vtest')});break;case'back4':home();break;case'isub':submitInput();break;
  case'oc':{const q=run.q;if(run.lock||run.sel.length!==q.words.length)break;const sa=run.sel.map(k=>q.words[k]);$('#oa').innerHTML=q.sep?bl(sa.join(q.sep)):bl(cap(sa.join(' '))+q.ansH.slice(-1));judge(sa.join('\u0001')===q.toks.join('\u0001'),$('#oa'),null);$('#oc').disabled=true;break}
  case'quit':clearInterval(timer);if(run){run.done=true;save()}try{speechSynthesis.cancel()}catch(e){}home();break;
  case'again':if(run.mode==='relay'){relayGo();break}start(run.mode==='daily'?'weak':run.mode,run.arg);break;case'home2':case'back':case'back2':case'back3':home();break;
@@ -1529,7 +1506,7 @@ const HS={st:['home'],hd:0,skip:0,fwd:[],ok:true,q:false};
 try{HS.hd=(history.state&&history.state.dopa)||0;if(!history.state)history.replaceState({dopa:0},'')}catch(e){HS.ok=false}
 const HOV=['#modal','#shortS','#lesson'];
 const hOpen=s=>{const el=$(s);return!!el&&!el.hidden};
-const HREN={home:()=>home(),world:()=>curW?world(curW):home(),dex:()=>dex(),stats:()=>stats(),voiceS:()=>{voiceUI();planUI();easyUI();whenUI();testUI();bakUI();show('voiceS')}};
+const HREN={home:()=>home(),world:()=>curW?world(curW):home(),dex:()=>dex(),stats:()=>stats(),voiceS:()=>{voiceUI();easyUI();whenUI();bakUI();show('voiceS')}};
 function hScr(id){const s=HS.st;if(id==='home'){HS.st=['home'];return}
  if((id==='result'||id==='play')&&(s[s.length-1]==='play'||s[s.length-1]==='result'))s.pop();
  const i=s.indexOf(id);if(i>=0)s.length=i+1;else s.push(id);hQ()}
@@ -1553,8 +1530,8 @@ addEventListener('popstate',e=>{if(!HS.ok)return;if(HS.skip){HS.skip--;return}
 new MutationObserver(hQ).observe(document.body,{attributes:true,attributeFilter:['hidden'],subtree:true});
 
 // ---------- 今日の5分（入口ページで組んだ、テーマをまたぐリレー）----------
-// dopa-relay = {d:日, steps:[{key,href,name,n}], i:次にやる番号}。各テーマでは「今日のクエスト」と同じ選び方で n 問だけ出す
-const RKEY='dopa-relay';
+// otona-relay = {d:日, steps:[{key,href,name,n}], i:次にやる番号}。各テーマでは「今日のクエスト」と同じ選び方で n 問だけ出す
+const RKEY='otona-relay';
 const relayGet=()=>{try{const r=JSON.parse(localStorage.getItem(RKEY));return r&&r.d===TODAY()&&Array.isArray(r.steps)?r:null}catch(e){return null}};
 const relaySet=r=>{try{localStorage.setItem(RKEY,JSON.stringify(r))}catch(e){}};
 // クエストを終えたら次へ進める（いまのテーマの番のときだけ。開き直しても二重に進まない）

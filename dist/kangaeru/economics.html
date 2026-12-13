@@ -143,13 +143,13 @@ button:disabled{opacity:.45;cursor:default}
 .icon{min-height:40px;padding:var(--space-1) var(--space-3);font-size:var(--fs-s);background:var(--color-scrim-light);color:var(--color-on-strong);box-shadow:none;border-radius:var(--radius-pill)}
 .band .tag{margin:var(--space-1) 0 0;font-size:var(--fs-s);color:var(--band-fg-muted)}
 .portal{display:inline-block;margin-top:var(--space-1);font-size:var(--fs-s);font-weight:700;color:var(--color-accent)}
-.partner{display:grid;grid-template-columns:120px minmax(0,1fr);gap:var(--space-3);align-items:center;margin-top:var(--space-3)}
-.pet{width:120px;height:120px;padding:0;background:none;box-shadow:none;min-height:0}
-.pet .mon{width:120px;height:120px;animation:bob 3s ease-in-out infinite}
+
+
+
 @keyframes bob{50%{transform:translateY(-4px)}}
 .bubble{position:relative;margin:0;background:var(--color-surface);color:var(--color-text);border-radius:var(--radius-l);padding:var(--space-3) var(--space-4);font-weight:700;font-size:var(--fs-base);line-height:1.55}
 .bubble::before{content:"";position:absolute;left:-8px;top:22px;border:8px solid transparent;border-right-color:var(--color-on-strong);border-left:0}
-.petname{margin:var(--space-2) 0 0 var(--space-1);font-size:var(--fs-xs);color:var(--band-fg-muted)}
+
 .lvrow{display:flex;align-items:baseline;gap:var(--space-3);margin-top:var(--space-4);flex-wrap:wrap}.lvrow .dg{font-size:var(--fs-2xl);color:var(--color-on-strong)}
 .lvt{font-weight:var(--fw-bold)}.xptx{margin-left:auto;font-size:var(--fs-xs);color:var(--band-fg-muted)}
 .xpbar{height:10px;border-radius:var(--radius-pill);background:var(--color-scrim-light);overflow:hidden;margin-top:var(--space-2)}.xpbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--color-accent),var(--color-accent));border-radius:var(--radius-pill);transition:width .5s}
@@ -183,7 +183,7 @@ button:disabled{opacity:.45;cursor:default}
 .tag{margin:0;font-size:var(--fs-s);color:var(--color-text-muted);font-weight:700}
 .wname{font-size:clamp(24px,7.5vw,34px);white-space:nowrap}
 .bosscard{display:grid;grid-template-columns:120px minmax(0,1fr);gap:var(--space-3);align-items:center;padding:var(--space-4);border-radius:var(--radius-l);background:var(--band-bg);color:var(--band-fg)}
-.bosspic .mon{width:120px;height:120px}
+
 .bossinfo b{font-size:var(--fs-l);font-weight:var(--fw-bold)}.bossinfo p{margin:var(--space-1) 0 var(--space-3);font-size:var(--fs-s);color:var(--band-fg-muted)}
 .skill{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--space-2) var(--space-3);align-items:center;padding:var(--space-4) var(--space-5);margin-bottom:var(--space-3);background:var(--color-surface);border-radius:var(--radius-l);box-shadow:none}
 .skill b{font-size:var(--fs-base)}.skill small{display:block;color:var(--color-text-muted);font-size:var(--fs-xs);font-weight:700}
@@ -196,8 +196,8 @@ button:disabled{opacity:.45;cursor:default}
 .bar{height:14px;border-radius:var(--radius-pill);background:var(--color-surface-sunken);overflow:hidden;flex:1}
 .bar i{display:block;height:100%;width:0;background:var(--color-success);border-radius:var(--radius-pill);transition:width .4s}
 #cnt{font-size:var(--fs-base);white-space:nowrap;color:var(--color-text-muted)}
-.minipet{width:44px;height:44px;flex:none}.minipet .mon{width:44px;height:44px}
-.minipet.yay .mon{animation:yay .5s}.minipet.oops .mon{animation:oops .5s}
+
+
 @keyframes yay{40%{transform:translateY(-10px) scale(1.08)}}@keyframes oops{25%,75%{transform:rotate(-10deg)}50%{transform:rotate(10deg)}}
 .dots{display:flex;flex-wrap:wrap;gap:var(--space-1);margin:var(--space-2) 0 0;min-height:8px}.dots i{width:8px;height:8px;border-radius:50%;background:var(--color-success)}.dots i.x{background:var(--color-danger)}
 .hud{display:flex;justify-content:space-between;align-items:center;min-height:36px;margin:var(--space-1) 0}
@@ -242,7 +242,7 @@ sup{font-size:.6em}
 @keyframes cf{to{transform:translate(var(--x),var(--y)) rotate(400deg);opacity:0}}
 /* ボス */
 .bhud{display:grid;grid-template-columns:88px minmax(0,1fr);gap:var(--space-3);align-items:center;margin-top:var(--space-3);background:var(--band-bg);color:var(--color-on-strong);border-radius:var(--radius-l);padding:var(--space-2) var(--space-3)}
-.bpic .mon{width:88px;height:88px}.bpic.hit .mon{animation:hit .35s}.bpic.atk .mon{animation:atk .4s}
+
 @keyframes hit{25%{transform:translateX(8px) rotate(6deg);filter:brightness(1.8)}75%{transform:translateX(-5px)}}
 @keyframes atk{40%{transform:scale(1.2) translateY(6px)}}
 .bstat b{font-size:var(--fs-base)}.bar.hp{height:14px;margin:var(--space-2) 0;background:var(--color-scrim-light)}.bar.hp i{background:var(--color-danger)}
@@ -270,7 +270,7 @@ sup{font-size:.6em}
 .lbtn{display:flex;flex-direction:column;align-items:center;gap:var(--space-1);min-width:140px;min-height:96px;background:var(--color-accent);color:var(--color-on-accent);box-shadow:none;border-radius:var(--radius-l)}.lbtn .spk{width:40px;height:40px}
 /* ---------- 結果 ---------- */
 .res{text-align:center;padding:var(--space-8) var(--space-5);background:var(--band-bg);color:var(--band-fg);border-radius:var(--radius-l);position:relative;overflow:hidden}
-.res .mon{width:130px;height:130px}
+
 .res .big{font-size:clamp(52px,16vw,80px);line-height:1}
 .res .stars{font-size:var(--fs-4xl);margin:var(--space-2) 0;color:var(--color-accent)}
 .res p{font-weight:700;margin:var(--space-2) 0}.res .note{color:var(--band-fg-muted)}
@@ -280,13 +280,12 @@ sup{font-size:.6em}
 /* ---------- モーダル ---------- */
 .modal{position:fixed;inset:0;background:var(--color-overlay);display:grid;place-items:center;padding:var(--page-pad);z-index:40}
 .mbox{max-width:420px;width:100%;padding:var(--space-6);text-align:center;background:var(--color-surface);border-radius:var(--radius-l);animation:pop .35s}
-.mbox .mon{width:170px;height:170px}.mbox h2{font-size:var(--fs-2xl)}.mbox p{font-weight:700;margin:var(--space-2) 0}
-.rar{display:inline-block;padding:2px var(--space-3);border-radius:var(--radius-pill);font-weight:var(--fw-bold);font-size:var(--fs-xs);color:var(--color-on-accent)}
-.rar.N{background:var(--color-surface-sunken)}.rar.R{background:var(--color-info-soft)}.rar.SR{background:linear-gradient(90deg,var(--color-accent-soft),var(--color-accent-soft),var(--color-accent-soft))}.rar.BOSS{background:var(--color-danger-soft)}.rar.G{background:var(--color-success-soft)}
-/* ---------- 図鑑・記録・設定 ---------- */
-.dexg{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:var(--space-3)}
-.dx{padding:var(--space-2);text-align:center;background:var(--color-surface);border-radius:var(--radius-l)}.dx .mon{width:100%;height:auto;aspect-ratio:1}.dx b{display:block;font-size:var(--fs-s)}.dx small{display:block;font-size:var(--fs-2xs);color:var(--color-text-muted)}
-.dx.lock .mon{filter:grayscale(1) brightness(.4);opacity:.25}
+.mbox h2{font-size:var(--fs-2xl)}.mbox p{font-weight:700;margin:var(--space-2) 0}
+
+
+
+
+
 .st{padding:var(--space-4);margin-bottom:var(--space-4);background:var(--color-surface);border-radius:var(--radius-l)}.st h2{font-size:var(--fs-l);margin-bottom:var(--space-2)}
 .heat svg{width:100%;height:auto;display:block}
 .row{display:grid;grid-template-columns:8.5em minmax(0,1fr) 5.5em;gap:var(--space-3);align-items:center;font-size:var(--fs-s);font-weight:700;padding:var(--space-3) 0}
@@ -296,7 +295,7 @@ sup{font-size:.6em}
 .vsel{width:100%;min-height:48px;font:inherit;font-size:var(--fs-base);border:0;border-radius:var(--radius-l);background:var(--color-surface-sunken);color:var(--color-text);padding:var(--space-2) var(--space-3)}
 .rates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-2)}.rates button.on{background:var(--band-bg);color:var(--color-on-strong);box-shadow:none}
 .vtest{font-size:var(--fs-xl);font-weight:var(--fw-bold);text-align:center;margin:var(--space-4) 0}
-@media(max-width:380px){.row{grid-template-columns:7em minmax(0,1fr) 4.8em;font-size:var(--fs-xs)}.partner{grid-template-columns:96px minmax(0,1fr)}.pet,.pet .mon{width:96px;height:96px}}
+@media(max-width:380px){.row{grid-template-columns:7em minmax(0,1fr) 4.8em;font-size:var(--fs-xs)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* ---------- ミニレッスン ---------- */
 .lesson{position:fixed;inset:0;z-index:35;background:var(--color-overlay);overflow:auto;padding:var(--page-pad);display:grid;align-items:end}
@@ -341,7 +340,7 @@ span.a-pop{display:inline-block}
 .chips.col{flex-direction:column;align-items:center}
 .chips.lab{gap:var(--space-2);font-size:var(--fs-xl)}.chips.lab .cp{display:inline-flex;flex-direction:column;align-items:center;line-height:1.15;padding:var(--space-2) var(--space-3)}.cp small{font-size:.5em;font-weight:800;opacity:.75;margin-top:2px;letter-spacing:0}.cp.hot{box-shadow:0 0 0 3px var(--color-danger)}.cp.q{background:none;padding:var(--space-2) 2px}
 .jline{text-align:center;font-weight:800;font-size:var(--fs-base);margin-top:var(--space-1);color:var(--color-text-muted,inherit);opacity:.85}
-.ptab{width:100%;border-collapse:separate;border-spacing:3px;font-weight:800;font-size:var(--fs-m);text-align:center}.ptab th{font-size:var(--fs-2xs);opacity:.7}.ptab td{background:var(--color-surface-sunken);border-radius:var(--radius-s);padding:var(--space-2) 2px}.ptab td.on{background:var(--color-danger);color:var(--color-on-strong);animation:apop .5s both}.ptab tr.on td:not(.on){background:var(--color-accent);color:var(--color-on-accent)}.ptab td.c{background:none;font-size:var(--fs-xs)}
+
 /* つづりの変化 */
 .spell{font-size:clamp(30px,9vw,40px);font-weight:var(--fw-bold);text-align:center;letter-spacing:.04em;padding:var(--space-3) 0}
 .sp-del{color:var(--color-danger);text-decoration:line-through;text-decoration-thickness:4px;opacity:.7}
@@ -394,7 +393,7 @@ span.a-pop{display:inline-block}
 .spB{display:grid;grid-template-columns:1fr 2fr;gap:var(--space-3)}.spB button{min-height:58px;font-size:var(--fs-l)}#spM.rec{animation:apop .8s ease-in-out infinite alternate}
 .spS{justify-self:center;font-size:var(--fs-m);min-height:40px;padding:0 var(--space-5)}.sres{text-align:center}.sres b{font-size:var(--fs-3xl)}.sres .good{color:var(--color-success)}.sres .bad{color:var(--color-danger)}
 .sw{display:block;font-size:var(--fs-xl);font-weight:var(--fw-bold);line-height:1.6}.sOk{color:var(--color-success)}.sNg{color:var(--color-danger);text-decoration:underline wavy}.micout{display:block;margin-top:var(--space-2)}
-.credit{margin:var(--space-5) 0 var(--space-1);text-align:center;font-size:var(--fs-2xs);opacity:.55}.credit a{color:inherit}
+
 .mis{display:grid;gap:var(--space-3);background:var(--color-surface);border-radius:var(--radius-l);padding:var(--space-4) var(--space-5);box-shadow:none}.mrow{display:grid;grid-template-columns:22px 1fr 70px 38px;align-items:center;gap:var(--space-2);font-weight:800;font-size:var(--fs-m)}
 .mchk{width:22px;height:22px;border-radius:50%;border:2px solid var(--color-border);display:grid;place-items:center;font-size:var(--fs-s)}.mrow.ok .mchk{background:var(--color-success);border-color:var(--color-success);color:var(--color-on-strong)}.mrow.ok .mlab{opacity:.6;text-decoration:line-through}
 .mbar{height:8px;border-radius:var(--radius-xs);background:var(--color-border);overflow:hidden}.mbar i{display:block;height:100%;background:var(--color-accent-strong,var(--color-accent-strong))}.mn{font-size:var(--fs-xs);text-align:right;opacity:.8}.mis .note{margin:2px 0 0}
@@ -406,14 +405,14 @@ span.a-pop{display:inline-block}
 .tlink{display:block;margin:0 0 var(--space-3) auto;font-size:var(--fs-s);min-height:36px;padding:0 var(--space-4)}
 .wchips{display:flex;flex-wrap:wrap;gap:var(--space-2);margin:var(--space-2) 0}.wchips button{min-height:40px;padding:0 var(--space-4);border-radius:var(--radius-pill);font-weight:800}.wchips button.on{background:var(--color-accent-strong,var(--color-accent-strong));color:var(--color-text)}
 .when{background:var(--color-surface);border-radius:var(--radius-l);padding:var(--space-4) var(--space-5);margin:var(--space-4) 0;box-shadow:none}.when b{font-size:var(--fs-base)}.when .note{margin:var(--space-1) 0 0}
-.tsel{display:grid;gap:var(--space-2);margin:var(--space-2) 0}.tsel label{display:flex;gap:var(--space-2);align-items:center;font-weight:800;font-size:var(--fs-m)}.tsel input{width:20px;height:20px}
+
 .st textarea.code{width:100%;min-height:90px;font-size:var(--fs-2xs);font-family:var(--font-mono);border-radius:var(--radius-m);border:2px solid var(--color-border);background:var(--color-bg);color:var(--color-text);padding:var(--space-2)}
 .st .btns{display:flex;flex-wrap:wrap;gap:var(--space-2);margin:var(--space-2) 0}.st .btns button,.st .btns label{min-height:44px}
 .rep{white-space:pre-wrap;font-size:var(--fs-s);line-height:1.7;background:var(--color-bg);border-radius:var(--radius-m);padding:var(--space-3) var(--space-3);border:2px solid var(--color-border)}
 .kv .good{color:var(--color-success)}
 .tcard.exam{background:linear-gradient(135deg,var(--color-info-soft),var(--color-success-soft))}.spk2{width:100%;height:60px;display:block;margin:var(--space-1) 0}
-.pin{display:block;width:100%;margin:var(--space-1) 0 var(--space-2);font:inherit;font-size:var(--fs-base);padding:var(--space-2) var(--space-3);border-radius:var(--radius-m);border:2px solid var(--color-border);background:var(--color-bg);color:var(--color-text)}
-.ptab.nai td,.ptab.nai th{padding:2px;font-size:var(--fs-2xs);text-align:center}.ptab.nai .nv{width:100%;max-width:30px;font:inherit;font-size:var(--fs-base);text-align:center;border:1px solid var(--color-border);border-radius:var(--radius-s);padding:var(--space-1) 0;background:var(--color-bg);color:var(--color-text)}
+
+
 #ch button.pick{box-shadow:inset 0 0 0 3px var(--color-focus)}
 #resC .st{color:var(--color-text);background:var(--color-surface)}#resC .st h2{color:var(--color-text)}
 .tcard.safe{background:linear-gradient(135deg,var(--color-info-soft),var(--color-accent-soft))}.steps2{margin:var(--space-2) 0;padding-left:var(--space-5);font-size:var(--fs-s);font-weight:700;line-height:1.7}
@@ -455,15 +454,14 @@ span.a-pop{display:inline-block}
 p.back{color:var(--color-text-warning);font-weight:800}
 .easyl{padding-left:var(--space-5);margin:var(--space-2) 0 var(--space-3)}
 .easyl li{margin:3px 0}
-/* この教科ってどんな教科？ */
-.ntype{margin:0 0 var(--space-2);font-weight:800;line-height:1.6}
-.ntype span{display:inline-block;background:var(--band-bg);color:var(--color-on-strong);border-radius:var(--radius-m);padding:2px var(--space-3);margin-right:var(--space-2);font-size:var(--fs-m)}
-.nh{margin:var(--space-4) 0 var(--space-2);font-size:var(--fs-base)}
-.nlist{margin:0;padding-left:var(--space-5);line-height:1.6;font-weight:600}
-.nlist li{margin:var(--space-1) 0}
-.nh.care{color:var(--color-danger-strong)}
-.nlist.care li::marker{color:var(--color-danger)}
-.nh.tip{color:var(--color-success-strong)}
+
+
+
+
+
+
+
+
 /* ホームの整理：ミッションは1行、ほかの遊び方はタイル */
 .misd{margin:var(--space-3) 0 0;background:var(--color-surface);border-radius:var(--radius-l);box-shadow:none}
 .misd summary{display:flex;align-items:center;gap:var(--space-3);padding:var(--space-3) var(--space-4);min-height:44px;font-weight:800;font-size:var(--fs-m);cursor:pointer;list-style:none}
@@ -572,7 +570,7 @@ h1,h2,.subj,.sec,.res h2{font-family:var(--font-heading);font-weight:var(--fw-bo
 .band{background:var(--band-bg);color:var(--band-fg)}
 .band::before{display:none}
 .band .wrap{padding-top:var(--space-6);padding-bottom:var(--space-8)}
-.band .tag,.petname{color:var(--band-fg-muted)}
+.band .tag{color:var(--band-fg-muted)}
 .band .tag{margin-top:var(--space-2);line-height:var(--lh-base)}
 .portal,.chip-streak{color:var(--color-accent)}
 .icon{background:var(--color-scrim-light)}
@@ -586,17 +584,17 @@ button{border-radius:var(--btn-radius)}
 .tile.short,.tile.ta,.mode.ta{background:var(--band-bg);color:var(--band-fg)}
 .why{border-radius:var(--card-radius);border-width:1px}
 .bosscard,.res{border-radius:var(--card-radius)}
-.partner{grid-template-columns:56px minmax(0,1fr);gap:var(--space-3);margin-top:var(--space-5)}
-.pet,.pet .mon{width:56px;height:56px}
-.pet .mon{animation:none}
+
+
+
 .bubble{border-radius:var(--radius-m);font-weight:var(--fw-regular);font-size:var(--fs-m);background:var(--color-surface);color:var(--color-text);padding:var(--space-3) var(--space-4)}
 .lvrow{margin-top:var(--space-5)}.lvrow .dg{font-size:var(--fs-l)}
 .xpbar{height:6px;margin-top:var(--space-2)}
 .xpbar i{background:var(--color-accent)}
-.qtag,.rar{border-radius:var(--tag-radius)}
+.qtag{border-radius:var(--tag-radius)}
 #misBox,#nextBox{margin-top:var(--space-4)}
 .map{margin-top:var(--space-2)}
-@media(max-width:380px){:root{--page-pad:var(--space-4);--card-pad:var(--space-4)}.partner{grid-template-columns:48px minmax(0,1fr)}.pet,.pet .mon{width:48px;height:48px}}
+@media(max-width:380px){:root{--page-pad:var(--space-4);--card-pad:var(--space-4)}}
 
 /* 用語ガイド：解説の下の用語メモと、用語集 */
 .gloss{margin-top:var(--space-2);border-radius:var(--radius-l);background:var(--color-surface);border:1px solid var(--color-border);padding:0 var(--space-3)}
@@ -619,6 +617,11 @@ button{border-radius:var(--btn-radius)}
 .libl b{font-size:var(--fs-m)}.libl small{font-size:var(--fs-s);color:var(--color-text-muted)}
 .libl .seal svg{width:32px;height:32px;display:block}.libl .lock b{color:var(--color-text-muted)}
 #dexB .glq{margin-top:var(--space-2)}
+/* 設定：ファイル読み込みのラベルをボタンと同じ見た目に。「いつやる？」は設定のカードの中では枠を付けない */
+.btnlike{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:var(--space-2) var(--space-4);border-radius:var(--btn-radius);font-weight:var(--fw-bold);cursor:pointer}
+.when.flat{border:0}
+/* 幅の狭いスマホ（iPhone SE など）：今日のクエストの円と余白を小さくして、見出しを1行に収める */
+@media (max-width:360px){#daily.daily{grid-template-columns:48px minmax(0,1fr) auto;gap:var(--space-3);padding:var(--space-4)}#daily .ring svg{width:48px;height:48px}#daily b{font-size:var(--fs-base);white-space:nowrap}#daily .go-pill{padding:var(--space-2) var(--space-3)}}
 </style></head><body>
 
 <section id="home" class="scr on">
@@ -629,7 +632,7 @@ button{border-radius:var(--btn-radius)}
 <div class="lvrow"><span class="dg" id="lvN">Lv.1</span><span id="lvT" class="lvt"></span><span id="xpTx" class="xptx"></span></div><div class="xpbar"><i id="xpB"></i></div>
 </div></div>
 <div class="wrap paper">
-<button id="daily" class="daily"><span id="dRing" class="ring"></span><span class="dtx"><b id="dTitle">今日のクエスト</b><span id="dSub"></span></span><span class="go-pill">出発</span></button>
+<button id="daily" class="daily"><span id="dRing" class="ring"></span><span class="dtx"><b id="dTitle">今日のクエスト</b><span id="dSub"></span></span><span class="go-pill">始める</span></button>
 <div id="misBox"></div>
 <button id="more" class="more" hidden>おかわり：苦手を10問</button>
 <div id="nextBox"></div>
@@ -644,7 +647,7 @@ button{border-radius:var(--btn-radius)}
 <div class="bosscard"><div id="bossPic" class="bosspic"></div><div class="bossinfo"><b id="bossName"></b><p id="bossTx"></p><button id="bossGo" class="go red">まとめ問題に挑む</button></div></div>
 <div id="why" hidden></div>
 <h2 class="sec">スキル</h2><div id="skills"></div>
-<p class="note">★は「どれだけ長く覚えていられるか」の目安です。特訓で正解すると、次に出す日がのびていきます。</p>
+<p class="note">★は「どれだけ長く覚えていられるか」の目安です。練習で正解すると、次に出す日がのびていきます。</p>
 </div></section>
 
 <section id="play" class="scr"><div class="wrap">
@@ -686,10 +689,8 @@ button{border-radius:var(--btn-radius)}
 <div class="top"><h1 class="wname">設定</h1><button id="back4" class="mini">戻る</button></div>
 <div class="st"><h2>音</h2><button id="snd2" class="ghost wide"></button><p class="note">効果音と英語の読み上げをまとめてオン・オフします。</p></div>
 <div id="vB"></div>
-<div class="st" id="planSet" hidden></div>
 <div class="st" id="easySet"></div>
 <div class="st" id="whenSet"></div>
-<div class="st" id="testSet"></div>
 <div class="st" id="bakSet"></div>
 </div></section>
 
@@ -893,14 +894,14 @@ deck('zu','図を読む',[
  ['ec:qf1',()=>V(Q(L("図は、ある商品の需要曲線が右に動いたところ。供給が変わらないとき、何が起きる？"),"価格が上がり、取引される量も増える",sh(["価格が下がる","何も変わらない","価格は上がるが、取引される量は減る"]),"新しい需要曲線と供給曲線の交点は、右上に動きます。 品薄の人気商品に高値がつくのも同じしくみです。<br><span class=\"small\">✕ 「価格が下がる」：需要が増えると、価格は上がる方向です。</span><br><span class=\"small\">✕ 「何も変わらない」：交点が動きます。</span><br>→ <b>価格が上がり、取引される量も増える</b>"),{q:OF[5][1],e:oFig(5)})]
 ]);
 
-bank("be","経済学の考え方","ある選択をしたとき、選ばなかった選択肢のうち最も価値の高いものから得られたはずの利益を何という？|機会費用|比較優位,日本銀行,累進課税|1時間残業する機会費用は、その1時間で家族と過ごせた時間や、勉強できた時間です。\nすでに払って取り戻せない費用（サンクコスト）について、経済学で合理的とされる考え方は？|これからの判断では無視し、今後の費用と利益だけで決める|払った分を取り戻すまで続ける,払った額が大きいほど続けるべき,払った額を、これからの費用に足して判断する|「ここまでかけたから」で続けると、損が広がりやすくなります。 開発プロジェクトの中止判断でもよく問題になります。<br><span class=\"small\">✕ 「払った分を取り戻すまで続ける」：これがサンクコストの誤り（コンコルド効果）です。</span><br><span class=\"small\">✕ 「払った額が大きいほど続けるべき」：取り戻せない費用は、続けるかどうかの理由になりません。</span>\n同じものを1つ多く手に入れたときの満足の増え方は、量が増えるほど小さくなる。これを限界効用（　　）の法則という （　　）に入ることばは？|逓減|昼食,経常,独占|1杯目のビールと5杯目のビールの違いでよく説明されます。\n人の行動を変える「インセンティブ」の設計で起こりやすい落とし穴は？|測りやすい指標だけを追い、本来の目的がおろそかになる|インセンティブは行動に影響しない,お金のインセンティブは常に最も効果的,インセンティブは、大きければ大きいほど必ず望む行動が増える|コードの行数で評価すると、短く書く工夫がされなくなる、などです。 インドのコブラの懸賞金の逸話（コブラ効果）が有名ですが、史実かどうかははっきりしません。<br><span class=\"small\">✕ 「インセンティブは行動に影響しない」：強く影響するからこそ、設計に注意が必要です。</span><br><span class=\"small\">✕ 「お金のインセンティブは常に最も効果的」：内発的な動機を下げてしまうこともあります。</span>\nそれぞれが得意なこと（ほかと比べて機会費用が小さいこと）に特化して交換すると、全体が豊かになるという考えを何という？|比較優位|機会費用,日本銀行,累進課税|リカードが1817年に示しました。何でも得意な人でも、分業すると全体の生産が増えます。\n比較優位の考え方として正しいのは？|すべてにおいて劣っていても、相対的に得意な分野に特化すれば交換で得をする|すべてで上回る国は、貿易をしても得をしない,比較優位は永遠に変わらない,得意な分野がない国は、貿易に参加できない|絶対的な得意（絶対優位）でなく、機会費用の比較で決まります。 チームの分担でも、全部できる人が全部やるより、分担したほうが全体の成果が増えることがあります。<br><span class=\"small\">✕ 「すべてで上回る国は、貿易をしても得をしない」：その国も、機会費用の小さい分野に特化すると得をします。</span><br><span class=\"small\">✕ 「比較優位は永遠に変わらない」：技術や教育で変わります。</span>\n経済学の有名な言葉「ただの（　　）はない」は、何かを得るには必ず何かを手放している、という意味 （　　）に入ることばは？|昼食|逓減,転嫁,経常|There ain't no such thing as a free lunch。ミルトン・フリードマンの本の題名でも知られます。\n機会費用で考えると、日々の判断がどう変わるか いちばん的を射た説明は？|機会費用は、ある選択のために手放した、ほかの選択肢の価値です。お金を払わないものでも、時間や注意を使えば、別のことに使えたはずの時間を手放しています。機会費用で考えると、無料のものや「ついでに」引き受ける仕事にも費用があるとわかり、本当に大事なことに時間とお金を回しやすくなります。|名目の数字は、その時の価格で計算した値なので、物価が上がるだけで大きくなります。たとえば給料が3%増えても、物価が4%上がれば、買える量はむしろ減っています。物価の変化を取り除いた実質の数字を見ることで、本当に豊かになったのか、作る量が増えたのかがわかります。,円安になると、輸入する食料やエネルギー、外国製品の円での価格が上がるので、家計の負担は増えやすくなります。一方で、輸出企業の円での利益が増え、株価や賃金に良い影響が出ることもあり、外国人観光客が増えて国内の売上が伸びる面もあります。どちらの影響を強く受けるかは、仕事や暮らし方によって違います。,日本の年金は、今働いている世代が払う保険料で、今の高齢者の年金を支える賦課方式が基本です。高齢者が増えて支えられる人が多くなり、働く世代が減って支える人が少なくなると、一人あたりの負担が重くなります。医療や介護も高齢になるほど費用が増えるため、税や保険料、給付の水準をどう調整するかが課題になります。|会議に出るかどうかを決めるときにも使える考え方です。\n","",{});
-bank("mk","市場と価格","ある商品の人気が急に高まり、供給量はすぐには増やせない。価格はどうなりやすい？|上がる|下がる,変わらない,需要が増えても、供給が変わらなければ価格は下がる|需要曲線が右に動き、供給が変わらなければ価格が上がります。 人気のポケモンカードの新弾が品薄になって高値がつくのも同じしくみです。<br><span class=\"small\">✕ 「下がる」：需要が増えるときは、価格は上がる方向に動きます。</span><br><span class=\"small\">✕ 「変わらない」：市場の価格は需要と供給で動きます。</span>\n価格が少し変わったとき、需要量がどれくらい大きく変わるかを表す指標を何という？|価格弾力性|情報の非対称性,購買力平価,比較優位|生活必需品は弾力性が小さく、ぜいたく品は大きい傾向があります。\n工場の騒音や汚染のように、取引の当事者でない人に及ぶ影響を、外部（　　）という （　　）に入ることばは？|性|独占,高,経常|市場に任せると出すぎてしまうので、税（ピグー税）や規制で調整します。\n灯台や国防のように、お金を払わない人を排除できず、多くの人が同時に使えるものを何という？|公共財|私的財,ぜいたく品,クラブ財|払わずに使う人（フリーライダー）が出るので、市場だけでは十分に供給されにくいです。 オープンソースソフトウェアも、公共財に近い性質があります。<br><span class=\"small\">✕ 「私的財」：パンのように、払わない人を排除でき、一人が使うと減るものです。</span><br><span class=\"small\">✕ 「ぜいたく品」：所得が増えると需要が大きく増える品物です。</span>\n商品の質について売り手だけが詳しく知っているため、市場がうまく働かなくなる問題を何という？|情報の非対称性|価格弾力性,購買力平価,機会費用|アカロフの中古車市場の論文（1970年）が有名です。\n賃貸住宅の家賃に、市場の価格より低い上限を法律で決めると、一般に起きやすいことは？|借りたい人に比べて、貸し出される部屋が足りなくなる|部屋が余るようになる,何も変わらない,家賃が下がり、部屋の質も上がる|貸す側の利益が減り、供給が減るためです。 意図はよくても、副作用が出ることがある例として教科書によく出ます。<br><span class=\"small\">✕ 「部屋が余るようになる」：低い価格では、需要が増え供給が減ります。</span><br><span class=\"small\">✕ 「何も変わらない」：市場価格より低い上限は、需要と供給に影響します。</span>\n売り手が1社だけで、価格を自由に決めやすい市場を（　　）という （　　）に入ることばは？|独占|性,経常,逓減|独占を防ぐために、独占禁止法と公正取引委員会があります。\n需要と供給で価格が決まる、とはどういうことか いちばん的を射た説明は？|買いたい人が多く、売りたい量が少なければ、高くても買う人がいるので価格は上がります。逆に、売りたい量が多く買いたい人が少なければ、価格は下がります。価格が上がると買う量は減り、作る量は増えるので、最後は買いたい量と売りたい量がつり合う所で価格が落ち着きます。|名目の数字は、その時の価格で計算した値なので、物価が上がるだけで大きくなります。たとえば給料が3%増えても、物価が4%上がれば、買える量はむしろ減っています。物価の変化を取り除いた実質の数字を見ることで、本当に豊かになったのか、作る量が増えたのかがわかります。,政策金利を上げると、銀行が貸し出す金利も上がり、企業は投資を、家計は住宅などの大きな買い物を控えるようになります。お金が使われにくくなると、物の需要が減り、物価の上昇がおさえられます。逆に金利を下げると、借りやすくなってお金が使われ、景気と物価を押し上げます。,機会費用は、ある選択のために手放した、ほかの選択肢の価値です。お金を払わないものでも、時間や注意を使えば、別のことに使えたはずの時間を手放しています。機会費用で考えると、無料のものや「ついでに」引き受ける仕事にも費用があるとわかり、本当に大事なことに時間とお金を回しやすくなります。|品薄の商品の高値や、季節ごとの野菜の値段もこのしくみで説明できます。\n","",{});
-bank("mc","景気とGDP","一定期間に国内で新しく生み出されたモノやサービスの付加価値の合計を何という？（略称）|GDP|GNP,CPI,GNI|日本の名目GDPは、ドル換算で2023年にドイツに抜かれ世界4位になりました。IMFの2026年10月の見通しでは、2027年にインドと英国にも抜かれ6位になるとされ、円安の影響も大きいとされます。\n「名目GDP」と「実質GDP」の違いは？|実質GDPは物価の変化の影響を取り除いたもの|名目GDPは外国の生産も含む,実質GDPは税金を引いたもの,実質GDPは輸出だけを数えたもの|物価が上がっただけで名目は増えるので、量の成長を見るには実質を使います。 ニュースの「経済成長率」は、ふつう実質GDPの伸び率です。<br><span class=\"small\">✕ 「名目GDPは外国の生産も含む」：どちらも国内の生産です。</span><br><span class=\"small\">✕ 「実質GDPは税金を引いたもの」：税金とは関係ありません。</span>\nGDPは、生産・支出・（　　）のどの面から見ても同じ額になる。これを三面等価という （　　）に入ることばは？|分配|フィリップス,昼食,経常|作られた価値は、誰かが使い、誰かの所得になるからです。\n一般に、景気が悪くなるとどうなりやすい？|企業の売上が減り、失業率が上がりやすい|物価が急に上がる,失業率が下がる,金利が必ず急に上がる|物が売れないと、雇用や投資が減ります。 景気が悪いのに物価が上がる状態は、スタグフレーションと呼ばれます。<br><span class=\"small\">✕ 「物価が急に上がる」：景気が悪いときは、物価は上がりにくい傾向があります。</span><br><span class=\"small\">✕ 「失業率が下がる」：景気がよいときに下がる傾向があります。</span>\n物価が下がり続ける状態を何という？|デフレ|日本銀行,関税,機会費用|日本は1990年代後半から長くデフレ傾向が続きました。物価が下がると、買い控えや賃金の停滞が起きやすくなります。\n失業率が低いほど物価上昇率が高くなる、という関係を示した曲線を（　　）曲線という （　　）に入ることばは？|フィリップス|分配,インフレ,経常|1958年にフィリップスが英国の賃金のデータで示しました。いつも安定して成り立つわけではありません。\nGDPの限界としてよく指摘されることは？|家事や子育て、ボランティアなど、市場で取引されない価値は含まれない|政府の支出は含まれない,サービス業は含まれない,輸出は含まれない|環境の悪化や格差も、GDPには直接表れません。 幸福度や人間開発指数など、ほかの物差しも使われます。<br><span class=\"small\">✕ 「政府の支出は含まれない」：政府の支出は含まれます。</span><br><span class=\"small\">✕ 「サービス業は含まれない」：サービスも含まれます。</span>\nニュースで「名目」と「実質」を区別することが大事なのはなぜか いちばん的を射た説明は？|名目の数字は、その時の価格で計算した値なので、物価が上がるだけで大きくなります。たとえば給料が3%増えても、物価が4%上がれば、買える量はむしろ減っています。物価の変化を取り除いた実質の数字を見ることで、本当に豊かになったのか、作る量が増えたのかがわかります。|買いたい人が多く、売りたい量が少なければ、高くても買う人がいるので価格は上がります。逆に、売りたい量が多く買いたい人が少なければ、価格は下がります。価格が上がると買う量は減り、作る量は増えるので、最後は買いたい量と売りたい量がつり合う所で価格が落ち着きます。,政策金利を上げると、銀行が貸し出す金利も上がり、企業は投資を、家計は住宅などの大きな買い物を控えるようになります。お金が使われにくくなると、物の需要が減り、物価の上昇がおさえられます。逆に金利を下げると、借りやすくなってお金が使われ、景気と物価を押し上げます。,機会費用は、ある選択のために手放した、ほかの選択肢の価値です。お金を払わないものでも、時間や注意を使えば、別のことに使えたはずの時間を手放しています。機会費用で考えると、無料のものや「ついでに」引き受ける仕事にも費用があるとわかり、本当に大事なことに時間とお金を回しやすくなります。|「実質賃金」はこの考え方を賃金に当てはめたものです。\n","",{});
-bank("mp","金融と金利","日本の中央銀行の名前は？|日本銀行|量的緩和,機会費用,比較優位|お札を発行し、金利を調整して物価の安定を目指します。\n中央銀行が政策金利を上げると、一般にどうなりやすい？|お金を借りにくくなり、景気の過熱や物価の上昇がおさえられる|物価がさらに上がる,預金の金利は下がる,お金を借りやすくなり、景気が刺激される|住宅ローンや企業の借入の金利も上がりやすくなります。 逆に金利を下げると、借りやすくなり景気を支えます。<br><span class=\"small\">✕ 「物価がさらに上がる」：利上げは物価の上昇をおさえる方向に働きます。</span><br><span class=\"small\">✕ 「預金の金利は下がる」：預金の金利も上がる方向に動きやすくなります。</span>\n日本銀行は2013年に、消費者物価の前年比上昇率（　　）%を物価安定の目標とした （　　）に入ることばは？|2|5,4,1|欧米の中央銀行の多くも2%を目標にしています。\n日本銀行が2024年3月に行ったことは？|マイナス金利政策を解除し、17年ぶりに利上げした|マイナス金利を初めて導入した,お札を新しいデザインにした,政策金利をマイナス1%に下げた|長く続いた大規模な金融緩和からの転換点になりました。 その後も段階的に利上げが行われています（2026年12月時点）。<br><span class=\"small\">✕ 「マイナス金利を初めて導入した」：導入は2016年です。</span><br><span class=\"small\">✕ 「お札を新しいデザインにした」：新しいお札の発行は2024年7月で、金融政策とは別です。</span>\n中央銀行が国債などを大量に買い、世の中に出回るお金の量を増やす政策を何という？|量的緩和|日本銀行,国債,累進課税|金利がほぼゼロになり、それ以上下げにくいときに使われました。\n実質金利は、おおよそ名目金利から予想（　　）率を引いたものになる （　　）に入ることばは？|インフレ|逓減,フィリップス,分配|金利2%でも物価が3%上がるなら、実質金利はマイナス1%です（フィッシャー式）。\nインフレが続くとき、相対的に不利になりやすいのは？|現金や普通預金だけで資産を持っている人|固定金利でお金を借りている人,物価に連動して収入が増える人,不動産など、物価とともに値上がりしやすい資産を持つ人|物価が上がると、同じ金額で買える量が減ります。 インフレは、お金を持つ人から借りている人へ、実質的な価値を移す面があります。<br><span class=\"small\">✕ 「固定金利でお金を借りている人」：借金の実質的な重さはむしろ軽くなります。</span><br><span class=\"small\">✕ 「物価に連動して収入が増える人」：影響を受けにくい人です。</span>\n中央銀行は、金利を動かしてどうやって物価を調整するのか いちばん的を射た説明は？|政策金利を上げると、銀行が貸し出す金利も上がり、企業は投資を、家計は住宅などの大きな買い物を控えるようになります。お金が使われにくくなると、物の需要が減り、物価の上昇がおさえられます。逆に金利を下げると、借りやすくなってお金が使われ、景気と物価を押し上げます。|買いたい人が多く、売りたい量が少なければ、高くても買う人がいるので価格は上がります。逆に、売りたい量が多く買いたい人が少なければ、価格は下がります。価格が上がると買う量は減り、作る量は増えるので、最後は買いたい量と売りたい量がつり合う所で価格が落ち着きます。,名目の数字は、その時の価格で計算した値なので、物価が上がるだけで大きくなります。たとえば給料が3%増えても、物価が4%上がれば、買える量はむしろ減っています。物価の変化を取り除いた実質の数字を見ることで、本当に豊かになったのか、作る量が増えたのかがわかります。,機会費用は、ある選択のために手放した、ほかの選択肢の価値です。お金を払わないものでも、時間や注意を使えば、別のことに使えたはずの時間を手放しています。機会費用で考えると、無料のものや「ついでに」引き受ける仕事にも費用があるとわかり、本当に大事なことに時間とお金を回しやすくなります。|効果が表れるまでには、半年から数年かかるとされます。\n","",{});
-bank("fx","為替と貿易","円安（1ドル100円から150円になる）のとき、一般に起きやすいことは？|輸入品やガソリンが値上がりし、輸出企業の利益は増えやすい|海外旅行が安くなる,輸入品が安くなる,外国から来る観光客が減る|同じ1ドルの品物を買うのに、より多くの円が必要になります。 外国人観光客には日本が割安になり、訪日客が増える要因にもなります。<br><span class=\"small\">✕ 「海外旅行が安くなる」：円の価値が下がるので、海外では高くつきます。</span><br><span class=\"small\">✕ 「輸入品が安くなる」：円高のときに起きることです。</span>\n同じ商品はどの国でも同じ値段になるはず、という考えから為替レートの水準を考える理論を何という？|購買力平価|関税,価格弾力性,機会費用|英エコノミスト誌のビッグマック指数（1986年〜）は、これを使った遊び心のある比較です。\n貿易や投資の収益など、外国との取引でお金の出入りをまとめたものの一つを（　　）収支という （　　）に入ることばは？|経常|高,逓減,昼食|日本は貿易収支が赤字の年でも、海外投資からの収益で経常収支は黒字が続いています。\n2国の金利差が為替に影響する理由は？|金利の高い通貨で運用したほうが得なので、その通貨が買われやすい|金利が高い国の通貨は必ず下がる,金利と為替は関係ない,金利が高い国は、通貨を印刷しないから|日米の金利差が大きいと、円を売ってドルを買う動きが強まりやすくなります。 為替は金利だけでなく、景気や貿易、投機など多くの要因で動きます。<br><span class=\"small\">✕ 「金利が高い国の通貨は必ず下がる」：一般には、金利の高い通貨は買われやすい傾向があります。</span><br><span class=\"small\">✕ 「金利と為替は関係ない」：重要な要因の一つです。</span>\n輸入品にかける税金を何という？|関税|購買力平価,国債,デフレ|2025年には米国が多くの国からの輸入品の関税を大きく引き上げ、世界の貿易に影響しました。\n関税を上げることの一般的な影響として、経済学でよく指摘されるのは？|国内の一部の産業は守られるが、消費者は高い価格を払い、相手国の報復も招きやすい|関税を払うのは輸出する外国の企業だけ,すべての国民が得をする,関税をかけると、輸入品の値段は必ず下がる|得をする人と損をする人が分かれます。 経済学者の多くは自由な貿易に利点があると考えますが、雇用や安全保障の面から関税を支持する意見もあります。<br><span class=\"small\">✕ 「関税を払うのは輸出する外国の企業だけ」：実際には、輸入品の値上がりとして国内の企業や消費者も負担します。</span><br><span class=\"small\">✕ 「すべての国民が得をする」：消費者や輸入品を使う企業は不利になります。</span>\n1ドル150円から1ドル130円になることを、円（　　）という （　　）に入ることばは？|高|経常,性,逓減|円の価値が上がり、輸入品が安く、海外旅行がしやすくなります。\n円安が家計に与える影響を、プラスとマイナスの両面から説明すると？ いちばん的を射た説明は？|円安になると、輸入する食料やエネルギー、外国製品の円での価格が上がるので、家計の負担は増えやすくなります。一方で、輸出企業の円での利益が増え、株価や賃金に良い影響が出ることもあり、外国人観光客が増えて国内の売上が伸びる面もあります。どちらの影響を強く受けるかは、仕事や暮らし方によって違います。|日本の年金は、今働いている世代が払う保険料で、今の高齢者の年金を支える賦課方式が基本です。高齢者が増えて支えられる人が多くなり、働く世代が減って支える人が少なくなると、一人あたりの負担が重くなります。医療や介護も高齢になるほど費用が増えるため、税や保険料、給付の水準をどう調整するかが課題になります。,機会費用は、ある選択のために手放した、ほかの選択肢の価値です。お金を払わないものでも、時間や注意を使えば、別のことに使えたはずの時間を手放しています。機会費用で考えると、無料のものや「ついでに」引き受ける仕事にも費用があるとわかり、本当に大事なことに時間とお金を回しやすくなります。,名目の数字は、その時の価格で計算した値なので、物価が上がるだけで大きくなります。たとえば給料が3%増えても、物価が4%上がれば、買える量はむしろ減っています。物価の変化を取り除いた実質の数字を見ることで、本当に豊かになったのか、作る量が増えたのかがわかります。|外貨建ての資産を持っていると、円安で円に換算した価値は上がります。\n","",{});
-bank("fs","財政と社会保障","国が借金をするために発行する債券を何という？|国債|累進課税,関税,デフレ|日本の政府の借金の残高は、GDPの2倍を超え、主要国で最も高い水準です。\n借金の返済や利払いを除いた歳出を、税収などでまかなえているかを示す指標を、基礎的財政収支（（　　））という （　　）に入ることばは？|プライマリーバランス|転嫁,フィリップス,インフレ|政府はこの黒字化を財政健全化の目標にしています。\n日本の公的年金のしくみの基本は？|今働く世代が払う保険料で、今の高齢者の年金をまかなう（賦課方式）|自分が払った保険料を積み立て、そのまま自分が受け取る（積立方式）,税金だけでまかなっている,会社がすべて負担し、本人は払わない|少子高齢化が進むと、一人あたりの負担が重くなる構造です。 年金の積立金は年金積立金管理運用独立行政法人（GPIF）が運用しています。<br><span class=\"small\">✕ 「自分が払った保険料を積み立て、そのまま自分が受け取る（積立方式）」：日本は賦課方式が基本で、積立金も一部使います。</span><br><span class=\"small\">✕ 「税金だけでまかなっている」：保険料と税金、積立金の運用益でまかなっています。</span>\n国の歳出（一般会計）で、最も大きな割合を占めるのは？|社会保障費|防衛費,公共事業費,文教・科学振興費|年金・医療・介護などで、歳出の約3分の1を占めます。 次に大きいのは、国債の返済と利払いにあてる国債費です。<br><span class=\"small\">✕ 「防衛費」：増えていますが、社会保障費よりずっと小さいです。</span><br><span class=\"small\">✕ 「公共事業費」：1990年代より割合は小さくなっています。</span>\n所得が多い人ほど高い税率がかかるしくみを何という？|累進課税|国債,量的緩和,機会費用|日本の所得税は、5%から45%までの段階があります（住民税は別）。\n税金の負担が、法律上払う人から、価格などを通じて別の人に移ることを、税の（　　）という （　　）に入ることばは？|転嫁|プライマリーバランス,逓減,経常|消費税は事業者が納めますが、価格に含まれて消費者が負担します。\n自国通貨建ての国債を多く発行している国について、経済学者の間で意見が分かれるのは？|どこまで借金を増やしても大きな問題が起きないか|国債が借金であるかどうか,国債を発行できるかどうか,国債の利子を払う必要があるかどうか|金利や物価の上昇のリスクを重く見る意見と、当面は問題が小さいとする意見があります。 金利が上がると利払いの負担が増えるため、金利の動きが注目されています。<br><span class=\"small\">✕ 「国債が借金であるかどうか」：借金であることは共通の理解です。</span><br><span class=\"small\">✕ 「国債を発行できるかどうか」：発行できることには争いはありません。</span>\n少子高齢化が、年金などの社会保障の財源にとって厳しいのはなぜか いちばん的を射た説明は？|日本の年金は、今働いている世代が払う保険料で、今の高齢者の年金を支える賦課方式が基本です。高齢者が増えて支えられる人が多くなり、働く世代が減って支える人が少なくなると、一人あたりの負担が重くなります。医療や介護も高齢になるほど費用が増えるため、税や保険料、給付の水準をどう調整するかが課題になります。|円安になると、輸入する食料やエネルギー、外国製品の円での価格が上がるので、家計の負担は増えやすくなります。一方で、輸出企業の円での利益が増え、株価や賃金に良い影響が出ることもあり、外国人観光客が増えて国内の売上が伸びる面もあります。どちらの影響を強く受けるかは、仕事や暮らし方によって違います。,機会費用は、ある選択のために手放した、ほかの選択肢の価値です。お金を払わないものでも、時間や注意を使えば、別のことに使えたはずの時間を手放しています。機会費用で考えると、無料のものや「ついでに」引き受ける仕事にも費用があるとわかり、本当に大事なことに時間とお金を回しやすくなります。,買いたい人が多く、売りたい量が少なければ、高くても買う人がいるので価格は上がります。逆に、売りたい量が多く買いたい人が少なければ、価格は下がります。価格が上がると買う量は減り、作る量は増えるので、最後は買いたい量と売りたい量がつり合う所で価格が落ち着きます。|年金額は、マクロ経済スライドで少しずつ調整されるしくみがあります。\n","",{});
-bank("gm","ゲーム理論と情報","互いに相手の出方を読み合いながら、自分の行動を決める状況を分析する理論は？|ゲーム理論|需要と供給の理論,ケインズ経済学,比較優位の理論|フォン・ノイマンとモルゲンシュテルンの1944年の本で体系化され、ナッシュらが発展させました。\nナッシュ均衡の説明として正しいのは？|相手の手を前提にすると、誰も自分だけ手を変えても得をしない状態|全員にとって最も得になる状態,必ず全員が協力する状態,一人だけが得をする状態|ナッシュ均衡が、全員にとってよい状態とは限りません。囚人のジレンマがその例です。\n囚人のジレンマが示すことは？|一人ひとりが自分の得を考えて行動すると、全員が協力したときより悪い結果になることがある|協力すると必ず損をする,裏切ると必ず全員が得をする,相手の手は自分の結果に関係しない|値下げ競争や軍拡競争などの説明によく使われます。\nゲームが何度もくり返されるとき、協力が生まれやすくなる理由は？|今裏切ると、次から相手に協力してもらえなくなるので、将来の損を考えるから|くり返すと、人は必ず優しくなるから,くり返すと、ルールで裏切りが禁止されるから,1回だけのゲームのほうが協力しやすいから|長い付き合いのある取引先との関係が安定しやすい理由の一つです。\n保険に入ったことで、事故や病気への注意がゆるむことを何という？|モラルハザード|逆選択,サンクコスト,フリーライダー|自己負担を設けるなどの工夫で、ゆるみを抑えます。\n病気のリスクが高い人ほど保険に入りたがり、保険料が上がって健康な人が抜けていくことを何という？|逆選択|モラルハザード,規模の経済,比較優位|公的な医療保険が加入を義務にしている理由の一つとされます。\n学歴や資格が、本人の能力を相手に伝える役割を果たす、という考え方を何という？|シグナリング（シグナル理論）|スクリーニングをしない採用,比較優位,限界効用|スペンスが示し、2001年のノーベル経済学賞の対象になりました。\nオークションで、競り勝った人がその品物の価値を高く見積もりすぎていて、結果的に損をしやすいことを何という？|勝者の呪い|逆選択,囚人のジレンマ,ナッシュ均衡|企業の買収や、油田の採掘権の入札などで知られます。\n他人が費用を負担しているものに、自分は負担せずに利益だけを受けることを何という？|フリーライダー（ただ乗り）|モラルハザード,独占,外部不経済|公共財がうまく供給されにくい理由とされます。\nみんなが使う牧草地で、各自が牛を増やし続け、牧草地が荒れてしまう話が示す問題は？|共有地の悲劇|勝者の呪い,流動性のわな,比較優位|漁業資源の取りすぎなどの説明に使われます。オストロムは、地域の自主的なルールで管理できる例を示しました。\n依頼する人（プリンシパル）と任される人（エージェント）の利害が一致しないことから起きる問題を何という？|エージェンシー問題（プリンシパル＝エージェント問題）|流動性の問題,供給過剰,比較優位の問題|株主と経営者、会社と社員などの関係で、報酬の設計が工夫されます。\n約束を後から破れないようにして、自分の主張を信じてもらう工夫を何という？|コミットメント|ブラフ,フリーライド,裁定取引|あえて退路を断つことで、相手の出方を変えられることがあります。\n相手より先に動けることが有利になる場合の利点を何という？|先手の優位（ファーストムーバー・アドバンテージ）|後手の優位,規模の不経済,限界効用逓減|市場によっては、後から来て先行者の失敗に学ぶほうが有利なこともあります。\n中古車市場で、売り手だけが品質を知っている問題を示し、「レモン市場」として知られる論文の著者は？|アカロフ|ナッシュ,ケインズ,フリードマン|1970年の論文で、2001年にスペンス、スティグリッツとともにノーベル経済学賞を受けました。\n2つの店が向かい合って値下げ競争をし、どちらも利益を減らしてしまう状況を、ゲーム理論の言葉で表すと？|囚人のジレンマ|共有地の悲劇,勝者の呪い,比較優位|どちらも値下げしないほうが得でも、相手が下げるのを恐れて下げてしまいます。\nゲーム理論が教える、交渉での実践的な見方として近いのは？|自分の手だけでなく、相手がどう考え、何を選びうるかを先に考える|相手の立場は考えず、自分の要求だけを強く言う,交渉は運で決まるので準備は不要,一度決めた手は何があっても変えない|相手の選択肢（BATNA）を考えることは、交渉の準備の基本です。\n","",{});
-bank("lb","賃金・雇用と格差","名目賃金が2%上がり、物価が3%上がった。実質賃金はおよそどうなった？|約1%下がった|約5%上がった,約2%上がった,変わらない|実質賃金は、物価の変化を差し引いた、お金で買えるものの量を表します。\n長い目で見て、賃金が上がるための土台として経済学で重視されるのは？|労働生産性（一人が一定時間に生み出す価値）の上昇|お札をたくさん印刷すること,物価を下げ続けること,働く時間を減らすことだけ|生産性が上がらないまま賃金だけを上げ続けるのは難しいとされます。\n所得の格差を0から1の数で表し、1に近いほど格差が大きいことを示す指標は？|ジニ係数|GDP,消費者物価指数,有効求人倍率|税や社会保障で再分配したあとのジニ係数は、再分配の前より小さくなります。\n「相対的貧困率」の説明として正しいのは？|手取りの所得が、全体の真ん中の人の半分に届かない人の割合|食べ物に困っている人の割合,収入がまったくない人の割合,国の借金の大きさ|国の豊かさに関係なく、その社会の中での相対的な貧しさを測ります。\n教育や職業訓練、仕事の経験を、将来の稼ぐ力を高める投資と考える見方を何という？|人的資本|物的資本,社会資本,金融資本|ベッカーらが発展させた考え方です。\n有効求人倍率が1を上回っているとき、一般にどんな状態？|仕事を探す人より、求人の数が多い|仕事を探す人のほうが、求人より多い,失業者が一人もいない,求人がまったくない|人手不足のときは高く、不況のときは低くなりやすい指標です。\n法律で決められた最低賃金を大きく引き上げることの影響について、経済学での見方として近いのは？|働く人の収入を上げる一方、引き上げの幅や地域によっては雇用が減るおそれも議論されている|どんなに上げても、雇用には一切影響しないと証明されている,上げると必ず失業が大きく増えると証明されている,最低賃金は経済学の研究の対象ではない|カードとクルーガーの研究（1994年）以来、実証研究で議論が続いています。\n少子高齢化が進むと、経済にとって課題になりやすいことは？|働く人の数が減り、社会保障を支える負担が重くなる|働く人の数が急に増える,物価が必ず下がり続ける,社会保障の支出が減る|女性や高齢者の就労、生産性の向上、外国人労働者の受け入れなどが議論されています。\n同じ仕事をしているのに、雇用の形（正社員か非正規か）だけで待遇に不合理な差をつけることを禁じる考え方は？|同一労働同一賃金|終身雇用,年功序列,裁量労働制|日本では2020年（中小企業は2021年）から、法律で不合理な待遇差が禁止されました。\n税や社会保障を通じて、所得の多い人から少ない人へお金が移ることを何という？|所得の再分配|インフレーション,比較優位,クラウディングアウト|累進課税や年金、生活保護などがその役割を果たします。\nピケティが『21世紀の資本』（2013年）で示した、格差が広がりやすい理由としての不等式は？|r＞g（資本の収益率が、経済の成長率を上回る）|r＜g,y＝c＋i＋g,MV＝PQ|資産を持つ人の富が、働いて得る所得より速く増えやすいと論じ、大きな議論を呼びました。\n転職がしやすい労働市場の、一般的な利点として挙げられるのは？|人が自分の力をより生かせる仕事に移りやすく、経済全体の生産性が上がりやすい|会社が人を育てる必要がまったくなくなる,賃金が必ず下がる,失業者がいなくなる|一方で、会社が育成に投資しにくくなるなどの議論もあります。\n「賃金と物価の好循環」として日本銀行などが目指している流れは？|賃金が上がって消費が増え、企業の売上と物価が上がり、それがまた賃金を押し上げる|物価が下がり続け、賃金も下がり続ける,賃金だけが上がり、物価は下がる,物価だけが上がり、賃金は変わらない|2024年以降の春闘で大きな賃上げが続いたことで、注目が集まりました。\nある仕事を選ぶとき、ほかの仕事で得られたはずの収入を含めて考えるのは、経済学のどの考え方？|機会費用|サンクコスト,限界効用,規模の経済|大学院に進む費用には、その間に働いて得られた収入も含めて考えます。\nAIや自動化が雇用に与える影響について、経済学でよく言われる見方は？|一部の作業を置き換える一方、新しい作業や仕事も生まれ、影響は職業より作業の単位で表れる|すべての仕事が10年以内になくなる,雇用への影響はまったくない,影響を受けるのは工場の仕事だけ|置き換えと新しい仕事の創出のどちらが大きいかは、技術の使い方や制度によって変わります。\n男女の賃金の差（ジェンダー賃金格差）について、日本の状況としてよく指摘されるのは？|先進国の中で差が大きいほうで、管理職の女性の少なさや、勤続年数の差などが要因とされる|差はまったくない,女性のほうが平均して大きく上回っている,法律で差は完全になくなった|2022年からは、大きな企業に男女の賃金の差の公表が義務づけられました。\n","",{});
+bank("be","経済学の考え方","ある選択をしたとき、選ばなかった選択肢のうち最も価値の高いものから得られたはずの利益を何という？|機会費用|比較優位,日本銀行,累進課税|1時間残業する機会費用は、その1時間で家族と過ごせた時間や、勉強できた時間です。\nすでに払って取り戻せない費用（サンクコスト）について、経済学で合理的とされる考え方は？|これからの判断では無視し、今後の費用と利益だけで決める|払った分を取り戻すまで続ける,払った額が大きいほど続けるべき,払った額を、これからの費用に足して判断する|「ここまでかけたから」で続けると、損が広がりやすくなります。 開発プロジェクトの中止判断でもよく問題になります。<br><span class=\"small\">✕ 「払った分を取り戻すまで続ける」：これがサンクコストの誤り（コンコルド効果）です。</span><br><span class=\"small\">✕ 「払った額が大きいほど続けるべき」：取り戻せない費用は、続けるかどうかの理由になりません。</span>\n同じものを1つ多く手に入れたときの満足の増え方は、量が増えるほど小さくなる。これを限界効用（　　）の法則という （　　）に入ることばは？|逓減|逓増,一定,比例|1杯目のビールと5杯目のビールの違いでよく説明されます。\n人の行動を変える「インセンティブ」の設計で起こりやすい落とし穴は？|測りやすい指標だけを追い、本来の目的がおろそかになる|インセンティブは行動に影響しない,お金のインセンティブは常に最も効果的,インセンティブは、大きければ大きいほど必ず望む行動が増える|コードの行数で評価すると、短く書く工夫がされなくなる、などです。 インドのコブラの懸賞金の逸話（コブラ効果）が有名ですが、史実かどうかははっきりしません。<br><span class=\"small\">✕ 「インセンティブは行動に影響しない」：強く影響するからこそ、設計に注意が必要です。</span><br><span class=\"small\">✕ 「お金のインセンティブは常に最も効果的」：内発的な動機を下げてしまうこともあります。</span>\nそれぞれが得意なこと（ほかと比べて機会費用が小さいこと）に特化して交換すると、全体が豊かになるという考えを何という？|比較優位|機会費用,日本銀行,累進課税|リカードが1817年に示しました。何でも得意な人でも、分業すると全体の生産が増えます。\n比較優位の考え方として正しいのは？|すべてにおいて劣っていても、相対的に得意な分野に特化すれば交換で得をする|すべてで上回る国は、貿易をしても得をしないので、自分ですべて作るのがよい,比較優位は永遠に変わらない,得意な分野がない国は、貿易に参加できない|絶対的な得意（絶対優位）でなく、機会費用の比較で決まります。 チームの分担でも、全部できる人が全部やるより、分担したほうが全体の成果が増えることがあります。<br><span class=\"small\">✕ 「すべてで上回る国は、貿易をしても得をしない」：その国も、機会費用の小さい分野に特化すると得をします。</span><br><span class=\"small\">✕ 「比較優位は永遠に変わらない」：技術や教育で変わります。</span>\n経済学の有名な言葉「ただの（　　）はない」は、何かを得るには必ず何かを手放している、という意味 （　　）に入ることばは？|昼食|夕食,保険,贈り物|There ain't no such thing as a free lunch。ミルトン・フリードマンの本の題名でも知られます。\n機会費用で考えると、日々の判断がどう変わるか いちばん的を射た説明は？|機会費用は、ある選択のために手放した、ほかの選択肢の価値です。お金を払わないものでも、時間や注意を使えば、別のことに使えたはずの時間を手放しています。機会費用で考えると、無料のものや「ついでに」引き受ける仕事にも費用があるとわかり、本当に大事なことに時間とお金を回しやすくなります。|名目の数字は、その時の価格で計算した値なので、物価が上がるだけで大きくなります。たとえば給料が3%増えても、物価が4%上がれば、買える量はむしろ減っています。物価の変化を取り除いた実質の数字を見ることで、本当に豊かになったのか、作る量が増えたのかがわかります。,円安になると、輸入する食料やエネルギー、外国製品の円での価格が上がるので、家計の負担は増えやすくなります。一方で、輸出企業の円での利益が増え、株価や賃金に良い影響が出ることもあり、外国人観光客が増えて国内の売上が伸びる面もあります。どちらの影響を強く受けるかは、仕事や暮らし方によって違います。,日本の年金は、今働いている世代が払う保険料で、今の高齢者の年金を支える賦課方式が基本です。高齢者が増えて支えられる人が多くなり、働く世代が減って支える人が少なくなると、一人あたりの負担が重くなります。医療や介護も高齢になるほど費用が増えるため、税や保険料、給付の水準をどう調整するかが課題になります。|会議に出るかどうかを決めるときにも使える考え方です。\n","",{});
+bank("mk","市場と価格","ある商品の人気が急に高まり、供給量はすぐには増やせない。価格はどうなりやすい？|上がる|下がる,変わらない,需要が増えても、供給が変わらなければ価格は下がる|需要曲線が右に動き、供給が変わらなければ価格が上がります。 人気のポケモンカードの新弾が品薄になって高値がつくのも同じしくみです。<br><span class=\"small\">✕ 「下がる」：需要が増えるときは、価格は上がる方向に動きます。</span><br><span class=\"small\">✕ 「変わらない」：市場の価格は需要と供給で動きます。</span>\n価格が少し変わったとき、需要量がどれくらい大きく変わるかを表す指標を何という？|価格弾力性|情報の非対称性,購買力平価,比較優位|生活必需品は弾力性が小さく、ぜいたく品は大きい傾向があります。\n工場の騒音や汚染のように、取引の当事者でない人に及ぶ影響を、外部（　　）という （　　）に入ることばは？|性|効率,規模,弾力|市場に任せると出すぎてしまうので、税（ピグー税）や規制で調整します。\n灯台や国防のように、お金を払わない人を排除できず、多くの人が同時に使えるものを何という？|公共財|私的財,ぜいたく品,クラブ財|払わずに使う人（フリーライダー）が出るので、市場だけでは十分に供給されにくいです。 オープンソースソフトウェアも、公共財に近い性質があります。<br><span class=\"small\">✕ 「私的財」：パンのように、払わない人を排除でき、一人が使うと減るものです。</span><br><span class=\"small\">✕ 「ぜいたく品」：所得が増えると需要が大きく増える品物です。</span>\n商品の質について売り手だけが詳しく知っているため、市場がうまく働かなくなる問題を何という？|情報の非対称性|価格弾力性,購買力平価,機会費用|アカロフの中古車市場の論文（1970年）が有名です。\n賃貸住宅の家賃に、市場の価格より低い上限を法律で決めると、一般に起きやすいことは？|借りたい人に比べて、貸し出される部屋が足りなくなる|家賃が下がる分、部屋が余るようになり、部屋の質も上がる,何も変わらない,大家が部屋を増やし、供給が増える|貸す側の利益が減り、供給が減るためです。 意図はよくても、副作用が出ることがある例として教科書によく出ます。<br><span class=\"small\">✕ 「部屋が余るようになる」：低い価格では、需要が増え供給が減ります。</span><br><span class=\"small\">✕ 「何も変わらない」：市場価格より低い上限は、需要と供給に影響します。</span>\n売り手が1社だけで、価格を自由に決めやすい市場を（　　）という （　　）に入ることばは？|独占|寡占,完全競争,独占的競争|独占を防ぐために、独占禁止法と公正取引委員会があります。\n需要と供給で価格が決まる、とはどういうことか いちばん的を射た説明は？|買いたい人が多く、売りたい量が少なければ、高くても買う人がいるので価格は上がります。逆に、売りたい量が多く買いたい人が少なければ、価格は下がります。価格が上がると買う量は減り、作る量は増えるので、最後は買いたい量と売りたい量がつり合う所で価格が落ち着きます。|名目の数字は、その時の価格で計算した値なので、物価が上がるだけで大きくなります。たとえば給料が3%増えても、物価が4%上がれば、買える量はむしろ減っています。物価の変化を取り除いた実質の数字を見ることで、本当に豊かになったのか、作る量が増えたのかがわかります。,政策金利を上げると、銀行が貸し出す金利も上がり、企業は投資を、家計は住宅などの大きな買い物を控えるようになります。お金が使われにくくなると、物の需要が減り、物価の上昇がおさえられます。逆に金利を下げると、借りやすくなってお金が使われ、景気と物価を押し上げます。,機会費用は、ある選択のために手放した、ほかの選択肢の価値です。お金を払わないものでも、時間や注意を使えば、別のことに使えたはずの時間を手放しています。機会費用で考えると、無料のものや「ついでに」引き受ける仕事にも費用があるとわかり、本当に大事なことに時間とお金を回しやすくなります。|品薄の商品の高値や、季節ごとの野菜の値段もこのしくみで説明できます。\n","",{});
+bank("mc","景気とGDP","一定期間に国内で新しく生み出されたモノやサービスの付加価値の合計を何という？（略称）|GDP|GNP,CPI,GNI|日本の名目GDPは、ドル換算で2023年にドイツに抜かれ世界4位になりました。IMFの2026年10月の見通しでは、2027年にインドと英国にも抜かれ6位になるとされ、円安の影響も大きいとされます。\n「名目GDP」と「実質GDP」の違いは？|実質GDPは物価の変化の影響を取り除いたもの|名目GDPは、外国で日本企業が生産したものも含む,実質GDPは税金を引いたもの,実質GDPは輸出だけを数えたもの|物価が上がっただけで名目は増えるので、量の成長を見るには実質を使います。 ニュースの「経済成長率」は、ふつう実質GDPの伸び率です。<br><span class=\"small\">✕ 「名目GDPは外国の生産も含む」：どちらも国内の生産です。</span><br><span class=\"small\">✕ 「実質GDPは税金を引いたもの」：税金とは関係ありません。</span>\nGDPは、生産・支出・（　　）のどの面から見ても同じ額になる。これを三面等価という （　　）に入ることばは？|分配|消費,投資,輸出|作られた価値は、誰かが使い、誰かの所得になるからです。\n一般に、景気が悪くなるとどうなりやすい？|企業の売上が減り、失業率が上がりやすい|物価が急に上がり、失業率は下がりやすい,失業率が下がる,金利が必ず急に上がる|物が売れないと、雇用や投資が減ります。 景気が悪いのに物価が上がる状態は、スタグフレーションと呼ばれます。<br><span class=\"small\">✕ 「物価が急に上がる」：景気が悪いときは、物価は上がりにくい傾向があります。</span><br><span class=\"small\">✕ 「失業率が下がる」：景気がよいときに下がる傾向があります。</span>\n物価が下がり続ける状態を何という？|デフレ|日本銀行,関税,機会費用|日本は1990年代後半から長くデフレ傾向が続きました。物価が下がると、買い控えや賃金の停滞が起きやすくなります。\n失業率が低いほど物価上昇率が高くなる、という関係を示した曲線を（　　）曲線という （　　）に入ることばは？|フィリップス|ラッファー,ローレンツ,クズネッツ|1958年にフィリップスが英国の賃金のデータで示しました。いつも安定して成り立つわけではありません。\nGDPの限界としてよく指摘されることは？|家事や子育て、ボランティアなど、市場で取引されない価値は含まれない|政府の支出や公共サービスは含まれない,サービス業は含まれない,輸出は含まれない|環境の悪化や格差も、GDPには直接表れません。 幸福度や人間開発指数など、ほかの物差しも使われます。<br><span class=\"small\">✕ 「政府の支出は含まれない」：政府の支出は含まれます。</span><br><span class=\"small\">✕ 「サービス業は含まれない」：サービスも含まれます。</span>\nニュースで「名目」と「実質」を区別することが大事なのはなぜか いちばん的を射た説明は？|名目の数字は、その時の価格で計算した値なので、物価が上がるだけで大きくなります。たとえば給料が3%増えても、物価が4%上がれば、買える量はむしろ減っています。物価の変化を取り除いた実質の数字を見ることで、本当に豊かになったのか、作る量が増えたのかがわかります。|買いたい人が多く、売りたい量が少なければ、高くても買う人がいるので価格は上がります。逆に、売りたい量が多く買いたい人が少なければ、価格は下がります。価格が上がると買う量は減り、作る量は増えるので、最後は買いたい量と売りたい量がつり合う所で価格が落ち着きます。,政策金利を上げると、銀行が貸し出す金利も上がり、企業は投資を、家計は住宅などの大きな買い物を控えるようになります。お金が使われにくくなると、物の需要が減り、物価の上昇がおさえられます。逆に金利を下げると、借りやすくなってお金が使われ、景気と物価を押し上げます。,機会費用は、ある選択のために手放した、ほかの選択肢の価値です。お金を払わないものでも、時間や注意を使えば、別のことに使えたはずの時間を手放しています。機会費用で考えると、無料のものや「ついでに」引き受ける仕事にも費用があるとわかり、本当に大事なことに時間とお金を回しやすくなります。|「実質賃金」はこの考え方を賃金に当てはめたものです。\n","",{});
+bank("mp","金融と金利","日本の中央銀行の名前は？|日本銀行|量的緩和,機会費用,比較優位|お札を発行し、金利を調整して物価の安定を目指します。\n中央銀行が政策金利を上げると、一般にどうなりやすい？|お金を借りにくくなり、景気の過熱や物価の上昇がおさえられる|お金を借りやすくなり、景気が刺激されて物価が上がりやすくなる,物価がさらに上がる,預金の金利は下がる|住宅ローンや企業の借入の金利も上がりやすくなります。 逆に金利を下げると、借りやすくなり景気を支えます。<br><span class=\"small\">✕ 「物価がさらに上がる」：利上げは物価の上昇をおさえる方向に働きます。</span><br><span class=\"small\">✕ 「預金の金利は下がる」：預金の金利も上がる方向に動きやすくなります。</span>\n日本銀行は2013年に、消費者物価の前年比上昇率（　　）%を物価安定の目標とした （　　）に入ることばは？|2|5,4,1|欧米の中央銀行の多くも2%を目標にしています。\n日本銀行が2024年3月に行ったことは？|マイナス金利政策を解除し、17年ぶりに利上げした|マイナス金利政策を初めて導入した,政策金利をマイナス1%に下げた,お札を新しいデザインにした|長く続いた大規模な金融緩和からの転換点になりました。 その後も段階的に利上げが行われています（2026年12月時点）。<br><span class=\"small\">✕ 「マイナス金利を初めて導入した」：導入は2016年です。</span><br><span class=\"small\">✕ 「お札を新しいデザインにした」：新しいお札の発行は2024年7月で、金融政策とは別です。</span>\n中央銀行が国債などを大量に買い、世の中に出回るお金の量を増やす政策を何という？|量的緩和|日本銀行,国債,累進課税|金利がほぼゼロになり、それ以上下げにくいときに使われました。\n実質金利は、おおよそ名目金利から予想（　　）率を引いたものになる （　　）に入ることばは？|インフレ|成長,失業,利子|金利2%でも物価が3%上がるなら、実質金利はマイナス1%です（フィッシャー式）。\nインフレが続くとき、相対的に不利になりやすいのは？|現金や普通預金だけで資産を持っている人|固定金利でお金を借りている人,物価に連動して収入が増える人,不動産など、物価とともに値上がりしやすい資産を持つ人|物価が上がると、同じ金額で買える量が減ります。 インフレは、お金を持つ人から借りている人へ、実質的な価値を移す面があります。<br><span class=\"small\">✕ 「固定金利でお金を借りている人」：借金の実質的な重さはむしろ軽くなります。</span><br><span class=\"small\">✕ 「物価に連動して収入が増える人」：影響を受けにくい人です。</span>\n中央銀行は、金利を動かしてどうやって物価を調整するのか いちばん的を射た説明は？|政策金利を上げると、銀行が貸し出す金利も上がり、企業は投資を、家計は住宅などの大きな買い物を控えるようになります。お金が使われにくくなると、物の需要が減り、物価の上昇がおさえられます。逆に金利を下げると、借りやすくなってお金が使われ、景気と物価を押し上げます。|買いたい人が多く、売りたい量が少なければ、高くても買う人がいるので価格は上がります。逆に、売りたい量が多く買いたい人が少なければ、価格は下がります。価格が上がると買う量は減り、作る量は増えるので、最後は買いたい量と売りたい量がつり合う所で価格が落ち着きます。,名目の数字は、その時の価格で計算した値なので、物価が上がるだけで大きくなります。たとえば給料が3%増えても、物価が4%上がれば、買える量はむしろ減っています。物価の変化を取り除いた実質の数字を見ることで、本当に豊かになったのか、作る量が増えたのかがわかります。,機会費用は、ある選択のために手放した、ほかの選択肢の価値です。お金を払わないものでも、時間や注意を使えば、別のことに使えたはずの時間を手放しています。機会費用で考えると、無料のものや「ついでに」引き受ける仕事にも費用があるとわかり、本当に大事なことに時間とお金を回しやすくなります。|効果が表れるまでには、半年から数年かかるとされます。\n","",{});
+bank("fx","為替と貿易","円安（1ドル100円から150円になる）のとき、一般に起きやすいことは？|輸入品やガソリンが値上がりし、輸出企業の利益は増えやすい|輸入品やガソリンが値下がりし、海外旅行も安くなる,海外旅行が安くなる,外国から来る観光客が減る|同じ1ドルの品物を買うのに、より多くの円が必要になります。 外国人観光客には日本が割安になり、訪日客が増える要因にもなります。<br><span class=\"small\">✕ 「海外旅行が安くなる」：円の価値が下がるので、海外では高くつきます。</span><br><span class=\"small\">✕ 「輸入品が安くなる」：円高のときに起きることです。</span>\n同じ商品はどの国でも同じ値段になるはず、という考えから為替レートの水準を考える理論を何という？|購買力平価|関税,価格弾力性,機会費用|英エコノミスト誌のビッグマック指数（1986年〜）は、これを使った遊び心のある比較です。\n貿易や投資の収益など、外国との取引でお金の出入りをまとめたものの一つを（　　）収支という （　　）に入ることばは？|経常|資本,金融,貿易外|日本は貿易収支が赤字の年でも、海外投資からの収益で経常収支は黒字が続いています。\n2国の金利差が為替に影響する理由は？|金利の高い通貨で運用したほうが得なので、その通貨が買われやすい|金利の高い国の通貨は、物価が上がりやすいので必ず売られて下がるから,金利と為替は関係ない,金利が高い国は、通貨を印刷しないから|日米の金利差が大きいと、円を売ってドルを買う動きが強まりやすくなります。 為替は金利だけでなく、景気や貿易、投機など多くの要因で動きます。<br><span class=\"small\">✕ 「金利が高い国の通貨は必ず下がる」：一般には、金利の高い通貨は買われやすい傾向があります。</span><br><span class=\"small\">✕ 「金利と為替は関係ない」：重要な要因の一つです。</span>\n輸入品にかける税金を何という？|関税|購買力平価,国債,デフレ|2025年には米国が多くの国からの輸入品の関税を大きく引き上げ、世界の貿易に影響しました。\n関税を上げることの一般的な影響として、経済学でよく指摘されるのは？|国内の一部の産業は守られるが、消費者は高い価格を払い、相手国の報復も招きやすい|関税を払うのは輸出する外国の企業だけなので、国内の消費者の負担は変わらない,すべての国民が得をする,輸入品の値段は必ず下がる|得をする人と損をする人が分かれます。 経済学者の多くは自由な貿易に利点があると考えますが、雇用や安全保障の面から関税を支持する意見もあります。<br><span class=\"small\">✕ 「関税を払うのは輸出する外国の企業だけ」：実際には、輸入品の値上がりとして国内の企業や消費者も負担します。</span><br><span class=\"small\">✕ 「すべての国民が得をする」：消費者や輸入品を使う企業は不利になります。</span>\n1ドル150円から1ドル130円になることを、円（　　）という （　　）に入ることばは？|高|安,売り,建て|円の価値が上がり、輸入品が安く、海外旅行がしやすくなります。\n円安が家計に与える影響を、プラスとマイナスの両面から説明すると？ いちばん的を射た説明は？|円安になると、輸入する食料やエネルギー、外国製品の円での価格が上がるので、家計の負担は増えやすくなります。一方で、輸出企業の円での利益が増え、株価や賃金に良い影響が出ることもあり、外国人観光客が増えて国内の売上が伸びる面もあります。どちらの影響を強く受けるかは、仕事や暮らし方によって違います。|日本の年金は、今働いている世代が払う保険料で、今の高齢者の年金を支える賦課方式が基本です。高齢者が増えて支えられる人が多くなり、働く世代が減って支える人が少なくなると、一人あたりの負担が重くなります。医療や介護も高齢になるほど費用が増えるため、税や保険料、給付の水準をどう調整するかが課題になります。,機会費用は、ある選択のために手放した、ほかの選択肢の価値です。お金を払わないものでも、時間や注意を使えば、別のことに使えたはずの時間を手放しています。機会費用で考えると、無料のものや「ついでに」引き受ける仕事にも費用があるとわかり、本当に大事なことに時間とお金を回しやすくなります。,名目の数字は、その時の価格で計算した値なので、物価が上がるだけで大きくなります。たとえば給料が3%増えても、物価が4%上がれば、買える量はむしろ減っています。物価の変化を取り除いた実質の数字を見ることで、本当に豊かになったのか、作る量が増えたのかがわかります。|外貨建ての資産を持っていると、円安で円に換算した価値は上がります。\n","",{});
+bank("fs","財政と社会保障","国が借金をするために発行する債券を何という？|国債|累進課税,関税,デフレ|日本の政府の借金の残高は、GDPの2倍を超え、主要国で最も高い水準です。\n借金の返済や利払いを除いた歳出を、税収などでまかなえているかを示す指標を、基礎的財政収支（（　　））という （　　）に入ることばは？|プライマリーバランス|ストックバランス,フィリップスバランス,キャッシュバランス|政府はこの黒字化を財政健全化の目標にしています。\n日本の公的年金のしくみの基本は？|今働く世代が払う保険料で、今の高齢者の年金をまかなう（賦課方式）|自分が払った保険料を積み立て、そのまま自分が受け取る（積立方式）,税金だけでまかなっている,会社がすべて負担し、本人は払わない|少子高齢化が進むと、一人あたりの負担が重くなる構造です。 年金の積立金は年金積立金管理運用独立行政法人（GPIF）が運用しています。<br><span class=\"small\">✕ 「自分が払った保険料を積み立て、そのまま自分が受け取る（積立方式）」：日本は賦課方式が基本で、積立金も一部使います。</span><br><span class=\"small\">✕ 「税金だけでまかなっている」：保険料と税金、積立金の運用益でまかなっています。</span>\n国の歳出（一般会計）で、最も大きな割合を占めるのは？|社会保障費|防衛費,公共事業費,文教・科学振興費|年金・医療・介護などで、歳出の約3分の1を占めます。 次に大きいのは、国債の返済と利払いにあてる国債費です。<br><span class=\"small\">✕ 「防衛費」：増えていますが、社会保障費よりずっと小さいです。</span><br><span class=\"small\">✕ 「公共事業費」：1990年代より割合は小さくなっています。</span>\n所得が多い人ほど高い税率がかかるしくみを何という？|累進課税|国債,量的緩和,機会費用|日本の所得税は、5%から45%までの段階があります（住民税は別）。\n税金の負担が、法律上払う人から、価格などを通じて別の人に移ることを、税の（　　）という （　　）に入ることばは？|転嫁|控除,累進,還付|消費税は事業者が納めますが、価格に含まれて消費者が負担します。\n自国通貨建ての国債を多く発行している国について、経済学者の間で意見が分かれるのは？|どこまで借金を増やしても大きな問題が起きないか|国債が政府の借金にあたるかどうか,国債を発行できるかどうか,国債の利子を払う必要があるかどうか|金利や物価の上昇のリスクを重く見る意見と、当面は問題が小さいとする意見があります。 金利が上がると利払いの負担が増えるため、金利の動きが注目されています。<br><span class=\"small\">✕ 「国債が借金であるかどうか」：借金であることは共通の理解です。</span><br><span class=\"small\">✕ 「国債を発行できるかどうか」：発行できることには争いはありません。</span>\n少子高齢化が、年金などの社会保障の財源にとって厳しいのはなぜか いちばん的を射た説明は？|日本の年金は、今働いている世代が払う保険料で、今の高齢者の年金を支える賦課方式が基本です。高齢者が増えて支えられる人が多くなり、働く世代が減って支える人が少なくなると、一人あたりの負担が重くなります。医療や介護も高齢になるほど費用が増えるため、税や保険料、給付の水準をどう調整するかが課題になります。|円安になると、輸入する食料やエネルギー、外国製品の円での価格が上がるので、家計の負担は増えやすくなります。一方で、輸出企業の円での利益が増え、株価や賃金に良い影響が出ることもあり、外国人観光客が増えて国内の売上が伸びる面もあります。どちらの影響を強く受けるかは、仕事や暮らし方によって違います。,機会費用は、ある選択のために手放した、ほかの選択肢の価値です。お金を払わないものでも、時間や注意を使えば、別のことに使えたはずの時間を手放しています。機会費用で考えると、無料のものや「ついでに」引き受ける仕事にも費用があるとわかり、本当に大事なことに時間とお金を回しやすくなります。,買いたい人が多く、売りたい量が少なければ、高くても買う人がいるので価格は上がります。逆に、売りたい量が多く買いたい人が少なければ、価格は下がります。価格が上がると買う量は減り、作る量は増えるので、最後は買いたい量と売りたい量がつり合う所で価格が落ち着きます。|年金額は、マクロ経済スライドで少しずつ調整されるしくみがあります。\n","",{});
+bank("gm","ゲーム理論と情報","互いに相手の出方を読み合いながら、自分の行動を決める状況を分析する理論は？|ゲーム理論|需要と供給の理論,ケインズ経済学,比較優位の理論|フォン・ノイマンとモルゲンシュテルンの1944年の本で体系化され、ナッシュらが発展させました。\nナッシュ均衡の説明として正しいのは？|相手の手を前提にすると、誰も自分だけ手を変えても得をしない状態|全員にとって、合計の利益が最も大きくなる状態,必ず全員が協力する状態,一人だけが得をする状態|ナッシュ均衡が、全員にとってよい状態とは限りません。囚人のジレンマがその例です。\n囚人のジレンマが示すことは？|一人ひとりが自分の得を考えて行動すると、全員が協力したときより悪い結果になることがある|相手が協力するなら自分も協力するのが、いつでも一人ひとりにとって最も得になる,裏切ると必ず全員が得をする,相手の手は自分の結果に関係しない|値下げ競争や軍拡競争などの説明によく使われます。\nゲームが何度もくり返されるとき、協力が生まれやすくなる理由は？|今裏切ると、次から相手に協力してもらえなくなるので、将来の損を考えるから|くり返すうちに、ルールで裏切りが禁止されるようになるから,くり返すと、人は必ず優しくなるから,1回だけのゲームのほうが協力しやすいから|長い付き合いのある取引先との関係が安定しやすい理由の一つです。\n保険に入ったことで、事故や病気への注意がゆるむことを何という？|モラルハザード|逆選択,サンクコスト,フリーライダー|自己負担を設けるなどの工夫で、ゆるみを抑えます。\n病気のリスクが高い人ほど保険に入りたがり、保険料が上がって健康な人が抜けていくことを何という？|逆選択|モラルハザード,規模の経済,比較優位|公的な医療保険が加入を義務にしている理由の一つとされます。\n学歴や資格が、本人の能力を相手に伝える役割を果たす、という考え方を何という？|シグナリング（シグナル理論）|スクリーニングをしない採用,比較優位,限界効用|スペンスが示し、2001年のノーベル経済学賞の対象になりました。\nオークションで、競り勝った人がその品物の価値を高く見積もりすぎていて、結果的に損をしやすいことを何という？|勝者の呪い|逆選択,囚人のジレンマ,ナッシュ均衡|企業の買収や、油田の採掘権の入札などで知られます。\n他人が費用を負担しているものに、自分は負担せずに利益だけを受けることを何という？|フリーライダー（ただ乗り）|モラルハザード（倫理の欠如）,外部不経済,独占|公共財がうまく供給されにくい理由とされます。\nみんなが使う牧草地で、各自が牛を増やし続け、牧草地が荒れてしまう話が示す問題は？|共有地の悲劇|勝者の呪い,流動性のわな,比較優位|漁業資源の取りすぎなどの説明に使われます。オストロムは、地域の自主的なルールで管理できる例を示しました。\n依頼する人（プリンシパル）と任される人（エージェント）の利害が一致しないことから起きる問題を何という？|エージェンシー問題（プリンシパル＝エージェント問題）|流動性の問題（換金のしにくさ）,供給過剰,比較優位の問題|株主と経営者、会社と社員などの関係で、報酬の設計が工夫されます。\n約束を後から破れないようにして、自分の主張を信じてもらう工夫を何という？|コミットメント|ブラフ,フリーライド,裁定取引|あえて退路を断つことで、相手の出方を変えられることがあります。\n相手より先に動けることが有利になる場合の利点を何という？|先手の優位（ファーストムーバー・アドバンテージ）|後手の優位（セカンドムーバー）,規模の不経済,限界効用逓減|市場によっては、後から来て先行者の失敗に学ぶほうが有利なこともあります。\n中古車市場で、売り手だけが品質を知っている問題を示し、「レモン市場」として知られる論文の著者は？|アカロフ|ナッシュ,ケインズ,フリードマン|1970年の論文で、2001年にスペンス、スティグリッツとともにノーベル経済学賞を受けました。\n2つの店が向かい合って値下げ競争をし、どちらも利益を減らしてしまう状況を、ゲーム理論の言葉で表すと？|囚人のジレンマ|共有地の悲劇,勝者の呪い,比較優位|どちらも値下げしないほうが得でも、相手が下げるのを恐れて下げてしまいます。\nゲーム理論が教える、交渉での実践的な見方として近いのは？|自分の手だけでなく、相手がどう考え、何を選びうるかを先に考える|相手の立場は考えず、自分の要求だけをはっきり強く言い続ける,交渉は運で決まるので準備は不要,一度決めた手は何があっても変えない|相手の選択肢（BATNA）を考えることは、交渉の準備の基本です。\n","",{});
+bank("lb","賃金・雇用と格差","名目賃金が2%上がり、物価が3%上がった。実質賃金はおよそどうなった？|約1%下がった|約5%上がった,約2%上がった,変わらない|実質賃金は、物価の変化を差し引いた、お金で買えるものの量を表します。\n長い目で見て、賃金が上がるための土台として経済学で重視されるのは？|労働生産性（一人が一定時間に生み出す価値）の上昇|中央銀行がお札をたくさん印刷して、世の中のお金を増やすこと,物価を下げ続けること,働く時間を減らすことだけ|生産性が上がらないまま賃金だけを上げ続けるのは難しいとされます。\n所得の格差を0から1の数で表し、1に近いほど格差が大きいことを示す指標は？|ジニ係数|GDP,消費者物価指数,有効求人倍率|税や社会保障で再分配したあとのジニ係数は、再分配の前より小さくなります。\n「相対的貧困率」の説明として正しいのは？|手取りの所得が、全体の真ん中の人の半分に届かない人の割合|食べ物に困っている人の割合,収入がまったくない人の割合,生活保護を受けている人の割合|国の豊かさに関係なく、その社会の中での相対的な貧しさを測ります。\n教育や職業訓練、仕事の経験を、将来の稼ぐ力を高める投資と考える見方を何という？|人的資本|物的資本,社会資本,金融資本|ベッカーらが発展させた考え方です。\n有効求人倍率が1を上回っているとき、一般にどんな状態？|仕事を探す人より、求人の数が多い|仕事を探す人のほうが、求人より多い,失業者が一人もいない,求人がまったくない|人手不足のときは高く、不況のときは低くなりやすい指標です。\n法律で決められた最低賃金を大きく引き上げることの影響について、経済学での見方として近いのは？|働く人の収入を上げる一方、引き上げの幅や地域によっては雇用が減るおそれも議論されている|どんなに上げても雇用には一切影響しないと、研究ではっきり証明されている,上げると必ず失業が大きく増えると証明されている,最低賃金は経済学の研究の対象ではない|カードとクルーガーの研究（1994年）以来、実証研究で議論が続いています。\n少子高齢化が進むと、経済にとって課題になりやすいことは？|働く人の数が減り、社会保障を支える負担が重くなる|働く人の数が増え、税収が伸びて社会保障の負担が軽くなる,物価が必ず下がり続ける,社会保障の支出が減る|女性や高齢者の就労、生産性の向上、外国人労働者の受け入れなどが議論されています。\n同じ仕事をしているのに、雇用の形（正社員か非正規か）だけで待遇に不合理な差をつけることを禁じる考え方は？|同一労働同一賃金|終身雇用,年功序列,裁量労働制|日本では2020年（中小企業は2021年）から、法律で不合理な待遇差が禁止されました。\n税や社会保障を通じて、所得の多い人から少ない人へお金が移ることを何という？|所得の再分配|インフレーション,比較優位,クラウディングアウト|累進課税や年金、生活保護などがその役割を果たします。\nピケティが『21世紀の資本』（2013年）で示した、格差が広がりやすい理由としての不等式は？|r＞g（資本の収益率が、経済の成長率を上回る）|r＜g（成長率が収益率を上回る）,y＝c＋i＋g,MV＝PQ|資産を持つ人の富が、働いて得る所得より速く増えやすいと論じ、大きな議論を呼びました。\n転職がしやすい労働市場の、一般的な利点として挙げられるのは？|人が自分の力をより生かせる仕事に移りやすく、経済全体の生産性が上がりやすい|会社が人を育てる必要がまったくなくなり、教育の費用がゼロになる,賃金が必ず下がる,失業者がいなくなる|一方で、会社が育成に投資しにくくなるなどの議論もあります。\n「賃金と物価の好循環」として日本銀行などが目指している流れは？|賃金が上がって消費が増え、企業の売上と物価が上がり、それがまた賃金を押し上げる|物価が下がり続けて実質の賃金が上がり、消費が増えて景気がよくなる,賃金だけが上がり、物価は下がる,物価だけが上がり、賃金は変わらない|2024年以降の春闘で大きな賃上げが続いたことで、注目が集まりました。\nある仕事を選ぶとき、ほかの仕事で得られたはずの収入を含めて考えるのは、経済学のどの考え方？|機会費用|サンクコスト,限界効用,規模の経済|大学院に進む費用には、その間に働いて得られた収入も含めて考えます。\nAIや自動化が雇用に与える影響について、経済学でよく言われる見方は？|一部の作業を置き換える一方、新しい作業や仕事も生まれ、影響は職業より作業の単位で表れる|すべての仕事が10年以内に置き換わり、新しい仕事はほとんど生まれない,雇用への影響はまったくない,影響を受けるのは工場の仕事だけ|置き換えと新しい仕事の創出のどちらが大きいかは、技術の使い方や制度によって変わります。\n男女の賃金の差（ジェンダー賃金格差）について、日本の状況としてよく指摘されるのは？|先進国の中で差が大きいほうで、管理職の女性の少なさや、勤続年数の差などが要因とされる|先進国の中で差がいちばん小さく、法律でほぼ完全になくなったとされる,差はまったくない,女性のほうが平均して大きく上回っている|2022年からは、大きな企業に男女の賃金の差の公表が義務づけられました。\n","",{});
 // 経済学の基礎のミニレッスン
 lesson("be",{...{"p":["機会費用：選ばなかった選択肢の価値も費用","サンクコストは今後の判断では無視する","得意なこと（機会費用が小さいこと）に特化して交換すると全体が豊かになる（比較優位）"],"q":"選ばなかった選択肢から得られたはずの利益は？","a":"<b>機会費用</b>"},v:OU["be"]>=0?OF[OU["be"]][1]:undefined});
 lesson("mk",{...{"p":["価格は需要と供給がつり合う所で決まる","外部性や公共財、情報の非対称性があると、市場はうまく働かない","価格の上限などの規制は、品不足などの副作用を生むことがある"],"q":"取引の当事者でない人に及ぶ影響を何という？","a":"<b>外部性</b>"},v:OU["mk"]>=0?OF[OU["mk"]][1]:undefined});
@@ -977,15 +978,13 @@ function srs(k,ok,fast){const t=TODAY();if(D.cards[k]&&D.cards[k].due<=t&&D.card
  if(ok){if(same)return;c.b=Math.min(8,c.b+(fast&&c.b>=1?2:1))}else{c.l++;c.b=1}c.last=t;c.due=t+INT[c.b]}
 function genQ(c){const S=SK[c.sk],q=c.i>=0?S.gi(c.i):S.g();q.card=c.k;q.sk=c.sk;return q}
 function interleave(a){const out=[],rest=a.slice();while(rest.length){let j=rest.findIndex(c=>!out.length||c.sk!==out[out.length-1].sk);if(j<0)j=0;out.push(rest.splice(j,1)[0])}return out}
-// ---------- 定期テスト対策：範囲（ワールド）とテスト日 ----------
+// ---------- 出題の範囲 ----------
 // おとなのドパシンでは定期テスト対策を使わない（範囲の絞りこみ・ホームのおすすめ・設定の欄をすべて出さない）
-const testOn=()=>false;
-const inTest=c=>!testOn()||D.test.w.includes(c.w);
+const inTest=c=>true;
 // 実戦模試：ワールド（大問）ごとに数問ずつ、順番どおりに20問。制限時間あり・途中で解説を出さない
 const MOCKN=20,MOCKMIN=15;
 function buildMock(){const ws=W.filter(w=>!w.base).map(w=>CARDS.filter(c=>c.w===w.id&&!SK[c.sk].write&&!SK[c.sk].speak&&!SK[c.sk].listen)).filter(a=>a.length);const per=Math.max(1,Math.floor(MOCKN/ws.length));let out=[];
  for(const a of ws)out.push(...sh(a).slice(0,per));const rest=sh(ws.flat().filter(c=>!out.includes(c)));out.push(...rest.slice(0,MOCKN-out.length));return out.slice(0,MOCKN).sort((a,b)=>W.findIndex(w=>w.id===a.w)-W.findIndex(w=>w.id===b.w))}
-function buildTest(){const t=TODAY(),cs=CARDS.filter(c=>D.test.w.includes(c.w)&&!SK[c.sk].write&&!SK[c.sk].speak&&!SK[c.sk].listen);const sc=c=>{const s=D.cards[c.k];return!s?1.5:s.due<=t?0:2+s.b+Math.random()};return interleave(sh(cs).sort((a,b)=>sc(a)-sc(b)).slice(0,GOAL))}
 // 難しさの自動調整：最近7日の正答率で、新しい問題と復習の割合を変える（正答率8割前後を保つ）
 const accRecent=()=>{const t=TODAY(),r=Object.entries(D.log).filter(([d])=>d>t-7).reduce((a,[,l])=>[a[0]+(l.c||0),a[1]+(l.n||0)],[0,0]);return r[1]>=20?r[0]/r[1]:null};
 // やさしめモード（D.easy）：正答率8割くらいを保つ。新しい問題は1日4問まで、前の章から順番に
@@ -994,7 +993,7 @@ function buildDaily(){const t=TODAY(),easy=!!D.easy,due=dueCards().sort((a,b)=>(
  // 土台のつまずき（診断・さかのぼりで見つかったもの）を先に
  for(const sk of sh(Object.keys(D.gap)).slice(0,3))cardsOf(sk).slice().sort((a,b)=>box(a.k)-box(b.k)).slice(0,easy?2:1).forEach(add);
  for(const c of due){if(list.length>=nDue)break;add(c)}
- const pools=W.filter(w=>!testOn()||D.test.w.includes(w.id)).flatMap(w=>w.sk).filter(sk=>!SK[sk].write&&!SK[sk].speak&&(!isBase(sk)||D.gap[sk])).map(sk=>cardsOf(sk).filter(c=>!D.cards[c.k])).filter(p=>p.length);
+ const pools=W.flatMap(w=>w.sk).filter(sk=>!SK[sk].write&&!SK[sk].speak&&(!isBase(sk)||D.gap[sk])).map(sk=>cardsOf(sk).filter(c=>!D.cards[c.k])).filter(p=>p.length);
  if(easy){let n=0;for(const p of pools){for(const c of p.slice(0,2))if(n<4){add(c);n++}if(n>=4)break}}
  else{let i=0;while(list.length<GOAL&&pools.some(p=>p.length)){const p=pools[i%pools.length];if(p.length)add(p.shift());i++}}
  if(list.length<GOAL)sh(CARDS.filter(c=>!list.includes(c)&&D.cards[c.k]&&inTest(c)&&!SK[c.sk].write&&!SK[c.sk].speak)).sort((a,b)=>box(a.k)-box(b.k)).forEach(add);
@@ -1007,7 +1006,7 @@ function buildSkill(sk){const cs=cardsOf(sk);if(cs.length===1)return Array(8).fi
  const score=c=>{const s=D.cards[c.k];return!s?1:s.due<=t?0:2+s.b};return sh(cs).sort((a,b)=>score(a)-score(b)).slice(0,10)}
 function buildBoss(wid){const w=W.find(x=>x.id===wid),cs=CARDS.filter(c=>c.w===wid&&!SK[c.sk].write);let out=[];while(out.length<30)out.push(...sh(cs));return interleave(out.slice(0,30))}
 
-// ---------- レベル・相棒 ----------
+// ---------- レベル ----------
 const TT=CONFIG.titles;
 const lvl=x=>Math.floor(Math.sqrt(x/40))+1,need=l=>40*l*l;
 function streak(){let n=0,t=TODAY();if(!D.log[t])t--;while(D.log[t]){n++;t--}return n}
@@ -1026,14 +1025,14 @@ function home(){const L1=lvl(D.xp),t=TODAY(),st=streak();$('#lvN').textContent='
  const lo=need(L1-1),hi=need(L1);$('#xpB').style.width=((D.xp-lo)/(hi-lo)*100)+'%';$('#xpTx').textContent=`次のレベルまで ${hi-D.xp} XP`;
  $('#stk').innerHTML=FLAME+st;$('#stk').title=`${st}日連続・合計${D.total}問`;$('#stk').setAttribute('aria-label',`${st}日連続`);$('#snd').textContent=D.snd?'音 ON':'音 OFF';
  const today=D.log[t]?.n||0,due=dueCards().length,fresh=CARDS.filter(c=>!D.cards[c.k]).length,done=!!D.daily[t];
- if(CONFIG.nature&&!D.natSeen&&D.total>=10&&!window.__e2e)setTimeout(showNature,600);$('#bubble').textContent=bubbleText(L1,due,done,st);$('#misBox').innerHTML=misHtml();$('#nextBox').innerHTML=nextHtml();$('#modes').innerHTML=tilesHtml();
+ $('#bubble').textContent=bubbleText(L1,due,done,st);$('#misBox').innerHTML=misHtml();$('#nextBox').innerHTML=nextHtml();$('#modes').innerHTML=tilesHtml();
  $('#dRing').innerHTML=ring(today/GOAL,done?'var(--color-success)':'var(--color-accent-strong)');$('#daily').classList.toggle('done',done);
  $('#dTitle').textContent=done?'今日のクエスト クリア！':'今日のクエスト';
- $('#dSub').textContent=done?'もう一度解くこともできます。':`復習 ${due} 問＋新しい問題で ${GOAL} 問`;$('.go-pill').textContent=done?'もう一回':'出発';
+ $('#dSub').textContent=done?'もう一度解くこともできます。':`復習 ${due} 問＋新しい問題で ${GOAL} 問`;$('.go-pill').textContent=done?'もう一回':'始める';
  $('#more').hidden=!done;
  const dn=Object.keys(D.guard).length;$('#dexN').textContent=dn||'';
  drawMap();show('home')}
-// 学習マップ：ワールドを道沿いの宿場として並べる。外側の緑の輪が習熟度、赤い丸が今日の復習、朱の印がボス撃破
+// 学習マップ：ワールドを道沿いの宿場として並べる。外側の緑の輪が習熟度、赤い丸が今日の復習、朱の印がまとめ問題クリア
 function drawMap(){const n=W.length,Wd=340,step=124,H=60+n*step;let path='',nodes='';
  W.forEach((w,i)=>{const x=i%2?246:94,y=58+i*step;path+=i?` C${i%2?94:246} ${y-step*.55} ${x} ${y-step*.45} ${x} ${y}`:`M${x} ${y}`;
   const m=w.sk.reduce((s,sk)=>s+mastery(sk),0)/w.sk.length,due=w.sk.reduce((s,sk)=>s+dueIn(sk,TODAY()),0),bs=D.boss[w.id]||0,lab=w.name.length>7?13:15;
@@ -1051,10 +1050,10 @@ function world(wid){curW=wid;const w=W.find(x=>x.id===wid),t=TODAY(),bs=D.boss[w
  $('#wName').textContent=w.name;$('#wSub').textContent=w.sub;$('#bossPic').innerHTML=SEAL(bs);
  $('#bossName').textContent='まとめ問題';$('#bossTx').innerHTML=bs?`クリア済み ${starH(bs)}<br>ミスが少ないほど★が増えます`:'このワールドの問題がまざって出る仕上げのテスト。ミス3回まで。';
  whyCard(w);$('#skills').innerHTML=w.sk.map(sk=>{const s=stars5(sk),due=dueIn(sk,t),n=cardsOf(sk).length,st=D.sk[sk],bp=st&&st.n>=5&&st.c/st.n<.6?preFor(sk):null;
-  return`<div class="skill"><div><b>${esc(SK[sk].name)}</b> <span class="st5">${starH(s,5)}</span><small>${n>1?n+'問':'∞ 毎回ちがう問題'}${due?` ・ 復習 ${due}`:''}${st&&st.n?` ・ 正答率 ${Math.round(st.c/st.n*100)}%`:''}${D.guard[sk]?' ・ カード獲得':''}</small>${bp?`<button class="mini back" data-sk="${bp}">🧱 土台「${esc(SK[bp].name)}」から</button>`:''}</div><div class="sbtns">${SK[sk].lesson?`<button class="learn" data-learn="${sk}">まなぶ</button>`:''}<button data-sk="${sk}">特訓</button></div></div>`}).join('');show('world')}
+  return`<div class="skill"><div><b>${esc(SK[sk].name)}</b> <span class="st5">${starH(s,5)}</span><small>${n>1?n+'問':'∞ 毎回ちがう問題'}${due?` ・ 復習 ${due}`:''}${st&&st.n?` ・ 正答率 ${Math.round(st.c/st.n*100)}%`:''}${D.guard[sk]?' ・ カード獲得':''}</small>${bp?`<button class="mini back" data-sk="${bp}">🧱 土台「${esc(SK[bp].name)}」から</button>`:''}</div><div class="sbtns">${SK[sk].lesson?`<button class="learn" data-learn="${sk}">学ぶ</button>`:''}<button data-sk="${sk}">練習</button></div></div>`}).join('');show('world')}
 
 // ---------- どこで使う？（学ぶ意味。実社会とのつながり） ----------
-// 初めて開いたワールドでは開いた状態で見せ、2回目からは閉じておく。ボスを初めて倒したら「きみなら何に使えそう？」を聞く
+// 初めて開いたワールドでは開いた状態で見せ、2回目からは閉じておく。まとめ問題を初めてクリアしたら「どこで使えそう？」を聞く
 function whyCard(w){const y=w.why,el=$('#why');if(!y){el.hidden=true;return}D.whys=D.whys||{};D.myuse=D.myuse||{};const first=!D.whys[w.id],mine=D.myuse[w.id];
  el.innerHTML=`<details class="why"${first?' open':''}><summary><span class="wq">どこで使う？</span><span class="wt">${esc(y.t)}</span></summary><div class="whyb"><p>${y.s}</p>${mine?`<p class="mine">あなたの答え：<b>${esc(mine)}</b></p>`:y.u?'<p class="mine soft">まとめ問題を終えたら、あなたの考えも記録できます</p>':''}</div></details>`;el.hidden=false;if(first){D.whys[w.id]=1;save()}}
 function useAsk(w){return`<h2>この単元、どこで使えそうですか？</h2><p>正解はありません。近いものを選ぶか、自分の言葉で書いてください</p><div class="uopts">${w.why.u.map(o=>`<button class="uopt" data-use="${esc(o)}" data-uw="${w.id}">${esc(o)}</button>`).join('')}</div><div class="urow"><input id="useIn" maxlength="40" placeholder="自分の言葉で（40字まで）" aria-label="自分の言葉で"><button class="uopt" data-usein="${w.id}">これにする</button></div>`}
@@ -1096,7 +1095,7 @@ const SEAL=done=>`<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" 
 // ---------- セッション ----------
 let run=null,timer=null;
 function start(mode,arg){let q=[];
- if(mode==='daily')q=buildDaily();else if(mode==='relay'){q=buildDaily().slice(0,arg);if(!q.length)q=buildWeak().slice(0,arg)}else if(mode==='weak')q=buildWeak();else if(mode==='skill')q=buildSkill(arg);else if(mode==='boss')q=buildBoss(arg);else if(mode==='test')q=buildTest();else if(mode==='mock')q=buildMock();else if(mode==='diag')q=buildDiag();
+ if(mode==='daily')q=buildDaily();else if(mode==='relay'){q=buildDaily().slice(0,arg);if(!q.length)q=buildWeak().slice(0,arg)}else if(mode==='weak')q=buildWeak();else if(mode==='skill')q=buildSkill(arg);else if(mode==='boss')q=buildBoss(arg);else if(mode==='mock')q=buildMock();else if(mode==='diag')q=buildDiag();
  run={wr:{},mode,arg,queue:q,total:q.length,i:0,c:0,combo:0,maxc:0,xp:0,miss:[],seen:{},rq:{},lv0:lvl(D.xp),done:false,answered:0,det:{},sc:{},dg:{},ex:{}};
  clearInterval(timer);$('#bhud').hidden=mode!=='boss';
  if(mode==='boss'){misAdd('boss');const w=W.find(x=>x.id===arg);run.boss={hp:10,max:10,hearts:3};$('#bpic').innerHTML=SEAL(0);$('#bname').textContent='まとめ問題：'+(w?w.name:'');bossHud()}
@@ -1106,7 +1105,7 @@ function start(mode,arg){let q=[];
  show('play');next()}
 function bossHud(){const b=run.boss;$('#hp').style.width=(b.hp/b.max*100)+'%';$('#hearts').innerHTML=Array.from({length:3},(_,i)=>`<span class="${i<b.hearts?'':'o'}">♥</span>`).join('')}
 // 今日のクエストなどは5問ごとの「ラウンド」に区切る（小さなゴールで集中を保つ）
-const ROUNDM=['daily','weak','test'],RN=5;
+const ROUNDM=['daily','weak'],RN=5;
 function roundPop(n,left){const d=document.createElement('div');d.className='roundpop';d.innerHTML=`<b>ラウンド${n} クリア！</b><span>${left>1?`あと ${left} ラウンド`:'ラストラウンド！'} ・ +10XP</span>`;document.body.appendChild(d);D.xp+=10;save();hud();tone(660,.12,'triangle',.06);setTimeout(()=>tone(880,.16,'triangle',.06),120);setTimeout(()=>d.remove(),1300)}
 function progress(){if(run.mode==='ta')return;if(run.mode==='mock'||run.mode==='diag'){$('#pg').style.width=(run.answered/run.total*100)+'%';if(run.mode==='diag')$('#cnt').textContent=`${run.answered}/${run.total}`;return}const tot=run.answered+run.queue.length;$('#pg').style.width=(tot?run.answered/tot*100:0)+'%';const bar=$('#pg').parentNode;bar.querySelectorAll('.tk').forEach(x=>x.remove());if(ROUNDM.includes(run.mode)&&tot>=10)for(let k=RN;k<tot;k+=RN)bar.insertAdjacentHTML('beforeend',`<span class="tk" style="left:${k/tot*100}%"></span>`);$('#cnt').textContent=run.mode==='boss'?`HP ${run.boss.hp}`:`${run.answered}/${tot}`}
 function next(){if(run.done)return;let c;
@@ -1120,13 +1119,13 @@ function next(){if(run.done)return;let c;
  const isO=q.type==='order';run.inMode=!isO&&q.inp&&run.mode!=='ta'&&run.mode!=='boss'&&run.mode!=='mock'&&run.mode!=='diag'&&box(c.k)>=((accRecent()||0)>.9?1:D.easy?3:2);
  $('#qbadge').textContent=run.mode==='diag'?'診断':run.inMode?'入力チャレンジ XP×2':!D.cards[c.k]&&/daily|relay/.test(run.mode)?'NEW':D.cards[c.k]&&D.cards[c.k].due<=TODAY()&&/daily|relay/.test(run.mode)?'復習':'';
  $('#ord').hidden=!isO;$('#ch').hidden=isO||run.inMode;$('#inp').hidden=!run.inMode;$('#fb').hidden=true;$('#qc').classList.remove('shake');$('#oa').className='card oa';
- run.conf=null;run.askConf=!isO&&!run.inMode&&['daily','weak','skill','test','relay'].includes(run.mode)&&box(c.k)>=1&&Math.random()<.25;
+ run.conf=null;run.askConf=!isO&&!run.inMode&&['daily','weak','skill','relay'].includes(run.mode)&&box(c.k)>=1&&Math.random()<.25;
  if(isO){run.sel=[];ord()}else if(run.inMode)inputUI(q);else{const long=q.ch.some(x=>plain(x).length>11);$('#ch').className='choices'+(long?' one':'');$('#ch').innerHTML=q.ch.map((x,i)=>`<button data-i="${i}"><span class="kbd">${i+1}</span><span>${x}</span></button>`).join('');if(run.askConf){$('#ch').insertAdjacentHTML('beforebegin','<div id="confRow" class="conf"><span>答える前に：自信は？</span><button class="ghost" data-conf="hi">ある</button><button class="ghost" data-conf="lo">ない</button></div>');$('#ch').classList.add('locked')}}
  if(q.listen){if(SP.ok&&(SP.voices.length||!speechSynthesis.getVoices().length)){$('#qq').innerHTML=q.q+`<div class="listen"><button class="lbtn" data-play="">${SPK}<span>もう一度きく</span></button><button class="sayb" data-play="" data-slow="1">ゆっくり</button></div>`;setTimeout(()=>speak(q.say,{force:true}),250)}
   else $('#qq').innerHTML=q.q+`<p class="note">この端末では英語の読み上げが使えないため、英文を表示しています。</p><div class="math">${esc(q.say)}</div>`}
  $('#okb').hidden=true;
- if(run.mode==='diag')$('#qaux').innerHTML='<button id="dunno" class="ghost dunno">わからない（とばす）</button>';else if(D.easy&&['daily','weak','skill','test','relay'].includes(run.mode))easyHelp(c,q);
- if(['daily','weak','skill','test','relay'].includes(run.mode)){const pw=pitWarn(c.sk);if(pw)$('#qex').insertAdjacentHTML('afterbegin',pw)}
+ if(run.mode==='diag')$('#qaux').innerHTML='<button id="dunno" class="ghost dunno">わからない（とばす）</button>';else if(D.easy&&['daily','weak','skill','relay'].includes(run.mode))easyHelp(c,q);
+ if(['daily','weak','skill','relay'].includes(run.mode)){const pw=pitWarn(c.sk);if(pw)$('#qex').insertAdjacentHTML('afterbegin',pw)}
  if((run.mode==='daily'||run.mode==='weak'||run.mode==='relay')&&(run.lc||0)<2&&D.total>=3&&!D.lseen[c.sk]&&!(D.sk[c.sk]&&D.sk[c.sk].n)&&showLesson(c.sk,'pre'))run.lc=(run.lc||0)+1;
  progress();hud()}
 // 記述：字数（英語は語数）を数え、答え合わせで要素チェック → 自己採点
@@ -1183,7 +1182,7 @@ function judge(ok,el,trap){if(run.lock||run.done)return;run.lock=true;const q=ru
   if(mode!=='ta'&&q.say&&(D.snd||q.listen)&&SP.ok){$('#qv').innerHTML=`<div class="reveal">${kara(q.say)}</div>`;const t0=Date.now();speak(q.say,{el:$('#qv'),force:q.listen}).then(()=>setTimeout(next,Math.max(250,700-(Date.now()-t0))));return}
   setTimeout(next,mode==='ta'||mode==='mock'?300:750);return}
  run.wr[c.sk]=(run.wr[c.sk]||0)+1;react(false);el.classList.add('wrong');run.combo=0;$('#play').classList.remove('fever');run.miss.push(q);$('#qc').classList.add('shake');tone(150,.3,'sawtooth',.07);if(trap)D.traps[trap]=(D.traps[trap]||0)+1;
- if(mode==='daily'||mode==='relay'||mode==='weak'||mode==='skill'||mode==='test'){const n=run.rq[c.k]||0;if(n<2){run.rq[c.k]=n+1;run.queue.splice(Math.min(3,run.queue.length),0,c)}}
+ if(mode==='daily'||mode==='relay'||mode==='weak'||mode==='skill'){const n=run.rq[c.k]||0;if(n<2){run.rq[c.k]=n+1;run.queue.splice(Math.min(3,run.queue.length),0,c)}}
  if(mode==='boss'){const b=run.boss;b.hearts--;const bp=$('#bpic');bp.classList.remove('atk');void bp.offsetWidth;bp.classList.add('atk');bossHud()}
  save();progress();hud();
  if(mode==='ta')return setTimeout(next,1300);if(mode==='mock'){el.classList.remove('wrong');return setTimeout(next,350)}
@@ -1195,7 +1194,7 @@ function judge(ok,el,trap){if(run.lock||run.done)return;run.lock=true;const q=ru
   gl=glossFor(q),glH=gl.length?`<details class="gloss"><summary>📘 用語メモ（${gl.length}）</summary><dl>${gl.map(([t,d])=>`<dt>${esc(t)}</dt><dd>${esc(d)}</dd>`).join('')}</dl></details>`:'',
   more=(q.evz?`<p class="fbx">${q.exp}</p>`:'')+(hp?pitCard(hp,'hit')+gm:'')+(mode==='daily'||mode==='relay'||mode==='weak'||mode==='skill'?'<p class="note">この問題は、少しあとでもう一度出ます。</p>':'')+lessonB;
  $('#fbE').innerHTML=q.type==='write'?`<p>模範解答を見ながら、書き直すつもりで読みましょう。少しあとでもう一度出ます。</p>`:`<p>正解は <span class="ok">${ans}</span></p>${q.say&&(q.say!==q.ansH||q.listen)?`<p class="sayline">${kara(q.say)}</p>`:''}${q.evz||`<p class="fbx">${q.exp}</p>`}${one}${glH}${more?`<details class="fbmore"${D.easy||run.wr[c.sk]>=2?' open':''}><summary>くわしく</summary>${more}</details>`:''}`;
- const bp=['daily','weak','skill','test'].includes(mode)&&run.wr[c.sk]>=2&&!run.det[c.sk]?preFor(c.sk):null;if(bp&&D.easy)detour(c.sk,bp,true);
+ const bp=['daily','weak','skill'].includes(mode)&&run.wr[c.sk]>=2&&!run.det[c.sk]?preFor(c.sk):null;if(bp&&D.easy)detour(c.sk,bp,true);
  $('#sayrow').innerHTML=(q.say&&SP.ok?sayBtns():'')+(bp?D.easy?`<p class="note back">🧱 2回つまずいたので、土台「${esc(SK[bp].name)}」を3問はさむよ</p>`:`<button class="sayb back" data-det="${bp}">🧱 土台に戻る：${esc(SK[bp].name)}（3問）</button>`:'');$('#nx').textContent=mode==='boss'&&run.boss.hearts<=0?'結果を見る':'次へ';$('#fb').hidden=false;
  speak(q.say,{el:$('#fbE'),force:q.listen});setTimeout(()=>$('#fb').scrollIntoView({behavior:'smooth',block:'nearest'}),300)}
 // ---------- やさしめモード：お手本とヒント（手助けをだんだん減らす） ----------
@@ -1218,7 +1217,7 @@ function useHint(){const q=run.q;if(!run||run.lock||run.hint)return;run.hint=1;c
 const gradeOf=sk=>{const m=/^(s6|c[123])-/.exec(sk);if(m)return{s6:'小6',c1:'中1',c2:'中2',c3:'中3'}[m[1]];const w=W.find(x=>x.sk.includes(sk));return w?w.name:''};
 function diagRes(res,r){const gaps=res.filter(sk=>!r[sk]),first=gaps[0];
  return`<div class="st dgres" style="text-align:left"><h2>土台のチェック（やさしい順）</h2><ol class="dgl">${res.map(sk=>`<li class="${r[sk]?'dok':'dng'}"><span class="dgm">${r[sk]?'✓':'✗'}</span><span class="dgn">${esc(SK[sk].name)}</span><span class="dgg">${esc(gradeOf(sk))}</span></li>`).join('')}</ol>
- ${first?`<div class="dgnext"><p>まずはここから：<b>${esc(SK[first].name)}</b></p><p class="note">いちばん下でつまずいたところから直すのが近道。上の学年の問題は、ここが土台になっている。</p><button class="go" data-sk="${first}">「${esc(SK[first].name)}」を特訓する</button>${gaps.length>=3&&!D.easy?`<button class="ghost" id="easyOn" style="margin-top:8px;width:100%">やさしめモードをオンにする</button><p class="note">やさしめの問題から始めて、お手本とヒントつきで練習できるモード。</p>`:''}</div>`:'<p class="note">✓ がそろった！ つまずいたら、また診断しよう。</p>'}
+ ${first?`<div class="dgnext"><p>まずはここから：<b>${esc(SK[first].name)}</b></p><p class="note">いちばん下でつまずいたところから直すのが近道。上の学年の問題は、ここが土台になっている。</p><button class="go" data-sk="${first}">「${esc(SK[first].name)}」を練習する</button>${gaps.length>=3&&!D.easy?`<button class="ghost" id="easyOn" style="margin-top:8px;width:100%">やさしめモードをオンにする</button><p class="note">やさしめの問題から始めて、お手本とヒントつきで練習できるモード。</p>`:''}</div>`:'<p class="note">✓ がそろった！ つまずいたら、また診断しよう。</p>'}
  <p class="note">✗ のところは「土台」として、今日のクエストに少しずつ出ます。直せたら自動で消えます。</p></div>`}
 function diagHome(){const n=(CONFIG.diag||[]).length;if(!n)return'';const r=D.diagR,gaps=Object.keys(D.gap);
  if(r&&!gaps.length&&r.d<TODAY()-30)return`<button class="ghost tlink" id="diagGo">🩺 つまずき診断をもう一度（${n}問）</button>`;
@@ -1238,7 +1237,7 @@ function finish(){if(!run||run.done)return;run.done=true;clearInterval(timer);tr
  if(m==='ta'){const nb=run.c>D.ta;if(nb)D.ta=run.c;head=`${run.c}<small style="font-size:.35em"> 問</small>`;sub=nb?'自己ベスト更新！':`自己ベスト ${D.ta} 問`}
  else if(m==='mock'){const sc=Math.round(run.c/run.total*100),prev=(D.mock||[]).slice(-1)[0];D.mock=(D.mock||[]).concat([{d:t,s:sc,w:run.mw}]).slice(-30);head=`${sc}<small style="font-size:.35em"> 点</small>`;sub=prev?`前回 ${prev.s} 点（${sc-prev.s>=0?'+':''}${sc-prev.s}）`:'はじめての実戦模試';
   const ws=W.filter(w=>run.mw[w.id]).map(w=>{const[c,n]=run.mw[w.id];return`<div class="row"><span>${esc(w.name)}</span><div class="bar"><i style="width:${c/n*100}%;background:${w.col}"></i></div><b>${c}/${n}</b></div>`}).join('');
-  const un=run.total-run.answered;extra=`<div class="st" style="text-align:left"><h2>分野別の得点</h2>${ws}${un?`<p class="note">時間切れで ${un} 問が未回答（0点あつかい）。時間配分も実力のうち！</p>`:''}${planLine(sc)}</div>`}
+  const un=run.total-run.answered;extra=`<div class="st" style="text-align:left"><h2>分野別の得点</h2>${ws}${un?`<p class="note">時間切れで ${un} 問が未回答（0点あつかい）。時間配分も実力のうち！</p>`:''}</div>`}
  else if(m==='boss'){const b=run.boss,win=b.hp<=0,st=win?b.hearts:0;head=win?'クリア！':'もう一歩';sub=win?`ミス ${3-b.hearts} 回でクリア`:'解説を読み、単元を復習してから再挑戦しましょう';
   if(win){extra=`<div class="stars">${starH(st)}</div>`;if(!D.boss[run.arg]){const bw=W.find(x=>x.id===run.arg);if(bw&&bw.why&&bw.why.u&&!(D.myuse||{})[bw.id])modal(useAsk(bw),'あとで')}D.boss[run.arg]=Math.max(D.boss[run.arg]||0,st);tone(523,.15);tone(659,.15,'triangle',.12,.12);tone(784,.25,'triangle',.12,.24)}}
  else if(m==='diag'){const res=(CONFIG.diag||[]).filter(sk=>sk in run.dg),gaps=res.filter(sk=>!run.dg[sk]);D.diagR={d:t,r:run.dg};for(const sk of res){if(run.dg[sk])delete D.gap[sk];else D.gap[sk]=t}
@@ -1267,14 +1266,13 @@ function voiceUI(){const r=D.rate||'normal',vs=SP.voices;$('#snd2').textContent=
 document.addEventListener('change',e=>{if(e.target.id==='vsel'){D.voice=e.target.value;save();SP.voice=SP.voices.find(v=>v.name===D.voice)||SP.voice;speak("Hello! Let's study English together.",{force:true,el:$('#vtest')})}});
 document.addEventListener('pointerdown',unlockSpeech,{once:true});
 // ---------- ミニレッスン ----------
-// pre：新しいスキルの最初（スキップ可）／world：ワールド画面の「まなぶ」／help：同じスキルで2回続けて間違えたとき
+// pre：新しいスキルの最初（スキップ可）／world：ワールド画面の「学ぶ」／help：同じスキルで2回続けて間違えたとき
 let lctx=null;
 function showLesson(sk,mode){const L=SK[sk]&&SK[sk].lesson;if(!L)return false;document.querySelector('#lesson .ltag').textContent='30秒レッスン';misAdd('lesson');lctx={sk,mode};$('#lT').textContent=SK[sk].name;
  $('#lB').innerHTML=`${L.v||''}<ul class="lpts">${L.p.map((x,i)=>`<li class="a-up" style="animation-delay:${.15+i*.25}s">${x}</li>`).join('')}</ul><div class="lex"><p class="lexq"><b>例題</b>${L.q}</p><button class="ghost lreveal">まず考えてから、解き方を見る</button><div class="lexa" hidden>${L.a}</div></div>`;
- $('#lGo').textContent=mode==='world'?'このスキルを特訓する':'解いてみる';$('#lClose').hidden=false;$('#lGo').hidden=false;$('#lClose').textContent=mode==='pre'?'スキップ':'閉じる';
+ $('#lGo').textContent=mode==='world'?'このスキルを練習する':'解いてみる';$('#lClose').hidden=false;$('#lGo').hidden=false;$('#lClose').textContent=mode==='pre'?'スキップ':'閉じる';
  $('#lesson').hidden=false;$('#lesson').scrollTop=0;D.lseen[sk]=1;save();setTimeout(()=>$('#lGo').focus(),50);return true}
 function closeLesson(go){$('#lesson').hidden=true;const c=lctx;lctx=null;if(!c)return;if(c.mode==='world'){if(go)start('skill',c.sk);return}if(run&&!run.done)run.t0=Date.now()}
-// ---------- ライブラリ・記録 ----------
 // ---------- ライブラリ（用語集・習得した単元・まとめ問題） ----------
 function dex(){const gl=GLOSS.length?`<h2 class="sec">📘 用語集（${GLOSS.length}語）</h2><input id="glQ" class="glq" type="search" placeholder="用語や説明の言葉で探す" aria-label="用語を探す"><dl class="glist">${GLOSS.map(([t,d])=>`<div data-g="${esc((t+' '+d).toLowerCase())}"><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join('')}</dl><p class="note" id="glN"></p>`:'';
  const done=ALL.filter(sk=>D.guard[sk]);
@@ -1287,20 +1285,11 @@ function heat(){const t=TODAY(),weeks=12,cell=22,startD=t-(weeks*7-1)-((new Date
   g+=`<rect x="${col*cell+28}" y="${row*cell+6}" width="${cell-4}" height="${cell-4}" rx="4" fill="${n?'var(--color-success)':'currentColor'}" fill-opacity="${n?a.toFixed(2):.08}"><title>${dayStr(d)}：${n}問</title></rect>`}
  return`<svg viewBox="0 0 ${weeks*cell+32} ${7*cell+26}" role="img" aria-label="12週間の学習カレンダー">${g}<text x="28" y="${7*cell+22}" font-size="11" fill="currentColor">12週前</text><text x="${weeks*cell+28}" y="${7*cell+22}" font-size="11" text-anchor="end" fill="currentColor">今日</text></svg>`}
 
-// ---------- 合格プラン（高校受験コース・全教科共通）：内申点と学力検査の目標 ----------
-const PKEY='dopa-plan',SUBJ9=['国語','社会','数学','理科','音楽','美術','保健体育','技術・家庭','英語'];
-const planGet=()=>{try{return JSON.parse(localStorage.getItem(PKEY))||{}}catch(e){return{}}};const planSet=p=>{try{localStorage.setItem(PKEY,JSON.stringify(p))}catch(e){}};
-const naiSum=p=>['1','2','3'].reduce((a,y)=>a+((p.nai||{})[y]||[]).reduce((s,v)=>s+(+v||0),0),0);
-function planLine(sc){const p=planGet();if(!p.target)return'<p class="note">高校受験コースの「設定」で合格プラン（目標点）を決めると、ここに目標との差が出ます。</p>';const goal=Math.round(p.target/5);return`<p class="note"><b>この教科の目標 ${goal} 点</b>（学力検査 ${p.target}/500 点の5等分）→ ${sc>=goal?'目標クリア！ 次は＋5点を':'あと '+(goal-sc)+' 点'}</p>`}
-function examHtml(){if(!CONFIG.exam)return'';const ms=D.mock||[],last=ms.slice(-1)[0],p=planGet(),goal=p.target?Math.round(p.target/5):null;
+// ---------- 実戦模試（CONFIG.exam のときだけ。おとなでは未使用） ----------
+function examHtml(){if(!CONFIG.exam)return'';const ms=D.mock||[],last=ms.slice(-1)[0],goal=null;
  const spark=ms.length>1?`<svg viewBox="0 0 220 60" class="spk2"><polyline fill="none" stroke="var(--color-danger)" stroke-width="3" points="${ms.slice(-10).map((m,i,a)=>`${10+i*(200/Math.max(1,a.length-1))},${55-m.s*.5}`).join(' ')}"/>${goal?`<line x1="0" x2="220" y1="${55-goal*.5}" y2="${55-goal*.5}" stroke="var(--color-success)" stroke-dasharray="4 3"/>`:''}</svg>`:'';
  const weakW=last?W.filter(w=>last.w[w.id]).map(w=>[w,last.w[w.id][0]/last.w[w.id][1]]).sort((a,b)=>a[1]-b[1]).slice(0,2).filter(x=>x[1]<1):[];
- return`<div class="tcard exam"><h3>🏁 実戦模試（${MOCKN}問・${MOCKMIN}分）</h3><p>本番と同じく、時間内に解いて最後にまとめて答え合わせ。${goal?`この教科の目標は <b>${goal}点</b>。`:''}</p>${last?`<p>前回 <b>${last.s}点</b>${goal?`（目標まで ${Math.max(0,goal-last.s)} 点）`:''}${weakW.length?`　弱い分野：${weakW.map(([w])=>esc(w.name)).join('・')}`:''}</p>`:''}${spark}<button class="go" id="mockGo">模試を受ける</button>${weakW.length?`<button class="ghost" data-w="${weakW[0][0].id}" style="margin-top:6px;width:100%">弱い分野「${esc(weakW[0][0].name)}」を特訓</button>`:''}</div>`}
-function planUI(){if(!CONFIG.exam){$('#planSet').hidden=true;return}$('#planSet').hidden=false;const p=planGet(),n=p.nai||{};
- $('#planSet').innerHTML=`<h2>合格プラン（高校受験）</h2><p class="note">茨城県立高校は、学力検査（5教科×100点＝500点）と調査書（9教科×5段階×3学年＝135点）をほぼ同じ重みで見ます。志望校の目安点を入れると、教科ごとの目標が出ます。5教科すべてで共通です。</p>
- <label class="note">志望校（任意）<input id="pName" value="${esc(p.name||'')}" maxlength="20" class="pin"></label><label class="note">学力検査の目標点（500点中）<input id="pTarget" type="number" min="0" max="500" value="${p.target||''}" class="pin"></label>
- <table class="ptab nai"><tr><th></th>${SUBJ9.map(s=>`<th>${s.slice(0,2)}</th>`).join('')}</tr>${['1','2','3'].map(y=>`<tr><td class="c">中${y}</td>${SUBJ9.map((s,i)=>`<td><input class="nv" data-y="${y}" data-i="${i}" inputmode="numeric" maxlength="1" value="${((n[y]||[])[i])||''}"></td>`).join('')}</tr>`).join('')}</table>
- <p class="note" id="pSum">内申点 ${naiSum(p)} / 135</p><div class="btns"><button class="go" id="pSave">保存</button></div><p class="note">内申は5教科だけでなく実技4教科も同じ重み。実技は「実技4教科」コースと定期テスト対策で上げよう。</p>`}
+ return`<div class="tcard exam"><h3>🏁 実戦模試（${MOCKN}問・${MOCKMIN}分）</h3><p>本番と同じく、時間内に解いて最後にまとめて答え合わせ。${goal?`この教科の目標は <b>${goal}点</b>。`:''}</p>${last?`<p>前回 <b>${last.s}点</b>${goal?`（目標まで ${Math.max(0,goal-last.s)} 点）`:''}${weakW.length?`　弱い分野：${weakW.map(([w])=>esc(w.name)).join('・')}`:''}</p>`:''}${spark}<button class="go" id="mockGo">模試を受ける</button>${weakW.length?`<button class="ghost" data-w="${weakW[0][0].id}" style="margin-top:6px;width:100%">弱い分野「${esc(weakW[0][0].name)}」を練習</button>`:''}</div>`}
 // ---------- 記録を守る：iPhone・iPad の Safari は、しばらく開かないと保存データが消えることがある ----------
 const IOS=typeof navigator!=='undefined'&&(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1));
 const STANDALONE=typeof window!=='undefined'&&(navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches));
@@ -1324,7 +1313,7 @@ function secretFigs(){const H='var(--color-highlight)';
 function showSecret(){const F=secretFigs();lctx={sk:null,mode:'info'};document.querySelector('#lesson .ltag').textContent='研究でわかったこと';$('#lT').textContent='📖 学び方の根拠';
  $('#lB').innerHTML=vSteps(F.map(([s,c])=>({s,c})))+`<ul class="lpts"><li>「今日のクエスト」は、忘れかけた問題をちょうどいい日に出し直す（①②）</li><li>覚えてきたら選択肢を消して、自分で書いて答える（③）</li><li>ミッションやまとめ問題で、小さな「できた」を積み重ねる（④）</li><li>間違えても大丈夫。直した問題ほど伸びる（⑤）</li></ul><p class="note">どれも、繰り返し実験で確かめられている学び方です。</p>`;
  $('#lGo').textContent='わかった！';$('#lClose').hidden=false;$('#lGo').hidden=false;$('#lClose').textContent='閉じる';$('#lesson').hidden=false;$('#lesson').scrollTop=0}
-// ---------- ハマりポイント（content/pitfalls.json：中学生がよくハマるところ） ----------
+// ---------- ハマりポイント（content/pitfalls.json。おとなでは未使用） ----------
 // はじめてのスキルで「ハマり注意」（予防）→ その罠にかかったら「ハマりポイント」の説明 → 図鑑で「見破りチャレンジ」（間違った答案のどこが違うかを見つける）
 const PITS=(CONFIG.pits||[]).map(p=>({...p,skills:p.skills.filter(sk=>SK[sk]&&CARDS.some(c=>c.sk===sk))})).filter(p=>p.skills.length);D.pit=D.pit||{};
 const pitSt=id=>D.pit[id]||(D.pit[id]={});
@@ -1398,13 +1387,12 @@ function shEnd(ok){const left=SHMAX-shToday(),nx=SHLIST.find(s=>!D.shorts[s.id]&
 
 // ---------- ホームの整理：今日のクエストの下に「おすすめ」を1枚だけ。ほかは「ほかの学び方」のタイルにしまう ----------
 // 優先順：記録が消える危険 → 1週間以内の定期テスト → まだ受けていない診断 → 「いつやる？」（最初のクエストのあと）
-function nextHtml(){const s=safeHtml();if(s)return s;if(testOn()&&D.test.d-TODAY()<=7)return testHtml();
+function nextHtml(){const s=safeHtml();if(s)return s;
  if((CONFIG.diag||[]).length&&!D.diagR)return diagHome();if(!D.when&&D.total>=15)return whenHtml();return''}
 function tilesHtml(){const t=TODAY(),gaps=Object.keys(D.gap).length,ms=(D.mock||[]).slice(-1)[0],T=(id,cls,h,sub)=>`<button id="${id}" class="tile ${cls}"><b>${h}</b><span>${sub}</span></button>`;
  return[T('mTA','ta','⏱ タイムアタック',D.ta?`自己ベスト ${D.ta} 問`:'60秒で何問解ける？'),
   CONFIG.exam?T('tMock','','🏁 実戦模試',ms?`前回 ${ms.s} 点`:`${MOCKN}問・${MOCKMIN}分`):'',
   (CONFIG.diag||[]).length?T('tDiag','','🩺 つまずき診断',gaps?`直している土台 ${gaps}`:D.diagR?`${dayStr(D.diagR.d)}に診断`:'約10分でチェック'):'',
-  CONFIG.nature?T('mNature','info',`🧭 ${esc(CONFIG.subjName)}ってどんな教科？`,'とくちょうと注意点'):'',
   SHLIST.length?T('tShort','short','🎬 ショート',`30秒〜1分の動画 ・ 今日 ${shToday()} / ${SHMAX}`):'',
   PITS.length?T('tPit','',`🚧 ハマりポイント図鑑`,`見破った ${PITS.filter(p=>pitSt(p.id).f).length} / ${PITS.length}`):'',
   T('mSecret','info','📖 学び方の根拠','記憶に残る学び方と研究')].join('')}
@@ -1418,48 +1406,37 @@ function glossPanel(){panel('📘 用語集',`<p class="note">このテーマの
  const inp=$('#glQ');inp.oninput=()=>{const v=inp.value.trim().toLowerCase();let n=0;document.querySelectorAll('.glist>div').forEach(e=>{const on=!v||e.dataset.g.includes(v);e.hidden=!on;if(on)n++});$('#glN').textContent=v?(n?`${n}語`:'見つかりませんでした'):''}}
 function panel(title,html){lctx={sk:null,mode:'info'};document.querySelector('#lesson .ltag').textContent='ほかの学び方';$('#lT').textContent=title;$('#lB').innerHTML=html.replace(/<h3>[\s\S]*?<\/h3>/,'');$('#lClose').hidden=false;$('#lClose').textContent='閉じる';$('#lGo').hidden=true;$('#lesson').hidden=false;$('#lesson').scrollTop=0}
 function whenUI(){$('#whenSet').innerHTML=whenHtml().replace('class="when"','class="when flat"')}
-// ---------- この教科ってどんな教科？（content/subjects.json） ----------
 // 教科の性格（積み上げ型・4分野型など）と、気をつけることを、図で本人に伝える
-function natFig(k){const H='var(--color-highlight)',C=['var(--p-brass-500)','var(--p-world-3)','var(--p-world-1)','var(--p-world-2)','var(--p-world-4)','var(--p-world-6)'];
- const pyr=(labs,gap,x0,w0)=>labs.map((l,i)=>{const w=w0-i*(w0/labs.length*.55),x=x0+(w0-w)/2,y=170-i*27,g=i===gap;return`<rect x="${x}" y="${y}" width="${w}" height="24" rx="5" fill="${g?'none':C[i%6]}" fill-opacity=".75" stroke="${g?H:'none'}" stroke-width="2" stroke-dasharray="${g?'5 3':''}"${i>gap&&gap>=0?` transform="rotate(${i%2?2:-2} ${x+w/2} ${y+12})"`:''}/>`+ST(x+w/2,y+16,g?'？ 抜けると…':l,`font-size="${w<120?9:10}"${g?` fill="${H}"`:''}`)}).join('');
- if(k==='math')return vS(320,210,pyr(['小学校の計算・分数','正負の数','文字と式','方程式','連立方程式・一次関数','二次方程式'],2,20,280)+ST(160,22,'下が土台。1つ抜けると、上がぐらつく',`fill="${H}"`),'積み上げ型の教科');
- if(k==='english')return vS(320,210,pyr(['be動詞・一般動詞','三単現・過去形','進行形・未来','不定詞・比較','受け身・現在完了','関係代名詞'],-1,10,200)+`<g>${Array.from({length:18},(_,i)=>`<rect x="${226+(i%3)*28}" y="${176-Math.floor(i/3)*22}" width="24" height="18" rx="4" fill="var(--p-world-2)" fill-opacity="${.35+(i%4)*.15}"/>`).join('')}</g>`+ST(268,50,'単語 約2000語','font-size="11"')+ST(268,64,'毎日少しずつ','font-size="10" fill="'+H+'"')+ST(110,22,'文法は積み上げ',`fill="${H}"`),'積み上げ型＋ことばの量');
- if(k==='science'){const b=[['物理','光・音・力・電気','計算・理屈'],['化学','物質・化学変化','計算・実験'],['生物','植物・からだ','観察・用語'],['地学','大地・天気・宇宙','観察・用語']];
-  return vS(320,210,b.map(([n,a,t],i)=>{const x=14+(i%2)*152,y=34+Math.floor(i/2)*70;return`<rect x="${x}" y="${y}" width="140" height="60" rx="12" fill="${C[i+1]}" fill-opacity=".35"/>`+ST(x+70,y+22,n,'font-size="15"')+ST(x+70,y+38,a,'font-size="9"')+ST(x+70,y+52,t,'font-size="9" fill="'+H+'"')}).join('')+`<rect x="14" y="178" width="292" height="24" rx="12" fill="currentColor" fill-opacity=".08"/>`+ST(160,194,'実験・観察 → 結果 → 考察（なぜ？）','font-size="11"')+ST(160,22,'4つの分野で、性格がちがう',`fill="${H}"`),'4分野型の教科')}
- if(k==='social')return vS(320,210,`<circle cx="112" cy="92" r="58" fill="var(--p-world-2)" fill-opacity=".35"/><circle cx="208" cy="92" r="58" fill="var(--p-world-3)" fill-opacity=".35"/><circle cx="160" cy="150" r="58" fill="var(--p-world-1)" fill-opacity=".35"/>`+ST(92,80,'地理','font-size="15"')+ST(92,96,'どこで？','font-size="10"')+ST(228,80,'歴史','font-size="15"')+ST(228,96,'いつ・なぜ？','font-size="10"')+ST(160,176,'公民','font-size="15"')+ST(160,192,'今のしくみ','font-size="10"')+ST(160,120,'つながる','font-size="11" fill="'+H+'"')+ST(160,22,'単元ごとにやり直せて、つながるほど強い',`fill="${H}"`),'単元ごと型＋つながり');
- if(k==='japanese')return vS(320,210,['数学','英語','理科','社会'].map((n,i)=>`<rect x="${34+i*66}" y="60" width="54" height="90" rx="8" fill="${C[i+1]}" fill-opacity=".45"/>`+ST(61+i*66,110,n,'font-size="13"')).join('')+`<rect x="20" y="154" width="280" height="36" rx="10" fill="var(--p-brass-500)" fill-opacity=".8"/>`+ST(160,177,'国語（読む力・書く力）','font-size="14"')+`<path d="M20 50 L160 30 L300 50 Z" fill="currentColor" fill-opacity=".12"/>`+ST(160,22,'読む力は、全部の教科の土台',`fill="${H}"`),'全教科の土台型');
- return''}
-function natCompare(){const A=CONFIG.natAll||[];if(!A.length)return'';const dots=(n,col)=>Array.from({length:5},(_,i)=>`<circle cx="${i*14}" cy="0" r="5" fill="${i<n?col:'currentColor'}" fill-opacity="${i<n?1:.12}"/>`).join('');
- return vS(320,40+A.length*34,ST(160,22,'積み上げ','font-size="11"')+ST(260,22,'覚える量','font-size="11"')+A.map((a,i)=>{const y=48+i*34,me=a.k===CONFIG.subj;return`${me?`<rect x="4" y="${y-17}" width="312" height="30" rx="10" fill="var(--color-world)" fill-opacity=".3"/>`:''}`+vT(14,y-1,a.name,'font-size="14" font-weight="900" fill="currentColor"')+vT(14,y+11,a.type,'font-size="8" font-weight="700" fill="currentColor" opacity=".7"')+`<g transform="translate(132 ${y})">${dots(a.stack,'var(--p-world-3)')}</g><g transform="translate(232 ${y})">${dots(a.memo,'var(--p-world-1)')}</g>`}).join(''),'5教科くらべ')}
-function showNature(){const N=CONFIG.nature;if(!N)return;D.natSeen=1;save();lctx={sk:null,mode:'info'};document.querySelector('#lesson .ltag').textContent='この教科を知ろう';
- const nm=CONFIG.subjName||'この教科',li=a=>a.map(x=>`<li>${esc(x)}</li>`).join('');
- $('#lT').textContent=`🧭 ${nm}ってどんな教科？`;
- $('#lB').innerHTML=`<p class="ntype"><span>${esc(N.type)}</span>${esc(N.one)}</p>${natFig(CONFIG.subj)}
- <h3 class="nh">とくちょう</h3><ul class="nlist">${li(N.feat)}</ul>
- <h3 class="nh care">⚠️ 気をつけること</h3><ul class="nlist care">${li(N.care)}</ul>
- <h3 class="nh tip">💡 こうするといい</h3><ul class="nlist tip">${li(N.tips)}</ul>
- <h3 class="nh">5教科くらべ</h3>${natCompare()}<p class="note">●の数は目安。教科によって、勉強のしかたを変えるのがコツ。</p>`;
- $('#lGo').textContent='わかった！';$('#lClose').hidden=false;$('#lGo').hidden=false;$('#lClose').textContent='閉じる';$('#lesson').hidden=false;$('#lesson').scrollTop=0}
 // ---------- 上に出るお知らせ ----------
 function banner(t){const b=document.createElement('div');b.className='banner';b.textContent=t;document.body.appendChild(b);setTimeout(()=>b.remove(),2300)}
 const dstr=d=>{const x=new Date(d*864e5);return`${x.getUTCMonth()+1}月${x.getUTCDate()}日`};
 const avgM=sks=>sks.length?sks.reduce((a,s)=>a+mastery(s),0)/sks.length:0;
-function testHtml(){if(!testOn())return`<button class="ghost tlink" id="tSetGo">📅 定期テストの範囲を設定</button>`;const left=D.test.d-TODAY(),ws=W.filter(w=>D.test.w.includes(w.id)),m=avgM(ws.flatMap(w=>w.sk));
- return`<div class="tcard"><h3>📅 定期テストまで <span class="td">${left===0?'今日！':'あと'+left+'日'}</span></h3><p>範囲：${ws.map(w=>esc(w.name)).join('・')}</p><div class="tbar"><i style="width:${Math.round(m*100)}%"></i></div><p>範囲の仕上がり ${Math.round(m*100)}%　${left>=7?'毎日少しずつ。前日の一夜づけより、間をあけた復習が効く':left>=2?'苦手から順に総ざらい':'最後は見直しと睡眠を大切に'}</p><button class="go" id="tGo">範囲を総ざらい（${GOAL}問）</button></div>`}
 const WHENS=['朝の通勤中','昼休み','夕食のあと','寝る前'];
 function whenHtml(){if(D.when)return`<div class="when"><b>⏰ 約束：${esc(D.when)}に${GOAL}問</b><p class="note">決めた時間にやると習慣になりやすい。<button class="mini" id="whenRe">変える</button></p></div>`;
  return`<div class="when"><b>⏰ いつやる？ 先に決めておこう</b><div class="wchips">${WHENS.map(w=>`<button class="ghost" data-when="${w}">${w}</button>`).join('')}</div><p class="note">「いつ・どこで」を決めておくと、続けやすくなることが研究でわかっています。</p></div>`}
-function testUI(){$('#testSet').hidden=true;return;const t=TODAY(),cur=testOn()?D.test:{w:[],d:t+14};const iso=d=>new Date(d*864e5).toISOString().slice(0,10);
- $('#testSet').innerHTML=`<h2>定期テスト対策</h2><p class="note">テストの範囲（ワールド）と日にちを入れると、今日のクエストが範囲から優先して出て、ホームに「範囲を総ざらい」が出ます。</p><div class="tsel">${W.map(w=>`<label><input type="checkbox" value="${w.id}" ${cur.w.includes(w.id)?'checked':''}>${esc(w.name)}</label>`).join('')}</div><label class="note">テストの日 <input type="date" id="tDate" value="${iso(cur.d)}" min="${iso(t)}"></label><div class="btns"><button class="go" id="tSave">保存</button>${testOn()?'<button class="ghost" id="tClear">対策を終える</button>':''}</div>`}
-function bakUI(){$('#bakSet').innerHTML=`<h2>記録の引っ越し</h2><p class="note">会社のPCと家のスマホなど、別の端末に記録を移せます（このテーマの記録だけ）。</p><div class="btns"><button class="ghost" id="bOut">書き出す（コード）</button>${window.top===window?'<button class="ghost" id="bFile">ファイルで保存</button>':''}<label class="ghost btnlike">ファイルから読み込む<input type="file" id="bIn" accept=".json,application/json" hidden></label></div><textarea class="code" id="bCode" placeholder="ここに書き出したコードが出ます／移したいコードを貼りつけて「読み込む」"></textarea><div class="btns"><button class="ghost" id="bCopy">コピー</button><button class="go" id="bLoad">読み込む</button></div>`}
-const bakCode=()=>'DOPA1:'+SKEY+':'+btoa(unescape(encodeURIComponent(JSON.stringify(D))));
-function bakLoad(txt){try{txt=String(txt).trim();let obj;if(txt.startsWith('DOPA1:')){const[,key,b64]=txt.split(':');if(key!==SKEY&&!confirm('別のテーマの記録のようです。それでも読み込みますか？'))return;obj=JSON.parse(decodeURIComponent(escape(atob(b64))))}else obj=JSON.parse(txt);
- if(!obj||typeof obj!=='object'||!obj.cards)throw 0;if(!confirm('いまの記録を、読み込んだ記録で置きかえます。よろしいですか？'))return;D=obj;for(const k of['cards','traps','log','boss','guard','daily','lseen'])D[k]=D[k]||{};D.mons=D.mons||[];D.sess=D.sess||{start:0,last:0,brk:0};save();banner('記録を読み込みました');home()}catch(e){alert('読み込めませんでした。コードが最後までコピーされているか確かめてください。')}}
+function bakUI(){$('#bakSet').innerHTML=`<h2>記録の引っ越し</h2><p class="note">会社のPCと家のスマホなど、別の端末に記録を移せます。<b>全テーマの記録をまとめて</b>書き出し・読み込みします。</p><div class="btns"><button class="ghost" id="bOut">書き出す（コード）</button>${window.top===window?'<button class="ghost" id="bFile">ファイルで保存</button>':''}<label class="ghost btnlike">ファイルから読み込む<input type="file" id="bIn" accept=".json,application/json" hidden></label></div><textarea class="code" id="bCode" placeholder="ここに書き出したコードが出ます／移したいコードを貼りつけて「読み込む」"></textarea><div class="btns"><button class="ghost" id="bCopy">コピー</button><button class="go" id="bLoad">読み込む</button></div>`}
+// 記録はテーマごとに localStorage の「otona-」で始まるキーにある。引っ越しは全部まとめて行う
+const BAKP='otona-';
+function bakAll(){const t=TODAY(),data={};D.bak=t;save();for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||!k.startsWith(BAKP))continue;try{const v=JSON.parse(localStorage.getItem(k));if(v&&v.cards&&k!==SKEY){v.bak=t;localStorage.setItem(k,JSON.stringify(v))}data[k]=v}catch(e){}}return{v:2,app:'otona-dopashin',at:Date.now(),data}}
+const b64e=u8=>{let s='';for(let i=0;i<u8.length;i+=8192)s+=String.fromCharCode.apply(null,u8.subarray(i,i+8192));return btoa(s)};
+const b64d=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function bakCode(){const json=JSON.stringify(bakAll());if(typeof CompressionStream==='function'){const buf=await new Response(new Blob([json]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer();return'OTONA2:'+b64e(new Uint8Array(buf))}return'OTONA2J:'+b64e(new TextEncoder().encode(json))}
+async function unBak(txt){txt=String(txt).trim().replace(/\s+/g,'');
+ if(txt.startsWith('OTONA2:')){const u8=b64d(txt.slice(7));return JSON.parse(await new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream('gzip'))).text())}
+ if(txt.startsWith('OTONA2J:'))return JSON.parse(new TextDecoder().decode(b64d(txt.slice(8))));
+ if(txt.startsWith('DOPA1:')){const[,key,b64]=txt.split(':');return{v:2,data:{[key]:JSON.parse(new TextDecoder().decode(b64d(b64)))}}}
+ const o=JSON.parse(txt);if(o&&o.v===2&&o.data)return o;if(o&&o.cards)return{v:2,data:{[SKEY]:o}};throw 0}
+async function bakLoad(txt){let o;try{o=await unBak(txt)}catch(e){alert('読み込めませんでした。コードが最後までコピーされているか確かめてください。');return}
+ const ks=Object.keys(o.data||{}).filter(k=>k.startsWith(BAKP)),n=ks.filter(k=>o.data[k]&&o.data[k].cards).length;if(!ks.length){alert('読み込める記録が見つかりませんでした。');return}
+ if(!confirm(`${n} テーマ分の記録を読み込みます。この端末にある同じテーマの記録は置きかわります。よろしいですか？`))return;
+ for(const k of ks){try{localStorage.setItem(k,JSON.stringify(o.data[k]))}catch(e){}}banner('記録を読み込みました');setTimeout(()=>location.reload(),600)}
+// 非同期で作る文字列をコピーする。Safari はタップの直後でないとコピーできないので、ClipboardItem に Promise ごと渡す
+async function copyLater(p){try{if(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write){await navigator.clipboard.write([new ClipboardItem({'text/plain':p.then(t=>new Blob([t],{type:'text/plain'}))})]);banner('コピーしました');return}}catch(e){}copyText(await p)}
 function report(){const t=TODAY(),wk=Object.entries(D.log).filter(([d])=>d>t-7).reduce((a,[,l])=>[a[0]+(l.c||0),a[1]+(l.n||0)],[0,0]),days=Object.entries(D.log).filter(([d,l])=>d>t-7&&l.n).length;
  const rv=Object.entries(D.rv||{}).filter(([d])=>d>t-14).reduce((a,[,r])=>[a[0]+r.c,a[1]+r.n],[0,0]);
  const sks=ALL.filter(sk=>D.sk[sk]&&D.sk[sk].n>=4),weak=sks.map(sk=>[sk,D.sk[sk].c/D.sk[sk].n]).sort((a,b)=>a[1]-b[1]).slice(0,3).filter(x=>x[1]<.8),good=ALL.map(sk=>[sk,mastery(sk)]).filter(x=>x[1]>.3).sort((a,b)=>b[1]-a[1]).slice(0,3);
  const traps=Object.entries(D.traps).sort((a,b)=>b[1]-a[1]).slice(0,3);const d=new Date();
- return`【${document.title}】${d.getMonth()+1}/${d.getDate()}\n・この7日間：${days}日 取り組み、${wk[1]}問（正答率 ${wk[1]?Math.round(wk[0]/wk[1]*100):0}%）\n・連続日数：${streak()}日／レベル ${lvl(D.xp)}\n・定着率（復習の問題をどれだけ覚えていたか・14日）：${rv[1]?Math.round(rv[0]/rv[1]*100)+'%（'+rv[1]+'問）':'まだデータなし'}\n・よく身についている：${good.length?good.map(([s])=>SK[s].name).join('、'):'これから'}\n・つまずき中：${weak.length?weak.map(([s,a])=>SK[s].name+'（'+Math.round(a*100)+'%）').join('、'):'特になし'}\n・よくかかる罠：${traps.length?traps.map(([k,v])=>k+' '+v+'回').join('、'):'特になし'}${Object.keys(D.gap).length?`\n・直している土台：${Object.keys(D.gap).map(k=>SK[k].name).join('、')}`:''}${(()=>{const h=PITS.filter(p=>pitSt(p.id).h).sort((a,b)=>pitSt(b.id).h-pitSt(a.id).h).slice(0,3);return h.length?`\n・よくハマるポイント：${h.map(p=>p.name+' '+pitSt(p.id).h+'回').join('、')}`:''})()}${D.easy?'\n・やさしめモード：オン':''}${testOn()?`\n・定期テスト：あと${D.test.d-t}日（範囲 ${W.filter(w=>D.test.w.includes(w.id)).map(w=>w.name).join('・')}）`:''}`}
+ return`【${document.title}】${d.getMonth()+1}/${d.getDate()}\n・この7日間：${days}日 取り組み、${wk[1]}問（正答率 ${wk[1]?Math.round(wk[0]/wk[1]*100):0}%）\n・連続日数：${streak()}日／レベル ${lvl(D.xp)}\n・定着率（復習の問題をどれだけ覚えていたか・14日）：${rv[1]?Math.round(rv[0]/rv[1]*100)+'%（'+rv[1]+'問）':'まだデータなし'}\n・よく身についている：${good.length?good.map(([s])=>SK[s].name).join('、'):'これから'}\n・つまずき中：${weak.length?weak.map(([s,a])=>SK[s].name+'（'+Math.round(a*100)+'%）').join('、'):'特になし'}\n・よくかかる罠：${traps.length?traps.map(([k,v])=>k+' '+v+'回').join('、'):'特になし'}${Object.keys(D.gap).length?`\n・直している土台：${Object.keys(D.gap).map(k=>SK[k].name).join('、')}`:''}${(()=>{const h=PITS.filter(p=>pitSt(p.id).h).sort((a,b)=>pitSt(b.id).h-pitSt(a.id).h).slice(0,3);return h.length?`\n・よくハマるポイント：${h.map(p=>p.name+' '+pitSt(p.id).h+'回').join('、')}`:''})()}${D.easy?'\n・やさしめモード：オン':''}`}
 function repUI(){const t=TODAY(),rv=Object.entries(D.rv||{}).filter(([d])=>d>t-14).reduce((a,[,r])=>[a[0]+r.c,a[1]+r.n],[0,0]);
  $('#repBox').innerHTML=`<h2>学習レポート</h2><div class="kv"><div><b class="good">${rv[1]?Math.round(rv[0]/rv[1]*100)+'%':'—'}</b><span>定着率（復習で覚えていた割合・14日）</span></div></div><p class="rep" id="repT">${esc(report())}</p><div class="btns"><button class="go" id="repCopy">レポートをコピー</button></div><p class="note">LINE やメールに貼りつけて送れます。名前などの個人情報は含まれません。</p>`}
 async function copyText(txt){try{await navigator.clipboard.writeText(txt);banner('コピーしました')}catch(e){const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');banner('コピーしました')}catch(_){}ta.remove()}}
@@ -1499,14 +1476,14 @@ document.addEventListener('click',e=>{const wEl=e.target.closest('[data-w]');if(
  if(b.dataset.play!==undefined){const k=b.dataset.play,q=k===''?run.q:run.miss[+k],el=k===''?($('#fb').hidden?$('#qq'):$('#fbE')):b.closest('.rv');return speak(q.say,{force:true,slow:!!b.dataset.slow,el})}
  if(b.dataset.rate){D.rate=b.dataset.rate;save();voiceUI();return speak('Hello! Let\'s study English together.',{force:true,el:$('#vtest')})}
  switch(b.id){case'daily':start('daily');break;case'more':start('weak');break;case'mTA':start('ta');break;case'mDex':dex();break;case'mSt':stats();break;
- case'pet':tone(880,.1);tone(1175,.12,'triangle',.1,.08);b.querySelector('.mon')?.animate([{transform:'translateY(0)'},{transform:'translateY(-18px) rotate(-8deg)'},{transform:'translateY(0)'}],{duration:420});break;
- case'nx':afterFb();break;case'wsub':writeCheck();break;case'whenRe':delete D.when;save();$('#voiceS').classList.contains('on')?whenUI():home();break;case'tGo':start('test');break;case'mSecret':showSecret();break;case'mGloss':glossPanel();break;case'tShort':panel('🎬 ショート',shList());break;case'shX':case'shDone':shClose();break;case'shPause':case'shStage':shPause();break;case'shPrev':shSkip(-1);break;case'shNext':shSkip(1);break;case'tPit':case'pitBack':panel('🚧 ハマりポイント図鑑',pitDex());break;case'tMock':panel('🏁 実戦模試',examHtml());break;case'tDiag':panel('🩺 つまずき診断',diagHome().replace('tlink','go'));break;case'tTest':if(testOn())panel('📅 定期テスト',testHtml());else{voiceUI();planUI();easyUI();whenUI();testUI();bakUI();show('voiceS');setTimeout(()=>$('#testSet').scrollIntoView({behavior:'smooth'}),100)}break;case'mNature':showNature();break;case'safeCopy':D.bak=TODAY();save();copyText(bakCode());home();break;case'safeLater':D.iosHide=TODAY()+3;if(!RISKY||D.total>=30)D.bak=TODAY()-(RISKY||EMBED?4:23);save();home();break;case'mockGo':start('mock');break;case'diagGo':start('diag');break;case'dunno':if(run&&!run.lock&&run.mode==='diag')judge(false,$('#qc'),null);break;case'easyTg':D.easy=!D.easy;save();easyUI();banner(D.easy?'やさしめモードをオンにしました':'やさしめモードをオフにしました');break;case'easyOn':D.easy=true;save();b.outerHTML='<p class="note">✓ やさしめモードをオンにしました</p>';break;
- case'pSave':{const p=planGet();p.name=$('#pName').value.trim();p.target=Math.max(0,Math.min(500,+$('#pTarget').value||0));p.nai={};document.querySelectorAll('#planSet .nv').forEach(x=>{const v=Math.max(0,Math.min(5,parseInt(x.value)||0));(p.nai[x.dataset.y]=p.nai[x.dataset.y]||[])[+x.dataset.i]=v||''});planSet(p);$('#pSum').textContent=`内申点 ${naiSum(p)} / 135`;banner('合格プランを保存しました');break}case'tSetGo':voiceUI();easyUI();testUI();bakUI();show('voiceS');setTimeout(()=>$('#testSet').scrollIntoView({behavior:'smooth'}),100);break;
- case'tSave':{const w=[...document.querySelectorAll('#testSet input[type=checkbox]:checked')].map(x=>x.value),v=$('#tDate').value;if(!w.length||!v){banner('範囲とテストの日を選んでください');break}const[y,mo,da]=v.split('-').map(Number);D.test={w,d:Math.floor(Date.UTC(y,mo-1,da)/864e5)};save();banner('📅 定期テスト対策をセットしました');home();break}
- case'tClear':delete D.test;save();testUI();banner('対策を終えました');break;
- case'bOut':D.bak=TODAY();save();$('#bCode').value=bakCode();$('#bCode').select();break;case'bCopy':D.bak=TODAY();save();copyText($('#bCode').value||bakCode());break;case'bLoad':bakLoad($('#bCode').value);break;
- case'bFile':{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:'application/json'}));a.download='dopashin-'+SKEY+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);break}
- case'repCopy':copyText(report());break;case'spM':speakGo();break;case'spL':speak(run.q.target,{force:true,el:$('#spT')});break;case'spSkip':if(!run.lock){$('#spM').disabled=true;judge(false,$('#spT'),null)}break;case'mVoice':voiceUI();planUI();easyUI();whenUI();testUI();bakUI();show('voiceS');break;case'tHome':home();break;case'lGo':closeLesson(true);break;case'lClose':closeLesson(false);break;case'snd2':D.snd=!D.snd;save();voiceUI();break;case'vtry':speak('Hello! Let\'s study English together.',{force:true,el:$('#vtest')});break;case'back4':home();break;case'isub':submitInput();break;
+ 
+ case'nx':afterFb();break;case'wsub':writeCheck();break;case'whenRe':delete D.when;save();$('#voiceS').classList.contains('on')?whenUI():home();break;case'mSecret':showSecret();break;case'mGloss':glossPanel();break;case'tShort':panel('🎬 ショート',shList());break;case'shX':case'shDone':shClose();break;case'shPause':case'shStage':shPause();break;case'shPrev':shSkip(-1);break;case'shNext':shSkip(1);break;case'tPit':case'pitBack':panel('🚧 ハマりポイント図鑑',pitDex());break;case'tMock':panel('🏁 実戦模試',examHtml());break;case'tDiag':panel('🩺 つまずき診断',diagHome().replace('tlink','go'));break;case'safeCopy':copyLater(bakCode()).then(home);break;case'safeLater':D.iosHide=TODAY()+3;if(!RISKY||D.total>=30)D.bak=TODAY()-(RISKY||EMBED?4:23);save();home();break;case'mockGo':start('mock');break;case'diagGo':start('diag');break;case'dunno':if(run&&!run.lock&&run.mode==='diag')judge(false,$('#qc'),null);break;case'easyTg':D.easy=!D.easy;save();easyUI();banner(D.easy?'やさしめモードをオンにしました':'やさしめモードをオフにしました');break;case'easyOn':D.easy=true;save();b.outerHTML='<p class="note">✓ やさしめモードをオンにしました</p>';break;
+ 
+ 
+ 
+ case'bOut':bakCode().then(c=>{$('#bCode').value=c;$('#bCode').select()});break;case'bCopy':copyLater($('#bCode').value?Promise.resolve($('#bCode').value):bakCode());break;case'bLoad':bakLoad($('#bCode').value);break;
+ case'bFile':{const a=document.createElement('a');const dt=new Date(),ymd=`${dt.getFullYear()}${String(dt.getMonth()+1).padStart(2,'0')}${String(dt.getDate()).padStart(2,'0')}`;a.href=URL.createObjectURL(new Blob([JSON.stringify(bakAll())],{type:'application/json'}));a.download=`otona-dopashin-${ymd}.json`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);break}
+ case'repCopy':copyText(report());break;case'spM':speakGo();break;case'spL':speak(run.q.target,{force:true,el:$('#spT')});break;case'spSkip':if(!run.lock){$('#spM').disabled=true;judge(false,$('#spT'),null)}break;case'mVoice':voiceUI();easyUI();whenUI();bakUI();show('voiceS');break;case'tHome':home();break;case'lGo':closeLesson(true);break;case'lClose':closeLesson(false);break;case'snd2':D.snd=!D.snd;save();voiceUI();break;case'vtry':speak('Hello! Let\'s study English together.',{force:true,el:$('#vtest')});break;case'back4':home();break;case'isub':submitInput();break;
  case'oc':{const q=run.q;if(run.lock||run.sel.length!==q.words.length)break;const sa=run.sel.map(k=>q.words[k]);$('#oa').innerHTML=q.sep?bl(sa.join(q.sep)):bl(cap(sa.join(' '))+q.ansH.slice(-1));judge(sa.join('\u0001')===q.toks.join('\u0001'),$('#oa'),null);$('#oc').disabled=true;break}
  case'quit':clearInterval(timer);if(run){run.done=true;save()}try{speechSynthesis.cancel()}catch(e){}home();break;
  case'again':if(run.mode==='relay'){relayGo();break}start(run.mode==='daily'?'weak':run.mode,run.arg);break;case'home2':case'back':case'back2':case'back3':home();break;
@@ -1537,7 +1514,7 @@ const HS={st:['home'],hd:0,skip:0,fwd:[],ok:true,q:false};
 try{HS.hd=(history.state&&history.state.dopa)||0;if(!history.state)history.replaceState({dopa:0},'')}catch(e){HS.ok=false}
 const HOV=['#modal','#shortS','#lesson'];
 const hOpen=s=>{const el=$(s);return!!el&&!el.hidden};
-const HREN={home:()=>home(),world:()=>curW?world(curW):home(),dex:()=>dex(),stats:()=>stats(),voiceS:()=>{voiceUI();planUI();easyUI();whenUI();testUI();bakUI();show('voiceS')}};
+const HREN={home:()=>home(),world:()=>curW?world(curW):home(),dex:()=>dex(),stats:()=>stats(),voiceS:()=>{voiceUI();easyUI();whenUI();bakUI();show('voiceS')}};
 function hScr(id){const s=HS.st;if(id==='home'){HS.st=['home'];return}
  if((id==='result'||id==='play')&&(s[s.length-1]==='play'||s[s.length-1]==='result'))s.pop();
  const i=s.indexOf(id);if(i>=0)s.length=i+1;else s.push(id);hQ()}
@@ -1561,8 +1538,8 @@ addEventListener('popstate',e=>{if(!HS.ok)return;if(HS.skip){HS.skip--;return}
 new MutationObserver(hQ).observe(document.body,{attributes:true,attributeFilter:['hidden'],subtree:true});
 
 // ---------- 今日の5分（入口ページで組んだ、テーマをまたぐリレー）----------
-// dopa-relay = {d:日, steps:[{key,href,name,n}], i:次にやる番号}。各テーマでは「今日のクエスト」と同じ選び方で n 問だけ出す
-const RKEY='dopa-relay';
+// otona-relay = {d:日, steps:[{key,href,name,n}], i:次にやる番号}。各テーマでは「今日のクエスト」と同じ選び方で n 問だけ出す
+const RKEY='otona-relay';
 const relayGet=()=>{try{const r=JSON.parse(localStorage.getItem(RKEY));return r&&r.d===TODAY()&&Array.isArray(r.steps)?r:null}catch(e){return null}};
 const relaySet=r=>{try{localStorage.setItem(RKEY,JSON.stringify(r))}catch(e){}};
 // クエストを終えたら次へ進める（いまのテーマの番のときだけ。開き直しても二重に進まない）
