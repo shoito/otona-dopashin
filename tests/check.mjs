@@ -18,8 +18,18 @@ for (const c of courses()) {
     const ctx = vm.createContext({ console });
     // 画面の部品（game.js）と名前がぶつかっていないか（同じ名前の const があるとページが動かない）
     try { new vm.Script(subjectScript(c.id, s) + '\n' + GAME); } catch (e) { fail(where0, `ページとして読みこめない: ${e.message}`); }
-    vm.runInContext(subjectScript(c.id, s) + '\n;globalThis.__={SK,W,ALL,CONFIG};', ctx);
-    const { SK, W, ALL, CONFIG } = ctx.__;
+    vm.runInContext(subjectScript(c.id, s) + '\n;globalThis.__={SK,W,ALL,CONFIG,GLOSS};', ctx);
+    const { SK, W, ALL, CONFIG, GLOSS } = ctx.__;
+    // 用語ガイド：[用語, 説明] の形で、用語が重複せず、どれもこの教科の問題・解説・レッスンのどこかに出てくること
+    if (GLOSS.length) {
+      const seenT = new Set();
+      const text = W.flatMap(w => w.sk).map(id => (SK[id].items || []).flat().join('\n') + JSON.stringify(SK[id].lesson || '')).join('\n').toLowerCase();
+      for (const g of GLOSS) {
+        if (!Array.isArray(g) || g.length !== 2 || !g[0] || !g[1] || /[<>]/.test(g.join(''))) { fail(where0, `用語の形が不正: ${JSON.stringify(g)}`); continue; }
+        if (seenT.has(g[0])) fail(where0, `用語が重複: ${g[0]}`); seenT.add(g[0]);
+        if (!text.includes(g[0].toLowerCase())) fail(where0, `用語「${g[0]}」が問題・解説・レッスンのどこにも出てこない`);
+      }
+    }
     // つまずき診断・さかのぼり：参照するスキルが地図にあること
     const inMap = new Set(W.flatMap(w => w.sk));
     for (const [k, v] of Object.entries(CONFIG.pre || {})) for (const x of [k, ...v]) if (!inMap.has(x)) fail(where0, `pre のスキル ${x} が地図にない`);

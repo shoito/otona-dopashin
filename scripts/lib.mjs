@@ -60,6 +60,8 @@ export function subjectScript(course, subject) {
     modsAfter,
     existsSync(join(ROOT, `content/shorts/${subject}.js`)) ? read(`content/shorts/${subject}.js`) : '',
     `const CONFIG=${JSON.stringify({ storageKey: cfg.storageKey, titles: cfg.titles, dailyGoal: cfg.dailyGoal || 15, speech: !!cfg.speech, exam: !!cfg.exam, pre: cfg.pre || {}, diag: cfg.diag || [], ...natureOf(subject, cfg.name, course) })};`,
+    // 用語ガイド（content/<コース>/<教科>/glossary.json：[[用語, 説明], …]）。なければ空
+    `const GLOSS=${JSON.stringify(existsSync(join(ROOT, base, 'glossary.json')) ? json(`${base}/glossary.json`) : [])};`,
     `const W=${JSON.stringify(withWhy(course, subject, cfg.worlds))};`,
     'const ALL=W.flatMap(w=>w.sk);const colOf=id=>W.find(w=>w.sk.includes(id)).col;',
   ].join('\n');

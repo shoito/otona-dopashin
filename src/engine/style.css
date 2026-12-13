@@ -489,3 +489,15 @@ button{border-radius:var(--btn-radius)}
 #misBox,#nextBox{margin-top:var(--space-4)}
 .map{margin-top:var(--space-2)}
 @media(max-width:380px){:root{--page-pad:var(--space-4);--card-pad:var(--space-4)}.partner{grid-template-columns:48px minmax(0,1fr)}.pet,.pet .mon{width:48px;height:48px}}
+
+/* 用語ガイド：解説の下の用語メモと、用語集 */
+.gloss{margin-top:var(--space-2);border-radius:var(--radius-l);background:var(--color-surface);border:1px solid var(--color-border);padding:0 var(--space-3)}
+.gloss summary{min-height:44px;display:flex;align-items:center;font-weight:var(--fw-bold);font-size:var(--fs-s);cursor:pointer;list-style:none}
+.gloss summary::-webkit-details-marker{display:none}
+.gloss summary::after{content:"▾";margin-left:var(--space-2);opacity:.6}.gloss[open] summary::after{content:"▴"}
+.gloss[open]{padding-bottom:var(--space-3)}
+.gloss dl,.glist{margin:0;display:grid;gap:var(--space-3)}
+.gloss dt,.glist dt{font-weight:var(--fw-bold);font-size:var(--fs-s)}
+.gloss dd,.glist dd{margin:var(--space-1) 0 0;font-size:var(--fs-s);line-height:1.7;color:var(--color-text-muted)}
+.glq{width:100%;box-sizing:border-box;min-height:44px;margin:var(--space-3) 0 var(--space-4);padding:0 var(--space-3);font:inherit;font-size:var(--fs-m);border:1px solid var(--color-border-strong);border-radius:var(--radius-m);background:var(--color-surface);color:var(--color-text)}
+.glist>div{padding-bottom:var(--space-3);border-bottom:1px dashed var(--color-border)}
