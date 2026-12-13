@@ -1,19 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 496" width="400" height="496" role="img" aria-label="のびると知る（グロースマインドセット）：能力は練習でのびる、と知ると挑戦しやすい。このアプリでは、まちがえたときのひとこと。根拠：Yeager ら 2019・Sisk ら 2018（効果は小さめ）" fill="#1f2328" style="font-family:'Zen Kaku Gothic New','Hiragino Sans','Noto Sans JP',system-ui,sans-serif">
-<rect x="1" y="1" width="398" height="494" rx="10" fill="#ffffff" stroke="#e3ded3" stroke-width="2"/>
-<path d="M1 11 Q1 1 11 1 H389 Q399 1 399 11 V200 H1z" fill="#3f7a6c" fill-opacity=".1"/>
-<rect x="1" y="1" width="6" height="199" fill="#3f7a6c"/>
-<text x="22" y="32" style="font-size:13px;font-weight:700;fill:#3f7a6c">続ける・やる気</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 496" width="400" height="496" role="img" aria-label="のびると知る（グロースマインドセット）：能力は練習でのびる、と知ると挑戦しやすい。このアプリでは、まちがえたときのひとこと。根拠：Yeager ら 2019・Sisk ら 2018（効果は小さめ）" fill="#1d1d1f" style="font-family:-apple-system,BlinkMacSystemFont,'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic UI','Meiryo',system-ui,sans-serif">
+<rect x="1" y="1" width="398" height="494" rx="10" fill="#ffffff" stroke="#e2e2e7" stroke-width="2"/>
+<path d="M1 11 Q1 1 11 1 H389 Q399 1 399 11 V200 H1z" fill="#0b7f73" fill-opacity=".1"/>
+<rect x="1" y="1" width="6" height="199" fill="#0b7f73"/>
+<text x="22" y="32" style="font-size:13px;font-weight:700;fill:#0b7f73">続ける・やる気</text>
 
-<g transform="translate(115,-34)"><path d="M20 196 H150" stroke="#62666c" stroke-width="2"/>
-<ellipse cx="38" cy="190" rx="9" ry="6" fill="#8a6d2c"/>
-<path d="M85 196 V170" stroke="#3f7d5c" stroke-width="3"/><path d="M85 178 q-12 -4 -14 -14 q12 2 14 14z M85 174 q12 -4 14 -14 q-12 2 -14 14z" fill="#3f7d5c"/>
-<path d="M132 196 V110" stroke="#3f7d5c" stroke-width="4"/><path d="M132 160 q-22 -6 -24 -24 q20 4 24 24z M132 140 q22 -6 24 -24 q-20 4 -24 24z M132 118 q-16 -6 -16 -22 q16 6 16 22z" fill="#3f7d5c"/>
-<path d="M50 150 q30 -40 70 -60" fill="none" stroke="#d4b36f" stroke-width="3" stroke-dasharray="5 5"/></g>
-<path d="M1 200 H399" stroke="#e3ded3" stroke-width="2"/>
-<text x="24" y="246" style="font-size:27px;font-weight:700;font-family:'Shippori Mincho B1','Hiragino Mincho ProN','Yu Mincho',serif">のびると知る</text>
-<text x="24" y="272" style="font-size:14px;fill:#62666c">グロースマインドセット</text>
+<g transform="translate(115,-34)"><path d="M20 196 H150" stroke="#636369" stroke-width="2"/>
+<ellipse cx="38" cy="190" rx="9" ry="6" fill="#8a6a00"/>
+<path d="M85 196 V170" stroke="#1a7f52" stroke-width="3"/><path d="M85 178 q-12 -4 -14 -14 q12 2 14 14z M85 174 q12 -4 14 -14 q-12 2 -14 14z" fill="#1a7f52"/>
+<path d="M132 196 V110" stroke="#1a7f52" stroke-width="4"/><path d="M132 160 q-22 -6 -24 -24 q20 4 24 24z M132 140 q22 -6 24 -24 q-20 4 -24 24z M132 118 q-16 -6 -16 -22 q16 6 16 22z" fill="#1a7f52"/>
+<path d="M50 150 q30 -40 70 -60" fill="none" stroke="#2b50d8" stroke-width="3" stroke-dasharray="5 5"/></g>
+<path d="M1 200 H399" stroke="#e2e2e7" stroke-width="2"/>
+<text x="24" y="246" style="font-size:27px;font-weight:700;font-family:-apple-system,BlinkMacSystemFont,'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic UI','Meiryo',system-ui,sans-serif">のびると知る</text>
+<text x="24" y="272" style="font-size:14px;fill:#636369">グロースマインドセット</text>
 <text x="24" y="312" style="font-size:20px">能力は練習でのびる、と</text><text x="24" y="341" style="font-size:20px">知ると挑戦しやすい</text>
-<path d="M24 366 H48" stroke="#3f7a6c" stroke-width="3"/><text x="56" y="371" style="font-size:13px;font-weight:700;fill:#3f7a6c">このアプリでは</text>
+<path d="M24 366 H48" stroke="#0b7f73" stroke-width="3"/><text x="56" y="371" style="font-size:13px;font-weight:700;fill:#0b7f73">このアプリでは</text>
 <text x="24" y="410" style="font-size:19px;font-weight:700">まちがえたときの</text><text x="24" y="438" style="font-size:19px;font-weight:700">ひとこと</text>
-<text x="382" y="482" text-anchor="end" style="font-size:12px;fill:#62666c">Yeager ら 2019・Sisk ら 2018（効果は小さめ）</text>
+<text x="382" y="482" text-anchor="end" style="font-size:12px;fill:#636369">Yeager ら 2019・Sisk ら 2018（効果は小さめ）</text>
 </svg>

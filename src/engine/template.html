@@ -1,33 +1,35 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>おとなのドパシン {{SUBJECT}} {{COURSE_SHORT}}</title>
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#25313a"><meta name="apple-mobile-web-app-title" content="{{SUBJECT}}"><link rel="icon" type="image/png" href="../favicon-32.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)"><meta name="apple-mobile-web-app-title" content="{{SUBJECT}}"><link rel="icon" type="image/png" href="../favicon-32.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png?v=3">
 <style>
 :root{--subject-bg:{{BG}};--math-size:{{MATH_SIZE}}}
 {{STYLE}}</style></head><body>
 
-<section id="home" class="scr on">
-<div class="band"><div class="wrap">
-<header class="bar-top"><div class="brandline"><span class="brand">おとなのドパシン</span><h1 class="subj">{{SUBJECT}}</h1></div><div class="chips"><span id="stk" class="chip-streak"></span><button id="snd" class="icon" aria-label="音のオン・オフ">音 ON</button></div></header>
-<p class="tag">{{COURSE}}・{{TAGLINE}}</p><a id="portal" class="portal" href="../" hidden>おとなのドパシンの入口へ戻る</a>
+<section id="home" class="scr on"><div class="wrap">
+<header class="hhead">
+<div class="hnav"><a id="portal" class="portal" href="../" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>入口</a><span class="brand">おとなのドパシン</span><span class="hchips"><span id="stk" class="chip-streak"></span><button id="snd" class="icon" aria-label="音のオン・オフ">音 ON</button></span></div>
+<h1 class="subj">{{SUBJECT}}</h1>
+<p class="tag">{{TAGLINE}}</p>
+<div class="lvrow"><span class="dg" id="lvN">Lv.1</span><span id="lvT" class="lvt"></span><span class="xpbar"><i id="xpB"></i></span><span id="xpTx" class="xptx"></span></div>
+</header>
+<div id="hero" class="hero">
+<div class="dtop"><div class="dtx"><h2 id="dTitle">今日のクエスト</h2><p id="dSub"></p></div><span id="dRing" class="ring"></span></div>
 <p id="bubble" class="coach"></p>
-<div class="lvrow"><span class="dg" id="lvN">Lv.1</span><span id="lvT" class="lvt"></span><span id="xpTx" class="xptx"></span></div><div class="xpbar"><i id="xpB"></i></div>
-</div></div>
-<div class="wrap paper">
-<button id="daily" class="daily"><span id="dRing" class="ring"></span><span class="dtx"><b id="dTitle">今日のクエスト</b><span id="dSub"></span></span><span class="go-pill">始める</span></button>
+<button id="daily" class="daily"><span class="go-pill">始める</span></button>
+</div>
 <div id="misBox"></div>
 <button id="more" class="more" hidden>おかわり：苦手を10問</button>
 <div id="nextBox"></div>
-<h2 class="sec">学習マップ</h2><div id="map" class="map"></div>
+<h2 class="sec">単元</h2><div id="map" class="units"></div>
 <h2 class="sec">ほかの学び方</h2>
 <div id="modes" class="modes tiles"></div>
 <p class="note">今日のクエストは、忘れかけた問題を思い出すのにちょうどいい日に出し直します。1日15問、毎日少しずつが一番伸びます。</p>
 </div></section>
 
 <section id="world" class="scr"><div class="wrap">
-<div class="top"><div><p class="tag" id="wSub"></p><h1 id="wName" class="wname"></h1></div><button id="back2" class="mini">戻る</button></div>
+<button id="back2" class="navback"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>ホーム</button>
+<div class="top"><div><p class="tag" id="wSub"></p><h1 id="wName" class="wname"></h1></div></div>
 <div class="bosscard"><div id="bossPic" class="bosspic"></div><div class="bossinfo"><b id="bossName"></b><p id="bossTx"></p><button id="bossGo" class="go red">まとめ問題に挑む</button></div></div>
 <div id="why" hidden></div>
 <h2 class="sec">スキル</h2><div id="skills"></div>
@@ -58,19 +60,19 @@
 </div></section>
 
 <section id="dex" class="scr"><div class="wrap">
-<div class="top"><h1 class="wname">ライブラリ</h1><button id="back3" class="mini">戻る</button></div>
+<div class="top"><h1 class="wname">ライブラリ</h1><button id="back3" class="mini" hidden>戻る</button></div>
 <div id="dexB"></div>
 </div></section>
 
 <section id="stats" class="scr"><div class="wrap">
-<div class="top"><h1 class="wname">記録</h1><button id="back" class="mini">戻る</button></div>
+<div class="top"><h1 class="wname">記録</h1><button id="back" class="mini" hidden>戻る</button></div>
 <div id="stB"></div>
 <div class="st" id="repBox"></div>
 <button id="reset" class="ghost danger">記録をリセット</button>
 </div></section>
 
 <section id="voiceS" class="scr"><div class="wrap">
-<div class="top"><h1 class="wname">設定</h1><button id="back4" class="mini">戻る</button></div>
+<div class="top"><h1 class="wname">設定</h1><button id="back4" class="mini" hidden>戻る</button></div>
 <div class="st"><h2>音</h2><button id="snd2" class="ghost wide"></button><p class="note">効果音と英語の読み上げをまとめてオン・オフします。</p></div>
 <div id="vB"></div>
 <div class="st" id="easySet"></div>

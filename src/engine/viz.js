@@ -24,7 +24,7 @@ function vCoord({pts=[],line=null,inv=null,anim=false,rect=null,quad=0,mirror=nu
  const q=[['第1象限',lim/2,lim/2],['第2象限',-lim/2,lim/2],['第3象限',-lim/2,-lim/2],['第4象限',lim/2,-lim/2]];for(const[n,x,y]of q)g+=vT(X(x),Y(y),n,'font-size="11" text-anchor="middle" fill="currentColor" fill-opacity=".35"');
  let cv='';const A=anim?' pathLength="100" class="a-draw"':'';
  if(quad){const sx=quad===1||quad===4?1:-1,sy=quad<=2?1:-1;cv+=`<rect x="${Math.min(c,X(sx*lim))}" y="${Math.min(c,Y(sy*lim))}" width="${lim*u}" height="${lim*u}" fill="var(--color-highlight)" fill-opacity=".14"${anim?' class="a-fade"':''}/>`}
- if(rect){const[rx,ry]=rect;cv+=`<rect x="${Math.min(c,X(rx))}" y="${Math.min(c,Y(ry))}" width="${Math.abs(rx)*u}" height="${Math.abs(ry)*u}" fill="var(--p-brass-500)" fill-opacity=".45" stroke="var(--p-brass-700)" stroke-width="2"${anim?' class="a-fade"':''}/>`}
+ if(rect){const[rx,ry]=rect;cv+=`<rect x="${Math.min(c,X(rx))}" y="${Math.min(c,Y(ry))}" width="${Math.abs(rx)*u}" height="${Math.abs(ry)*u}" fill="var(--p-amber-400)" fill-opacity=".45" stroke="var(--p-amber-700)" stroke-width="2"${anim?' class="a-fade"':''}/>`}
  if(mirror){cv+=`<line x1="${X(mirror[0])}" y1="${Y(mirror[1])}" x2="${X(mirror[2])}" y2="${Y(mirror[3])}" stroke="currentColor" stroke-width="2" stroke-dasharray="5 5"${anim?' class="a-fade"':''}/>`}
  if(line!=null){const x1=Math.min(lim,lim/Math.abs(line||1));cv+=`<line x1="${X(-x1)}" y1="${Y(-x1*line)}" x2="${X(x1)}" y2="${Y(x1*line)}" stroke="var(--color-highlight)" stroke-width="3"${A}/>`}
  if(inv!=null){for(const sg of[1,-1]){let d='';for(let i=0;i<=60;i++){const x=sg*(Math.abs(inv)/lim+(lim-Math.abs(inv)/lim)*i/60),y=inv/x;if(Math.abs(y)>lim)continue;d+=(d?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1)}cv+=`<path d="${d}" fill="none" stroke="var(--color-highlight)" stroke-width="3"${A}/>`}}
@@ -36,7 +36,7 @@ function vBalance(l,r){return vS(340,130,`<path d="M170 30L170 110M120 118L220 1
  <line x1="40" y1="30" x2="300" y2="30" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="170" cy="30" r="6" fill="var(--color-highlight)"/>
  <path d="M40 30L18 72M40 30L62 72M300 30L278 72M300 30L322 72" stroke="currentColor"/>
  <rect x="4" y="72" width="142" height="34" rx="8" fill="var(--color-world)" stroke="currentColor" stroke-width="2"/><rect x="194" y="72" width="142" height="34" rx="8" fill="var(--color-world)" stroke="currentColor" stroke-width="2"/>
- ${vT(75,95,l,'text-anchor="middle" font-size="17" font-weight="800" fill="var(--p-sumi-ink)"')}${vT(265,95,r,'text-anchor="middle" font-size="17" font-weight="800" fill="var(--p-sumi-ink)"')}
+ ${vT(75,95,l,'text-anchor="middle" font-size="17" font-weight="800" fill="var(--p-gray-900)"')}${vT(265,95,r,'text-anchor="middle" font-size="17" font-weight="800" fill="var(--p-gray-900)"')}
  ${vT(170,18,'＝ つり合っている','text-anchor="middle" font-size="12" font-weight="800" fill="currentColor"')}`,'天びん')}
 
 // おうぎ形
@@ -56,14 +56,14 @@ function vSolid(kind,a,b){const f='fill="var(--color-world)" fill-opacity=".55" 
 
 // 食塩水：溶質と溶媒の内訳（濃度は「全体」で割る）
 function vBeaker(s,w){const tot=s+w,W=320,bw=W-40,sx=20+bw*s/tot;
- return vS(W,110,`<rect x="20" y="30" width="${bw}" height="34" rx="6" fill="var(--p-blue-300)" stroke="currentColor" stroke-width="2"/><rect x="20" y="30" width="${(sx-20).toFixed(1)}" height="34" rx="6" fill="var(--color-highlight)" stroke="currentColor" stroke-width="2"/>
+ return vS(W,110,`<rect x="20" y="30" width="${bw}" height="34" rx="6" fill="var(--p-indigo-300)" stroke="currentColor" stroke-width="2"/><rect x="20" y="30" width="${(sx-20).toFixed(1)}" height="34" rx="6" fill="var(--color-highlight)" stroke="currentColor" stroke-width="2"/>
  ${vT(20,22,'食塩 '+s+' g','font-size="13" font-weight="800" fill="currentColor"')}${vT(W-20,22,'水 '+w+' g','text-anchor="end" font-size="13" font-weight="800" fill="currentColor"')}
  <path d="M20 76V84H${W-20}V76" fill="none" stroke="currentColor" stroke-width="2"/>${vT(W/2,102,'食塩水全部 ＝ '+tot+' g（ここで割る）','text-anchor="middle" font-size="13" font-weight="800" fill="currentColor"')}`,'食塩水の内訳')}
 
 // 経度と時差：経度15度で1時間
 function vMeridian(city,lon){const W=340,px=l=>20+(l+180)/360*(W-40),j=px(135),c=px(lon);let t='';for(let l=-180;l<=180;l+=45)t+=`<line x1="${px(l)}" y1="40" x2="${px(l)}" y2="64" stroke="currentColor" stroke-opacity=".35"/>`+vT(px(l),78,l===0?'0°':l<0?'西'+(-l):'東'+l,'text-anchor="middle" font-size="9" fill="currentColor"');
  const h=Math.abs(135-lon)/15;
- return vS(W,124,`<rect x="20" y="44" width="${W-40}" height="16" rx="8" fill="var(--p-blue-300)" fill-opacity=".45"/>${t}
+ return vS(W,124,`<rect x="20" y="44" width="${W-40}" height="16" rx="8" fill="var(--p-indigo-300)" fill-opacity=".45"/>${t}
  <circle cx="${j}" cy="52" r="7" fill="var(--color-highlight)"/>${vT(j,32,'日本 東経135°','text-anchor="middle" font-size="11" font-weight="800" fill="currentColor"')}
  <circle cx="${c}" cy="52" r="7" fill="currentColor"/>${vT(c,94,city,'text-anchor="middle" font-size="12" font-weight="800" fill="currentColor"')}
  <path d="M${c} 102H${j}" stroke="var(--color-highlight)" stroke-width="2.5"/>${vT((c+j)/2,118,Math.abs(135-lon)+'° ÷ 15 ＝ '+h+'時間','text-anchor="middle" font-size="11" font-weight="800" fill="var(--color-highlight)"')}`,'経度と時差')}
@@ -75,8 +75,8 @@ function vEra(a,b){const W=340,w=(W-20)/ERAS.length;
 
 // 地震波：P波とS波の到着と初期微動継続時間
 function vWave(tp,ts){const W=340,mx=ts*1.25,px=t=>20+t/mx*(W-40);let wave='M20 60';for(let x=20;x<=W-20;x+=3){const t=(x-20)/(W-40)*mx,amp=t<tp?0:t<ts?5:16;wave+=`L${x} ${(60+amp*Math.sin(x*1.7)).toFixed(1)}`}
- return vS(W,120,`<path d="${wave}" fill="none" stroke="currentColor" stroke-width="1.6"/><line x1="${px(tp)}" y1="24" x2="${px(tp)}" y2="86" stroke="var(--p-blue-500)" stroke-width="2.5"/><line x1="${px(ts)}" y1="24" x2="${px(ts)}" y2="86" stroke="var(--color-highlight)" stroke-width="2.5"/>
- ${vT(px(tp),18,'P波 '+fm(tp)+'秒','text-anchor="middle" font-size="11" font-weight="800" fill="var(--p-blue-500)"')}${vT(px(ts),18,'S波 '+fm(ts)+'秒','text-anchor="middle" font-size="11" font-weight="800" fill="var(--color-highlight)"')}
+ return vS(W,120,`<path d="${wave}" fill="none" stroke="currentColor" stroke-width="1.6"/><line x1="${px(tp)}" y1="24" x2="${px(tp)}" y2="86" stroke="var(--p-indigo-500)" stroke-width="2.5"/><line x1="${px(ts)}" y1="24" x2="${px(ts)}" y2="86" stroke="var(--color-highlight)" stroke-width="2.5"/>
+ ${vT(px(tp),18,'P波 '+fm(tp)+'秒','text-anchor="middle" font-size="11" font-weight="800" fill="var(--p-indigo-500)"')}${vT(px(ts),18,'S波 '+fm(ts)+'秒','text-anchor="middle" font-size="11" font-weight="800" fill="var(--color-highlight)"')}
  <path d="M${px(tp)} 98H${px(ts)}" stroke="currentColor" stroke-width="2"/>${vT((px(tp)+px(ts))/2,114,'初期微動 '+fm(ts-tp)+'秒','text-anchor="middle" font-size="12" font-weight="800" fill="currentColor"')}`,'地震計の記録')}
 
 // ドットプロット：データの分布と代表値

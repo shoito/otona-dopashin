@@ -102,7 +102,7 @@ const CARDS = [
 ];
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-// 縦長（絵が上、文字が下）。墨と生成りの平らな見た目：角丸は小さめ、色は帯と細い線だけ
+// 縦長（絵が上、文字が下）。白とグレーの平らな見た目：角丸は小さめ、色は帯と細い線だけ
 export function card(k) {
   const c = CAT[k.cat], W = 400, H = 496;
   const label = `${k.title}${k.sub ? `（${k.sub}）` : ''}：${k.what.join('')}。このアプリでは、${k.dopa.join('')}。根拠：${k.src}`;

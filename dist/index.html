@@ -1,15 +1,18 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>おとなのドパシン｜大人の学び直し</title>
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#25313a"><meta name="apple-mobile-web-app-title" content="おとなドパシン"><link rel="icon" type="image/png" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)"><meta name="apple-mobile-web-app-title" content="おとなドパシン"><link rel="icon" type="image/png" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
 <meta name="description" content="1日5分、ゲームみたいに。忘れる前に思い出すから、ちゃんと残る。仕事と人生に効く、大人のためのゲーム型学習ドリル。">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 /* ============================================================
    おとなのドパシン デザイントークン
    教科の画面と入口ページの両方がこのファイルを読む（scripts/lib.mjs が埋めこむ）。
-   色・余白・角丸・文字は、ここ以外で直接書かない（tests/check.mjs で確かめる）。
+   色・余白・角丸・文字は、ここ以外で直接書かない（tests/tokens.mjs で確かめる）。
+
+   方針：白とグレーの面に、強調色は群青（ウルトラマリン）1色だけ。
+   - 群青は「次にやること」（今日のクエスト・決定ボタン・選択中のタブ）にだけ使う
+   - 緑と赤は正解・不正解の意味にだけ使う（ボタンの色には使わない）
+   - 分野の色（world）はグラフや図の系列を見分けるためだけに使う
 
    1. 元の値（primitive）……色の段階、余白・角丸・文字の大きさの段階
    2. 役割（semantic）……面・文字・線・強調・正解・不正解など。ライトとダークの値を持つ
@@ -18,175 +21,164 @@
 :root{color-scheme:light dark;
 
 /* ---------- 1. 元の値 ---------- */
- /* 墨と生成り */
+ /* グレー（少しだけ青みのある無彩色） */
  --p-white:#ffffff;
- --p-kinari-50:#f5f3ee;--p-kinari-100:#ece8df;--p-kinari-200:#e3ded3;
- --p-sumi-300:#c9ccd0;--p-sumi-400:#a3a6ab;--p-sumi-450:#878b91;--p-sumi-550:#76797f;--p-sumi-500:#62666c;--p-sumi-700:#34434d;--p-sumi-750:#25313a;
- --p-sumi-800:#2c3036;--p-sumi-850:#24282d;--p-sumi-900:#1b1e22;--p-sumi-950:#121417;--p-sumi-ink:#1f2328;--p-sumi-paper:#e9e7e2;
- /* 真鍮 */
- --p-brass-300:#e6cf9c;--p-brass-500:#d4b36f;--p-brass-700:#8a6a2a;--p-brass-800:#6e5420;
- /* 緑青（正解） */
- --p-green-100:#dcebe2;--p-green-300:#8fc0a4;--p-green-600:#3f7d5c;--p-green-800:#2c5a42;--p-green-900:#1d3328;
- /* 弁柄（不正解） */
- --p-red-100:#f6e3df;--p-red-300:#e39a90;--p-red-600:#b4473c;--p-red-800:#86322a;--p-red-900:#3a1f1c;
- /* 藍（フォーカス・情報） */
- --p-blue-100:#e1e8f2;--p-blue-500:#4a74b8;--p-blue-700:#2f5793;--p-blue-300:#9db7de;--p-blue-900:#1d2734;
- /* 黄土（注意） */
- --p-ochre-100:#f4ecd8;--p-ochre-800:#5e4a1c;--p-ochre-900:#2e2818;
- /* ワールドの色（白地で4.4以上、暗地で3以上） */
- --p-world-1:#4a6f99;--p-world-2:#3f7a6c;--p-world-3:#9a6440;--p-world-4:#76609a;--p-world-5:#8a6d2c;--p-world-6:#a8574d;
+ --p-gray-50:#f5f5f7;--p-gray-100:#ececf0;--p-gray-200:#e2e2e7;--p-gray-300:#c7c7cc;--p-gray-400:#8e8e96;--p-gray-500:#636369;
+ --p-gray-550:#6e6e73;--p-gray-600:#98989f;--p-gray-700:#48484a;--p-gray-750:#38383a;--p-gray-800:#2c2c2e;--p-gray-850:#1c1c1e;--p-gray-900:#1d1d1f;--p-gray-950:#000000;--p-gray-paper:#f5f5f7;
+ /* 群青（強調色） */
+ --p-indigo-50:#edf2fe;--p-indigo-100:#dbe2fb;--p-indigo-300:#8da4ff;--p-indigo-500:#2b50d8;--p-indigo-700:#2440b0;--p-indigo-900:#182449;
+ /* 緑（正解） */
+ --p-green-50:#e6f6eb;--p-green-300:#4cc38a;--p-green-600:#1a7f52;--p-green-700:#18794e;--p-green-900:#10291c;
+ /* 赤（不正解） */
+ --p-red-50:#feebec;--p-red-300:#ff9592;--p-red-600:#d13438;--p-red-700:#b42a2e;--p-red-900:#3b1219;
+ /* 琥珀（注意・連続日数の炎・図の塗り） */
+ --p-amber-50:#fff7e0;--p-amber-200:#ffd773;--p-amber-400:#f2a93b;--p-amber-700:#8a5a00;--p-amber-900:#2c2109;
+ /* 分野の色（図の系列用。白地で4.4以上、暗地で3以上） */
+ --p-world-1:#3e63dd;--p-world-2:#0b7f73;--p-world-3:#c2540a;--p-world-4:#8a4fc4;--p-world-5:#8a6a00;--p-world-6:#c4325f;
 
  /* 余白の段階（4の倍数） */
  --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;--space-10:40px;--space-12:48px;
  /* 角丸の段階 */
- --radius-xs:4px;--radius-s:6px;--radius-m:10px;--radius-l:14px;--radius-pill:999px;
+ --radius-xs:4px;--radius-s:8px;--radius-m:12px;--radius-l:16px;--radius-xl:22px;--radius-pill:999px;
  /* 文字の大きさの段階 */
- --fs-2xs:11px;--fs-xs:12px;--fs-s:13px;--fs-m:14px;--fs-base:16px;--fs-l:18px;--fs-xl:20px;--fs-2xl:24px;--fs-3xl:30px;--fs-4xl:40px;
- --lh-tight:1.25;--lh-base:1.7;
- /* 書体 */
- --font-body:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;
- --font-heading:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+ --fs-2xs:11px;--fs-xs:12px;--fs-s:13px;--fs-m:15px;--fs-base:17px;--fs-l:19px;--fs-xl:22px;--fs-2xl:26px;--fs-3xl:32px;--fs-4xl:44px;
+ --lh-tight:1.25;--lh-base:1.6;
+ /* 書体：端末の標準（iPhone はヒラギノ角ゴ、Android は Noto Sans JP）。読みこみ待ちがなく、オフラインでも同じ */
+ --font-body:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","Meiryo",system-ui,sans-serif;
+ --font-heading:var(--font-body);
  --font-mono:ui-monospace,SFMono-Regular,Menlo,monospace;
- --fw-regular:500;--fw-bold:700;
+ --fw-regular:400;--fw-medium:600;--fw-bold:700;
  /* 動き */
- --dur-fast:.12s;--dur-base:.2s;
+ --dur-fast:.12s;--dur-base:.2s;--ease:cubic-bezier(.2,.8,.2,1);
 
 /* ---------- 2. 役割 ---------- */
- --color-bg:light-dark(var(--p-kinari-50),var(--p-sumi-950));
- --color-surface:light-dark(var(--p-white),var(--p-sumi-900));
- --color-surface-sunken:light-dark(var(--p-kinari-100),var(--p-sumi-850));
- --color-surface-inverse:var(--p-sumi-750);
- --color-surface-inverse-2:var(--p-sumi-700);
- --color-text:light-dark(var(--p-sumi-ink),var(--p-sumi-paper));
- --color-text-muted:light-dark(var(--p-sumi-500),var(--p-sumi-400));
- --color-text-on-inverse:var(--p-sumi-paper);
- --color-text-on-inverse-muted:var(--p-sumi-300);
- --color-border:light-dark(var(--p-kinari-200),var(--p-sumi-800));
- --color-border-strong:light-dark(var(--p-sumi-450),var(--p-sumi-550));
- --color-accent:var(--p-brass-500);
- --color-accent-strong:var(--p-brass-700);
- --color-accent-soft:light-dark(var(--p-ochre-100),var(--p-ochre-900));
- --color-text-accent:light-dark(var(--p-brass-700),var(--p-brass-300));
- --color-on-accent:var(--p-sumi-ink);
+ --color-bg:light-dark(var(--p-gray-50),var(--p-gray-950));
+ --color-surface:light-dark(var(--p-white),var(--p-gray-850));
+ --color-surface-sunken:light-dark(var(--p-gray-100),var(--p-gray-800));
+ --color-surface-inverse:var(--p-gray-850);
+ --color-surface-inverse-2:var(--p-gray-800);
+ --color-text:light-dark(var(--p-gray-900),var(--p-gray-paper));
+ --color-text-muted:light-dark(var(--p-gray-500),var(--p-gray-600));
+ --color-text-on-inverse:var(--p-gray-paper);
+ --color-text-on-inverse-muted:var(--p-gray-600);
+ --color-border:light-dark(var(--p-gray-200),var(--p-gray-750));
+ --color-border-strong:light-dark(var(--p-gray-400),var(--p-gray-550));
+ /* 強調（群青）：塗りの面は両モードで同じ。文字や線として使うときはダークで明るくする */
+ --color-accent:var(--p-indigo-500);
+ --color-accent-strong:var(--p-indigo-700);
+ --color-accent-soft:light-dark(var(--p-indigo-50),var(--p-indigo-900));
+ --color-text-accent:light-dark(var(--p-indigo-500),var(--p-indigo-300));
+ --color-on-accent:var(--p-white);
+ --color-on-accent-muted:var(--p-indigo-100);
  --color-success:var(--p-green-600);
- --color-success-strong:var(--p-green-800);
- --color-success-soft:light-dark(var(--p-green-100),var(--p-green-900));
- --color-text-success:light-dark(var(--p-green-800),var(--p-green-300));
+ --color-success-strong:light-dark(var(--p-green-700),var(--p-green-300));
+ --color-success-soft:light-dark(var(--p-green-50),var(--p-green-900));
+ --color-text-success:light-dark(var(--p-green-700),var(--p-green-300));
  --color-danger:var(--p-red-600);
- --color-danger-strong:var(--p-red-800);
- --color-danger-soft:light-dark(var(--p-red-100),var(--p-red-900));
- --color-text-danger:light-dark(var(--p-red-800),var(--p-red-300));
+ --color-danger-strong:light-dark(var(--p-red-700),var(--p-red-300));
+ --color-danger-soft:light-dark(var(--p-red-50),var(--p-red-900));
+ --color-text-danger:light-dark(var(--p-red-700),var(--p-red-300));
  --color-on-strong:var(--p-white);
- --color-info-soft:light-dark(var(--p-blue-100),var(--p-blue-900));
- --color-text-info:light-dark(var(--p-blue-700),var(--p-blue-300));
- --color-warning-soft:light-dark(var(--p-ochre-100),var(--p-ochre-900));
- --color-text-warning:light-dark(var(--p-ochre-800),var(--p-brass-300));
- --color-focus:var(--p-blue-500);
+ --color-info-soft:var(--color-accent-soft);
+ --color-text-info:var(--color-text-accent);
+ --color-warning:var(--p-amber-400);
+ --color-warning-soft:light-dark(var(--p-amber-50),var(--p-amber-900));
+ --color-text-warning:light-dark(var(--p-amber-700),var(--p-amber-200));
+ --color-streak:var(--p-amber-400);
+ --color-focus:light-dark(var(--p-indigo-500),var(--p-indigo-300));
  --color-highlight:light-dark(var(--p-red-600),var(--p-red-300));
- --color-overlay:#0b0d10b3;
- --color-shadow:#0000001f;
- --color-scrim-light:#ffffff1f;
+ --color-overlay:#000000a6;
+ --color-shadow:#0000001a;
+ --color-scrim-light:#ffffff26;
+ --color-glass:light-dark(#ffffffd9,#1c1c1ed9);
  --color-world:var(--p-world-1);
 
 /* ---------- 3. 部品 ---------- */
  --page-pad:var(--space-5);
  --page-max:600px;
- --card-bg:var(--color-surface);--card-border:var(--color-border);--card-radius:var(--radius-l);--card-pad:var(--space-5);
- --stack-gap:var(--space-4);
- --section-gap:var(--space-10);
- --btn-radius:var(--radius-m);--btn-pad-y:var(--space-3);--btn-pad-x:var(--space-5);--btn-min-h:48px;
+ --card-bg:var(--color-surface);--card-border:transparent;--card-radius:var(--radius-l);--card-pad:var(--space-5);
+ --stack-gap:var(--space-3);
+ --section-gap:var(--space-8);
+ --btn-radius:var(--radius-m);--btn-min-h:50px;
  --btn-primary-bg:var(--color-accent);--btn-primary-fg:var(--color-on-accent);
- --btn-success-bg:var(--color-success);--btn-danger-bg:var(--color-danger);--btn-strong-fg:var(--color-on-strong);
- --band-bg:var(--color-surface-inverse);--band-fg:var(--color-text-on-inverse);--band-fg-muted:var(--color-text-on-inverse-muted);
+ --btn-secondary-bg:var(--color-accent-soft);--btn-secondary-fg:var(--color-text-accent);
+ --hero-bg:var(--color-accent);--hero-fg:var(--color-on-accent);--hero-fg-muted:var(--color-on-accent-muted);
  --tag-radius:var(--radius-s);
  --focus-ring:3px solid var(--color-focus);
+ --shadow-card:0 1px 2px var(--color-shadow);
  --shadow-overlay:0 12px 40px var(--color-shadow);
 }
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 
-/* ワールドの丸や図の色は --p-world-1〜6 から選ぶ */
+/* 図の系列の色は --p-world-1〜6 から選ぶ */
 
-/* おとなのドパシン 入口ページ。値はすべて tokens.css（教科の画面と共通） */
+/* おとなのドパシン 入口ページ。値はすべて tokens.css（教科の画面と共通）。決まりは src/engine/style.css の冒頭と同じ */
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--color-bg);color:var(--color-text);font-family:var(--font-body);font-size:var(--fs-base);line-height:var(--lh-base);font-weight:var(--fw-regular);letter-spacing:.01em;overflow-x:clip}
-h1,h2,h3{margin:0;font-family:var(--font-heading);font-weight:var(--fw-bold);line-height:var(--lh-tight);letter-spacing:.03em}
-.wrap{max-width:760px;margin:0 auto;padding:0 var(--page-pad)}
-a{color:inherit}
-a:focus-visible,button:focus-visible{outline:var(--focus-ring);outline-offset:3px}
-/* 看板 */
-.hero{background:var(--band-bg);color:var(--band-fg);padding:var(--space-10) 0 0}
-.moon,.logo{font-size:clamp(34px,9vw,60px);line-height:1.15}
-.logo small{display:block;font-family:var(--font-body);font-weight:var(--fw-bold);font-size:var(--fs-m);letter-spacing:.12em;color:var(--color-accent);margin-bottom:var(--space-2)}
-.lead{margin:var(--space-4) 0 var(--space-8);font-size:var(--fs-l);color:var(--band-fg-muted);max-width:30em}
-/* 今日の時間割 */
-.today{background:var(--color-surface);color:var(--color-text);border-radius:var(--radius-l) var(--radius-l) 0 0;padding:var(--space-6) var(--card-pad) var(--space-4)}
-.today-head{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--space-3);flex-wrap:wrap}
-.today h2{font-size:var(--fs-2xl)}
-.stats{display:flex;gap:var(--space-2);flex-wrap:wrap}
-.pill{display:inline-flex;align-items:center;gap:var(--space-2);background:var(--color-surface-sunken);border-radius:var(--radius-pill);padding:var(--space-1) var(--space-3);font-weight:var(--fw-bold);font-size:var(--fs-m)}
-.pill svg{width:18px;height:18px}
-.ctabs{display:flex;gap:var(--space-1);margin:var(--space-5) 0 var(--space-4);background:var(--color-surface-sunken);padding:var(--space-1);border-radius:var(--radius-m);overflow-x:auto;scrollbar-width:none}
-.ctabs button{flex:0 0 auto;white-space:nowrap;border:0;border-radius:var(--radius-s);padding:var(--space-2) var(--space-4);font:inherit;font-weight:var(--fw-bold);font-size:var(--fs-m);background:none;color:inherit;cursor:pointer;min-height:44px}
-.ctabs button[aria-selected=true]{background:var(--band-bg);color:var(--band-fg)}
-.rooms{display:grid;gap:var(--space-3);margin-top:var(--space-4)}
-.room{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:var(--space-3);align-items:center;text-decoration:none;color:var(--color-text);background:var(--color-bg);border:1px solid var(--color-border);border-radius:var(--radius-m);padding:var(--space-3) var(--space-4) var(--space-3) var(--space-3);position:relative}
-.room:active{filter:brightness(.97)}
-.room .av{width:48px;height:48px;border-radius:var(--radius-m);background:var(--color-surface-sunken);display:grid;place-items:center;overflow:hidden;font-family:var(--font-heading);font-size:var(--fs-xl);font-weight:var(--fw-bold);color:var(--color-text)}
-.room .av .mon{width:46px;height:46px}
-.room b{display:block;font-size:var(--fs-base);font-weight:var(--fw-bold);line-height:var(--lh-tight);margin-bottom:var(--space-1)}
-.room small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--color-text-muted);font-size:var(--fs-xs);line-height:1.5}
-.st{font-size:var(--fs-xs);font-weight:var(--fw-bold);border-radius:var(--radius-pill);padding:var(--space-1) var(--space-3);white-space:nowrap;background:var(--color-surface-sunken)}
-.st.due{background:var(--color-danger);color:var(--color-on-strong)}.st.done{background:var(--color-success);color:var(--color-on-strong)}
-.room.next{background:var(--color-accent-soft);border-color:var(--color-accent)}
-.room.next::before{content:"次はここ";position:absolute;left:var(--space-3);top:calc(-1 * var(--space-3));background:var(--color-accent);color:var(--color-on-accent);font-size:var(--fs-2xs);font-weight:var(--fw-bold);border-radius:var(--radius-s);padding:0 var(--space-2)}
-.relay{background:var(--band-bg);color:var(--band-fg);border-radius:var(--radius-m);padding:var(--space-5);margin-top:var(--space-5);display:grid;gap:var(--space-3)}
-.relay h3{font-size:var(--fs-xl)}.relay h3 small{font-family:var(--font-body);font-size:var(--fs-s);color:var(--band-fg-muted);margin-left:var(--space-2);font-weight:var(--fw-regular)}
+body{margin:0;background:var(--color-bg);color:var(--color-text);font-family:var(--font-body);font-size:var(--fs-base);line-height:var(--lh-base);font-weight:var(--fw-regular);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;font-family:var(--font-heading);font-weight:var(--fw-bold);line-height:var(--lh-tight)}
+.wrap{max-width:var(--page-max);margin:0 auto;padding:0 var(--page-pad)}
+a{color:var(--color-text-accent)}
+a:focus-visible,button:focus-visible{outline:var(--focus-ring);outline-offset:2px}
+/* 見出し */
+.head{padding-top:calc(var(--space-8) + env(safe-area-inset-top));padding-bottom:var(--space-5)}
+.kicker{margin:0 0 var(--space-1);font-size:var(--fs-s);font-weight:var(--fw-medium);color:var(--color-text-muted)}
+.logo{font-size:var(--fs-3xl);letter-spacing:-.01em}
+.lead{margin:var(--space-2) 0 0;font-size:var(--fs-m);color:var(--color-text-muted)}
+.stats{display:flex;gap:var(--space-4);margin-top:var(--space-4);font-size:var(--fs-m);color:var(--color-text-muted)}
+.stats b{color:var(--color-text);font-variant-numeric:tabular-nums}
+.stats span{display:inline-flex;align-items:center;gap:2px}.stats svg{width:18px;height:18px}
+/* 今日の5分（1画面に1つの群青） */
+.relay{background:var(--hero-bg);color:var(--hero-fg);border-radius:var(--radius-xl);padding:var(--space-5);display:grid;gap:var(--space-3)}
+.relay h2{font-size:var(--fs-xl)}
+.relay p{margin:0;font-size:var(--fs-m);color:var(--hero-fg-muted)}
 .relay ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--space-2)}
-.relay li{font-size:var(--fs-s);font-weight:var(--fw-bold);background:rgb(255 255 255 / .08);border-radius:var(--radius-pill);padding:var(--space-1) var(--space-3)}
-.relay li.ok{color:var(--band-fg-muted);text-decoration:line-through}.relay li.now{background:var(--color-accent);color:var(--color-on-accent)}
-.relay .rgo{display:flex;align-items:center;justify-content:center;min-height:var(--btn-min-h);border-radius:var(--btn-radius);background:var(--btn-primary-bg);color:var(--btn-primary-fg);font-weight:var(--fw-bold);font-size:var(--fs-l);text-decoration:none}
-.relay p{margin:0;font-size:var(--fs-s);color:var(--band-fg-muted)}
-.course.on{cursor:pointer}.course.sel{outline:2px solid var(--color-accent)}
-/* セクション */
-main{padding-bottom:var(--space-4)}
-section.block{padding:var(--section-gap) 0 0}
-.block h2{font-size:var(--fs-2xl);margin-bottom:var(--space-4)}
-.courses{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:var(--space-3)}
-.course{background:var(--card-bg);border:1px solid var(--card-border);border-radius:var(--radius-m);padding:var(--space-4)}
-.course b{display:block;font-size:var(--fs-base);margin-bottom:var(--space-1)}.course span{font-size:var(--fs-xs);color:var(--color-text-muted)}
-.course.soon{background:transparent;color:var(--color-text-muted)}
-.course.on{background:var(--band-bg);color:var(--band-fg);border-color:var(--band-bg)}.course.on span{color:var(--band-fg-muted)}
-.how{display:grid;gap:var(--space-3)}
-.how div{display:grid;grid-template-columns:48px minmax(0,1fr);gap:var(--space-4);align-items:center;background:var(--card-bg);border:1px solid var(--card-border);border-radius:var(--radius-m);padding:var(--space-4) var(--space-5)}
-.how svg{width:48px;height:48px}
-.how b{display:block;font-size:var(--fs-base);margin-bottom:var(--space-1)}.how p{margin:0;font-size:var(--fs-m);color:var(--color-text-muted)}
-.parents{background:var(--card-bg);border:1px solid var(--card-border);border-radius:var(--radius-m);padding:var(--space-5) var(--space-6)}
-.parents ul{margin:0;padding-left:1.2em}.parents li{margin:var(--space-2) 0;font-size:var(--fs-m)}
-.note{font-size:var(--fs-s);color:var(--color-text-muted);margin:var(--space-4) 0 var(--space-1)}
-footer{padding:var(--space-10) var(--page-pad) var(--space-12);font-size:var(--fs-s);color:var(--color-text-muted)}
-footer a{font-weight:var(--fw-bold)}
+.relay li{font-size:var(--fs-s);font-weight:var(--fw-medium);background:var(--color-scrim-light);border-radius:var(--radius-pill);padding:var(--space-1) var(--space-3)}
+.relay li.ok{text-decoration:line-through;color:var(--hero-fg-muted)}.relay li.now{background:var(--hero-fg);color:var(--hero-bg)}
+.relay .rgo{display:flex;align-items:center;justify-content:center;min-height:var(--btn-min-h);margin-top:var(--space-1);border-radius:var(--btn-radius);background:var(--color-on-accent);color:var(--color-accent);font-weight:var(--fw-bold);font-size:var(--fs-base);text-decoration:none}
+.relay.rest{background:var(--color-surface);color:var(--color-text)}.relay.rest p{color:var(--color-text-muted)}
+/* テーマの一覧（コースごとのグループ） */
+section.block{padding-top:var(--section-gap)}
+.block>h2{font-size:var(--fs-xl);margin-bottom:var(--space-2)}
+.grp{margin:var(--space-5) 0 var(--space-2) var(--space-4);font-size:var(--fs-s);font-weight:var(--fw-medium);color:var(--color-text-muted)}
+.list{background:var(--color-surface);border-radius:var(--radius-l);overflow:hidden}
+.room{display:flex;align-items:center;gap:var(--space-3);min-height:64px;padding:var(--space-3) var(--space-4);text-decoration:none;color:var(--color-text);position:relative}
+.room+.room::before{content:"";position:absolute;top:0;left:var(--space-4);right:0;border-top:1px solid var(--color-border)}
+.room:active{background:var(--color-surface-sunken)}
+.room .rt{flex:1;display:grid;gap:2px}
+.room b{font-size:var(--fs-base);font-weight:var(--fw-medium);line-height:1.35}
+.room small{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;color:var(--color-text-muted);font-size:var(--fs-s)}
+.st{flex:none;font-size:var(--fs-xs);font-weight:var(--fw-bold);border-radius:var(--radius-pill);padding:2px var(--space-2);white-space:nowrap}
+.st.due{background:var(--color-accent-soft);color:var(--color-text-accent)}.st.done{color:var(--color-text-success)}
+.chev{width:16px;height:16px;flex:none;fill:none;stroke:var(--color-border-strong);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+/* しくみ */
+.how{background:var(--color-surface);border-radius:var(--radius-l);overflow:hidden}
+.how>div{display:grid;grid-template-columns:40px minmax(0,1fr);gap:var(--space-4);align-items:start;padding:var(--space-4);position:relative}
+.how>div+div::before{content:"";position:absolute;top:0;left:72px;right:0;border-top:1px solid var(--color-border)}
+.how .hi{width:40px;height:40px;border-radius:var(--radius-m);background:var(--color-accent-soft);display:grid;place-items:center}
+.how .hi svg{width:22px;height:22px;fill:none;stroke:var(--color-text-accent);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.how b{display:block;font-size:var(--fs-base);font-weight:var(--fw-bold);margin-bottom:2px}.how p{margin:0;font-size:var(--fs-s);color:var(--color-text-muted);line-height:1.65}
+.parents{background:var(--color-surface);border-radius:var(--radius-l);padding:var(--space-4) var(--space-5)}
+.parents ul{margin:0;padding-left:1.1em}.parents li{margin:var(--space-2) 0;font-size:var(--fs-s);line-height:1.65}
+.note{font-size:var(--fs-s);color:var(--color-text-muted);margin:var(--space-3) var(--space-4) 0}
+footer{padding:var(--space-10) var(--page-pad) calc(var(--space-12) + env(safe-area-inset-bottom));font-size:var(--fs-s);color:var(--color-text-muted);text-align:center}
+@media(max-width:380px){:root{--page-pad:var(--space-4)}.logo{font-size:var(--fs-2xl)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
-<header class="hero"><div class="moon" aria-hidden="true"></div><div class="wrap">
-<h1 class="logo"><small>大人の学び直し</small>おとなのドパシン</h1>
-<p class="lead">1日5分、ゲームみたいに。<br>忘れる前に思い出すから、ちゃんと残る。</p>
-
-</div>
-<div class="wrap"><div class="today">
-<div class="today-head"><h2>今日の時間割</h2><div class="stats" id="stats"></div></div>
-<div class="relay" id="relay"></div>
-<div class="ctabs" id="ctabs" role="tablist"></div>
-<div class="rooms" id="rooms"></div>
-<p class="note">テーマごとの「今日のクエスト」は15問・約5分。じっくりやる日は、テーマを選んで進めましょう。</p>
-</div></div></header>
-
+<header class="wrap head">
+<p class="kicker">大人の学び直し</p>
+<h1 class="logo">おとなのドパシン</h1>
+<p class="lead">1日5分。忘れる前に思い出すから、ちゃんと残る。</p>
+<div class="stats" id="stats"></div>
+</header>
 <main class="wrap">
-<section class="block"><h2>コース</h2><div class="courses" id="courses"></div></section>
-<section class="block"><h2>おとなのドパシンのしくみ</h2><div class="how">
-<div><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="6" y="10" width="44" height="40" rx="8" fill="var(--p-sumi-700)"/><rect x="6" y="10" width="44" height="12" rx="6" fill="var(--p-brass-500)"/><path d="M18 36l6 6 14-14" fill="none" stroke="var(--p-white)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>1日15問、毎日すこしずつ</b><p>まとめてやるより、日を分けたほうが記憶に残ります。25分続けたら休憩をおすすめします。</p></span></div>
-<div><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="22" fill="var(--p-green-600)"/><path d="M28 14v14l10 6" fill="none" stroke="var(--p-white)" stroke-width="5" stroke-linecap="round"/></svg><span><b>忘れかけたころに、もう一度</b><p>正解するたびに、次に出す日が 1日 → 2日 → 4日 → 1週間…とのびていきます。</p></span></div>
-<div><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="6" y="8" width="20" height="20" rx="6" fill="var(--p-world-3)"/><rect x="30" y="8" width="20" height="20" rx="6" fill="var(--p-blue-300)"/><rect x="6" y="30" width="20" height="20" rx="6" fill="var(--p-green-300)"/><rect x="30" y="30" width="20" height="20" rx="6" fill="var(--p-brass-500)"/></svg><span><b>単元をまぜて出す</b><p>どの解き方を使うかを自分で見分ける練習になり、テストで強くなります。</p></span></div>
-<div><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="8" y="12" width="40" height="32" rx="8" fill="var(--p-red-600)"/><path d="M18 28h20M18 36h12" stroke="var(--p-white)" stroke-width="4" stroke-linecap="round"/><path d="M40 6l8 8-18 18h-8v-8z" fill="var(--p-brass-500)" stroke="var(--p-sumi-ink)" stroke-width="2"/></svg><span><b>覚えてきたら、自分で答えを書く</b><p>選ぶより思い出すほうが記憶は強くなります。間違えた問題は、少しあとでもう一度。</p></span></div>
+<div class="relay" id="relay"></div>
+<section class="block"><h2>テーマ</h2><div id="rooms"></div>
+<p class="note">テーマごとの「今日のクエスト」は15問・約5分。じっくりやる日は、テーマを選んで進めましょう。</p></section>
+<section class="block"><h2>しくみ</h2><div class="how">
+<div><span class="hi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><span><b>1日15問、毎日すこしずつ</b><p>まとめてやるより、日を分けたほうが記憶に残ります。25分続けたら休憩をおすすめします。</p></span></div>
+<div><span class="hi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4M12 8v4l3 2"/></svg></span><span><b>忘れかけたころに、もう一度</b><p>正解するたびに、次に出す日が 1日 → 2日 → 4日 → 1週間…とのびていきます。</p></span></div>
+<div><span class="hi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg></span><span><b>単元をまぜて出す</b><p>どの考え方を使うかを自分で見分ける練習になり、実際の場面で使える知識になります。</p></span></div>
+<div><span class="hi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg></span><span><b>覚えてきたら、自分で答えを書く</b><p>選ぶより思い出すほうが記憶は強くなります。間違えた問題は、少しあとでもう一度。</p></span></div>
 </div><p class="note">根拠の研究：<a href="https://github.com/shoito/otona-dopashin/blob/main/docs/learning-science.md">学習のしくみと科学的根拠</a></p></section>
 <section class="block"><h2>使う人へ</h2><div class="parents"><ul>
 <li>アカウント登録・広告・課金はありません。記録はこの端末のブラウザにだけ保存されます。</li>
@@ -249,7 +241,7 @@ function deck(id,name,items){let d=[];def(id,name,()=>{if(!d.length)d=sh(items.m
 // レッスンに図がないときは、そのスキルの問題の解説図を1枚借りて見せる
 const lessonAutoV=sk=>{const ok=v=>typeof v==='string'&&(/^<svg/.test(v)||/^<div class="steps"/.test(v));let best='';for(let k=0;k<10;k++){let q;try{q=sk.g()}catch(e){continue}if(ok(q.evz)&&/<svg|ptab|chips|class="xl"/.test(q.evz))return q.evz;if(!best&&ok(q.viz)&&/<svg/.test(q.viz))best=q.viz;if(!best&&ok(q.evz))best=q.evz}return best};
 // 書き方の型の図（上から順に組み立てる）
-const wFig=(steps,title)=>vS(320,30+steps.length*52,steps.map(([h,d],i)=>`<rect x="10" y="${10+i*52}" width="300" height="42" rx="12" fill="${['var(--p-brass-500)','var(--p-world-1)','var(--p-world-2)','var(--p-world-3)','var(--p-world-4)'][i%5]}" fill-opacity=".4"/>`+vT(24,36+i*52,(i+1)+'',`font-size="16" font-weight="900" fill="currentColor"`)+vT(46,30+i*52,h,`font-size="13" font-weight="900" fill="currentColor"`)+vT(46,46+i*52,d,`font-size="10" font-weight="700" fill="currentColor"`)).join(''),title);
+const wFig=(steps,title)=>vS(320,30+steps.length*52,steps.map(([h,d],i)=>`<rect x="10" y="${10+i*52}" width="300" height="42" rx="12" fill="${['var(--p-amber-400)','var(--p-world-1)','var(--p-world-2)','var(--p-world-3)','var(--p-world-4)'][i%5]}" fill-opacity=".4"/>`+vT(24,36+i*52,(i+1)+'',`font-size="16" font-weight="900" fill="currentColor"`)+vT(46,30+i*52,h,`font-size="13" font-weight="900" fill="currentColor"`)+vT(46,46+i*52,d,`font-size="10" font-weight="700" fill="currentColor"`)).join(''),title);
 // 記述・作文（自分で書いて、模範解答と要素チェックで自己採点）
 // items: {k, q, model, keys:[[要素名,[キーワード…]]], min, max, en, viz, tip, exp}
 function wdeck(id,name,items){deck(id,name,items.map((it,i)=>[it.k||'w'+i,()=>({type:'write',q:L(it.q),viz:it.viz||'',model:it.model,keys:it.keys||[],min:it.min||0,max:it.max||0,en:!!it.en,tip:it.tip||'',exp:it.exp||'',ansH:it.model,ch:[],ok:-1,traps:[],say:it.en?it.model:''})]));SK[id].write=1}
@@ -270,24 +262,17 @@ const last=c=>Math.max(0,...all.filter(s=>s.course===c&&s.st).flatMap(s=>Object.
 // 古いキー（dopa-）からの引き継ぎ。dopa- は子ども向けドパシンと同じ名前で、同じサイトだとぶつかるため otona- に変えた
 try{for(const[o,n]of[['dopa-relay','otona-relay'],['dopa-course','otona-course']]){const v=localStorage.getItem(o);if(v!=null&&localStorage.getItem(n)==null&&(n!=='otona-course'||live.some(c=>c.id===v)))localStorage.setItem(n,v)}}catch(e){}
 let cur=(()=>{let id=null;try{id=localStorage.getItem('otona-course')}catch(e){}const c=live.find(x=>x.id===id);if(c)return c;const act=[...live].sort((a,b)=>last(b)-last(a))[0];return last(act)>0?act:live[0]})();
-function render(){const subs=all.filter(s=>s.course===cur);
- document.getElementById('ctabs').innerHTML=live.map(c=>`<button role="tab" aria-selected="${c===cur}" data-c="${c.id}">${esc(c.name)}</button>`).join('');
- // 今日の時間割
- const order=subs.map((s,i)=>({s,i,score:!s.st?1:s.st.done?-1:2+s.st.due}));const next=order.filter(o=>o.score>=0).sort((a,b)=>b.score-a.score)[0];
- document.getElementById('rooms').innerHTML=subs.map((s,i)=>{const st=s.st,L=st?st.lv:1;
-  const chip=!st?'<span class="st new">はじめよう</span>':st.done?'<span class="st done">今日クリア</span>':st.due?`<span class="st due">復習 ${st.due}</span>`:'<span class="st new">今日まだ</span>';
-  return`<a class="room${next&&next.i===i?' next':''}" href="${s.course.id}/${s.id}.html" style="--c:${s.bg}"><span class="av" aria-hidden="true">${esc([...s.name][0])}</span><span><b>${esc(s.name)}</b><small>${st?`Lv.${L}・今日 ${st.today} 問`:esc(s.tagline.replace(/^[^：]*『[^』]*』[^：]*：/,'').replace(/（.*?）/g,''))}</small></span>${chip}</a>`}).join('');
- document.querySelectorAll('.course.on').forEach(el=>el.classList.toggle('sel',el.dataset.c===cur.id))}
-const pickC=id=>{const c=live.find(x=>x.id===id);if(!c)return;cur=c;try{localStorage.setItem('otona-course',id)}catch(e){}render()};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){pickC(b.dataset.c);if(b.classList.contains('course'))document.querySelector('.today').scrollIntoView({behavior:'smooth'})}});
+const CHEV='<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+function render(){
+ document.getElementById('rooms').innerHTML=live.map(c=>`<h3 class="grp">${esc(c.name)}</h3><div class="list">${all.filter(s=>s.course===c).map(s=>{const st=s.st;
+  const chip=!st?'':st.done?'<span class="st done">✓ 今日済</span>':st.due?`<span class="st due">復習 ${st.due}</span>`:'';
+  return`<a class="room" href="${s.course.id}/${s.id}.html"><span class="rt"><b>${esc(s.name)}</b><small>${st?`Lv.${st.lv} ・ 今日 ${st.today} 問 ・ 合計 ${st.total} 問`:esc(s.tagline.replace(/^[^：]*『[^』]*』[^：]*：/,'').replace(/（.*?）/g,''))}</small></span>${chip}${CHEV}</a>`}).join('')}</div>`).join('')}
 const subs=all;
 // 連続日数（どの教科でも、その日に1問でも解けば1日）と今日の合計
 const days=new Set();let today=0;for(const s of subs)if(s.st){for(const d of Object.keys(s.st.log))days.add(+d);today+=s.st.today}
 let streak=0,d=days.has(t)?t:t-1;while(days.has(d)){streak++;d--}
-const FL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-6 1-9z" fill="var(--p-brass-500)"/></svg>';
-document.getElementById('stats').innerHTML=`<span class="pill">${FL}${streak}日連続</span><span class="pill">今日 ${today} 問</span>`;
-// コース
-document.getElementById('courses').innerHTML=DATA.courses.map(c=>c.subjects.length?`<div class="course on" data-c="${c.id}" role="button" tabindex="0"><b>${esc(c.name)}</b><span>${c.subjects.map(s=>esc(s.name)).join('・')}</span></div>`:`<div class="course soon"><b>${esc(c.name)}</b><span>準備中</span></div>`).join('');
+const FL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-6 1-9z" fill="var(--color-streak)"/></svg>';
+document.getElementById('stats').innerHTML=`<span>${FL}<b>${streak}</b>日連続</span><span>今日 <b>${today}</b> 問</span>`;
 render();
 // ---------- 今日の5分：テーマをまたいで、復習がたまっているところから合計15問 ----------
 // 始めたテーマのうち「今日まだ」で復習の多い順に最大3つ。まだ何も始めていなければ、いま選んでいるコースの最初から
@@ -300,13 +285,13 @@ function rPlan(){const started=all.filter(s=>s.st),pri=s=>(s.st.done?0:1000)+s.s
  const k=pick.length,base=Math.floor(RTOTAL/k);
  return{d:t,i:0,steps:pick.map((s,j)=>({key:s.key,href:`${s.course.id}/${s.id}.html`,name:s.name,n:base+(j<RTOTAL%k?1:0)}))}}
 function relayRender(){const el=document.getElementById('relay'),r=rGet(),fin=r&&r.i>=r.steps.length,plan=r&&!fin?r:rPlan();
- if(fin){el.innerHTML=`<h3>今日の5分 ✓<small>${r.steps.map(s=>esc(s.name)).join('・')}</small></h3><p>今日の分は済みました。続けるなら、下のテーマから選んでください。</p>`;return}
- if(!plan){el.innerHTML=`<h3>今日の5分<small>今日の復習はありません</small></h3><p>どのテーマも今日の分は済んでいます。</p>`;return}
+ el.classList.toggle('rest',!!fin||!plan);
+ if(fin){el.innerHTML=`<h2>今日の5分は完了</h2><p>${r.steps.map(s=>esc(s.name)).join('・')}。続けるなら、下のテーマから選んでください。</p>`;return}
+ if(!plan){el.innerHTML=`<h2>今日の5分</h2><p>どのテーマも今日の分は済んでいます。</p>`;return}
  const go=r?r.steps[r.i]:plan.steps[0];
- el.innerHTML=`<h3>今日の5分<small>${RTOTAL}問・テーマをまたいで復習から</small></h3><ol>${plan.steps.map((s,j)=>`<li class="${r&&j<r.i?'ok':r&&j===r.i?'now':''}">${esc(s.name)} ${s.n}問</li>`).join('')}</ol><a class="rgo" id="rgo" href="${go.href}?relay=1">${r&&r.i>0?`続きから（${r.i+1} / ${r.steps.length}）`:'始める'}</a>`;
+ el.innerHTML=`<h2>今日の5分</h2><p>${RTOTAL}問・忘れかけた問題から順に</p><ol>${plan.steps.map((s,j)=>`<li class="${r&&j<r.i?'ok':r&&j===r.i?'now':''}">${esc(s.name)} ${s.n}問</li>`).join('')}</ol><a class="rgo" id="rgo" href="${go.href}?relay=1">${r&&r.i>0?`続きから（${r.i+1} / ${r.steps.length}）`:'始める'}</a>`;
  document.getElementById('rgo').onclick=()=>{if(!r)try{localStorage.setItem(RKEY,JSON.stringify(plan))}catch(e){}}}
 relayRender();
-document.addEventListener('click',e=>{if(e.target.closest('[data-c]'))relayRender()});
 }
 </script>
 </body></html>

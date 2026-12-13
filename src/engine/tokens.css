@@ -1,7 +1,12 @@
 /* ============================================================
    おとなのドパシン デザイントークン
    教科の画面と入口ページの両方がこのファイルを読む（scripts/lib.mjs が埋めこむ）。
-   色・余白・角丸・文字は、ここ以外で直接書かない（tests/check.mjs で確かめる）。
+   色・余白・角丸・文字は、ここ以外で直接書かない（tests/tokens.mjs で確かめる）。
+
+   方針：白とグレーの面に、強調色は群青（ウルトラマリン）1色だけ。
+   - 群青は「次にやること」（今日のクエスト・決定ボタン・選択中のタブ）にだけ使う
+   - 緑と赤は正解・不正解の意味にだけ使う（ボタンの色には使わない）
+   - 分野の色（world）はグラフや図の系列を見分けるためだけに使う
 
    1. 元の値（primitive）……色の段階、余白・角丸・文字の大きさの段階
    2. 役割（semantic）……面・文字・線・強調・正解・不正解など。ライトとダークの値を持つ
@@ -10,90 +15,93 @@
 :root{color-scheme:light dark;
 
 /* ---------- 1. 元の値 ---------- */
- /* 墨と生成り */
+ /* グレー（少しだけ青みのある無彩色） */
  --p-white:#ffffff;
- --p-kinari-50:#f5f3ee;--p-kinari-100:#ece8df;--p-kinari-200:#e3ded3;
- --p-sumi-300:#c9ccd0;--p-sumi-400:#a3a6ab;--p-sumi-450:#878b91;--p-sumi-550:#76797f;--p-sumi-500:#62666c;--p-sumi-700:#34434d;--p-sumi-750:#25313a;
- --p-sumi-800:#2c3036;--p-sumi-850:#24282d;--p-sumi-900:#1b1e22;--p-sumi-950:#121417;--p-sumi-ink:#1f2328;--p-sumi-paper:#e9e7e2;
- /* 真鍮 */
- --p-brass-300:#e6cf9c;--p-brass-500:#d4b36f;--p-brass-700:#8a6a2a;--p-brass-800:#6e5420;
- /* 緑青（正解） */
- --p-green-100:#dcebe2;--p-green-300:#8fc0a4;--p-green-600:#3f7d5c;--p-green-800:#2c5a42;--p-green-900:#1d3328;
- /* 弁柄（不正解） */
- --p-red-100:#f6e3df;--p-red-300:#e39a90;--p-red-600:#b4473c;--p-red-800:#86322a;--p-red-900:#3a1f1c;
- /* 藍（フォーカス・情報） */
- --p-blue-100:#e1e8f2;--p-blue-500:#4a74b8;--p-blue-700:#2f5793;--p-blue-300:#9db7de;--p-blue-900:#1d2734;
- /* 黄土（注意） */
- --p-ochre-100:#f4ecd8;--p-ochre-800:#5e4a1c;--p-ochre-900:#2e2818;
- /* ワールドの色（白地で4.4以上、暗地で3以上） */
- --p-world-1:#4a6f99;--p-world-2:#3f7a6c;--p-world-3:#9a6440;--p-world-4:#76609a;--p-world-5:#8a6d2c;--p-world-6:#a8574d;
+ --p-gray-50:#f5f5f7;--p-gray-100:#ececf0;--p-gray-200:#e2e2e7;--p-gray-300:#c7c7cc;--p-gray-400:#8e8e96;--p-gray-500:#636369;
+ --p-gray-550:#6e6e73;--p-gray-600:#98989f;--p-gray-700:#48484a;--p-gray-750:#38383a;--p-gray-800:#2c2c2e;--p-gray-850:#1c1c1e;--p-gray-900:#1d1d1f;--p-gray-950:#000000;--p-gray-paper:#f5f5f7;
+ /* 群青（強調色） */
+ --p-indigo-50:#edf2fe;--p-indigo-100:#dbe2fb;--p-indigo-300:#8da4ff;--p-indigo-500:#2b50d8;--p-indigo-700:#2440b0;--p-indigo-900:#182449;
+ /* 緑（正解） */
+ --p-green-50:#e6f6eb;--p-green-300:#4cc38a;--p-green-600:#1a7f52;--p-green-700:#18794e;--p-green-900:#10291c;
+ /* 赤（不正解） */
+ --p-red-50:#feebec;--p-red-300:#ff9592;--p-red-600:#d13438;--p-red-700:#b42a2e;--p-red-900:#3b1219;
+ /* 琥珀（注意・連続日数の炎・図の塗り） */
+ --p-amber-50:#fff7e0;--p-amber-200:#ffd773;--p-amber-400:#f2a93b;--p-amber-700:#8a5a00;--p-amber-900:#2c2109;
+ /* 分野の色（図の系列用。白地で4.4以上、暗地で3以上） */
+ --p-world-1:#3e63dd;--p-world-2:#0b7f73;--p-world-3:#c2540a;--p-world-4:#8a4fc4;--p-world-5:#8a6a00;--p-world-6:#c4325f;
 
  /* 余白の段階（4の倍数） */
  --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;--space-10:40px;--space-12:48px;
  /* 角丸の段階 */
- --radius-xs:4px;--radius-s:6px;--radius-m:10px;--radius-l:14px;--radius-pill:999px;
+ --radius-xs:4px;--radius-s:8px;--radius-m:12px;--radius-l:16px;--radius-xl:22px;--radius-pill:999px;
  /* 文字の大きさの段階 */
- --fs-2xs:11px;--fs-xs:12px;--fs-s:13px;--fs-m:14px;--fs-base:16px;--fs-l:18px;--fs-xl:20px;--fs-2xl:24px;--fs-3xl:30px;--fs-4xl:40px;
- --lh-tight:1.25;--lh-base:1.7;
- /* 書体 */
- --font-body:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;
- --font-heading:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+ --fs-2xs:11px;--fs-xs:12px;--fs-s:13px;--fs-m:15px;--fs-base:17px;--fs-l:19px;--fs-xl:22px;--fs-2xl:26px;--fs-3xl:32px;--fs-4xl:44px;
+ --lh-tight:1.25;--lh-base:1.6;
+ /* 書体：端末の標準（iPhone はヒラギノ角ゴ、Android は Noto Sans JP）。読みこみ待ちがなく、オフラインでも同じ */
+ --font-body:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","Meiryo",system-ui,sans-serif;
+ --font-heading:var(--font-body);
  --font-mono:ui-monospace,SFMono-Regular,Menlo,monospace;
- --fw-regular:500;--fw-bold:700;
+ --fw-regular:400;--fw-medium:600;--fw-bold:700;
  /* 動き */
- --dur-fast:.12s;--dur-base:.2s;
+ --dur-fast:.12s;--dur-base:.2s;--ease:cubic-bezier(.2,.8,.2,1);
 
 /* ---------- 2. 役割 ---------- */
- --color-bg:light-dark(var(--p-kinari-50),var(--p-sumi-950));
- --color-surface:light-dark(var(--p-white),var(--p-sumi-900));
- --color-surface-sunken:light-dark(var(--p-kinari-100),var(--p-sumi-850));
- --color-surface-inverse:var(--p-sumi-750);
- --color-surface-inverse-2:var(--p-sumi-700);
- --color-text:light-dark(var(--p-sumi-ink),var(--p-sumi-paper));
- --color-text-muted:light-dark(var(--p-sumi-500),var(--p-sumi-400));
- --color-text-on-inverse:var(--p-sumi-paper);
- --color-text-on-inverse-muted:var(--p-sumi-300);
- --color-border:light-dark(var(--p-kinari-200),var(--p-sumi-800));
- --color-border-strong:light-dark(var(--p-sumi-450),var(--p-sumi-550));
- --color-accent:var(--p-brass-500);
- --color-accent-strong:var(--p-brass-700);
- --color-accent-soft:light-dark(var(--p-ochre-100),var(--p-ochre-900));
- --color-text-accent:light-dark(var(--p-brass-700),var(--p-brass-300));
- --color-on-accent:var(--p-sumi-ink);
+ --color-bg:light-dark(var(--p-gray-50),var(--p-gray-950));
+ --color-surface:light-dark(var(--p-white),var(--p-gray-850));
+ --color-surface-sunken:light-dark(var(--p-gray-100),var(--p-gray-800));
+ --color-surface-inverse:var(--p-gray-850);
+ --color-surface-inverse-2:var(--p-gray-800);
+ --color-text:light-dark(var(--p-gray-900),var(--p-gray-paper));
+ --color-text-muted:light-dark(var(--p-gray-500),var(--p-gray-600));
+ --color-text-on-inverse:var(--p-gray-paper);
+ --color-text-on-inverse-muted:var(--p-gray-600);
+ --color-border:light-dark(var(--p-gray-200),var(--p-gray-750));
+ --color-border-strong:light-dark(var(--p-gray-400),var(--p-gray-550));
+ /* 強調（群青）：塗りの面は両モードで同じ。文字や線として使うときはダークで明るくする */
+ --color-accent:var(--p-indigo-500);
+ --color-accent-strong:var(--p-indigo-700);
+ --color-accent-soft:light-dark(var(--p-indigo-50),var(--p-indigo-900));
+ --color-text-accent:light-dark(var(--p-indigo-500),var(--p-indigo-300));
+ --color-on-accent:var(--p-white);
+ --color-on-accent-muted:var(--p-indigo-100);
  --color-success:var(--p-green-600);
- --color-success-strong:var(--p-green-800);
- --color-success-soft:light-dark(var(--p-green-100),var(--p-green-900));
- --color-text-success:light-dark(var(--p-green-800),var(--p-green-300));
+ --color-success-strong:light-dark(var(--p-green-700),var(--p-green-300));
+ --color-success-soft:light-dark(var(--p-green-50),var(--p-green-900));
+ --color-text-success:light-dark(var(--p-green-700),var(--p-green-300));
  --color-danger:var(--p-red-600);
- --color-danger-strong:var(--p-red-800);
- --color-danger-soft:light-dark(var(--p-red-100),var(--p-red-900));
- --color-text-danger:light-dark(var(--p-red-800),var(--p-red-300));
+ --color-danger-strong:light-dark(var(--p-red-700),var(--p-red-300));
+ --color-danger-soft:light-dark(var(--p-red-50),var(--p-red-900));
+ --color-text-danger:light-dark(var(--p-red-700),var(--p-red-300));
  --color-on-strong:var(--p-white);
- --color-info-soft:light-dark(var(--p-blue-100),var(--p-blue-900));
- --color-text-info:light-dark(var(--p-blue-700),var(--p-blue-300));
- --color-warning-soft:light-dark(var(--p-ochre-100),var(--p-ochre-900));
- --color-text-warning:light-dark(var(--p-ochre-800),var(--p-brass-300));
- --color-focus:var(--p-blue-500);
+ --color-info-soft:var(--color-accent-soft);
+ --color-text-info:var(--color-text-accent);
+ --color-warning:var(--p-amber-400);
+ --color-warning-soft:light-dark(var(--p-amber-50),var(--p-amber-900));
+ --color-text-warning:light-dark(var(--p-amber-700),var(--p-amber-200));
+ --color-streak:var(--p-amber-400);
+ --color-focus:light-dark(var(--p-indigo-500),var(--p-indigo-300));
  --color-highlight:light-dark(var(--p-red-600),var(--p-red-300));
- --color-overlay:#0b0d10b3;
- --color-shadow:#0000001f;
- --color-scrim-light:#ffffff1f;
+ --color-overlay:#000000a6;
+ --color-shadow:#0000001a;
+ --color-scrim-light:#ffffff26;
+ --color-glass:light-dark(#ffffffd9,#1c1c1ed9);
  --color-world:var(--p-world-1);
 
 /* ---------- 3. 部品 ---------- */
  --page-pad:var(--space-5);
  --page-max:600px;
- --card-bg:var(--color-surface);--card-border:var(--color-border);--card-radius:var(--radius-l);--card-pad:var(--space-5);
- --stack-gap:var(--space-4);
- --section-gap:var(--space-10);
- --btn-radius:var(--radius-m);--btn-pad-y:var(--space-3);--btn-pad-x:var(--space-5);--btn-min-h:48px;
+ --card-bg:var(--color-surface);--card-border:transparent;--card-radius:var(--radius-l);--card-pad:var(--space-5);
+ --stack-gap:var(--space-3);
+ --section-gap:var(--space-8);
+ --btn-radius:var(--radius-m);--btn-min-h:50px;
  --btn-primary-bg:var(--color-accent);--btn-primary-fg:var(--color-on-accent);
- --btn-success-bg:var(--color-success);--btn-danger-bg:var(--color-danger);--btn-strong-fg:var(--color-on-strong);
- --band-bg:var(--color-surface-inverse);--band-fg:var(--color-text-on-inverse);--band-fg-muted:var(--color-text-on-inverse-muted);
+ --btn-secondary-bg:var(--color-accent-soft);--btn-secondary-fg:var(--color-text-accent);
+ --hero-bg:var(--color-accent);--hero-fg:var(--color-on-accent);--hero-fg-muted:var(--color-on-accent-muted);
  --tag-radius:var(--radius-s);
  --focus-ring:3px solid var(--color-focus);
+ --shadow-card:0 1px 2px var(--color-shadow);
  --shadow-overlay:0 12px 40px var(--color-shadow);
 }
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 
-/* ワールドの丸や図の色は --p-world-1〜6 から選ぶ */
+/* 図の系列の色は --p-world-1〜6 から選ぶ */

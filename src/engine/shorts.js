@@ -1,7 +1,7 @@
 // ---------- ショート（30〜60秒の縦型アニメーション＋最後に1問） ----------
 // データは content/shorts/<教科>.js の SHORTS（scenes() は場面の配列：{v:SVG, t:字幕と日本語の読み上げ, en:英語の読み上げ}）
 // 見るだけで終わらせないため、最後にそのスキルの本物の問題を1問出し、答えは間隔反復（記憶カード）に入れる。1日5本まで
-const SHMAX=5,SHC={bg:'var(--p-sumi-750)',w:'var(--p-white)',y:'var(--p-brass-500)',r:'var(--p-world-6)',g:'var(--p-world-2)',b:'var(--p-world-1)',m:'var(--p-sumi-300)',o:'var(--p-brass-500)'};
+const SHMAX=5,SHC={bg:'var(--p-gray-850)',w:'var(--p-white)',y:'var(--p-amber-400)',r:'var(--p-world-6)',g:'var(--p-world-2)',b:'var(--p-world-1)',m:'var(--p-gray-300)',o:'var(--p-amber-400)'};
 const shSvg=inner=>`<svg class="shv" viewBox="0 0 360 400" role="img">${inner}</svg>`;
 const shT=(x,y,t,o={})=>`<text class="ap" x="${x}" y="${y}" text-anchor="${o.a||'middle'}" font-size="${o.s||28}" font-weight="${o.w||900}" fill="${SHC[o.c||'w']||o.c}" style="--d:${o.d||0}s">${t}</text>`;
 const shR=(x,y,w,h,c,o={})=>`<rect class="ap" x="${x}" y="${y}" width="${w}" height="${h}" rx="${o.rx??12}" fill="${SHC[c]||c}" fill-opacity="${o.op??1}" stroke="${o.st?SHC[o.st]||o.st:'none'}" stroke-width="${o.sw||3}" style="--d:${o.d||0}s"/>`;

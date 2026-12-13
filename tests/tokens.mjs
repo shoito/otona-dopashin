@@ -15,7 +15,7 @@ for (const c of readdirSync(join(ROOT, 'content'), { withFileTypes: true }).filt
     for (const f of ['visuals.js', 'generators.js', 'lessons.js', 'config.json']) if (existsSync(join(ROOT, 'content', c.name, s.name, f))) files.push(`content/${c.name}/${s.name}/${f}`);
 const HEX = /(?<![\w$#'"(])#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})\b/g;
 for (const f of files) {
-  const src = read(f).replace(/<meta name="theme-color" content="#[0-9a-fA-F]{6}">/g, '');
+  const src = read(f).replace(/<meta name="theme-color" content="#[0-9a-fA-F]{6}"( media="[^"]*")?>/g, '');
   const hits = [...src.matchAll(HEX)].map(m => m[0]).filter(h => !/^#(fbE|\d{4})$/.test(h)); // #fbE は要素のID、#7119 などは電話番号
   if (hits.length) errors.push(`${f}: 直接の色コードが ${hits.length} か所（${[...new Set(hits)].slice(0, 5).join(' ')}）。tokens.css のトークンを使う`);
 }
@@ -40,11 +40,13 @@ const PAIRS = [
   ['--color-text', '--color-bg', 4.5], ['--color-text', '--color-surface', 4.5], ['--color-text', '--color-surface-sunken', 4.5],
   ['--color-text-muted', '--color-bg', 4.5], ['--color-text-muted', '--color-surface', 4.5], ['--color-text-muted', '--color-surface-sunken', 4.5],
   ['--color-text-on-inverse', '--color-surface-inverse', 4.5], ['--color-text-on-inverse-muted', '--color-surface-inverse', 4.5],
-  ['--color-on-accent', '--color-accent', 4.5], ['--color-accent', '--color-surface-inverse', 4.5],
-  ['--color-text-accent', '--color-surface', 4.5], ['--color-text-accent', '--color-bg', 4.5],
+  // 今日のクエスト（群青の面）と決定ボタン
+  ['--hero-fg', '--hero-bg', 4.5], ['--hero-fg-muted', '--hero-bg', 4.5], ['--btn-primary-fg', '--btn-primary-bg', 4.5], ['--color-accent', '--color-on-accent', 4.5],
+  ['--btn-secondary-fg', '--btn-secondary-bg', 4.5], ['--color-text', '--color-accent-soft', 4.5],
+  ['--color-text-accent', '--color-surface', 4.5], ['--color-text-accent', '--color-bg', 4.5], ['--color-text-accent', '--color-surface-sunken', 4.5],
   ['--color-on-strong', '--color-success', 4.5], ['--color-on-strong', '--color-danger', 4.5],
-  ['--color-text-success', '--color-success-soft', 4.5], ['--color-text-danger', '--color-danger-soft', 4.5],
-  ['--color-text-warning', '--color-warning-soft', 4.5], ['--color-text-info', '--color-info-soft', 4.5], ['--color-text', '--color-accent-soft', 4.5],
+  ['--color-text-success', '--color-success-soft', 4.5], ['--color-text-danger', '--color-danger-soft', 4.5], ['--color-text-success', '--color-surface', 4.5], ['--color-text-danger', '--color-surface', 4.5],
+  ['--color-text-warning', '--color-warning-soft', 4.5], ['--color-text', '--color-success-soft', 4.5], ['--color-text', '--color-danger-soft', 4.5],
   ['--color-highlight', '--color-surface', 4.5], ['--color-success', '--color-surface', 3], ['--color-danger', '--color-surface', 3],
   ['--color-focus', '--color-surface', 3], ['--color-border-strong', '--color-surface', 3],
   ...[1, 2, 3, 4, 5, 6].map(i => [`--p-world-${i}`, '--color-surface', 3]),

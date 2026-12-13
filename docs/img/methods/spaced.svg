@@ -1,18 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 496" width="400" height="496" role="img" aria-label="間隔反復（分散学習）：忘れかけた頃にもう一度思い出す。このアプリでは、今日のクエストがちょうどいい日に出し直す。根拠：Cepeda ら 2006・Dunlosky ら 2013" fill="#1f2328" style="font-family:'Zen Kaku Gothic New','Hiragino Sans','Noto Sans JP',system-ui,sans-serif">
-<rect x="1" y="1" width="398" height="494" rx="10" fill="#ffffff" stroke="#e3ded3" stroke-width="2"/>
-<path d="M1 11 Q1 1 11 1 H389 Q399 1 399 11 V200 H1z" fill="#4a6f99" fill-opacity=".1"/>
-<rect x="1" y="1" width="6" height="199" fill="#4a6f99"/>
-<text x="22" y="32" style="font-size:13px;font-weight:700;fill:#4a6f99">記憶に残す</text>
-<rect x="314" y="16" width="68" height="24" rx="4" fill="none" stroke="#d4b36f" stroke-width="2"/><text x="348" y="33" text-anchor="middle" style="font-size:13px;font-weight:700;fill:#8a6a2a">効果大</text>
-<g transform="translate(115,-34)"><path d="M18 70 L18 200 L156 200" fill="none" stroke="#62666c" stroke-width="2"/>
-<path d="M20 80 Q32 150 44 160 L44 80 Q62 140 78 150 L78 80 Q102 125 124 132 L124 80 Q140 100 156 104" fill="none" stroke="#1f2328" stroke-width="3"/>
-<g fill="#d4b36f"><circle cx="44" cy="80" r="6"/><circle cx="78" cy="80" r="6"/><circle cx="124" cy="80" r="6"/></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 496" width="400" height="496" role="img" aria-label="間隔反復（分散学習）：忘れかけた頃にもう一度思い出す。このアプリでは、今日のクエストがちょうどいい日に出し直す。根拠：Cepeda ら 2006・Dunlosky ら 2013" fill="#1d1d1f" style="font-family:-apple-system,BlinkMacSystemFont,'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic UI','Meiryo',system-ui,sans-serif">
+<rect x="1" y="1" width="398" height="494" rx="10" fill="#ffffff" stroke="#e2e2e7" stroke-width="2"/>
+<path d="M1 11 Q1 1 11 1 H389 Q399 1 399 11 V200 H1z" fill="#3e63dd" fill-opacity=".1"/>
+<rect x="1" y="1" width="6" height="199" fill="#3e63dd"/>
+<text x="22" y="32" style="font-size:13px;font-weight:700;fill:#3e63dd">記憶に残す</text>
+<rect x="314" y="16" width="68" height="24" rx="4" fill="none" stroke="#2b50d8" stroke-width="2"/><text x="348" y="33" text-anchor="middle" style="font-size:13px;font-weight:700;fill:#2b50d8">効果大</text>
+<g transform="translate(115,-34)"><path d="M18 70 L18 200 L156 200" fill="none" stroke="#636369" stroke-width="2"/>
+<path d="M20 80 Q32 150 44 160 L44 80 Q62 140 78 150 L78 80 Q102 125 124 132 L124 80 Q140 100 156 104" fill="none" stroke="#1d1d1f" stroke-width="3"/>
+<g fill="#2b50d8"><circle cx="44" cy="80" r="6"/><circle cx="78" cy="80" r="6"/><circle cx="124" cy="80" r="6"/></g>
 <text x="44" y="222" text-anchor="middle" style="font-size:13px">1日</text><text x="78" y="222" text-anchor="middle" style="font-size:13px">2日</text><text x="124" y="222" text-anchor="middle" style="font-size:13px">4日…</text></g>
-<path d="M1 200 H399" stroke="#e3ded3" stroke-width="2"/>
-<text x="24" y="246" style="font-size:27px;font-weight:700;font-family:'Shippori Mincho B1','Hiragino Mincho ProN','Yu Mincho',serif">間隔反復</text>
-<text x="24" y="272" style="font-size:14px;fill:#62666c">分散学習</text>
+<path d="M1 200 H399" stroke="#e2e2e7" stroke-width="2"/>
+<text x="24" y="246" style="font-size:27px;font-weight:700;font-family:-apple-system,BlinkMacSystemFont,'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic UI','Meiryo',system-ui,sans-serif">間隔反復</text>
+<text x="24" y="272" style="font-size:14px;fill:#636369">分散学習</text>
 <text x="24" y="312" style="font-size:20px">忘れかけた頃に</text><text x="24" y="341" style="font-size:20px">もう一度思い出す</text>
-<path d="M24 366 H48" stroke="#4a6f99" stroke-width="3"/><text x="56" y="371" style="font-size:13px;font-weight:700;fill:#4a6f99">このアプリでは</text>
+<path d="M24 366 H48" stroke="#3e63dd" stroke-width="3"/><text x="56" y="371" style="font-size:13px;font-weight:700;fill:#3e63dd">このアプリでは</text>
 <text x="24" y="410" style="font-size:19px;font-weight:700">今日のクエストが</text><text x="24" y="438" style="font-size:19px;font-weight:700">ちょうどいい日に出し直す</text>
-<text x="382" y="482" text-anchor="end" style="font-size:12px;fill:#62666c">Cepeda ら 2006・Dunlosky ら 2013</text>
+<text x="382" y="482" text-anchor="end" style="font-size:12px;fill:#636369">Cepeda ら 2006・Dunlosky ら 2013</text>
 </svg>
