@@ -50,7 +50,6 @@ export function subjectScript(course, subject) {
   return [
     read('src/engine/core.js'),
     read('src/engine/viz.js'),
-    read('src/engine/monsters.js'),
     vis,
     modHelp,
     mods,
@@ -92,7 +91,7 @@ export function buildPortal() {
   }));
   const planned = json('site/plan.json').filter(p => !live.some(c => c.id === p.id)).map(p => ({ ...p, subjects: [] }));
   const data = { courses: [...live, ...planned].sort((a, b) => a.order - b.order) };
-  const vars = { DATA: JSON.stringify(data), ENGINE: read('src/engine/core.js') + read('src/engine/monsters.js'), TOKENS: read('src/engine/tokens.css') };
+  const vars = { DATA: JSON.stringify(data), ENGINE: read('src/engine/core.js'), TOKENS: read('src/engine/tokens.css') };
   return read('site/index.html').replace(/\{\{(DATA|ENGINE|TOKENS)\}\}/g, (_, k) => vars[k]);
 }
 

@@ -501,3 +501,13 @@ button{border-radius:var(--btn-radius)}
 .gloss dd,.glist dd{margin:var(--space-1) 0 0;font-size:var(--fs-s);line-height:1.7;color:var(--color-text-muted)}
 .glq{width:100%;box-sizing:border-box;min-height:44px;margin:var(--space-3) 0 var(--space-4);padding:0 var(--space-3);font:inherit;font-size:var(--fs-m);border:1px solid var(--color-border-strong);border-radius:var(--radius-m);background:var(--color-surface);color:var(--color-text)}
 .glist>div{padding-bottom:var(--space-3);border-bottom:1px dashed var(--color-border)}
+
+/* キャラクターをなくしたあとの部品：ホームの一言、ライブラリの一覧、まとめ問題の印 */
+.coach{margin:var(--space-5) 0 0;font-size:var(--fs-m);line-height:1.7;color:var(--band-fg-muted);border-left:3px solid var(--p-brass-500);padding-left:var(--space-3)}
+.bosspic svg,.bpic svg{width:64px;height:64px;display:block}
+.libl{display:grid;gap:var(--space-2)}
+.libl>div{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:var(--space-3);background:var(--color-surface);border-radius:var(--radius-m);padding:var(--space-3) var(--space-4);min-height:44px}
+.libl>div:not(:has(.seal)){grid-template-columns:minmax(0,1fr) auto}
+.libl b{font-size:var(--fs-m)}.libl small{font-size:var(--fs-s);color:var(--color-text-muted)}
+.libl .seal svg{width:32px;height:32px;display:block}.libl .lock b{color:var(--color-text-muted)}
+#dexB .glq{margin-top:var(--space-2)}

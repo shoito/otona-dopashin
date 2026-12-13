@@ -104,7 +104,7 @@
 }
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 
-/* キャラクター（monsters.js）の絵の色は、絵の一部としてトークンの外に置く。ワールドの丸や図の色は --p-world-1〜6 から選ぶ */
+/* ワールドの丸や図の色は --p-world-1〜6 から選ぶ */
 
 /* おとなのドパシン 入口ページ。値はすべて tokens.css（教科の画面と共通） */
 *{box-sizing:border-box;min-width:0}
@@ -115,8 +115,7 @@ a{color:inherit}
 a:focus-visible,button:focus-visible{outline:var(--focus-ring);outline-offset:3px}
 /* 看板 */
 .hero{background:var(--band-bg);color:var(--band-fg);padding:var(--space-10) 0 0}
-.moon,.parade{display:none}
-.logo{font-size:clamp(34px,9vw,60px);line-height:1.15}
+.moon,.logo{font-size:clamp(34px,9vw,60px);line-height:1.15}
 .logo small{display:block;font-family:var(--font-body);font-weight:var(--fw-bold);font-size:var(--fs-m);letter-spacing:.12em;color:var(--color-accent);margin-bottom:var(--space-2)}
 .lead{margin:var(--space-4) 0 var(--space-8);font-size:var(--fs-l);color:var(--band-fg-muted);max-width:30em}
 /* 今日の時間割 */
@@ -132,7 +131,7 @@ a:focus-visible,button:focus-visible{outline:var(--focus-ring);outline-offset:3p
 .rooms{display:grid;gap:var(--space-3);margin-top:var(--space-4)}
 .room{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:var(--space-3);align-items:center;text-decoration:none;color:var(--color-text);background:var(--color-bg);border:1px solid var(--color-border);border-radius:var(--radius-m);padding:var(--space-3) var(--space-4) var(--space-3) var(--space-3);position:relative}
 .room:active{filter:brightness(.97)}
-.room .av{width:48px;height:48px;border-radius:var(--radius-m);background:var(--color-surface-sunken);display:grid;place-items:center;overflow:hidden}
+.room .av{width:48px;height:48px;border-radius:var(--radius-m);background:var(--color-surface-sunken);display:grid;place-items:center;overflow:hidden;font-family:var(--font-heading);font-size:var(--fs-xl);font-weight:var(--fw-bold);color:var(--color-text)}
 .room .av .mon{width:46px;height:46px}
 .room b{display:block;font-size:var(--fs-base);font-weight:var(--fw-bold);line-height:var(--lh-tight);margin-bottom:var(--space-1)}
 .room small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--color-text-muted);font-size:var(--fs-xs);line-height:1.5}
@@ -171,7 +170,7 @@ footer a{font-weight:var(--fw-bold)}
 <header class="hero"><div class="moon" aria-hidden="true"></div><div class="wrap">
 <h1 class="logo"><small>大人の学び直し</small>おとなのドパシン</h1>
 <p class="lead">1日5分、ゲームみたいに。<br>忘れる前に思い出すから、ちゃんと残る。</p>
-<div class="parade" aria-hidden="true"><svg class="road" viewBox="0 0 400 60" preserveAspectRatio="none"><path d="M0 40Q200 10 400 40V60H0Z" fill="var(--p-sumi-750)"/><path d="M0 44Q200 14 400 44" fill="none" stroke="var(--p-brass-500)" stroke-opacity=".4" stroke-width="2" stroke-dasharray="6 10"/></svg><div class="walkers" id="walkers"></div></div>
+
 </div>
 <div class="wrap"><div class="today">
 <div class="today-head"><h2>今日の時間割</h2><div class="stats" id="stats"></div></div>
@@ -184,7 +183,7 @@ footer a{font-weight:var(--fw-bold)}
 <main class="wrap">
 <section class="block"><h2>コース</h2><div class="courses" id="courses"></div></section>
 <section class="block"><h2>おとなのドパシンのしくみ</h2><div class="how">
-<div><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="6" y="10" width="44" height="40" rx="8" fill="var(--p-sumi-700)"/><rect x="6" y="10" width="44" height="12" rx="6" fill="var(--p-brass-500)"/><path d="M18 36l6 6 14-14" fill="none" stroke="var(--p-white)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>1日15問、毎日すこしずつ</b><p>まとめてやるより、日を分けたほうが記憶に残ります。15問で宝箱、25分で休憩のおすすめ。</p></span></div>
+<div><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="6" y="10" width="44" height="40" rx="8" fill="var(--p-sumi-700)"/><rect x="6" y="10" width="44" height="12" rx="6" fill="var(--p-brass-500)"/><path d="M18 36l6 6 14-14" fill="none" stroke="var(--p-white)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>1日15問、毎日すこしずつ</b><p>まとめてやるより、日を分けたほうが記憶に残ります。25分続けたら休憩をおすすめします。</p></span></div>
 <div><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="22" fill="var(--p-green-600)"/><path d="M28 14v14l10 6" fill="none" stroke="var(--p-white)" stroke-width="5" stroke-linecap="round"/></svg><span><b>忘れかけたころに、もう一度</b><p>正解するたびに、次に出す日が 1日 → 2日 → 4日 → 1週間…とのびていきます。</p></span></div>
 <div><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="6" y="8" width="20" height="20" rx="6" fill="var(--p-world-3)"/><rect x="30" y="8" width="20" height="20" rx="6" fill="var(--p-blue-300)"/><rect x="6" y="30" width="20" height="20" rx="6" fill="var(--p-green-300)"/><rect x="30" y="30" width="20" height="20" rx="6" fill="var(--p-brass-500)"/></svg><span><b>単元をまぜて出す</b><p>どの解き方を使うかを自分で見分ける練習になり、テストで強くなります。</p></span></div>
 <div><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="8" y="12" width="40" height="32" rx="8" fill="var(--p-red-600)"/><path d="M18 28h20M18 36h12" stroke="var(--p-white)" stroke-width="4" stroke-linecap="round"/><path d="M40 6l8 8-18 18h-8v-8z" fill="var(--p-brass-500)" stroke="var(--p-sumi-ink)" stroke-width="2"/></svg><span><b>覚えてきたら、自分で答えを書く</b><p>選ぶより思い出すほうが記憶は強くなります。間違えた問題は、少しあとでもう一度。</p></span></div>
@@ -260,70 +259,10 @@ function speakDeck(id,name,worldIds){const mk=t=>({type:'speak',q:L('英語で�
   for(let k=0;k<60&&pool.length;k++){const s=pick(pool);let q;try{q=SK[s].g()}catch(e){continue}const t=q&&q.say,n=typeof t==='string'?t.split(' ').length:0;if(n>=3&&n<=14&&/^[A-Z"']/.test(t)&&/[.!?]$/.test(t)&&!/_|\d{3,}/.test(t))return mk(t)}return mk('Nice to meet you.')});SK[id].speak=1}
 const lesson=(id,o)=>{const sk=SK[id];if(!sk)return;if(!o.v){let c;Object.defineProperty(o,"v",{get(){if(c===undefined)c=lessonAutoV(sk);return c},set(x){c=x},enumerable:true,configurable:true})}sk.lesson=o};
 
-// SVG で自動生成するキャラクター。同じ種（seed）からは必ず同じキャラができる。
-// デザイン：しずく形のやわらかい体、落ち着いた和の色、白く光る点の目（口はなし）、小さな手足、旅と勉強の小物
-// stage: 0=たまご 1=ちび 2=こども 3=おとな 4=ボス。rarity: N / R / SR（小物の数と珍しさが変わる）
-function mRng(seed){let s=parseInt(hash(seed),36)|0;return()=>{s=(s+0x6D2B79F5)|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-const M_SYL=['ド','パ','ピ','ポ','モ','ル','ニャ','ガ','ズ','キ','ム','ベ','チ','ラ','ゴ','ノ','ペ','ク','ミ','ボ','リ','ダ','ヌ','フ'],M_END=['ン','ル','ッチ','モン','ゴン','リン','タ','ボー','ピー','ドン','マル','すけ'];
-function monName(seed){const r=mRng(seed+'name'),n=1+Math.floor(r()*2);let s='';for(let i=0;i<n;i++)s+=M_SYL[Math.floor(r()*M_SYL.length)];return s+M_END[Math.floor(r()*M_END.length)]}
-// 体の色：藍・桜・墨・栗・灰茶 を中心にした落ち着いた色
-const M_COL=['#24345e','#f0c3cb','#5b5e63','#8b5434','#9b918a','#24345e','#f0c3cb','#4a5578','#c9b8a0','#6e7f63','#b07a74'];
-const mShade=(hex,f)=>{const n=parseInt(hex.slice(1),16),c=[n>>16,n>>8&255,n&255].map(v=>Math.round(f<0?v*(1+f):v+(255-v)*f));return'#'+c.map(v=>v.toString(16).padStart(2,'0')).join('')};
-const mLight=hex=>{const n=parseInt(hex.slice(1),16);return((n>>16)*.3+(n>>8&255)*.59+(n&255)*.11)>150};
-let mUid=0;
-function monster(seed,{stage=3,rarity='N',boss=false}={}){const r=mRng(seed),id='m'+(mUid++),ink='#2e2b33';
- const base=boss?pick2(r,['#24345e','#3b3d42','#5b2f2a']):M_COL[Math.floor(r()*M_COL.length)],hi=mShade(base,.28),lo=mShade(base,-.28),line=mShade(base,-.55);
- const lightBody=mLight(base);
- const defs=`<defs><linearGradient id="${id}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${hi}"/><stop offset=".55" stop-color="${base}"/><stop offset="1" stop-color="${lo}"/></linearGradient><radialGradient id="${id}h" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>`;
- const shadow=`<ellipse cx="60" cy="110" rx="${stage===0?20:boss?34:26}" ry="4" fill="#3a3550" opacity=".16"/>`;
- // たまご：割れ目から白い目がのぞく
- if(stage===0){return`<svg class="mon" viewBox="0 -6 120 126" role="img" aria-label="たまご">${defs}${shadow}<path d="M60 40C78 40 88 66 88 82C88 98 76 108 60 108C44 108 32 98 32 82C32 66 42 40 60 40Z" fill="url(#${id}g)" stroke="${line}" stroke-width="2"/>
-  <path d="M38 76l7 -5l6 6l6 -6l6 6l6 -6l6 6l7 -5" fill="none" stroke="${line}" stroke-width="2" stroke-linejoin="round"/><path d="M40 78l5 -3l6 6l6 -6l6 6l6 -6l6 6l5 -3V86H40Z" fill="${ink}" opacity=".85"/>
-  <circle cx="53" cy="81" r="2.6" fill="#fff"/><circle cx="67" cy="81" r="2.6" fill="#fff"/><ellipse cx="50" cy="56" rx="6" ry="9" fill="#fff" opacity=".22"/></svg>`}
- const s=[0,.72,.86,1,1.14][stage],shape=boss?0:Math.floor(r()*3),w=[28,24,30][shape]*s,H=[64,72,58][shape]*s,bot=106,top=bot-H,my=bot-H*.42,tilt=shape===2?0:(r()-.4)*10*s;
- const tx=60+tilt,body=shape===2
-  ?`M60 ${top}C${60+w*.95} ${top} ${60+w} ${top+H*.34} ${60+w} ${my}C${60+w} ${bot-5} ${60+w*.55} ${bot} 60 ${bot}C${60-w*.55} ${bot} ${60-w} ${bot-5} ${60-w} ${my}C${60-w} ${top+H*.34} ${60-w*.95} ${top} 60 ${top}Z`
-  :`M${tx} ${top}C${tx+w*.22} ${top+H*.1} ${60+w*1.02} ${top+H*.2} ${60+w} ${my}C${60+w} ${bot-5} ${60+w*.55} ${bot} 60 ${bot}C${60-w*.55} ${bot} ${60-w} ${bot-5} ${60-w} ${my}C${60-w*1.02} ${top+H*.2} ${tx-w*.22} ${top+H*.1} ${tx} ${top}Z`;
- const ey=shape===2?top+H*.42:bot-H*.56,ex=w*.4,er=3.6*s;
- // 小物を選ぶ（レアほど多く・珍しく）
- const COMMON=['scarf','camera','furoshiki','glasses','book'],SPECIAL=['kasa','wagasa','hachimaki'];
- let acc=[];if(boss)acc=['kabuto'];else if(stage===2)acc=r()<.6?[pick2(r,COMMON)]:[];else if(stage>=3){
-  if(rarity==='N')acc=r()<.8?[pick2(r,COMMON)]:[];else if(rarity==='R')acc=[pick2(r,SPECIAL)].concat(r()<.5?[pick2(r,COMMON)]:[]);else acc=[pick2(r,SPECIAL),pick2(r,COMMON)];
-  if(acc.includes('kasa')&&acc.includes('hachimaki'))acc=acc.filter(a=>a!=='hachimaki')}
- const has=a=>acc.includes(a);
- const stroke=`stroke="${line}" stroke-width="1.8"`;
- // 腕・足
- const armY=my+6*s,armUp=has('wagasa');
- const armL=`<ellipse cx="${60-w-1}" cy="${armY}" rx="${4.6*s}" ry="${8*s}" fill="${base}" ${stroke} transform="rotate(22 ${60-w-1} ${armY})"/>`;
- const armR=armUp?`<ellipse cx="${60+w+1}" cy="${armY-7*s}" rx="${4.6*s}" ry="${8*s}" fill="${base}" ${stroke} transform="rotate(-35 ${60+w+1} ${armY-7*s})"/>`:`<ellipse cx="${60+w+1}" cy="${armY}" rx="${4.6*s}" ry="${8*s}" fill="${lo}" ${stroke} transform="rotate(-22 ${60+w+1} ${armY})"/>`;
- const feet=`<ellipse cx="${60-w*.42}" cy="${bot-1}" rx="${6*s}" ry="${3.6*s}" fill="${lo}" ${stroke}/><ellipse cx="${60+w*.42}" cy="${bot-1}" rx="${6*s}" ry="${3.6*s}" fill="${lo}" ${stroke}/>`;
- const bod=`<path d="${body}" fill="url(#${id}g)" ${stroke}/><ellipse cx="${60-w*.4}" cy="${top+H*.38}" rx="${w*.22}" ry="${H*.12}" fill="#fff" opacity=".16"/>`;
- // 目：白く光る点
- let eyes;if(boss)eyes=`<path d="M${60-ex-er*1.6} ${ey-er*.9}L${60-ex+er*1.5} ${ey+er*.4}L${60-ex+er*1.2} ${ey+er*1.3}L${60-ex-er*1.6} ${ey+er*.2}Z M${60+ex+er*1.6} ${ey-er*.9}L${60+ex-er*1.5} ${ey+er*.4}L${60+ex-er*1.2} ${ey+er*1.3}L${60+ex+er*1.6} ${ey+er*.2}Z" fill="#fff"/><circle cx="${60-ex}" cy="${ey}" r="${er*3}" fill="url(#${id}h)" opacity=".35"/><circle cx="${60+ex}" cy="${ey}" r="${er*3}" fill="url(#${id}h)" opacity=".35"/>`;
- else eyes=[60-ex,60+ex].map(x=>`<circle cx="${x}" cy="${ey}" r="${er*2.6}" fill="url(#${id}h)" opacity="${lightBody?.25:.4}"/><circle cx="${x}" cy="${ey}" r="${er}" fill="#fff"${lightBody?` stroke="${mShade(base,-.18)}" stroke-width=".8"`:''}/>`).join('');
- // ---- 小物 ----
- let back='',front='',head='';
- const hatY=shape===2?top+H*.12:top+H*.24;
- if(has('kasa')){const bw=w*1.25;head+=`<path d="M${60-bw} ${hatY+3}Q60 ${hatY-H*.42} ${60+bw} ${hatY+3}Q60 ${hatY+9*s} ${60-bw} ${hatY+3}Z" fill="#d9b65a" stroke="#8a6a24" stroke-width="1.6"/>`+[-.5,-.2,.1,.4].map(f=>`<path d="M60 ${hatY-H*.17}L${60+bw*f*1.6} ${hatY+3}" stroke="#b08f3c" stroke-width=".8"/>`).join('')+
-  `<path d="M${60-w*.62} ${hatY+4}Q${60-w*.55} ${ey+12*s} 60 ${ey+14*s}Q${60+w*.55} ${ey+12*s} ${60+w*.62} ${hatY+4}" fill="none" stroke="#caa33f" stroke-width="1.3"/><path d="M57 ${ey+14*s}q-4 4 -2 7M63 ${ey+14*s}q4 4 2 7" fill="none" stroke="#caa33f" stroke-width="1.3"/>`}
- if(has('hachimaki')){const y=ey-er*3.4,hw=w*.98;head+=`<path d="M${60-hw} ${y+2}Q60 ${y-3} ${60+hw} ${y+2}L${60+hw} ${y+7*s}Q60 ${y+2} ${60-hw} ${y+7*s}Z" fill="#fff" stroke="${ink}" stroke-width="1.2"/><circle cx="60" cy="${y+2.4*s}" r="${2.6*s}" fill="#c8322f"/><path d="M${60+hw-1} ${y+3}q9 -6 14 -2M${60+hw-1} ${y+5}q8 3 12 8" fill="none" stroke="#fff" stroke-width="${3*s}" stroke-linecap="round"/><path d="M${60+hw-1} ${y+3}q9 -6 14 -2M${60+hw-1} ${y+5}q8 3 12 8" fill="none" stroke="${ink}" stroke-width=".8"/>`}
- if(has('glasses'))head+=[60-ex,60+ex].map(x=>`<circle cx="${x}" cy="${ey}" r="${er*2.4}" fill="#fff" fill-opacity=".08" stroke="#c9a24a" stroke-width="1.4"/>`).join('')+`<path d="M${60-ex+er*2.4} ${ey}H${60+ex-er*2.4}" stroke="#c9a24a" stroke-width="1.4"/>`;
- if(has('scarf')){const y=ey+12*s,sw=w*.97;front+=`<path d="M${60-sw} ${y}Q60 ${y+6*s} ${60+sw} ${y}L${60+sw} ${y+7*s}Q60 ${y+13*s} ${60-sw} ${y+7*s}Z" fill="#c8322f" stroke="#7d1d1b" stroke-width="1.3"/><path d="M${60+w*.35} ${y+7*s}l${3*s} ${17*s}l${7*s} ${-1*s}l${-3*s} ${-17*s}Z" fill="#b52b28" stroke="#7d1d1b" stroke-width="1.3"/><path d="M${60+w*.35+3*s} ${y+22*s}l1 3M${60+w*.35+6*s} ${y+22*s}l1 3" stroke="#7d1d1b" stroke-width="1"/>`}
- if(has('camera')){const y=ey+22*s;front+=`<path d="M${60-w*.75} ${ey+6*s}Q${60-w*.3} ${y} 60 ${y}Q${60+w*.3} ${y} ${60+w*.75} ${ey+6*s}" fill="none" stroke="${ink}" stroke-width="1.6"/><rect x="${60-8*s}" y="${y-3*s}" width="${16*s}" height="${11*s}" rx="${2*s}" fill="#e8964a" stroke="#8a4f1c" stroke-width="1.3"/><circle cx="60" cy="${y+2.6*s}" r="${3.4*s}" fill="#f6d7a8" stroke="#8a4f1c" stroke-width="1.2"/><circle cx="60" cy="${y+2.6*s}" r="${1.4*s}" fill="#5a3412"/><rect x="${60+3*s}" y="${y-5*s}" width="${4*s}" height="${2.4*s}" fill="#8a4f1c"/>`}
- if(has('book')){const y=armY+2*s,x=60-w*.95;front+=`<rect x="${x-3*s}" y="${y-4*s}" width="${15*s}" height="${18*s}" rx="${1.5*s}" fill="#3e6db5" stroke="#1f3a6a" stroke-width="1.3" transform="rotate(-10 ${x} ${y})"/><path d="M${x} ${y}h${9*s}M${x} ${y+4*s}h${9*s}" stroke="#fff" stroke-width="1" opacity=".7" transform="rotate(-10 ${x} ${y})"/>`}
- if(has('furoshiki')){const x=60+w+5*s,y=bot-6*s;front+=`<path d="M${x-9*s} ${y}Q${x-10*s} ${y-12*s} ${x} ${y-12*s}Q${x+10*s} ${y-12*s} ${x+9*s} ${y}Q${x} ${y+5*s} ${x-9*s} ${y}Z" fill="#4f8a5a" stroke="#2c5233" stroke-width="1.3"/><path d="M${x-3*s} ${y-12*s}l-3 -6l5 3M${x+3*s} ${y-12*s}l3 -6l-5 3" fill="#4f8a5a" stroke="#2c5233" stroke-width="1.2"/><path d="M${x-5*s} ${y-5*s}q2 -3 4 0q2 3 4 0M${x-3*s} ${y-1*s}q2 -2 3 0" fill="none" stroke="#e8f2e4" stroke-width="1.1"/>`}
- if(has('wagasa')){const hx=60+w+2*s,hy=armY-12*s,cx=hx+10*s,cy=top-2*s,R=24*s;back+=`<path d="M${hx} ${hy}L${cx} ${cy}" stroke="#5a3d22" stroke-width="1.8"/>`;
-  front+=`<path d="M${cx-R} ${cy+4*s}Q${cx} ${cy-R*.85} ${cx+R} ${cy+4*s}Z" fill="#3a5a8a" stroke="#1e3557" stroke-width="1.5" transform="rotate(14 ${cx} ${cy})"/>`+[-.66,-.33,0,.33,.66].map(f=>`<path d="M${cx} ${cy-R*.4}L${cx+R*f*1.05} ${cy+4*s}" stroke="#1e3557" stroke-width=".9" transform="rotate(14 ${cx} ${cy})"/>`).join('')+`<circle cx="${cx}" cy="${cy-R*.4}" r="${1.6*s}" fill="#1e3557" transform="rotate(14 ${cx} ${cy})"/><path d="M${hx} ${hy}L${hx+3*s} ${hy+6*s}" stroke="#5a3d22" stroke-width="2.2" stroke-linecap="round"/>`}
- if(has('kabuto')){const y=top+H*.3;head+=`<path d="M${60-w*1.02} ${y+6}Q60 ${y-H*.36} ${60+w*1.02} ${y+6}Q60 ${y-2} ${60-w*1.02} ${y+6}Z" fill="#2b2d34" stroke="#111" stroke-width="1.6"/><path d="M${60-w*1.1} ${y+5}q-4 8 2 12h${w*.5}M${60+w*1.1} ${y+5}q4 8 -2 12h${-w*.5}" fill="#2b2d34" stroke="#111" stroke-width="1.4"/><path d="M60 ${y-H*.1}C${60-12*s} ${y-H*.22} ${60-22*s} ${y-H*.4} ${60-15*s} ${y-H*.5}C${60-15*s} ${y-H*.36} ${60-7*s} ${y-H*.24} 60 ${y-H*.17}C${60+7*s} ${y-H*.24} ${60+15*s} ${y-H*.36} ${60+15*s} ${y-H*.5}C${60+22*s} ${y-H*.4} ${60+12*s} ${y-H*.22} 60 ${y-H*.1}Z" fill="#d8b04a" stroke="#7d5f16" stroke-width="1.4"/><circle cx="60" cy="${y-H*.1}" r="${3*s}" fill="#d8b04a" stroke="#7d5f16" stroke-width="1.2"/>`}
- const glow=rarity==='SR'?`<circle cx="60" cy="${my-6}" r="${w*1.9}" fill="#f6e6b8" opacity=".55"/>`:rarity==='R'?`<circle cx="60" cy="${my-6}" r="${w*1.75}" fill="#e6ecf4" opacity=".6"/>`:'';
- const spark=rarity==='SR'?[[22,30],[98,40],[94,92]].map(([x,y])=>`<path d="M${x} ${y-5}Q${x} ${y} ${x+5} ${y}Q${x} ${y} ${x} ${y+5}Q${x} ${y} ${x-5} ${y}Q${x} ${y} ${x} ${y-5}Z" fill="#d8b04a"/>`).join(''):'';
- return`<svg class="mon" viewBox="0 -6 120 126" role="img" aria-label="${monName(seed)}">${defs}${glow}${shadow}${back}${feet}${armL}${bod}${armR}${eyes}${front}${head}${spark}</svg>`}
-function pick2(r,a){return a[Math.floor(r()*a.length)]}
 
 const DATA={"courses":[{"id":"ai","name":"AI時代を読む","order":10,"subjects":[{"id":"aichange","name":"AIと変化の構造","tagline":"AIで何が安くなり、何が希少になるかを業界横断で読む","bg":"var(--color-surface-sunken)","key":"otona-aichange-v1"},{"id":"llm","name":"AI・LLMのしくみ","tagline":"言語モデルの中身と限界を知り、仕事で使いこなす","bg":"var(--color-surface-sunken)","key":"otona-llm-v1"},{"id":"qa","name":"AI時代のQA","tagline":"検証がボトルネックになる時代のテストと評価","bg":"var(--color-surface-sunken)","key":"otona-qa-v1"},{"id":"design","name":"ソフトウェア設計","tagline":"変更に強い構造と、レガシーを安全に移す技術","bg":"var(--color-surface-sunken)","key":"otona-design-v1"},{"id":"security","name":"セキュリティと暗号","tagline":"事件と手口から守り方、暗号のしくみまで","bg":"var(--color-surface-sunken)","key":"otona-security-v1"}]},{"id":"shigoto","name":"チームと仕事","order":20,"subjects":[{"id":"english","name":"英語","tagline":"仕事の会議・日常・家族の会話","bg":"var(--color-surface-sunken)","key":"otona-english-v1"},{"id":"dialogue","name":"会議と対話","tagline":"会議の場づくりから、利害を聞く交渉と難しい会話まで","bg":"var(--color-surface-sunken)","key":"otona-dialogue-v1"},{"id":"pm","name":"プロジェクト管理","tagline":"計画・見積もり・リスクを根拠で進める","bg":"var(--color-surface-sunken)","key":"otona-pm-v1"},{"id":"product","name":"プロダクトの勝ち筋と届け方","tagline":"作るのが安くなった時代に、選ばれ続けるしくみと届け方を知る","bg":"var(--color-surface-sunken)","key":"otona-product-v1"},{"id":"team","name":"組織とチームの設計","tagline":"組織の形・チームが育つ条件・対話と測り方を、研究と実例で知る","bg":"var(--color-surface-sunken)","key":"otona-team-v1"},{"id":"makerlaw","name":"作る人のための法律","tagline":"著作権とAI・ライセンス・個人情報・規約。作って公開する人が知っておきたい法律の基本","bg":"var(--color-surface-sunken)","key":"otona-makerlaw-v1"}]},{"id":"kangaeru","name":"考える道具","order":30,"subjects":[{"id":"cogsci","name":"認知科学と行動経済学","tagline":"記憶・注意・判断のくせを仕事に生かす","bg":"var(--color-surface-sunken)","key":"otona-cogsci-v1"},{"id":"learnsci","name":"学び方の科学","tagline":"思い出す・間をあける・混ぜる。研究で確かめられた、記憶に残る学び方と続け方","bg":"var(--color-surface-sunken)","key":"otona-learnsci-v1"},{"id":"stats","name":"統計とデータの読み方","tagline":"数字とテスト結果をうのみにしない読み方","bg":"var(--color-surface-sunken)","key":"otona-stats-v1"},{"id":"philosophy","name":"哲学と倫理","tagline":"生と死、AIと責任を考える道具","bg":"var(--color-surface-sunken)","key":"otona-philosophy-v1"},{"id":"economics","name":"経済学の基礎","tagline":"金利・物価・為替のニュースを、しくみで読む","bg":"var(--color-surface-sunken)","key":"otona-economics-v1"}]},{"id":"sekai","name":"世界を読む","order":40,"subjects":[{"id":"geopolitics","name":"地政学","tagline":"国どうしの関係が今のようになっている理由","bg":"var(--color-surface-sunken)","key":"otona-geopolitics-v1"},{"id":"energy","name":"電気とエネルギーのしくみ","tagline":"電気が届くしくみ・電源の組み合わせ・資源と半導体の地政学を知る（2026年12月時点）","bg":"var(--color-surface-sunken)","key":"otona-energy-v1"},{"id":"history","name":"近現代史","tagline":"ニュースの背景にある20世紀の出来事","bg":"var(--color-surface-sunken)","key":"otona-history-v1"},{"id":"religion","name":"宗教学","tagline":"戦争・経済・国家に影響する宗教を、中立に理解する","bg":"var(--color-surface-sunken)","key":"otona-religion-v1"}]},{"id":"jinsei","name":"家族と人生","order":50,"subjects":[{"id":"edupsych","name":"教育心理学","tagline":"学び方とやる気の科学を、親として使える形で","bg":"var(--color-surface-sunken)","key":"otona-edupsych-v1"},{"id":"father","name":"AI時代の父親","tagline":"前提が変わった世界で、子どもに何をどう伝えるか","bg":"var(--color-surface-sunken)","key":"otona-father-v1"},{"id":"teen","name":"思春期の脳と親子の対話","tagline":"10代の脳と睡眠、やる気の育て方、聞き方とぶつかり方を、研究から知る","bg":"var(--color-surface-sunken)","key":"otona-teen-v1"},{"id":"thanatology","name":"死生学","tagline":"死と喪失を学び、親とのこれからと自分の生き方を考える","bg":"var(--color-surface-sunken)","key":"otona-thanatology-v1"},{"id":"care","name":"親の老いと介護・相続","tagline":"介護保険のしくみ・仕事との両立・相続と遺言を、いざという前に知っておく（2026年12月時点の制度）","bg":"var(--color-surface-sunken)","key":"otona-care-v1"},{"id":"health","name":"健康と睡眠の科学","tagline":"40代からの睡眠・運動・食事を、研究でわかっていることから","bg":"var(--color-surface-sunken)","key":"otona-health-v1"}]},{"id":"kurashi","name":"暮らしと楽しみ","order":60,"subjects":[{"id":"money","name":"お金のリテラシー","tagline":"複利・分散・制度・詐欺の見分け方を、しくみで知る","bg":"var(--color-surface-sunken)","key":"otona-money-v1"},{"id":"cryptoasset","name":"暗号資産","tagline":"しくみと制度で暗号資産のニュースを読む","bg":"var(--color-surface-sunken)","key":"otona-cryptoasset-v1"},{"id":"travel","name":"旅と地理","tagline":"気候と地形と文化を知って、旅先を深く楽しむ","bg":"var(--color-surface-sunken)","key":"otona-travel-v1"},{"id":"tsukuba","name":"つくばで知る科学","tagline":"研究学園都市の成り立ち・宇宙と素粒子・地球と自然。行って見られる科学を知る","bg":"var(--color-surface-sunken)","key":"otona-tsukuba-v1"},{"id":"arts","name":"アートと音楽の見方","tagline":"美術館と演奏会を、見どころ・聴きどころを知って楽しむ","bg":"var(--color-surface-sunken)","key":"otona-arts-v1"}]}]};
 const TODAY=()=>{const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const stageOf=L=>L<3?0:L<6?1:L<10?2:3;
 function read(key){let d=null;try{d=JSON.parse(localStorage.getItem(key))}catch(e){}if(!d)return null;const t=TODAY();
  return{lv:Math.floor(Math.sqrt((d.xp||0)/40))+1,due:Object.values(d.cards||{}).filter(c=>c&&c.due<=t).length,done:!!(d.daily||{})[t],today:((d.log||{})[t]||{}).n||0,log:d.log||{},total:d.total||0}}
 const t=TODAY(),live=DATA.courses.filter(c=>c.subjects.length);const all=live.flatMap(c=>c.subjects.map(s=>({...s,course:c,st:read(s.key)})));
@@ -332,12 +271,11 @@ let cur=(()=>{let id=null;try{id=localStorage.getItem('dopa-course')}catch(e){}c
 function render(){const subs=all.filter(s=>s.course===cur);
  document.getElementById('ctabs').innerHTML=live.map(c=>`<button role="tab" aria-selected="${c===cur}" data-c="${c.id}">${esc(c.name)}</button>`).join('');
  // 夜道を歩く相棒（遊んだ教科は今の姿、まだの教科はおとなの姿で）
- document.getElementById('walkers').innerHTML=subs.slice(0,5).map(s=>{const L=s.st?s.st.lv:5;return`<div class="walker">${monster(s.key+'-pet',{stage:s.st?Math.max(1,stageOf(L)):3,rarity:L>=15?'SR':L>=10?'R':'N'})}<span>${esc(s.name)}</span></div>`}).join('');
  // 今日の時間割
  const order=subs.map((s,i)=>({s,i,score:!s.st?1:s.st.done?-1:2+s.st.due}));const next=order.filter(o=>o.score>=0).sort((a,b)=>b.score-a.score)[0];
  document.getElementById('rooms').innerHTML=subs.map((s,i)=>{const st=s.st,L=st?st.lv:1;
   const chip=!st?'<span class="st new">はじめよう</span>':st.done?'<span class="st done">今日クリア</span>':st.due?`<span class="st due">復習 ${st.due}</span>`:'<span class="st new">今日まだ</span>';
-  return`<a class="room${next&&next.i===i?' next':''}" href="${s.course.id}/${s.id}.html" style="--c:${s.bg}"><span class="av">${monster(s.key+'-pet',{stage:st?stageOf(L):0,rarity:L>=15?'SR':L>=10?'R':'N'})}</span><span><b>${esc(s.name)}</b><small>${st?`Lv.${L}・今日 ${st.today} 問`:esc(s.tagline.replace(/^[^：]*『[^』]*』[^：]*：/,'').replace(/（.*?）/g,''))}</small></span>${chip}</a>`}).join('');
+  return`<a class="room${next&&next.i===i?' next':''}" href="${s.course.id}/${s.id}.html" style="--c:${s.bg}"><span class="av" aria-hidden="true">${esc([...s.name][0])}</span><span><b>${esc(s.name)}</b><small>${st?`Lv.${L}・今日 ${st.today} 問`:esc(s.tagline.replace(/^[^：]*『[^』]*』[^：]*：/,'').replace(/（.*?）/g,''))}</small></span>${chip}</a>`}).join('');
  document.querySelectorAll('.course.on').forEach(el=>el.classList.toggle('sel',el.dataset.c===cur.id))}
 const pickC=id=>{const c=live.find(x=>x.id===id);if(!c)return;cur=c;try{localStorage.setItem('dopa-course',id)}catch(e){}render()};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){pickC(b.dataset.c);if(b.classList.contains('course'))document.querySelector('.today').scrollIntoView({behavior:'smooth'})}});

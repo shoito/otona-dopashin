@@ -12,7 +12,7 @@
 <div class="band"><div class="wrap">
 <header class="bar-top"><div class="brandline"><span class="brand">おとなのドパシン</span><h1 class="subj">{{SUBJECT}}</h1></div><div class="chips"><span id="stk" class="chip-streak"></span><button id="snd" class="icon" aria-label="音のオン・オフ">音 ON</button></div></header>
 <p class="tag">{{COURSE}}・{{TAGLINE}}</p><a id="portal" class="portal" href="../" hidden>おとなのドパシンの入口へ戻る</a>
-<div class="partner"><button id="pet" class="pet" aria-label="キャラクター"></button><div class="say"><p id="bubble" class="bubble"></p><p id="petName" class="petname"></p></div></div>
+<p id="bubble" class="coach"></p>
 <div class="lvrow"><span class="dg" id="lvN">Lv.1</span><span id="lvT" class="lvt"></span><span id="xpTx" class="xptx"></span></div><div class="xpbar"><i id="xpB"></i></div>
 </div></div>
 <div class="wrap paper">
@@ -24,7 +24,6 @@
 <h2 class="sec">ほかの学び方</h2>
 <div id="modes" class="modes tiles"></div>
 <p class="note">今日のクエストは、忘れかけた問題を思い出すのにちょうどいい日に出し直します。1日15問、毎日少しずつが一番伸びます。</p>
-<p class="credit">キャラクターデザイン：ドッペルさん（<a href="https://doppeltravel.halito.dev/" target="_blank" rel="noopener">Doppel Travel</a>）</p>
 </div></section>
 
 <section id="world" class="scr"><div class="wrap">
@@ -36,7 +35,7 @@
 </div></section>
 
 <section id="play" class="scr"><div class="wrap">
-<div class="pbar"><button id="quit" class="mini x" aria-label="やめる">✕</button><div class="bar"><i id="pg"></i></div><span id="cnt" class="dg"></span><span id="mini" class="minipet" aria-hidden="true"></span></div>
+<div class="pbar"><button id="quit" class="mini x" aria-label="やめる">✕</button><div class="bar"><i id="pg"></i></div><span id="cnt" class="dg"></span></div>
 <div id="dots" class="dots" aria-hidden="true"></div>
 <div id="bhud" class="bhud" hidden><div id="bpic" class="bpic"></div><div class="bstat"><b id="bname"></b><div class="bar hp"><i id="hp"></i></div><div id="hearts" class="hearts"></div></div></div>
 <div class="hud"><span id="combo" class="combo"></span><span id="xpNow" class="dg"></span></div>
@@ -59,7 +58,7 @@
 </div></section>
 
 <section id="dex" class="scr"><div class="wrap">
-<div class="top"><h1 class="wname">図鑑</h1><button id="back3" class="mini">戻る</button></div>
+<div class="top"><h1 class="wname">ライブラリ</h1><button id="back3" class="mini">戻る</button></div>
 <div id="dexB"></div>
 </div></section>
 
@@ -83,7 +82,7 @@
 
 <nav id="tabs" class="tabs" aria-label="メニュー">
 <button id="tHome" class="tab on"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>ホーム</span></button>
-<button id="mDex" class="tab"><svg viewBox="0 0 24 24"><path d="M12 3c4 0 7 4 7 9 0 4-2 7-7 7s-7-3-7-7c0-5 3-9 7-9z"/><circle cx="9.5" cy="11" r="1.3" fill="var(--color-bg)"/><circle cx="14.5" cy="11" r="1.3" fill="var(--color-bg)"/></svg><span>図鑑</span><em id="dexN"></em></button>
+<button id="mDex" class="tab"><svg viewBox="0 0 24 24"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H11v17H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M13 3h5.5A1.5 1.5 0 0 1 20 4.5v14a1.5 1.5 0 0 1-1.5 1.5H13z" opacity=".6"/></svg><span>ライブラリ</span><em id="dexN"></em></button>
 <button id="mSt" class="tab"><svg viewBox="0 0 24 24"><path d="M4 20V10h4v10zm6 0V4h4v16zm6 0v-7h4v7z"/></svg><span>記録</span></button>
 <button id="mVoice" class="tab"><svg viewBox="0 0 24 24"><path d="M12 8.5A3.5 3.5 0 1 0 12 15.5 3.5 3.5 0 0 0 12 8.5zm8.4 4.8l1.9 1.5-2 3.4-2.3-.9a8 8 0 0 1-2 1.2L15.6 21h-4l-.4-2.5a8 8 0 0 1-2-1.2l-2.3.9-2-3.4 1.9-1.5a8 8 0 0 1 0-2.6L4.9 9.2l2-3.4 2.3.9a8 8 0 0 1 2-1.2L11.6 3h4l.4 2.5a8 8 0 0 1 2 1.2l2.3-.9 2 3.4-1.9 1.5a8 8 0 0 1 0 2.6z" fill-rule="evenodd"/></svg><span>設定</span></button>
 </nav>

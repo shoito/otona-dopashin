@@ -16,8 +16,7 @@ a{color:inherit}
 a:focus-visible,button:focus-visible{outline:var(--focus-ring);outline-offset:3px}
 /* 看板 */
 .hero{background:var(--band-bg);color:var(--band-fg);padding:var(--space-10) 0 0}
-.moon,.parade{display:none}
-.logo{font-size:clamp(34px,9vw,60px);line-height:1.15}
+.moon,.logo{font-size:clamp(34px,9vw,60px);line-height:1.15}
 .logo small{display:block;font-family:var(--font-body);font-weight:var(--fw-bold);font-size:var(--fs-m);letter-spacing:.12em;color:var(--color-accent);margin-bottom:var(--space-2)}
 .lead{margin:var(--space-4) 0 var(--space-8);font-size:var(--fs-l);color:var(--band-fg-muted);max-width:30em}
 /* 今日の時間割 */
@@ -33,7 +32,7 @@ a:focus-visible,button:focus-visible{outline:var(--focus-ring);outline-offset:3p
 .rooms{display:grid;gap:var(--space-3);margin-top:var(--space-4)}
 .room{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:var(--space-3);align-items:center;text-decoration:none;color:var(--color-text);background:var(--color-bg);border:1px solid var(--color-border);border-radius:var(--radius-m);padding:var(--space-3) var(--space-4) var(--space-3) var(--space-3);position:relative}
 .room:active{filter:brightness(.97)}
-.room .av{width:48px;height:48px;border-radius:var(--radius-m);background:var(--color-surface-sunken);display:grid;place-items:center;overflow:hidden}
+.room .av{width:48px;height:48px;border-radius:var(--radius-m);background:var(--color-surface-sunken);display:grid;place-items:center;overflow:hidden;font-family:var(--font-heading);font-size:var(--fs-xl);font-weight:var(--fw-bold);color:var(--color-text)}
 .room .av .mon{width:46px;height:46px}
 .room b{display:block;font-size:var(--fs-base);font-weight:var(--fw-bold);line-height:var(--lh-tight);margin-bottom:var(--space-1)}
 .room small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--color-text-muted);font-size:var(--fs-xs);line-height:1.5}
@@ -72,7 +71,7 @@ footer a{font-weight:var(--fw-bold)}
 <header class="hero"><div class="moon" aria-hidden="true"></div><div class="wrap">
 <h1 class="logo"><small>大人の学び直し</small>おとなのドパシン</h1>
 <p class="lead">1日5分、ゲームみたいに。<br>忘れる前に思い出すから、ちゃんと残る。</p>
-<div class="parade" aria-hidden="true"><svg class="road" viewBox="0 0 400 60" preserveAspectRatio="none"><path d="M0 40Q200 10 400 40V60H0Z" fill="var(--p-sumi-750)"/><path d="M0 44Q200 14 400 44" fill="none" stroke="var(--p-brass-500)" stroke-opacity=".4" stroke-width="2" stroke-dasharray="6 10"/></svg><div class="walkers" id="walkers"></div></div>
+
 </div>
 <div class="wrap"><div class="today">
 <div class="today-head"><h2>今日の時間割</h2><div class="stats" id="stats"></div></div>
@@ -85,7 +84,7 @@ footer a{font-weight:var(--fw-bold)}
 <main class="wrap">
 <section class="block"><h2>コース</h2><div class="courses" id="courses"></div></section>
 <section class="block"><h2>おとなのドパシンのしくみ</h2><div class="how">
-<div><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="6" y="10" width="44" height="40" rx="8" fill="var(--p-sumi-700)"/><rect x="6" y="10" width="44" height="12" rx="6" fill="var(--p-brass-500)"/><path d="M18 36l6 6 14-14" fill="none" stroke="var(--p-white)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>1日15問、毎日すこしずつ</b><p>まとめてやるより、日を分けたほうが記憶に残ります。15問で宝箱、25分で休憩のおすすめ。</p></span></div>
+<div><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="6" y="10" width="44" height="40" rx="8" fill="var(--p-sumi-700)"/><rect x="6" y="10" width="44" height="12" rx="6" fill="var(--p-brass-500)"/><path d="M18 36l6 6 14-14" fill="none" stroke="var(--p-white)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>1日15問、毎日すこしずつ</b><p>まとめてやるより、日を分けたほうが記憶に残ります。25分続けたら休憩をおすすめします。</p></span></div>
 <div><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="22" fill="var(--p-green-600)"/><path d="M28 14v14l10 6" fill="none" stroke="var(--p-white)" stroke-width="5" stroke-linecap="round"/></svg><span><b>忘れかけたころに、もう一度</b><p>正解するたびに、次に出す日が 1日 → 2日 → 4日 → 1週間…とのびていきます。</p></span></div>
 <div><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="6" y="8" width="20" height="20" rx="6" fill="var(--p-world-3)"/><rect x="30" y="8" width="20" height="20" rx="6" fill="var(--p-blue-300)"/><rect x="6" y="30" width="20" height="20" rx="6" fill="var(--p-green-300)"/><rect x="30" y="30" width="20" height="20" rx="6" fill="var(--p-brass-500)"/></svg><span><b>単元をまぜて出す</b><p>どの解き方を使うかを自分で見分ける練習になり、テストで強くなります。</p></span></div>
 <div><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="8" y="12" width="40" height="32" rx="8" fill="var(--p-red-600)"/><path d="M18 28h20M18 36h12" stroke="var(--p-white)" stroke-width="4" stroke-linecap="round"/><path d="M40 6l8 8-18 18h-8v-8z" fill="var(--p-brass-500)" stroke="var(--p-sumi-ink)" stroke-width="2"/></svg><span><b>覚えてきたら、自分で答えを書く</b><p>選ぶより思い出すほうが記憶は強くなります。間違えた問題は、少しあとでもう一度。</p></span></div>
@@ -105,7 +104,6 @@ footer a{font-weight:var(--fw-bold)}
 const DATA={{DATA}};
 const TODAY=()=>{const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const stageOf=L=>L<3?0:L<6?1:L<10?2:3;
 function read(key){let d=null;try{d=JSON.parse(localStorage.getItem(key))}catch(e){}if(!d)return null;const t=TODAY();
  return{lv:Math.floor(Math.sqrt((d.xp||0)/40))+1,due:Object.values(d.cards||{}).filter(c=>c&&c.due<=t).length,done:!!(d.daily||{})[t],today:((d.log||{})[t]||{}).n||0,log:d.log||{},total:d.total||0}}
 const t=TODAY(),live=DATA.courses.filter(c=>c.subjects.length);const all=live.flatMap(c=>c.subjects.map(s=>({...s,course:c,st:read(s.key)})));
@@ -114,12 +112,11 @@ let cur=(()=>{let id=null;try{id=localStorage.getItem('dopa-course')}catch(e){}c
 function render(){const subs=all.filter(s=>s.course===cur);
  document.getElementById('ctabs').innerHTML=live.map(c=>`<button role="tab" aria-selected="${c===cur}" data-c="${c.id}">${esc(c.name)}</button>`).join('');
  // 夜道を歩く相棒（遊んだ教科は今の姿、まだの教科はおとなの姿で）
- document.getElementById('walkers').innerHTML=subs.slice(0,5).map(s=>{const L=s.st?s.st.lv:5;return`<div class="walker">${monster(s.key+'-pet',{stage:s.st?Math.max(1,stageOf(L)):3,rarity:L>=15?'SR':L>=10?'R':'N'})}<span>${esc(s.name)}</span></div>`}).join('');
  // 今日の時間割
  const order=subs.map((s,i)=>({s,i,score:!s.st?1:s.st.done?-1:2+s.st.due}));const next=order.filter(o=>o.score>=0).sort((a,b)=>b.score-a.score)[0];
  document.getElementById('rooms').innerHTML=subs.map((s,i)=>{const st=s.st,L=st?st.lv:1;
   const chip=!st?'<span class="st new">はじめよう</span>':st.done?'<span class="st done">今日クリア</span>':st.due?`<span class="st due">復習 ${st.due}</span>`:'<span class="st new">今日まだ</span>';
-  return`<a class="room${next&&next.i===i?' next':''}" href="${s.course.id}/${s.id}.html" style="--c:${s.bg}"><span class="av">${monster(s.key+'-pet',{stage:st?stageOf(L):0,rarity:L>=15?'SR':L>=10?'R':'N'})}</span><span><b>${esc(s.name)}</b><small>${st?`Lv.${L}・今日 ${st.today} 問`:esc(s.tagline.replace(/^[^：]*『[^』]*』[^：]*：/,'').replace(/（.*?）/g,''))}</small></span>${chip}</a>`}).join('');
+  return`<a class="room${next&&next.i===i?' next':''}" href="${s.course.id}/${s.id}.html" style="--c:${s.bg}"><span class="av" aria-hidden="true">${esc([...s.name][0])}</span><span><b>${esc(s.name)}</b><small>${st?`Lv.${L}・今日 ${st.today} 問`:esc(s.tagline.replace(/^[^：]*『[^』]*』[^：]*：/,'').replace(/（.*?）/g,''))}</small></span>${chip}</a>`}).join('');
  document.querySelectorAll('.course.on').forEach(el=>el.classList.toggle('sel',el.dataset.c===cur.id))}
 const pickC=id=>{const c=live.find(x=>x.id===id);if(!c)return;cur=c;try{localStorage.setItem('dopa-course',id)}catch(e){}render()};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){pickC(b.dataset.c);if(b.classList.contains('course'))document.querySelector('.today').scrollIntoView({behavior:'smooth'})}});

@@ -17,13 +17,13 @@ D=Object.assign({xp:0,sk:{},ta:0,days:[],total:0,snd:true},D||{});
 if(!D.v){D.v=2;D.log={};for(const s of D.days||[]){const[y,m,d]=s.split('-').map(Number);if(y)D.log[Math.floor(Date.UTC(y,m-1,d)/864e5)]={n:0,c:0}}}
 for(const k of['cards','traps','log','boss','guard','daily','lseen'])D[k]=D[k]||{};D.mons=D.mons||[];D.sess=D.sess||{start:0,last:0,brk:0};D.first=D.first||TODAY();
 const save=()=>{try{localStorage.setItem(SKEY,JSON.stringify(D))}catch(e){}};
-// ---------- 今日のミッション（毎日3つ。達成でXP、3つそろうとモンスター）----------
+// ---------- 今日のミッション（毎日3つ。達成でXP、3つそろうとボーナスXP）----------
 const MIS=[['inp','入力チャレンジで5問正解',5],['fever','フィーバーを1回出す',1],['new','新しい問題に8問挑戦',8],['combo','8コンボを出す',8],['boss','まとめ問題に1回挑む',1],['lesson','30秒レッスンを1つ見る',1],['right','20問正解する',20]];
 const misToday=()=>{const t=TODAY();let h=0;for(const ch of String(t)+SKEY)h=(h*31+ch.charCodeAt(0))>>>0;const pool=MIS.slice(),out=[];while(out.length<3){out.push(pool.splice(h%pool.length,1)[0]);h=Math.floor(h/7)+13}return out};
 function misAdd(k,v=1,mx=false){const t=TODAY();D.mis=D.mis&&D.mis.d===t?D.mis:{d:t,p:{},got:{}};const m=misToday().find(x=>x[0]===k);if(!m)return;const p=D.mis.p;p[k]=mx?Math.max(p[k]||0,v):(p[k]||0)+v;
  if(p[k]>=m[2]&&!D.mis.got[k]){D.mis.got[k]=1;D.xp+=30;setTimeout(()=>{try{banner('🎯 ミッション達成！ +30 XP');tone(988,.12,'triangle',.12)}catch(e){}},400);
-  if(misToday().every(x=>D.mis.got[x[0]])){const seed=SKEY+'-mis-'+t;D.mons.push({seed,rar:'R',day:t});modal(monCard(seed,{stage:3,rarity:'R'},'R','今日のミッションをコンプリート！','3つのミッションをすべて達成しました。図鑑に記録されました'))}}save()}
-function misHtml(){const t=TODAY(),st=D.mis&&D.mis.d===t?D.mis:{p:{},got:{}},M=misToday(),n=M.filter(([k])=>st.got[k]).length;return`<details class="misd"><summary><span>🎯 今日のミッション</span><span class="mdots">${M.map(([k])=>`<i class="${st.got[k]?'on':''}"></i>`).join('')}</span><b>${n}/3</b></summary><div class="mis">${M.map(([k,lab,n])=>{const v=Math.min(st.p[k]||0,n),ok=st.got[k];return`<div class="mrow${ok?' ok':''}"><span class="mchk">${ok?'✓':''}</span><span class="mlab">${lab}</span><span class="mbar"><i style="width:${v/n*100}%"></i></span><span class="mn">${v}/${n}</span></div>`}).join('')}<p class="note">3つ達成すると、図鑑に記録されます</p></div></details>`}
+  if(misToday().every(x=>D.mis.got[x[0]])){D.xp+=50;setTimeout(()=>{try{banner('🎯 今日のミッションをすべて達成！ ボーナス +50 XP')}catch(e){}},1600)}}save()}
+function misHtml(){const t=TODAY(),st=D.mis&&D.mis.d===t?D.mis:{p:{},got:{}},M=misToday(),n=M.filter(([k])=>st.got[k]).length;return`<details class="misd"><summary><span>🎯 今日のミッション</span><span class="mdots">${M.map(([k])=>`<i class="${st.got[k]?'on':''}"></i>`).join('')}</span><b>${n}/3</b></summary><div class="mis">${M.map(([k,lab,n])=>{const v=Math.min(st.p[k]||0,n),ok=st.got[k];return`<div class="mrow${ok?' ok':''}"><span class="mchk">${ok?'✓':''}</span><span class="mlab">${lab}</span><span class="mbar"><i style="width:${v/n*100}%"></i></span><span class="mn">${v}/${n}</span></div>`}).join('')}<p class="note">3つすべて達成すると、ボーナス 50 XP</p></div></details>`}
 
 // ---------- カードと間隔反復 ----------
 const INT=[0,1,2,4,7,14,30,60,120];// 箱（b）ごとの次の出題までの日数
@@ -89,8 +89,6 @@ function buildBoss(wid){const w=W.find(x=>x.id===wid),cs=CARDS.filter(c=>c.w===w
 // ---------- レベル・相棒 ----------
 const TT=CONFIG.titles;
 const lvl=x=>Math.floor(Math.sqrt(x/40))+1,need=l=>40*l*l;
-const stageOf=L=>L<3?0:L<6?1:L<10?2:3;
-const PET=SKEY+'-pet';
 function streak(){let n=0,t=TODAY();if(!D.log[t])t--;while(D.log[t]){n++;t--}return n}
 const ring=(p,col='var(--p-white)')=>`<svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="32" fill="none" stroke="${col}" stroke-opacity=".25" stroke-width="10"/>${p>0?`<circle cx="40" cy="40" r="32" fill="none" stroke="${col}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${(201*Math.min(1,p)).toFixed(1)} 201" transform="rotate(-90 40 40)"/>`:''}<text x="40" y="47" text-anchor="middle" font-size="20" font-weight="800" fill="${col}">${Math.round(Math.min(1,p)*100)}%</text></svg>`;
 const starH=(n,m=3)=>Array.from({length:m},(_,i)=>`<span class="${i<n?'':'o'}">★</span>`).join('');
@@ -99,12 +97,11 @@ const starH=(n,m=3)=>Array.from({length:m},(_,i)=>`<span class="${i<n?'':'o'}">�
 const TABS={home:'tHome',dex:'mDex',stats:'mSt',voiceS:'mVoice',world:'tHome'};
 function show(id){$('#lesson').hidden=true;document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));$('#tabs').hidden=!TABS[id];document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.id===TABS[id]));if(id!=='play'){$('#fb').hidden=true;$('#okb').hidden=true}scrollTo(0,0);if(typeof hScr==='function')hScr(id)}
 const FLAME='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-6 1-9z" fill="var(--p-brass-500)"/><path d="M12 12c1 2 3 3 3 5a3 3 0 0 1-6 0c0-2 2-3 3-5z" fill="var(--p-brass-500)"/></svg>';
-function bubbleText(L1,due,done,st){if(!D.total)return'はじめまして。問題を解いていくと、少しずつ育ちます。';
+function bubbleText(L1,due,done,st){if(!D.total)return'はじめての方は、まず「今日のクエスト」から。15問・5分ほどで終わります。';
  if(done)return'今日の分は完了です。続きは明日のほうが記憶に残ります。';
  if(due)return`忘れかけの問題が ${due} 問あります。今のうちに思い出すと、長く覚えていられます。`+(st>=2?`（${st}日連続中）`:'');
  return'今日は新しい問題から始めましょう。15問で今日の分が完了します。'}
 function home(){const L1=lvl(D.xp),t=TODAY(),st=streak();$('#lvN').textContent='Lv.'+L1;$('#lvT').textContent=TT[Math.min(L1-1,TT.length-1)];
- $('#pet').innerHTML=monster(PET,{stage:stageOf(L1),rarity:L1>=15?'SR':L1>=10?'R':'N'});$('#petName').textContent=''+monName(PET)+(stageOf(L1)===0?'（たまご）':'');
  const lo=need(L1-1),hi=need(L1);$('#xpB').style.width=((D.xp-lo)/(hi-lo)*100)+'%';$('#xpTx').textContent=`次のレベルまで ${hi-D.xp} XP`;
  $('#stk').innerHTML=FLAME+st;$('#stk').title=`${st}日連続・合計${D.total}問`;$('#stk').setAttribute('aria-label',`${st}日連続`);$('#snd').textContent=D.snd?'音 ON':'音 OFF';
  const today=D.log[t]?.n||0,due=dueCards().length,fresh=CARDS.filter(c=>!D.cards[c.k]).length,done=!!D.daily[t];
@@ -113,7 +110,7 @@ function home(){const L1=lvl(D.xp),t=TODAY(),st=streak();$('#lvN').textContent='
  $('#dTitle').textContent=done?'今日のクエスト クリア！':'今日のクエスト';
  $('#dSub').textContent=done?'もう一度解くこともできます。':`復習 ${due} 問＋新しい問題で ${GOAL} 問`;$('.go-pill').textContent=done?'もう一回':'出発';
  $('#more').hidden=!done;
- const dn=D.mons.length+Object.keys(D.boss).length+Object.keys(D.guard).length;$('#dexN').textContent=dn||'';
+ const dn=Object.keys(D.guard).length;$('#dexN').textContent=dn||'';
  drawMap();show('home')}
 // 学習マップ：ワールドを道沿いの宿場として並べる。外側の緑の輪が習熟度、赤い丸が今日の復習、朱の印がボス撃破
 function drawMap(){const n=W.length,Wd=340,step=124,H=60+n*step;let path='',nodes='';
@@ -130,8 +127,8 @@ function drawMap(){const n=W.length,Wd=340,step=124,H=60+n*step;let path='',node
  $('#map').innerHTML=`<svg viewBox="0 0 ${Wd} ${H}" role="group" aria-label="学習マップ"><path d="${path}" fill="none" stroke="var(--color-surface-sunken)" stroke-width="26" stroke-linecap="round"/><path d="${path}" fill="none" stroke="var(--color-surface)" stroke-width="3" stroke-dasharray="10 12" stroke-linecap="round"/>${nodes}</svg>`}
 let curW=null;
 function world(wid){curW=wid;const w=W.find(x=>x.id===wid),t=TODAY(),bs=D.boss[wid]||0;document.documentElement.style.setProperty('--color-world',w.col);
- $('#wName').textContent=w.name;$('#wSub').textContent=w.sub;$('#bossPic').innerHTML=monster('boss-'+SKEY+wid,{stage:4,boss:true});
- $('#bossName').textContent='まとめ問題　'+monName('boss-'+SKEY+wid);$('#bossTx').innerHTML=bs?`クリア済み ${starH(bs)}<br>ミスが少ないほど★が増えます`:'このワールドの問題がまざって出ます。ミス3回までで挑戦！';
+ $('#wName').textContent=w.name;$('#wSub').textContent=w.sub;$('#bossPic').innerHTML=SEAL(bs);
+ $('#bossName').textContent='まとめ問題';$('#bossTx').innerHTML=bs?`クリア済み ${starH(bs)}<br>ミスが少ないほど★が増えます`:'このワールドの問題がまざって出る仕上げのテスト。ミス3回まで。';
  whyCard(w);$('#skills').innerHTML=w.sk.map(sk=>{const s=stars5(sk),due=dueIn(sk,t),n=cardsOf(sk).length,st=D.sk[sk],bp=st&&st.n>=5&&st.c/st.n<.6?preFor(sk):null;
   return`<div class="skill"><div><b>${esc(SK[sk].name)}</b> <span class="st5">${starH(s,5)}</span><small>${n>1?n+'問':'∞ 毎回ちがう問題'}${due?` ・ 復習 ${due}`:''}${st&&st.n?` ・ 正答率 ${Math.round(st.c/st.n*100)}%`:''}${D.guard[sk]?' ・ カード獲得':''}</small>${bp?`<button class="mini back" data-sk="${bp}">🧱 土台「${esc(SK[bp].name)}」から</button>`:''}</div><div class="sbtns">${SK[sk].lesson?`<button class="learn" data-learn="${sk}">まなぶ</button>`:''}<button data-sk="${sk}">特訓</button></div></div>`}).join('');show('world')}
 
@@ -172,19 +169,19 @@ const SPK='<svg class="spk" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9
 const bl=h=>h.replace(/___/g,'<span class="bl"></span>');
 let modals=[];function modal(html,btn){modals.push([html,btn]);if(modals.length===1)nextModal()}
 function nextModal(){if(!modals.length){$('#modal').hidden=true;return}const[h,b]=modals[0];$('#mBody').innerHTML=h;$('#mOk').textContent=b||'よくできました';$('#modal').hidden=false;$('#mOk').focus()}
-const RAR={N:'ノーマル',R:'レア',SR:'スーパーレア',BOSS:'まとめ',G:'単元'};
-function monCard(seed,o,rar,title,sub){return`<h2>${title}</h2>${monster(seed,o)}<p><span class="rar ${rar}">${RAR[rar]}</span></p><p class="dg" style="font-size:22px">${esc(monName(seed))}</p>${sub?`<p>${sub}</p>`:''}`}
+// まとめ問題の印（判子）。クリアすると朱、未クリアは薄い線
+const SEAL=done=>`<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" width="48" height="48" rx="10" fill="${done?'var(--color-danger)':'none'}" stroke="${done?'var(--color-danger)':'var(--color-border-strong)'}" stroke-width="3"/><text x="32" y="41" text-anchor="middle" font-size="22" font-weight="700" fill="${done?'var(--color-text-on-inverse)':'var(--color-text-muted)'}" font-family="var(--font-heading)">${done?'了':'試'}</text></svg>`;
 
 // ---------- セッション ----------
 let run=null,timer=null;
 function start(mode,arg){let q=[];
  if(mode==='daily')q=buildDaily();else if(mode==='relay'){q=buildDaily().slice(0,arg);if(!q.length)q=buildWeak().slice(0,arg)}else if(mode==='weak')q=buildWeak();else if(mode==='skill')q=buildSkill(arg);else if(mode==='boss')q=buildBoss(arg);else if(mode==='test')q=buildTest();else if(mode==='mock')q=buildMock();else if(mode==='diag')q=buildDiag();
- run={wr:{},mode,arg,queue:q,total:q.length,i:0,c:0,combo:0,maxc:0,xp:0,miss:[],seen:{},rq:{},lv0:lvl(D.xp),st0:stageOf(lvl(D.xp)),done:false,answered:0,det:{},sc:{},dg:{},ex:{}};
+ run={wr:{},mode,arg,queue:q,total:q.length,i:0,c:0,combo:0,maxc:0,xp:0,miss:[],seen:{},rq:{},lv0:lvl(D.xp),done:false,answered:0,det:{},sc:{},dg:{},ex:{}};
  clearInterval(timer);$('#bhud').hidden=mode!=='boss';
- if(mode==='boss'){misAdd('boss');const w=W.find(x=>x.id===arg);run.boss={hp:10,max:10,hearts:3,seed:'boss-'+SKEY+arg};$('#bpic').innerHTML=monster(run.boss.seed,{stage:4,boss:true});$('#bname').textContent=monName(run.boss.seed);bossHud()}
+ if(mode==='boss'){misAdd('boss');const w=W.find(x=>x.id===arg);run.boss={hp:10,max:10,hearts:3};$('#bpic').innerHTML=SEAL(0);$('#bname').textContent='まとめ問題：'+(w?w.name:'');bossHud()}
  if(mode==='mock'){run.end=Date.now()+MOCKMIN*60000;run.mw={};timer=setInterval(()=>{const left=run.end-Date.now();$('#cnt').textContent=`残り ${Math.floor(Math.max(0,left)/60000)}:${String(Math.floor(Math.max(0,left)%60000/1000)).padStart(2,'0')}`;if(left<=0)finish()},500)}
  if(mode==='ta'){run.end=Date.now()+60000;timer=setInterval(()=>{const left=run.end-Date.now();$('#pg').style.width=Math.max(0,left/600)+'%';$('#cnt').textContent=Math.ceil(Math.max(0,left)/1000)+'秒';if(left<=0)finish()},100)}
- $('#mini').innerHTML=monster(PET,{stage:Math.max(1,stageOf(lvl(D.xp))),rarity:'N'});$('#mini').className='minipet';run.res=[];$('#dots').innerHTML='';
+ run.res=[];$('#dots').innerHTML='';
  show('play');next()}
 function bossHud(){const b=run.boss;$('#hp').style.width=(b.hp/b.max*100)+'%';$('#hearts').innerHTML=Array.from({length:3},(_,i)=>`<span class="${i<b.hearts?'':'o'}">♥</span>`).join('')}
 // 今日のクエストなどは5問ごとの「ラウンド」に区切る（小さなゴールで集中を保つ）
@@ -206,7 +203,7 @@ function next(){if(run.done)return;let c;
  if(isO){run.sel=[];ord()}else if(run.inMode)inputUI(q);else{const long=q.ch.some(x=>plain(x).length>11);$('#ch').className='choices'+(long?' one':'');$('#ch').innerHTML=q.ch.map((x,i)=>`<button data-i="${i}"><span class="kbd">${i+1}</span><span>${x}</span></button>`).join('');if(run.askConf){$('#ch').insertAdjacentHTML('beforebegin','<div id="confRow" class="conf"><span>答える前に：自信は？</span><button class="ghost" data-conf="hi">ある</button><button class="ghost" data-conf="lo">ない</button></div>');$('#ch').classList.add('locked')}}
  if(q.listen){if(SP.ok&&(SP.voices.length||!speechSynthesis.getVoices().length)){$('#qq').innerHTML=q.q+`<div class="listen"><button class="lbtn" data-play="">${SPK}<span>もう一度きく</span></button><button class="sayb" data-play="" data-slow="1">ゆっくり</button></div>`;setTimeout(()=>speak(q.say,{force:true}),250)}
   else $('#qq').innerHTML=q.q+`<p class="note">この端末では英語の読み上げが使えないため、英文を表示しています。</p><div class="math">${esc(q.say)}</div>`}
- $('#okb').hidden=true;$('#mini').className='minipet';
+ $('#okb').hidden=true;
  if(run.mode==='diag')$('#qaux').innerHTML='<button id="dunno" class="ghost dunno">わからない（とばす）</button>';else if(D.easy&&['daily','weak','skill','test','relay'].includes(run.mode))easyHelp(c,q);
  if(['daily','weak','skill','test','relay'].includes(run.mode)){const pw=pitWarn(c.sk);if(pw)$('#qex').insertAdjacentHTML('afterbegin',pw)}
  if((run.mode==='daily'||run.mode==='weak'||run.mode==='relay')&&(run.lc||0)<2&&D.total>=3&&!D.lseen[c.sk]&&!(D.sk[c.sk]&&D.sk[c.sk].n)&&showLesson(c.sk,'pre'))run.lc=(run.lc||0)+1;
@@ -309,7 +306,7 @@ function easyUI(){$('#easySet').innerHTML=`<h2>やさしめモード${D.easy?'�
 const PRAISE=['いいね！','その調子！','ナイス！','よく思い出せた！','落ち着いて解けた！','積み重ねが効いてる！','前より速い！'];
 const GROW=['「まだ」できないだけ。解説を読んで直せば、次は取れる。','間違いは伸びしろ。脳は直すたびに強くなる。','ここで間違えたのはラッキー。本番の前に気づけた。','どこでつまずいたか分かれば、半分できたようなもの。','思い出そうとがんばった分だけ、記憶は強くなる。'];
 function react(ok){run.res.push(ok);$('#dots').innerHTML=run.res.slice(-30).map(r=>`<i class="${r?'':'x'}"></i>`).join('');
- const m=$('#mini');m.className='minipet';void m.offsetWidth;m.className='minipet '+(ok?'yay':'oops');
+ 
  try{navigator.vibrate&&navigator.vibrate(ok?12:[30,40,30])}catch(e){}
  if(ok&&run.mode!=='ta'){$('#okT').textContent=(run.combo>=2?run.combo+1+' COMBO！ ':'')+pick(PRAISE);$('#okb').hidden=false}}
 function submitInput(){if(run.lock)return;const q=run.q,v=$('#ival').value;if(!v.trim())return;let ok=norm(v)===norm(q.inp.val);if(!ok&&q.inp.term){const kv=kn(v);ok=[q.inp.val,...(q.inp.alts||[])].some(x=>kn(x)===kv);if(!ok&&/^[ぁ-んー]+$/.test(kv)&&/[一-龥]/.test(q.inp.val)&&run.kTry!==q){run.kTry=q;floatT('漢字に変換しましょう',$('.ibox'),'fev');$('#ival').focus();return}if(!ok&&kn(q.inp.val).length>=4&&lev(kv,kn(q.inp.val))<=1){ok=true;floatT('おしい！正しくは「'+q.inp.val+'」',$('.ibox'),'fev')}}$('#ival').disabled=true;$('#isub').disabled=true;judge(ok,$('.ibox'),null)}
@@ -321,23 +318,21 @@ function finish(){if(!run||run.done)return;run.done=true;clearInterval(timer);tr
  else if(m==='mock'){const sc=Math.round(run.c/run.total*100),prev=(D.mock||[]).slice(-1)[0];D.mock=(D.mock||[]).concat([{d:t,s:sc,w:run.mw}]).slice(-30);head=`${sc}<small style="font-size:.35em"> 点</small>`;sub=prev?`前回 ${prev.s} 点（${sc-prev.s>=0?'+':''}${sc-prev.s}）`:'はじめての実戦模試';
   const ws=W.filter(w=>run.mw[w.id]).map(w=>{const[c,n]=run.mw[w.id];return`<div class="row"><span>${esc(w.name)}</span><div class="bar"><i style="width:${c/n*100}%;background:${w.col}"></i></div><b>${c}/${n}</b></div>`}).join('');
   const un=run.total-run.answered;extra=`<div class="st" style="text-align:left"><h2>分野別の得点</h2>${ws}${un?`<p class="note">時間切れで ${un} 問が未回答（0点あつかい）。時間配分も実力のうち！</p>`:''}${planLine(sc)}</div>`}
- else if(m==='boss'){const b=run.boss,win=b.hp<=0,st=win?b.hearts:0;head=win?'撃破！':'敗北…';sub=win?`ハート ${b.hearts} つ残し`:'解説を読んで特訓してから再挑戦しましょう';
-  if(win){extra=`<div class="stars">${starH(st)}</div>`;if(!D.boss[run.arg]){modal(monCard(b.seed,{stage:4,boss:true},'まとめ','まとめ問題をクリア','図鑑に記録されました'));const bw=W.find(x=>x.id===run.arg);if(bw&&bw.why&&bw.why.u&&!(D.myuse||{})[bw.id])modal(useAsk(bw),'あとで')}D.boss[run.arg]=Math.max(D.boss[run.arg]||0,st);tone(523,.15);tone(659,.15,'triangle',.12,.12);tone(784,.25,'triangle',.12,.24)}}
+ else if(m==='boss'){const b=run.boss,win=b.hp<=0,st=win?b.hearts:0;head=win?'クリア！':'もう一歩';sub=win?`ミス ${3-b.hearts} 回でクリア`:'解説を読み、単元を復習してから再挑戦しましょう';
+  if(win){extra=`<div class="stars">${starH(st)}</div>`;if(!D.boss[run.arg]){const bw=W.find(x=>x.id===run.arg);if(bw&&bw.why&&bw.why.u&&!(D.myuse||{})[bw.id])modal(useAsk(bw),'あとで')}D.boss[run.arg]=Math.max(D.boss[run.arg]||0,st);tone(523,.15);tone(659,.15,'triangle',.12,.12);tone(784,.25,'triangle',.12,.24)}}
  else if(m==='diag'){const res=(CONFIG.diag||[]).filter(sk=>sk in run.dg),gaps=res.filter(sk=>!run.dg[sk]);D.diagR={d:t,r:run.dg};for(const sk of res){if(run.dg[sk])delete D.gap[sk];else D.gap[sk]=t}
   head=`${run.c}<small style="font-size:.35em"> / ${run.answered}</small>`;sub=gaps.length?`つまずきが ${gaps.length} か所 見つかりました。ここから直せば、上の問題も解けるようになる`:'土台はばっちり！ 今日のクエストへ進みましょう';extra=diagRes(res,run.dg)}
  else{head=`${run.c}<small style="font-size:.35em"> / ${run.answered}</small>`;sub=m==='daily'?'今日のクエスト クリア！':m==='relay'?relayDone():'おつかれさまでした';
-  if(m==='daily'&&!D.daily[t]){D.daily[t]=1;const roll=Math.random(),rar=roll<.08?'SR':roll<.35?'R':'N',seed=SKEY+'-chest-'+t+'-'+D.mons.length;D.mons.push({seed,rar,day:t});
-   modal(`<h2>今日の分を達成</h2><svg viewBox="0 0 120 90" width="140" style="margin:6px auto;display:block"><rect x="14" y="36" width="92" height="46" rx="6" fill="var(--p-brass-700)" stroke="var(--p-sumi-ink)" stroke-width="3"/><path d="M14 40Q60 0 106 40Z" fill="var(--p-brass-500)" stroke="var(--p-sumi-ink)" stroke-width="3"/><rect x="52" y="44" width="16" height="18" rx="3" fill="var(--p-brass-500)" stroke="var(--p-sumi-ink)" stroke-width="3"/></svg><p>今日の分を達成しました。開いてみましょう。</p>`,'開く');
-   modal(monCard(seed,{stage:3,rarity:rar},rar,'新しいカード','明日も続けると、また1枚増えます'))}}
- // スキルの守護者（★3 に届いたスキル）
- for(const sk of ALL)if(!D.guard[sk]&&stars5(sk)>=3){D.guard[sk]=t;modal(monCard('guard-'+SKEY+sk,{stage:3,rarity:'R'},'G','単元のカードを獲得',`「${esc(SK[sk].name)}」を★3まで覚えた証`))}
+  if(m==='daily'&&!D.daily[t]){D.daily[t]=1}}
+ // 単元の習得（★3 に届いた単元はライブラリに記録）
+ {const nw=ALL.filter(sk=>!D.guard[sk]&&stars5(sk)>=3);nw.forEach(sk=>D.guard[sk]=t);if(nw.length)modal(`<h2>📗 単元を習得しました</h2><p>${nw.map(sk=>'「'+esc(SK[sk].name)+'」').join('<br>')}</p><p class="note">★3まで覚えた単元です。ライブラリに記録しました。</p>`)}
  if(m!=='diag')for(const sk of Object.keys(D.gap)){const s=run.sc[sk];if((s&&s[1]>=3&&s[0]/s[1]>=.8)||stars5(sk)>=2){delete D.gap[sk];modal(`<h2>🧱 土台クリア！</h2><p>「${esc(SK[sk].name)}」のつまずきを直せた。<br>土台がしっかりすると、その先の問題も解きやすくなります。</p>`,'よくできました')}}
- const L2=lvl(D.xp);if(stageOf(L2)>run.st0)modal(`<h2>${run.st0===0?'キャラクターが育ちました':'キャラクターが成長しました'}</h2>${monster(PET,{stage:stageOf(L2),rarity:L2>=15?'SR':L2>=10?'R':'N'})}<p class="dg" style="font-size:22px">${esc(monName(PET))}</p>`,'見事です');
+ const L2=lvl(D.xp);
  if(Date.now()-D.sess.start>25*60000&&!D.sess.brk){D.sess.brk=1;modal('<h2>ひと休みしましょう</h2><p>25分以上続けています。<br>目を休めて、水を飲み、少し体を動かしましょう。<br>今日の分が終わっていれば、続きは明日のほうが効果的です。</p>','休憩する')}
  save();const up=L2>run.lv0;if(up)[523,659,784,1047].forEach((f,i)=>tone(f,.18,'triangle',.12,i*.11));
- $('#resC').innerHTML=`${monster(m==='boss'&&run.boss.hp<=0?run.boss.seed:PET,m==='boss'&&run.boss.hp<=0?{stage:4,boss:true}:{stage:stageOf(L2),rarity:L2>=15?'SR':L2>=10?'R':'N'})}<p class="dg" style="font-size:20px">${m==='ta'?'タイムアップ！':m==='diag'?'つまずき診断 結果':m==='mock'?'実戦模試 結果':m==='boss'?'まとめ問題':'クリア！'}</p><div class="dg big">${head}</div>${extra}<p>${sub}</p><p>最大コンボ ${run.maxc}・獲得 ${run.xp} XP</p>${up?`<span class="lvup">レベルアップ！ Lv.${L2}</span>`:''}${m==='daily'?`<p class="note">間違えた問題は、明日また出題されます。</p>`:''}`;
+ $('#resC').innerHTML=`<p class="dg" style="font-size:20px">${m==='ta'?'タイムアップ！':m==='diag'?'つまずき診断 結果':m==='mock'?'実戦模試 結果':m==='boss'?'まとめ問題':'クリア！'}</p><div class="dg big">${head}</div>${extra}<p>${sub}</p><p>最大コンボ ${run.maxc}・獲得 ${run.xp} XP</p>${up?`<span class="lvup">レベルアップ！ Lv.${L2}</span>`:''}${m==='daily'?`<p class="note">間違えた問題は、明日また出題されます。</p>`:''}`;
  $('#again').textContent=m==='daily'?'おかわり（苦手10問）':m==='relay'?relayLabel():'もう一回';
- $('#rev').innerHTML=run.miss.length?`<h2 class="sec">ふりかえり（${run.miss.length}問）</h2>`+run.miss.map((q,k)=>`<div class="rv">${bl(q.q)}${q.viz||''}<p>正解：<span class="ok">${q.ansH}</span></p>${q.say?`<p class="sayline">${kara(q.say)}</p>`:''}<p>${q.exp}</p>${q.evz||''}${q.say&&SP.ok?sayBtns(k):''}</div>`).join(''):'<p class="note" style="text-align:center;margin-top:20px">ノーミス！ 罠をすべてかわした。</p>';
+ $('#rev').innerHTML=run.miss.length?`<h2 class="sec">ふりかえり（${run.miss.length}問）</h2>`+run.miss.map((q,k)=>`<div class="rv">${bl(q.q)}${q.viz||''}<p>正解：<span class="ok">${q.ansH}</span></p>${q.say?`<p class="sayline">${kara(q.say)}</p>`:''}<p>${q.exp}</p>${q.evz||''}${q.say&&SP.ok?sayBtns(k):''}</div>`).join(''):'<p class="note" style="text-align:center;margin-top:20px">ノーミスでした。</p>';
  show('result')}
 
 // ---------- 音声の設定 ----------
@@ -358,13 +353,14 @@ function showLesson(sk,mode){const L=SK[sk]&&SK[sk].lesson;if(!L)return false;do
  $('#lGo').textContent=mode==='world'?'このスキルを特訓する':'解いてみる';$('#lClose').hidden=false;$('#lGo').hidden=false;$('#lClose').textContent=mode==='pre'?'スキップ':'閉じる';
  $('#lesson').hidden=false;$('#lesson').scrollTop=0;D.lseen[sk]=1;save();setTimeout(()=>$('#lGo').focus(),50);return true}
 function closeLesson(go){$('#lesson').hidden=true;const c=lctx;lctx=null;if(!c)return;if(c.mode==='world'){if(go)start('skill',c.sk);return}if(run&&!run.done)run.t0=Date.now()}
-// ---------- 図鑑・記録 ----------
-function dex(){const box=(seed,o,rar,ok,name,sub)=>`<div class="dx${ok?'':' lock'}">${monster(seed,o)}<b>${ok?esc(monName(seed)):'？？？'}</b><small>${sub}</small></div>`;
- const L1=lvl(D.xp);let h=`<h2 class="sec">キャラクター</h2><div class="dexg">${box(PET,{stage:stageOf(L1),rarity:L1>=15?'SR':L1>=10?'R':'N'},'N',1,'','Lv.'+L1)}</div>`;
- h+=`<h2 class="sec">まとめ問題（${Object.keys(D.boss).length}/${W.length}）</h2><div class="dexg">${W.map(w=>box('boss-'+SKEY+w.id,{stage:4,boss:true},'BOSS',D.boss[w.id],'',w.name)).join('')}</div>`;
- h+=`<h2 class="sec">単元のカード（${Object.keys(D.guard).length}/${ALL.length}）</h2><p class="note">スキルを★3まで覚えると仲間になる</p><div class="dexg">${ALL.map(sk=>box('guard-'+SKEY+sk,{stage:3,rarity:'R'},'G',D.guard[sk],'',SK[sk].name)).join('')}</div>`;
- h+=`<h2 class="sec">集めたキャラクター（${D.mons.length}）</h2><p class="note">今日のクエストをクリアすると1日1体</p><div class="dexg">${D.mons.length?[...D.mons].reverse().map(m=>box(m.seed,{stage:3,rarity:m.rar},m.rar,1,'',RAR[m.rar]+'・'+dayStr(m.day))).join(''):'<p class="note">まだありません</p>'}</div>`;
- $('#dexB').innerHTML=h;show('dex')}
+// ---------- ライブラリ・記録 ----------
+// ---------- ライブラリ（用語集・習得した単元・まとめ問題） ----------
+function dex(){const gl=GLOSS.length?`<h2 class="sec">📘 用語集（${GLOSS.length}語）</h2><input id="glQ" class="glq" type="search" placeholder="用語や説明の言葉で探す" aria-label="用語を探す"><dl class="glist">${GLOSS.map(([t,d])=>`<div data-g="${esc((t+' '+d).toLowerCase())}"><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join('')}</dl><p class="note" id="glN"></p>`:'';
+ const done=ALL.filter(sk=>D.guard[sk]);
+ const mast=`<h2 class="sec">📗 習得した単元（${done.length}/${ALL.length}）</h2><p class="note">★3まで覚えた単元です。</p>${done.length?`<div class="libl">${done.map(sk=>`<div><b>${esc(SK[sk].name)}</b><small>${dayStr(D.guard[sk])}</small></div>`).join('')}</div>`:'<p class="note">まだありません。今日のクエストを続けると増えていきます。</p>'}`;
+ const boss=`<h2 class="sec">まとめ問題（${Object.keys(D.boss).length}/${W.length}）</h2><div class="libl">${W.map(w=>`<div class="${D.boss[w.id]?'':'lock'}"><span class="seal">${SEAL(D.boss[w.id])}</span><b>${esc(w.name)}</b><small>${D.boss[w.id]?starH(D.boss[w.id]):'未挑戦'}</small></div>`).join('')}</div>`;
+ $('#dexB').innerHTML=mast+boss+gl;show('dex');
+ const inp=$('#glQ');if(inp)inp.oninput=()=>{const v=inp.value.trim().toLowerCase();let n=0;document.querySelectorAll('#dexB .glist>div').forEach(e=>{const on=!v||e.dataset.g.includes(v);e.hidden=!on;if(on)n++});$('#glN').textContent=v?(n?`${n}語`:'見つかりませんでした'):''}}
 function heat(){const t=TODAY(),weeks=12,cell=22,startD=t-(weeks*7-1)-((new Date(t*864e5).getUTCDay()+6)%7)+6;let g='';const max=Math.max(GOAL,...Object.values(D.log).map(l=>l.n||0));
  for(let i=0;i<weeks*7;i++){const d=t-(weeks*7-1)+i,n=D.log[d]?.n||0,col=Math.floor(i/7),row=i%7,a=n?.25+.75*Math.min(1,n/max):0;
   g+=`<rect x="${col*cell+28}" y="${row*cell+6}" width="${cell-4}" height="${cell-4}" rx="4" fill="${n?'var(--color-success)':'currentColor'}" fill-opacity="${n?a.toFixed(2):.08}"><title>${dayStr(d)}：${n}問</title></rect>`}
@@ -435,7 +431,6 @@ function tilesHtml(){const t=TODAY(),gaps=Object.keys(D.gap).length,ms=(D.mock||
   CONFIG.nature?T('mNature','info',`🧭 ${esc(CONFIG.subjName)}ってどんな教科？`,'とくちょうと注意点'):'',
   SHLIST.length?T('tShort','short','🎬 ショート',`30秒〜1分の動画 ・ 今日 ${shToday()} / ${SHMAX}`):'',
   PITS.length?T('tPit','',`🚧 ハマりポイント図鑑`,`見破った ${PITS.filter(p=>pitSt(p.id).f).length} / ${PITS.length}`):'',
-  GLOSS.length?T('mGloss','info','📘 用語集',`このテーマの用語 ${GLOSS.length}語`):'',
   T('mSecret','info','📖 学び方の根拠','記憶に残る学び方と研究')].join('')}
 // ---------- 用語ガイド（GLOSS：[[用語, 説明], …]） ----------
 // 問題文・選択肢・解説に出てくる用語を、長いものから順に拾う（「ネットワーク効果」の中の「ネットワーク」を二重に拾わない）
