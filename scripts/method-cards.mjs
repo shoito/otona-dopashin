@@ -2,6 +2,7 @@
 // 色・書体はすべて tokens.css のトークン（ダークモードにもそのまま対応）。scripts/lib.mjs が教科のページに埋めこむ
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { readFileSync } from 'node:fs';
 
 const CAT = {
   mem: { name: '記憶に残す', c: 'var(--p-world-1)' },
@@ -89,7 +90,7 @@ const CARDS = [
   { id: 'interleave', cat: 'mem', title: 'インターリーブ', sub: '交互練習', what: ['単元をまぜて解くと、', '解き方を選ぶ力がつく'], dopa: ['今日のクエストと今日の5分は', '単元やテーマをまぜて出す'], src: 'Rohrer ら 2020' },
   { id: 'produce', cat: 'mem', title: '自分で書く', sub: '再生', what: ['選ぶより、自分で書いて', '答えるほうが覚える'], dopa: ['覚えてきた短い用語は', '選択肢を消して入力'], src: 'Kang ら 2007・Butler & Roediger 2007' },
   { id: 'feedback', cat: 'err', title: 'すぐに正す', sub: '即時フィードバック', what: ['まちがいはその場で', '正しい答えにおきかえる'], dopa: ['正解と図と解説を', 'その場で表示'], src: 'Butler & Roediger 2008' },
-  { id: 'errex', cat: 'err', title: 'まちがいから学ぶ', sub: '', what: ['なぜちがうのかがわかると', '同じミスをしにくい'], dopa: ['誤答ごとに「なぜちがう？」、', '専門用語の「用語メモ」'], src: 'Metcalfe 2017' },
+  { id: 'errex', cat: 'err', title: 'まちがいから学ぶ', sub: '', what: ['なぜちがうのかがわかると', '同じミスをしにくい'], dopa: ['解説で誤答のまちがいも説明、', '専門用語は「用語メモ」'], src: 'Metcalfe 2017' },
   { id: 'hyper', cat: 'err', title: '自信ありのミス', sub: 'ハイパーコレクション', what: ['自信があったのに外すと、', '正解が強く記憶に残る'], dopa: ['答える前に「自信は？」、', '自信ありのミスは翌日も'], src: 'Butterfield & Metcalfe 2001' },
   { id: 'dual', cat: 'und', title: 'ことばと図', sub: '二重符号化', what: ['説明と図をいっしょに', '見るとわかりやすい'], dopa: ['全単元に図、', '図を見て答える問題'], src: 'Mayer 2009' },
   { id: 'fading', cat: 'und', title: '例題から学ぶ', sub: '例題効果', what: ['はじめは解き方の手本を', '見てから解く'], dopa: ['単元ごとの30秒レッスン', '（要点・例題・図）'], src: 'Sweller & Cooper 1985・Atkinson ら 2000' },
@@ -122,3 +123,25 @@ ${k.dopa.map((l, i) => `<text x="24" y="${410 + i * 28}" style="font-size:19px;f
 </svg>`;
 }
 export { CARDS, CAT };
+
+// node scripts/method-cards.mjs → docs/img/methods/<id>.svg（docs/learning-science.md 用）
+// 画像として開くと CSS の変数が使えないので、tokens.css のライトモードの値に置きかえて書き出す
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const { mkdirSync, writeFileSync } = await import('node:fs');
+  const T = readFileSync(new URL('../src/engine/tokens.css', import.meta.url), 'utf8');
+  const defs = {};
+  for (const m of T.matchAll(/(--[a-z0-9-]+)\s*:\s*([^;]+);/g)) defs[m[1]] = m[2].trim();
+  const res = (v, d = 0) => {
+    v = v.trim(); if (d > 10) return v;
+    const ld = /^light-dark\((.*)\)$/.exec(v);
+    if (ld) { let k = 0, i = 0; const x = ld[1]; for (; i < x.length; i++) { if (x[i] === '(') k++; else if (x[i] === ')') k--; else if (x[i] === ',' && !k) break; } return res(x.slice(0, i), d + 1); }
+    return v.replace(/var\((--[a-z0-9-]+)\)/g, (_, n) => res(defs[n] || '', d + 1));
+  };
+  mkdirSync('docs/img/methods', { recursive: true });
+  for (const k of CARDS) {
+    const svg = card(k).replace(/var\((--[a-z0-9-]+)\)/g, (m) => res(m).replace(/"/g, "'"))
+      .replace('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 496"', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 496" width="400" height="496"');
+    writeFileSync(`docs/img/methods/${k.id}.svg`, svg + '\n');
+  }
+  console.log(`docs/img/methods/ に ${CARDS.length} 枚`);
+}

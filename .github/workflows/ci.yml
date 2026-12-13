@@ -8,6 +8,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: コミットの作者が shoito か確認
+        run: |
+          if [ "${{ github.event_name }}" = pull_request ]; then
+            range="${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }}"
+          else
+            before="${{ github.event.before }}"
+            if [ -n "$before" ] && git cat-file -e "$before^{commit}" 2>/dev/null; then range="$before..${{ github.sha }}"; else range="-1 ${{ github.sha }}"; fi
+          fi
+          bad=$(git log --format='%h author=%ae committer=%ce %s' $range | grep -v 'author=shoito@users.noreply.github.com committer=\(shoito@users.noreply.github.com\|noreply@github.com\) ' || true)
+          if [ -n "$bad" ]; then
+            echo "::error::コミットの作者が shoito ではありません。git config user.name shoito / git config user.email shoito@users.noreply.github.com を設定してからコミットしてください（CLAUDE.md）"
+            echo "$bad"
+            exit 1
+          fi
       - uses: actions/setup-node@v7
         with:
           node-version-file: .node-version

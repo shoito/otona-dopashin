@@ -14,7 +14,7 @@
 - **ライブラリ**：用語集・習得した単元・クリアしたまとめ問題をひとつのタブで見られる
 - **記録の引っ越し**：設定から、全テーマの記録をまとめてコードかファイルで書き出し・読み込み（会社のPCと家のスマホなど）
 
-しくみの根拠は [docs/learning-science.md](docs/learning-science.md) にまとめています（ドパシンと共通）。
+しくみの根拠は [docs/learning-science.md](docs/learning-science.md) にまとめています（学習法のカードつき）。
 
 公開先（予定）：GitHub Pages（`https://shoito.github.io/otona-dopashin/`）
 

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 496" width="400" height="496" role="img" aria-label="ゲームのしかけ（ゲーミフィケーション）：レベルや達成の記録で続けやすくなる。このアプリでは、レベルと称号、連続日数、ミッション、まとめ問題。根拠：Sailer &amp; Homner 2020（効果は小〜中）" fill="#1f2328" style="font-family:'Zen Kaku Gothic New','Hiragino Sans','Noto Sans JP',system-ui,sans-serif">
+<rect x="1" y="1" width="398" height="494" rx="10" fill="#ffffff" stroke="#e3ded3" stroke-width="2"/>
+<path d="M1 11 Q1 1 11 1 H389 Q399 1 399 11 V200 H1z" fill="#3f7a6c" fill-opacity=".1"/>
+<rect x="1" y="1" width="6" height="199" fill="#3f7a6c"/>
+<text x="22" y="32" style="font-size:13px;font-weight:700;fill:#3f7a6c">続ける・やる気</text>
+
+<g transform="translate(115,-34)"><rect x="22" y="84" width="126" height="22" rx="11" fill="#e3ded3"/><rect x="22" y="84" width="84" height="22" rx="11" fill="#d4b36f"/><text x="30" y="100" style="font-size:13px;font-weight:800">XP</text>
+<path d="M60 128 h50 v26 q0 26 -25 26 q-25 0 -25 -26z" fill="#d4b36f" stroke="#1f2328" stroke-width="2"/><path d="M60 136 h-12 q0 18 14 20 M110 136 h12 q0 18 -14 20" fill="none" stroke="#1f2328" stroke-width="2"/>
+<rect x="74" y="180" width="22" height="10" fill="#1f2328"/><rect x="64" y="190" width="42" height="10" rx="3" fill="#1f2328"/>
+<text x="140" y="140" style="font-size:20px;fill:#d4b36f">★</text><text x="20" y="150" style="font-size:16px;fill:#d4b36f">★</text></g>
+<path d="M1 200 H399" stroke="#e3ded3" stroke-width="2"/>
+<text x="24" y="246" style="font-size:27px;font-weight:700;font-family:'Shippori Mincho B1','Hiragino Mincho ProN','Yu Mincho',serif">ゲームのしかけ</text>
+<text x="24" y="272" style="font-size:14px;fill:#62666c">ゲーミフィケーション</text>
+<text x="24" y="312" style="font-size:20px">レベルや達成の記録で</text><text x="24" y="341" style="font-size:20px">続けやすくなる</text>
+<path d="M24 366 H48" stroke="#3f7a6c" stroke-width="3"/><text x="56" y="371" style="font-size:13px;font-weight:700;fill:#3f7a6c">このアプリでは</text>
+<text x="24" y="410" style="font-size:19px;font-weight:700">レベルと称号、連続日数、</text><text x="24" y="438" style="font-size:19px;font-weight:700">ミッション、まとめ問題</text>
+<text x="382" y="482" text-anchor="end" style="font-size:12px;fill:#62666c">Sailer &amp; Homner 2020（効果は小〜中）</text>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 496" width="400" height="496" role="img" aria-label="例題から学ぶ（例題効果）：はじめは解き方の手本を見てから解く。このアプリでは、単元ごとの30秒レッスン（要点・例題・図）。根拠：Sweller &amp; Cooper 1985・Atkinson ら 2000" fill="#1f2328" style="font-family:'Zen Kaku Gothic New','Hiragino Sans','Noto Sans JP',system-ui,sans-serif">
+<rect x="1" y="1" width="398" height="494" rx="10" fill="#ffffff" stroke="#e3ded3" stroke-width="2"/>
+<path d="M1 11 Q1 1 11 1 H389 Q399 1 399 11 V200 H1z" fill="#8a6d2c" fill-opacity=".1"/>
+<rect x="1" y="1" width="6" height="199" fill="#8a6d2c"/>
+<text x="22" y="32" style="font-size:13px;font-weight:700;fill:#8a6d2c">わかるようにする</text>
+
+<g transform="translate(115,-34)"><rect x="20" y="78" width="38" height="120" rx="8" fill="#ffffff" stroke="#1f2328" stroke-width="2"/><rect x="27" y="90" width="24" height="14" rx="4" fill="#d4b36f"/><rect x="27" y="116" width="24" height="14" rx="4" fill="#d4b36f"/><rect x="27" y="142" width="24" height="14" rx="4" fill="#d4b36f"/><rect x="27" y="168" width="24" height="14" rx="4" fill="#d4b36f"/><rect x="66" y="78" width="38" height="120" rx="8" fill="#ffffff" stroke="#1f2328" stroke-width="2"/><rect x="73" y="90" width="24" height="14" rx="4" fill="#d4b36f"/><rect x="73" y="116" width="24" height="14" rx="4" fill="#d4b36f"/><rect x="73" y="142" width="24" height="14" rx="4" fill="none" stroke="#62666c" stroke-dasharray="3 3"/><rect x="73" y="168" width="24" height="14" rx="4" fill="none" stroke="#62666c" stroke-dasharray="3 3"/><rect x="112" y="78" width="38" height="120" rx="8" fill="#ffffff" stroke="#1f2328" stroke-width="2"/><rect x="119" y="90" width="24" height="14" rx="4" fill="#d4b36f"/><rect x="119" y="116" width="24" height="14" rx="4" fill="none" stroke="#62666c" stroke-dasharray="3 3"/><rect x="119" y="142" width="24" height="14" rx="4" fill="none" stroke="#62666c" stroke-dasharray="3 3"/><rect x="119" y="168" width="24" height="14" rx="4" fill="none" stroke="#62666c" stroke-dasharray="3 3"/>
+<text x="39" y="220" text-anchor="middle" style="font-size:12px">お手本</text><text x="85" y="220" text-anchor="middle" style="font-size:12px">ヒント</text><text x="131" y="220" text-anchor="middle" style="font-size:12px">自力</text></g>
+<path d="M1 200 H399" stroke="#e3ded3" stroke-width="2"/>
+<text x="24" y="246" style="font-size:27px;font-weight:700;font-family:'Shippori Mincho B1','Hiragino Mincho ProN','Yu Mincho',serif">例題から学ぶ</text>
+<text x="24" y="272" style="font-size:14px;fill:#62666c">例題効果</text>
+<text x="24" y="312" style="font-size:20px">はじめは解き方の手本を</text><text x="24" y="341" style="font-size:20px">見てから解く</text>
+<path d="M24 366 H48" stroke="#8a6d2c" stroke-width="3"/><text x="56" y="371" style="font-size:13px;font-weight:700;fill:#8a6d2c">このアプリでは</text>
+<text x="24" y="410" style="font-size:19px;font-weight:700">単元ごとの30秒レッスン</text><text x="24" y="438" style="font-size:19px;font-weight:700">（要点・例題・図）</text>
+<text x="382" y="482" text-anchor="end" style="font-size:12px;fill:#62666c">Sweller &amp; Cooper 1985・Atkinson ら 2000</text>
+</svg>
