@@ -48,10 +48,6 @@ a:focus-visible,button:focus-visible{outline:var(--focus-ring);outline-offset:3p
 .relay li.ok{color:var(--band-fg-muted);text-decoration:line-through}.relay li.now{background:var(--color-accent);color:var(--color-on-accent)}
 .relay .rgo{display:flex;align-items:center;justify-content:center;min-height:var(--btn-min-h);border-radius:var(--btn-radius);background:var(--btn-primary-bg);color:var(--btn-primary-fg);font-weight:var(--fw-bold);font-size:var(--fs-l);text-decoration:none}
 .relay p{margin:0;font-size:var(--fs-s);color:var(--band-fg-muted)}
-.relay .cal{display:flex;gap:var(--space-2);align-items:center;flex-wrap:wrap;font-size:var(--fs-s);color:var(--band-fg-muted)}
-.relay .cal select,.relay .cal button{font:inherit;font-size:var(--fs-s);min-height:40px;border-radius:var(--radius-s);border:1px solid var(--band-fg-muted);background:transparent;color:var(--band-fg);padding:0 var(--space-3)}
-.relay .cal button{cursor:pointer;font-weight:var(--fw-bold)}
-.relay .cal option{color:var(--color-text);background:var(--color-surface)}
 .course.on{cursor:pointer}.course.sel{outline:2px solid var(--color-accent)}
 /* セクション */
 main{padding-bottom:var(--space-4)}
@@ -146,18 +142,13 @@ function rPlan(){const started=all.filter(s=>s.st),pri=s=>(s.st.done?0:1000)+s.s
  if(!pick.length)return null;
  const k=pick.length,base=Math.floor(RTOTAL/k);
  return{d:t,i:0,steps:pick.map((s,j)=>({key:s.key,href:`${s.course.id}/${s.id}.html`,name:s.name,n:base+(j<RTOTAL%k?1:0)}))}}
-const HMS=[['07:30','朝 7:30'],['12:15','昼 12:15'],['19:30','夜 19:30'],['22:00','寝る前 22:00']];
 function relayRender(){const el=document.getElementById('relay'),r=rGet(),fin=r&&r.i>=r.steps.length,plan=r&&!fin?r:rPlan();
- let hm='07:30';try{hm=localStorage.getItem('dopa-cal')||hm}catch(e){}
- const cal=`<div class="cal"><span>毎日の時刻を</span><select id="calT" aria-label="時刻">${HMS.map(([v,l])=>`<option value="${v}"${v===hm?' selected':''}>${l}</option>`).join('')}</select><button id="calGo">📅 カレンダーに入れる</button></div>`;
- if(fin){el.innerHTML=`<h3>今日の5分 ✓<small>${r.steps.map(s=>esc(s.name)).join('・')}</small></h3><p>今日の分は済みました。続けるなら、下のテーマから選んでください。</p>${cal}`;return}
- if(!plan){el.innerHTML=`<h3>今日の5分<small>今日の復習はありません</small></h3><p>どのテーマも今日の分は済んでいます。</p>${cal}`;return}
+ if(fin){el.innerHTML=`<h3>今日の5分 ✓<small>${r.steps.map(s=>esc(s.name)).join('・')}</small></h3><p>今日の分は済みました。続けるなら、下のテーマから選んでください。</p>`;return}
+ if(!plan){el.innerHTML=`<h3>今日の5分<small>今日の復習はありません</small></h3><p>どのテーマも今日の分は済んでいます。</p>`;return}
  const go=r?r.steps[r.i]:plan.steps[0];
- el.innerHTML=`<h3>今日の5分<small>${RTOTAL}問・テーマをまたいで復習から</small></h3><ol>${plan.steps.map((s,j)=>`<li class="${r&&j<r.i?'ok':r&&j===r.i?'now':''}">${esc(s.name)} ${s.n}問</li>`).join('')}</ol><a class="rgo" id="rgo" href="${go.href}?relay=1">${r&&r.i>0?`続きから（${r.i+1} / ${r.steps.length}）`:'始める'}</a>${cal}`;
+ el.innerHTML=`<h3>今日の5分<small>${RTOTAL}問・テーマをまたいで復習から</small></h3><ol>${plan.steps.map((s,j)=>`<li class="${r&&j<r.i?'ok':r&&j===r.i?'now':''}">${esc(s.name)} ${s.n}問</li>`).join('')}</ol><a class="rgo" id="rgo" href="${go.href}?relay=1">${r&&r.i>0?`続きから（${r.i+1} / ${r.steps.length}）`:'始める'}</a>`;
  document.getElementById('rgo').onclick=()=>{if(!r)try{localStorage.setItem(RKEY,JSON.stringify(plan))}catch(e){}}}
 relayRender();
-document.addEventListener('click',e=>{if(e.target.id!=='calGo')return;const hm=document.getElementById('calT').value;try{localStorage.setItem('dopa-cal',hm)}catch(e){}
- dlText('otona-dopashin.ics',icsDaily(hm,location.href.replace(/[?#].*$/,''),'おとなのドパシン 今日の5分'),'text/calendar');e.target.textContent='📅 作りました（開いて追加）'});
 document.addEventListener('click',e=>{if(e.target.closest('[data-c]'))relayRender()});
 }
 </script>
