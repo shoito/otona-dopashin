@@ -137,6 +137,8 @@ button:disabled{opacity:.4;cursor:default}
 .top{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--space-4);margin:var(--space-2) 0 var(--space-5)}
 .wname{font-size:var(--fs-3xl);letter-spacing:-.01em}
 #world .top{margin-top:0}
+#wSub{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lbox:focus,.mbox:focus,.shin:focus{outline:none}
 
 /* まとめ問題のカード */
 .bosscard{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--space-4);align-items:start;padding:var(--card-pad);border-radius:var(--card-radius);background:var(--color-surface)}

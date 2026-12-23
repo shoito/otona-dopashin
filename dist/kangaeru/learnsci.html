@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>おとなのドパシン 学び方の科学 考える</title>
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)"><meta name="apple-mobile-web-app-title" content="学び方の科学"><link rel="manifest" href="../manifest.webmanifest"><link rel="icon" type="image/png" href="../favicon-32.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png?v=3">
+<meta name="description" content="思い出す・間をあける・混ぜる。研究で確かめられた、記憶に残る学び方と続け方（おとなのドパシン）"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)"><meta name="apple-mobile-web-app-title" content="学び方の科学"><link rel="manifest" href="../manifest.webmanifest"><link rel="icon" type="image/png" href="../favicon-32.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png?v=3">
 <style>
 :root{--subject-bg:var(--color-surface-sunken);--math-size:undefined}
 /* ============================================================
@@ -252,6 +252,8 @@ button:disabled{opacity:.4;cursor:default}
 .top{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--space-4);margin:var(--space-2) 0 var(--space-5)}
 .wname{font-size:var(--fs-3xl);letter-spacing:-.01em}
 #world .top{margin-top:0}
+#wSub{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lbox:focus,.mbox:focus,.shin:focus{outline:none}
 
 /* まとめ問題のカード */
 .bosscard{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--space-4);align-items:start;padding:var(--card-pad);border-radius:var(--card-radius);background:var(--color-surface)}
@@ -635,6 +637,7 @@ span.a-pop{display:inline-block}
 .fbh.neutral{color:var(--color-text)}.fbh.neutral::before{display:none}
 </style></head><body>
 
+<main>
 <section id="home" class="scr on"><div class="wrap">
 <header class="hhead">
 <div class="hnav"><a id="portal" class="portal" href="../" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>入口</a><span class="brand">おとなのドパシン</span><span class="hchips"><span id="stk" class="chip-streak"></span><button id="snd" class="icon" aria-label="音のオン・オフ">音 ON</button></span></div>
@@ -679,7 +682,7 @@ span.a-pop{display:inline-block}
 <div id="spk" hidden><div class="card spT" id="spT"></div><div class="spB"><button id="spL" class="ghost">🔊 お手本</button><button id="spM" class="go">🎤 話す</button></div><div id="spR" aria-live="polite"></div><button id="spSkip" class="ghost spS">わからないので次へ</button></div>
 <div id="wr" hidden><div class="wbox card"><textarea id="wtx" rows="6" spellcheck="false" aria-label="答えを書く"></textarea><div class="wmeta"><span id="wtip"></span><span id="wcnt"></span></div></div><button id="wsub" class="go">答え合わせ</button><div id="wres" hidden></div></div>
 <div id="okb" class="sheet good" hidden aria-live="polite"><b id="okT"></b></div>
-<div id="fb" class="sheet bad" hidden role="dialog" aria-live="assertive"><div class="sheet-in"><div id="fbH" class="fbh">不正解</div><div id="fbE"></div><div id="sayrow"></div></div><button id="nx" class="go">次へ</button></div>
+<div id="fb" class="sheet bad" hidden role="dialog" aria-labelledby="fbH" aria-live="polite"><div class="sheet-in"><div id="fbH" class="fbh">不正解</div><div id="fbE"></div><div id="sayrow"></div></div><button id="nx" class="go">次へ</button></div>
 </div></section>
 
 <section id="result" class="scr"><div class="wrap">
@@ -710,6 +713,7 @@ span.a-pop{display:inline-block}
 <div class="st" id="bakSet"></div>
 </div></section>
 
+</main>
 <nav id="tabs" class="tabs" aria-label="メニュー">
 <button id="tHome" class="tab on"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>ホーム</span></button>
 <button id="mDex" class="tab"><svg viewBox="0 0 24 24"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H11v17H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M13 3h5.5A1.5 1.5 0 0 1 20 4.5v14a1.5 1.5 0 0 1-1.5 1.5H13z" opacity=".6"/></svg><span>ライブラリ</span><em id="dexN"></em></button>
@@ -727,7 +731,7 @@ span.a-pop{display:inline-block}
 </div></div>
 <div id="lesson" class="lesson" hidden role="dialog" aria-modal="true" aria-labelledby="lT"><div class="lbox"><p class="ltag">30秒レッスン</p><h2 id="lT"></h2><div id="lB"></div><div class="lbtns"><button id="lGo" class="go">解いてみる</button><button id="lClose" class="ghost">閉じる</button></div></div></div>
 
-<div id="modal" class="modal" hidden><div class="mbox" role="dialog" aria-modal="true"><div id="mBody"></div><button id="mOk" class="go">よくできました</button></div></div>
+<div id="modal" class="modal" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="mBody"><div id="mBody"></div><button id="mOk" class="go">よくできました</button></div></div>
 
 <script>
 {
@@ -739,6 +743,16 @@ const cap=s=>s[0].toUpperCase()+s.slice(1);
 const fm=n=>Number.isInteger(n)?String(n):String(+n.toFixed(2));
 const hash=s=>{let h=2166136261;for(const c of String(s)){h^=c.codePointAt(0);h=Math.imul(h,16777619)}return(h>>>0).toString(36)};
 const plain=h=>String(h).replace(/<sup>(\d)<\/sup>/g,(m,d)=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]).replace(/<[^>]+>/g,'');
+// 解説を「正解の理由」と「誤答ごとの理由」に分ける。誤答の理由（✕ 「…」：…）は、言葉の重なりがいちばん大きい誤答に結びつける。
+// 結びつかない説明は lost に入れ、画面には出さない（tests/banks.mjs で0件を確かめている）
+const bigr=t=>{t=plain(t).replace(/（[^）]*）/g,'').replace(/[\s、。「」『』・]/g,'');const o=new Set();for(let i=0;i<t.length-1;i++)o.add(t.slice(i,i+2));return o};
+const alike=(a,b)=>{if(plain(a)===plain(b))return 1;const A=bigr(a),B=bigr(b);if(!A.size||!B.size)return 0;let n=0;for(const x of A)if(B.has(x))n++;return n/Math.min(A.size,B.size)};
+function splitExp(exp,ng){const ls=[],lost=[],why=[];
+ const core=String(exp||'').replace(/(?:<br>)?<span class="small">✕ 「(.*?)」：(.*?)<\/span>/g,(_,t,d)=>{ls.push({t,d,s:ng.map(x=>[x,alike(t,x)]).sort((a,b)=>b[1]-a[1])});return''}).replace(/<br>→ <b>[\s\S]*<\/b>$/,'').replace(/^答え：<b>[\s\S]*<\/b>$/,'').trim();
+ // よく合うものから決める。1つの誤答に説明が2つあるときは、つなげて1つにする
+ for(const l of ls.sort((a,b)=>(b.s[0]?.[1]||0)-(a.s[0]?.[1]||0))){const top=l.s[0];if(!top||top[1]<.4){lost.push(l.t);continue}
+  const free=l.s.find(([x,v])=>v>=Math.max(.4,top[1]-.1)&&!why.some(w=>w.ch===x));if(free)why.push({ch:free[0],d:l.d});else why.find(w=>w.ch===top[0]).d+=' '+l.d}
+ return{core,why:ng.map(x=>why.find(w=>w.ch===x)).filter(Boolean),lost}}
 // 問題文。math があれば lead は小さな見出し、なければ lead を大きく表示
 const L=(lead,math)=>math?`<p class="lead">${lead}</p><div class="math">${math}</div>`:`<p class="lead big">${lead}</p>`;
 // 4択問題をつくる。
@@ -907,7 +921,7 @@ const oFig=i=>i>=0&&OF[i]?vSteps([{s:OF[i][1],c:OF[i][0]}]):'';
 // 学び方の科学：解説の図
 for(const id of Object.keys(OU))BVIZ[id]=(q)=>{const m=OQ[id]||{};return oFig(q in m?m[q]:OU[id])};
 
-bank("ret","想起練習（テスト効果）","ローディガーとカーピキー（2006年）の実験で、文章を読んだあと「思い出して書く」練習をした人と「読み直した」人を比べると、1週間後のテストではどうなった？|思い出して書いた人のほうが多く覚えていた|読み直した人のほうが多く覚えていた,両者に差はなく、どちらも同じくらい覚えていた,どちらもほとんど忘れていた|5分後のテストでは読み直したほうが少し有利でしたが、1週間後には逆転しました。その場の手ごたえと、長く残るかは別ものです。\nダンロスキーら（2013年）が学習法を比べたレビューで、「効果が高い」と評価された2つは？|練習テストと分散学習|マーカー引きと読み直し,要約とイメージ化,語呂合わせと読み直し|マーカー引き、読み直し、語呂合わせ（キーワード法）などは「効果が低い」と評価されました。\n想起練習の効果が大きくなりやすいのは、どんな思い出し方？|少し苦労しながら、自分の力で思い出す|答えを見ながら、すらすら書き写す,同じ問題を、答えを覚えるまで続けて解く,選択肢を見て、なんとなく選ぶ|思い出すための努力そのものが、記憶を強くすると考えられています。簡単すぎる思い出し方では効果が小さくなります。\nカーピキーとブラント（2011年）の研究で、理科の文章の学び方として、コンセプトマップ（概念図）を作るより効果が大きかったのは？|何も見ずに内容を思い出して書く|同じ文章を、くり返し何度も読み直す,大事だと思うところに、線を引いていく,文章を最初から最後まで、そのまま書き写す|あとのテストでは、図を描かせる問題でも、思い出して書いた人のほうが成績がよいという結果でした。\n想起練習で間違えたときに、答え合わせ（フィードバック）が大事な理由は？|間違った答えを正しく覚え直せるから|間違えたこと自体を早く忘れられるから,答えを見るとテスト効果がさらに倍になるから,答え合わせをしないと記録が残らないから|フィードバックがないと、間違った答えをそのまま覚えてしまうことがあります。\n自信満々で答えた問題を間違えたとき、正しい答えのほうがかえって記憶に残りやすい現象を何という？|過剰修正効果（ハイパーコレクション）|確証バイアス（都合のよい情報を集める）,単純接触効果（何度も見ると好きになる）,初頭効果（最初の情報が印象に残る）|バターフィールドとメトカーフ（2001年）が報告しました。驚きが注意を引き、正しい答えが強く残ると考えられています。自信ある間違いは、学びの好機です。\nヘルマン・エビングハウスが19世紀に、無意味なつづりを覚えて忘れ方を調べた結果を表した図は？|忘却曲線|学習曲線,需要曲線,ハイプ・サイクル|覚えた直後に急に忘れ、その後はゆっくり忘れていく形でした。1885年に発表されました。\n単語カードで練習するとき、効果を高める使い方として研究に近いのは？|答えを声に出すか書いてから、裏返して確かめる|表と裏を同時に見て、ながめて覚える,覚えたカードも外さず、全部を毎回ながめる,見た瞬間にわかった気がしたら、すぐ裏返す|自分で答えを出してから確かめることで、想起練習になります。「わかった気」で裏返すと、思い出す努力が省かれてしまいます。\n白紙に、覚えていることを何も見ずに書き出す方法（ブレイン・ダンプ）が役立つ理由は？|想起練習になり、思い出せない部分もわかる|書く量が多いほど、手の運動で記憶が増えるから,白い紙を見ると、集中力が自動的に上がるから,書いた紙を見直す必要がなくなるから|思い出せたことは記憶が強まり、思い出せなかったことは次に何を学ぶべきかを教えてくれます。\n習う前に、まだ知らない内容の問題を先に解いてみる「事前テスト」の効果として報告されていることは？|あとの学習が残りやすくなる|間違えると自信をなくすので、学習効果は下がる,正解できた問題しか記憶に残らず、間違えると逆効果になる,事前テストの効果は子どもにしか見られない|何が問われるかを知り、答えへの好奇心が生まれることなどが理由と考えられています。\n選択式の問題と、自分で答えを書く記述式の問題について、研究でよく言われることは？|記述式のほうが残りやすい|選択式のほうが答えを見比べるので、いつも必ず記憶に残る,どちらの形式で練習しても、記憶の残り方はまったく同じ,選択式のほうが残る|ただし教室での研究では差が出ないこともあります。選択式でも、よくできた誤答の選択肢があれば効果があるとされます。\n仕事で新しい技術を学ぶとき、想起練習を取り入れる方法として当てはまるのは？|資料を閉じて、要点を何も見ずに説明してみる|資料を毎日、最初から最後まで読み直す,大事な行すべてにマーカーを引いておく,資料をそのまま、ノートにきれいに書き写す|説明できなかったところが、まだ身についていない部分です。そこだけを読み返すと効率的です。\nテスト効果について、正しい説明はどれ？|テストは測るだけでなく、それ自体が学習になる|テストは実力を測るためだけのもので、学習にはならない,テストを受けると、覚えたことを忘れやすくなる,テストの効果は、点数が良かったときにだけ表れる|「テストは学びの場」と考えると、こまめな小テストの意味が変わります。点数が低くても、思い出そうとした分の効果があります。\n想起練習が「つらい」と感じるのは、どう捉えるのがよい？|記憶が強まっているしるし|向いていない学び方なので、すぐにやめるべきしるし,頭が疲れて、何も覚えられなくなっているしるし,間違ったやり方をしているしるし|その場で楽に感じる学び方ほど、後に残りにくいことがあります。苦労と効果が逆に見えるのが、学習の落とし穴です。\n","",{});
+bank("ret","想起練習（テスト効果）","ローディガーとカーピキー（2006年）の実験で、文章を読んだあと「思い出して書く」練習をした人と「読み直した」人を比べると、1週間後のテストではどうなった？|思い出して書いた人のほうが多く覚えていた|読み直した人のほうが多く覚えていた,両者に差はなく、どちらも同じくらい覚えていた,どちらもほとんど忘れていた|5分後のテストでは読み直したほうが少し有利でしたが、1週間後には逆転しました。その場の手ごたえと、長く残るかは別ものです。\nダンロスキーら（2013年）が学習法を比べたレビューで、「効果が高い」と評価された2つは？|練習テストと分散学習|マーカー引きと読み直し,要約とイメージ化,語呂合わせと読み直し|マーカー引き、読み直し、語呂合わせ（キーワード法）などは「効果が低い」と評価されました。\n想起練習の効果が大きくなりやすいのは、どんな思い出し方？|少し苦労しながら、自分の力で思い出す|答えを見ながら、すらすら書き写す,同じ問題を、答えを覚えるまで続けて解く,選択肢を見て、なんとなく選ぶ|思い出すための努力そのものが、記憶を強くすると考えられています。簡単すぎる思い出し方では効果が小さくなります。\nカーピキーとブラント（2011年）の研究で、理科の文章の学び方として、コンセプトマップ（概念図）を作るより効果が大きかったのは？|何も見ずに内容を思い出して書く|同じ文章を、くり返し何度も読み直す,大事だと思うところに、線を引いていく,文章を最初から最後まで、そのまま書き写す|あとのテストでは、図を描かせる問題でも、思い出して書いた人のほうが成績がよいという結果でした。\n想起練習で間違えたときに、答え合わせ（フィードバック）が大事な理由は？|間違った答えを正しく覚え直せるから|間違えたこと自体を早く忘れられるから,答えを見るとテスト効果がさらに倍になるから,答え合わせをしないと記録が残らないから|フィードバックがないと、間違った答えをそのまま覚えてしまうことがあります。\n自信満々で答えた問題を間違えたとき、正しい答えのほうがかえって記憶に残りやすい現象を何という？|過剰修正効果（ハイパーコレクション）|確証バイアス（都合のよい情報を集める）,単純接触効果（何度も見ると好きになる）,初頭効果（最初の情報が印象に残る）|バターフィールドとメトカーフ（2001年）が報告しました。驚きが注意を引き、正しい答えが強く残ると考えられています。自信ある間違いは、学びの好機です。\nヘルマン・エビングハウスが19世紀に、無意味なつづりを覚えて忘れ方を調べた結果を表した図は？|忘却曲線|学習曲線,需要曲線,ハイプ・サイクル|覚えた直後に急に忘れ、その後はゆっくり忘れていく形でした。1885年に発表されました。\n単語カードで練習するとき、効果を高める使い方として研究に近いのは？|答えを声に出すか書いてから、裏返して確かめる|表と裏を同時に見て、ながめて覚える,覚えたカードも外さず、全部を毎回ながめる,見た瞬間にわかった気がしたら、すぐ裏返す|自分で答えを出してから確かめることで、想起練習になります。「わかった気」で裏返すと、思い出す努力が省かれてしまいます。\n白紙に、覚えていることを何も見ずに書き出す方法（ブレイン・ダンプ）が役立つ理由は？|想起練習になり、思い出せない部分もわかる|書く量が多いほど、手の運動で記憶が増えるから,白い紙を見ると、集中力が自動的に上がるから,書いた紙を見直す必要がなくなるから|思い出せたことは記憶が強まり、思い出せなかったことは次に何を学ぶべきかを教えてくれます。\n習う前に、まだ知らない内容の問題を先に解いてみる「事前テスト」の効果として報告されていることは？|あとの学習が残りやすくなる|間違えると自信をなくすので、学習効果は下がる,正解できた問題しか記憶に残らず、間違えると逆効果になる,事前テストの効果は子どもにしか見られない|何が問われるかを知り、答えへの好奇心が生まれることなどが理由と考えられています。\n選択式の問題と、自分で答えを書く記述式の問題について、研究でよく言われることは？|記述式のほうが残りやすい|選択式のほうが答えを見比べるので、いつも必ず記憶に残る,どちらの形式で練習しても、記憶の残り方はまったく同じ,記述式は記憶に残らない|ただし教室での研究では差が出ないこともあります。選択式でも、よくできた誤答の選択肢があれば効果があるとされます。\n仕事で新しい技術を学ぶとき、想起練習を取り入れる方法として当てはまるのは？|資料を閉じて、要点を何も見ずに説明してみる|資料を毎日、最初から最後まで読み直す,大事な行すべてにマーカーを引いておく,資料をそのまま、ノートにきれいに書き写す|説明できなかったところが、まだ身についていない部分です。そこだけを読み返すと効率的です。\nテスト効果について、正しい説明はどれ？|テストは測るだけでなく、それ自体が学習になる|テストは実力を測るためだけのもので、学習にはならない,テストを受けると、覚えたことを忘れやすくなる,テストの効果は、点数が良かったときにだけ表れる|「テストは学びの場」と考えると、こまめな小テストの意味が変わります。点数が低くても、思い出そうとした分の効果があります。\n想起練習が「つらい」と感じるのは、どう捉えるのがよい？|記憶が強まっているしるし|向いていない学び方なので、すぐにやめるべきしるし,頭が疲れて、何も覚えられなくなっているしるし,間違ったやり方をしているしるし|その場で楽に感じる学び方ほど、後に残りにくいことがあります。苦労と効果が逆に見えるのが、学習の落とし穴です。\n","",{});
 bank("spc","分散学習と復習のタイミング","同じ合計時間を使うとき、長く記憶に残りやすいのはどちら？|日をあけて、何回かに分けて学ぶ|前日にまとめて、長時間で一気に学ぶ,同じ日のうちに、何回も続けて学ぶ,時間を気にせず、気が向いたときに学ぶ|まとめて詰めこむ学び方（集中学習）は、試験直後には効いても、すぐに忘れやすくなります。\nセペダら（2008年）の大規模な実験から示された、復習の間隔の目安に近いのは？|覚えておきたい期間の、およそ1〜2割の間隔をあける|覚えておきたい期間に関係なく、毎日復習する,覚えておきたい期間と、同じだけ間隔をあける,一度覚えたら、しばらく復習はしないほうがよい|たとえば1か月後に使うなら数日おき、1年後なら数週間おきが目安です。期間が長いほど、割合は小さめでよいとされます。\n単語カードを箱に分け、正解したカードは次の箱へ、間違えたカードは最初の箱へ戻して、箱ごとに復習の間隔を変える方法は？|ライトナー方式|ポモドーロ・テクニック,コーネル式ノート,マインドマップ|1970年代にセバスチャン・ライトナーが考案しました。苦手なカードほど頻繁に、覚えたカードほど間をあけて出てきます。\n一夜漬けの勉強が、試験直後の点数には効いても長期的には残りにくい理由として考えられることは？|間をあけて思い出さないから|夜に覚えたことは、朝になると脳から必ず消えてしまうから,量が少なすぎるから,試験に出る問題が、一夜漬けで覚えた内容と合わないから|さらに睡眠不足は記憶の定着を妨げます。翌日の試験は乗り切れても、次の学年や仕事で使う段階で困りがちです。\nまとめて学んだ直後に「よく覚えた」と感じやすいのに、実際には忘れやすい原因とされる錯覚は？|すぐに思い出せる感覚を、身についた証拠と思いこむこと|覚えた量を、実際より少なく感じてしまう錯覚,時間がたつほど、記憶が強まると思いこむこと,間をあけると、記憶が二倍になると思いこむこと|直前に見た物はすらすら出てくるため、長く覚えていられると錯覚しがちです（流暢性の錯覚）。\nスーパーメモやAnkiなど、間隔反復のアプリが行っていることは？|記憶が薄れかけるころを見計らって、問題を出し直す|毎日すべての問題を、同じ順番でくり返し出し続ける,一度正解した問題は、二度と出さないようにする,間違えた問題だけを、1日に何十回も続けて出す|思い出せたかどうかに応じて、次に出す日を調整します。ポーランドのピョートル・ウォズニアックが1980年代に作ったアルゴリズム（SM-2）が広く使われてきました。\nすでに完璧に覚えたことを、同じ日に何十回もくり返す「過剰学習」の効果について言われていることは？|直後は効いても、かけた時間の割に長期の効果は小さい|くり返せばくり返すほど、その記憶は永遠に残り続ける,くり返しすぎると、かえってすぐに完全に忘れてしまう,過剰学習だけが、長期の記憶を作るただ一つの方法である|同じ時間を、日をあけた復習に回したほうが効率がよいとされます。\n分散学習を、忙しい社会人が取り入れる方法として現実的なのは？|毎日少しずつ、前の内容も混ぜる|平日は休み、週末にまとめて5時間ずつ集中して勉強する,試験の前の週だけ、毎日深夜まで集中して勉強する,一度読んだ教材は、時間がもったいないので二度と開かない|短い時間でも、間をあけて思い出す機会を作ることが大事です。おとなのドパシンの「今日のクエスト」も、この考え方で問題を出しています。\n語学の単語を覚えるとき、分散学習の考え方に合うのは？|新しい単語と一緒に、数日前の単語も混ぜて復習する|新しい単語だけを、毎日ひたすら覚え続ける,1日に1つの単語だけを、何百回もくり返す,覚えた単語は、リストから消して二度と見ない|前に覚えた物を思い出す機会があると、記憶が長持ちします。\n復習の間隔を少しずつ広げていく方法について、研究で言われていることに近いのは？|忘れかけたころに思い出すと、記憶が強まりやすい|毎回まったく同じ間隔のほうが、必ず効果が高い,間隔を広げると、必ず忘れてしまう,間隔は短ければ短いほど、効果が高い|簡単に思い出せる時期より、少し苦労する時期に思い出すほうが、記憶が強まると考えられています。\n講義や研修の内容を長く覚えておくために、受講したあとにするとよいことは？|翌日や1週間後に、内容を思い出す時間を短くとる|その日のうちに資料を何度も読んで、あとは見ない,講義の録画を、同じ日に3回くり返し見る,資料をきれいに清書して、本棚にしまう|思い出す（想起）と、間をあける（分散）の組み合わせが、最も効果的な学び方の一つとされています。\n分散学習が効く理由として考えられている説明に近いのは？|少し忘れたころに思い出すと、記憶が作り直されて強まる|時間がたつと、脳の記憶の容量が自動的に増えていくから,間をあけると、覚える内容そのものが簡単になっていくから,一度間をあけると、覚えたことを二度と忘れなくなるから|いくつかの説がありますが、思い出すときの努力や、文脈の違いが記憶を強めるという説明がよく挙げられます。\n勉強の計画を立てるとき、分散学習の観点から避けたいのは？|1つの単元を終えたら、二度と戻らない進め方|前の単元を、ときどき混ぜて復習する進め方,毎日少しずつ、複数の単元に触れる進め方,忘れかけた単元を、優先して復習する進め方|一度終えた単元も、間をあけて戻ることで記憶が残ります。\nエビングハウスが報告した、一度覚えた物を覚え直すときに、最初より短い時間で済む現象を何という？|節約（セービング）|消去（記憶が完全になくなる）,干渉（ほかの記憶とまざる）,抑圧（つらい記憶を押しこめる）|すっかり忘れたように見えても、覚え直す時間が短くなる分だけ記憶が残っています。復習は、思っているより早く終わることが多いのです。\n","",{});
 bank("elab","精緻化・自己説明・図と言葉","「なぜこの事実は正しいのか」を自分に問いかけ、答えを考えながら学ぶ方法を何という？|精緻化質問|反復練習,要約,キーワード法|答えを考える過程で、すでに知っていることと新しい知識が結びつきます。ダンロスキーらのレビューでは「中程度の効果」とされました。\nミシュリン・チーらの研究（1989年）で、物理の例題から多くを学べた学生に見られた特徴は？|例題の一歩ずつを、自分に説明していた|例題を何度も、声に出して読み上げていた,例題の答えだけを、くり返し書き写していた,例題を飛ばして、すぐに練習問題を解いていた|なぜその式を使うのかなどを自分で説明していた学生ほど、新しい問題も解けました。これが自己説明の研究の出発点になりました。\nアラン・パイヴィオが唱えた、言葉と映像の二つの経路で情報を覚えると記憶に残りやすいという考え方は？|二重符号化理論|認知負荷理論,処理水準説,スキーマ理論|言葉と図をセットにすると、どちらか一方からでも思い出せるようになります。\n二重符号化を学習に生かすときの注意として正しいのは？|言葉と図が同じ内容を示し、補い合うようにする|関係のない飾りのイラストを、できるだけ多く入れる,図だけを見て、文章は読まないようにする,文字を大きくするだけで、図は使わない|内容と関係のない絵は、かえって注意をそらすことがあります（誘惑的な細部効果）。\n抽象的な概念を学ぶとき、具体例の使い方として効果が高いとされるのは？|違う例を2つ以上比べ、共通の仕組みを見つける|わかりやすい1つの例だけを、何度もくり返し見て覚える,例は使わずに、教科書の定義の文だけを正確に暗記する,できるだけ自分に身近な例を、1つだけ選んで覚えておく|例が1つだけだと、その例の表面的な特徴と結びついてしまい、別の場面で使えないことがあります。\n初心者が新しい分野を学ぶとき、問題を自力で解かせるより効果的なことが多いとされるのは？|解き方を一歩ずつ示した例題（解き方の例）を見て学ぶ|ヒントは一切なしで、難しい問題をできるだけたくさん解く,最初から応用問題だけを、本番のように時間を計って解く,教科書は読まずに、問題集の答えだけを先に暗記する|ジョン・スウェラーらが示した「例題効果」です。初心者には、手探りで解くより負担が少なく、仕組みを理解しやすくなります。\n例題を見て学ぶ方法が、ある程度上達した人にはかえって効果が下がる現象を何という？|熟達化逆転効果|テスト効果,分散効果,系列位置効果|すでに知っていることを説明されると、余計な負担になります。上達に合わせて、例題から自力の問題へ移るのがよいとされます。\n単語を見て覚えるより、一部を自分で補って作り出したほうが記憶に残りやすい現象は？|生成効果|干渉効果,単純接触効果,フォン・レストルフ効果|スラメッカとグラフ（1978年）が報告しました。自分で作り出す努力が、記憶を強めると考えられています。\n「あとで人に教える」と思って学ぶと、理解や記憶がよくなるとされる現象を何という？|プロテジェ効果|ハロー効果,ホーソン効果,ピグマリオン効果|教える準備のために、内容を整理し、つながりを考えるようになるためだと考えられています。実際に教えると、さらに効果があるとされます。\n物理学者の名前がつけられ、学んだことを子どもに教えるような簡単な言葉で説明してみる学び方は？|ファインマン・テクニック|ソクラテス式問答法,ブルームのタキソノミー,コーネル式ノート法|うまく説明できないところが、理解できていないところです。ファインマン本人が名づけたものではなく、後に広まった呼び名です。\nノートのとり方として、理解につながりやすいとされるのは？|聞いたことを自分の言葉でまとめ直して書く|講師の話を、一字一句すべて書き写す,スライドの文字を、そのまま書き写す,ノートはとらずに、配布資料を保存しておく|自分の言葉でまとめる過程で、内容を考え直すことになります。すべてを書き写すと、考える余裕がなくなりがちです。\n新しい知識を、すでに知っていることと結びつけて覚えると記憶に残りやすい理由は？|既存の知識が、思い出すときの手がかりになるから|新しい知識だけを覚えるほうが、脳の容量を使わないから,知っていることと結びつけると、新しい知識が消えるから,結びつけると、覚える量が半分になるから|知識のネットワークの中に位置づけられた情報ほど、思い出す道筋が増えます。\n学んだことを「自分の仕事や生活ではどう使えるか」と考えることの効果として期待できるのは？|自分とのつながりが見え、意欲も理解も高まる|考えるだけ時間の無駄で、効果はない,仕事に関係ない知識は、覚えられなくなる,すぐに使えない知識を、すべて忘れるようになる|学ぶ内容と自分の関係を自分で考える働きかけが、意欲や成績を高めるという研究があります。\n教科書の太字の用語だけを暗記する勉強法の弱点として考えられることは？|つながりや理由がわからないままになる|太字の用語は目立ちすぎて、かえって試験には出ないことが多い,用語を一つ覚えると、そのたびにほかの用語を忘れてしまう,太字の用語は短いので、暗記しても1日で必ず消えてしまう|用語を知っていても、使い方や理由を説明できないと、応用問題では使えません。\n","",{});
 bank("mix","インターリーブと望ましい困難","同じ種類の問題をまとめて解く「ブロック練習」に対し、種類を混ぜて解く練習を何という？|インターリーブ（交互練習）|反復練習（同じ問題のドリル）,集中学習（マス練習）,部分練習（パート練習）|問題ごとに「どの解き方を使うか」を考える必要があるため、見分ける力が育ちます。\nインターリーブが特に効果を発揮しやすい理由として考えられていることは？|解き方を選ぶ練習になるから|同じ解き方を何度も使うので、手順が速くなるから,問題の数が自然に減り、一つの解き方に集中できて楽になるから,間違えにくいので、自信がつきやすいから|ブロック練習では、解き方が最初からわかっているので、選ぶ練習になりません。\nコーネルとビョーク（2008年）の、画家の作風を学ぶ実験でわかったことは？|混ぜたほうが見分けられたが、多くの人は逆だと感じた|まとめて学んだほうが、作風をよく見分けられるようになった,混ぜて学んだ人は、全員がその場で効果をはっきり実感していた,どちらの学び方でも、見分ける成績はまったく同じだった|効果のある学び方ほど、その場では手ごたえが少なく感じられます。感覚に頼って学び方を選ぶと、損をすることがあります。\nロバート・ビョークが提唱した、その場では学習を難しくするが、長期的な記憶や応用を高める条件を何という？|望ましい困難|学習性無力感,認知的不協和,認知負荷|想起練習、分散学習、インターリーブなどが例です。ただし、難しすぎて手も足も出ない困難は「望ましく」ありません。\nビョークらが区別した「パフォーマンス」と「学習」の違いとして正しいのは？|パフォーマンスはその場の出来、学習は長く残る変化|二つはまったく同じ意味の言葉,パフォーマンスは長く残る変化、学習はその場の出来,学習は運動にだけ、パフォーマンスは勉強にだけ使う|練習中の出来が良くても、身についているとは限りません。その逆もあります。\nローラーらによる、中学1年生の数学の大規模な実験で、インターリーブ型の宿題について報告されたことは？|1か月後の成績が大幅に良かった|ブロック型のほうが、どのテストでも成績が良かった,どちらの宿題でも、1か月後の成績に差は見られなかった,インターリーブ型では、生徒が宿題をやめてしまった|2020年ごろに発表された研究です。ただし、どの教科や場面でも同じ大きさの効果が出るわけではありません。\nマヌ・カプールが提唱した、先に自力で難しい問題に挑んで失敗してから教わると、深い理解につながるという考え方は？|生産的失敗|完全習得学習,発見学習,オペラント条件づけ|先に試行錯誤することで、問題の構造や、何がわからないかに気づきやすくなると考えられています。\n運動の練習で、同じ距離からだけでなく、いろいろな距離から練習すると本番に強くなるとされる考え方は？|変動練習（さまざまな条件で練習する）|恒常練習（同じ条件だけで練習する）,イメージ練習（頭の中だけで練習する）,全体練習（最初から通しで練習する）|条件を変えて練習すると、その場の出来は下がっても、新しい状況への応用力が高まるとされます。\nインターリーブを取り入れた問題集の作り方として適切なのは？|前の単元の問題を、新しい単元の問題に混ぜて出す|単元ごとに、同じ種類の問題だけを並べる,易しい問題から難しい問題へ、一列に並べるだけ,新しい単元の問題だけを、毎日くり返す|おとなのドパシンの「今日のクエスト」も、複数の単元を混ぜて出すようにしています。\n望ましい困難のうち「望ましくない」困難の例として当てはまるのは？|前提の知識も手がかりもなく、途方に暮れる状態|少し苦労しながら、何も見ずに内容を思い出そうとする,似ているが種類の違う問題を、混ぜて解いていく,日をあけて、忘れかけたころに復習する|困難が役に立つのは、努力すれば手が届く範囲にある場合です。土台がない状態では、まず基礎を固める必要があります。\nインターリーブの効果の限界として知られていることは？|似ていない問題どうしでは、効果が小さいことがある|どんな内容や学ぶ人でも、必ず大きな効果がある,混ぜる種類を増やせば増やすほど、効果が必ず上がる,初めて学ぶ内容でも、最初から混ぜたほうが必ずよい|見分ける必要がある、似た種類の問題を混ぜるときに特に効果が出やすいとされます。最初の理解はブロックで、そのあと混ぜる、という使い分けもあります。\n学習中に感じる「わかりにくさ」について、望ましい困難の考え方に近いのは？|少しのわかりにくさは、深く考えているしるしのことも|わかりにくいと感じたら、その学び方は必ず失敗している,すらすらわかる学び方ほど、必ず長く記憶に残る,わかりにくさの感じ方は、記憶には一切影響しない|ただし、説明そのものが不親切でわかりにくいのは別問題です。中身について考える努力と、不要な負担を区別することが大事です。\n資格試験の過去問を解くときに、インターリーブの考え方を取り入れる方法は？|分野を混ぜて解く日を作る|得意な分野の問題だけを、くり返し解く,1つの分野を完璧にするまで、ほかの分野は解かない,問題を解かずに、解説だけを読む|本番では、どの分野の問題が来るかわかりません。分野を見分けて解き方を選ぶ練習も必要です。\n望ましい困難を取り入れた学び方を続けるときに、気をつけたいことは？|その場の出来が悪くても、長期の成果で判断する|その場で正解率が下がったら、すぐにやめる,難しく感じたら、必ず簡単なやり方に戻す,毎回100%正解できる問題だけを選ぶ|練習中の正解率だけを見ると、効果のある学び方を手放してしまいがちです。\n","",{});
@@ -948,13 +962,13 @@ D=Object.assign({xp:0,sk:{},ta:0,days:[],total:0,snd:true},D||{});
 if(!D.v){D.v=2;D.log={};for(const s of D.days||[]){const[y,m,d]=s.split('-').map(Number);if(y)D.log[Math.floor(Date.UTC(y,m-1,d)/864e5)]={n:0,c:0}}}
 for(const k of['cards','traps','log','boss','guard','daily','lseen'])D[k]=D[k]||{};D.mons=D.mons||[];D.sess=D.sess||{start:0,last:0,brk:0};D.first=D.first||TODAY();
 // 全テーマで共通の設定（音・やさしめモード・いつやるか・正解後の進み方）は otona-prefs に置く。テーマごとに設定し直さなくてよい
-const PKEY='otona-prefs',SHARED=['snd','easy','when','auto'];let PJ='';
+const PKEY='otona-prefs',SHARED=['snd','easy','when','auto'];let PJ='',saveNg=0;
 const OTHER=new Set();// ほかのテーマで1問でも解いた日（連続日数は全テーマで数える）
 {const others=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k.startsWith('otona-')||k===SKEY||k===PKEY)continue;let o=null;try{o=JSON.parse(localStorage.getItem(k))}catch(e){}if(o&&o.cards){others.push(o);for(const[d,l]of Object.entries(o.log||{}))if(l&&l.n)OTHER.add(+d)}}}catch(e){}
  let P=null;try{PJ=localStorage.getItem(PKEY)||'';P=JSON.parse(PJ)}catch(e){}
  if(P)for(const k of SHARED){if(P[k]!=null)D[k]=P[k];else if(k in P)delete D[k]}
  else for(const o of others){if(o.snd===false)D.snd=false;if(o.easy)D.easy=true;if(o.when&&!D.when)D.when=o.when}}
-const save=()=>{try{localStorage.setItem(SKEY,JSON.stringify(D));const p={};for(const k of SHARED)p[k]=D[k]??null;const j=JSON.stringify(p);if(j!==PJ){localStorage.setItem(PKEY,j);PJ=j}}catch(e){}};
+const save=()=>{try{localStorage.setItem(SKEY,JSON.stringify(D));const p={};for(const k of SHARED)p[k]=D[k]??null;const j=JSON.stringify(p);if(j!==PJ){localStorage.setItem(PKEY,j);PJ=j}saveNg=0}catch(e){if(!saveNg){saveNg=1;setTimeout(()=>banner('記録を保存できません（空き容量かプライベートモードを確認してください）'),0)}}};
 // ---------- 今日のミッション（毎日3つ。達成でXP、3つそろうとボーナスXP）----------
 const MIS=[['inp','入力チャレンジで5問正解',5],['fever','5問連続で正解する',1],['new','新しい問題に8問挑戦',8],['combo','8問連続で正解する',8],['boss','まとめ問題に1回挑む',1],['lesson','30秒レッスンを1つ見る',1],['right','20問正解する',20]];
 const misToday=()=>{const t=TODAY();let h=0;for(const ch of String(t)+SKEY)h=(h*31+ch.charCodeAt(0))>>>0;const pool=MIS.slice(),out=[];while(out.length<3){out.push(pool.splice(h%pool.length,1)[0]);h=Math.floor(h/7)+13}return out};
@@ -1240,12 +1254,7 @@ function diagHome(){const n=(CONFIG.diag||[]).length;if(!n)return'';const r=D.di
  return`<div class="tcard diag"><h3>つまずき診断</h3>${r?`<p>${dayStr(r.d)}に診断。${gaps.length?`直している土台：${gaps.slice(0,3).map(sk=>esc(SK[sk].name)).join('・')}${gaps.length>3?` ほか${gaps.length-3}つ`:''}（今日のクエストに少しずつ出ます）`:'つまずきは見つかりませんでした。'}</p>`:`<p>${n}問・約10分。どこでつまずいているかを見つけて、そこから練習できる。わからない問題は「わからない」でOK。</p>`}<button class="${r?'ghost':'go'}" id="diagGo">${r?'もう一度診断する':'診断を受ける'}</button>${D.easy?'<p class="note">やさしめモード：オン（設定で変えられます）</p>':''}</div>`}
 function autoUI(){$('#autoSet').innerHTML=`<h2>正解したあと</h2><p class="note">${D.auto?'解説を出さずに、すぐ次の問題へ進みます。':'短い解説を出し、「次へ」で進みます。'}</p><button class="ghost wide" id="autoTg">${D.auto?'解説を読んでから進む':'すぐ次へ進む'}</button>`}
 function easyUI(){autoUI();$('#easySet').innerHTML=`<h2>やさしめモード${D.easy?'（オン）':''}</h2><p class="note">慣れないテーマや、久しぶりに戻ったときにオンにする。正答率8割くらいの、やさしめのところから始めます。</p><ul class="note easyl"><li>新しい問題は1日4問まで。前の章から順番に</li><li>はじめての問題には「お手本」（似た問題の解き方）</li><li>「ヒント」で、手順を途中まで見られる</li><li>同じところで2回間違えたら、自動で土台の問題をはさむ</li><li>慣れてきたら、お手本とヒントはだんだん出なくなる</li></ul><button class="${D.easy?'ghost':'go'} wide" id="easyTg">${D.easy?'オフにする':'オンにする'}</button>`}
-// 解説を「正解の理由」と「誤答ごとの理由」に分ける。誤答の理由は、いま出ている選択肢と言葉の重なりで結びつけ、結びつかない説明は出さない
-const bigr=t=>{t=plain(t).replace(/（[^）]*）/g,'').replace(/[\s、。「」『』・]/g,'');const o=new Set();for(let i=0;i<t.length-1;i++)o.add(t.slice(i,i+2));return o};
-const alike=(a,b)=>{if(plain(a)===plain(b))return 1;const A=bigr(a),B=bigr(b);if(!A.size||!B.size)return 0;let n=0;for(const x of A)if(B.has(x))n++;return n/Math.min(A.size,B.size)};
-function expParts(q){const e=String(q.exp||''),ng=(q.ch||[]).filter((_,i)=>i!==q.ok).map(plain),why=[];
- const core=e.replace(/(?:<br>)?<span class="small">✕ 「(.*?)」：(.*?)<\/span>/g,(_,t,d)=>{const best=ng.filter(x=>!why.some(w=>w.ch===x)).map(x=>[x,alike(t,x)]).sort((a,b)=>b[1]-a[1])[0];if(best&&best[1]>=.4)why.push({ch:best[0],d});return''}).replace(/<br>→ <b>[\s\S]*<\/b>$/,'').replace(/^答え：<b>[\s\S]*<\/b>$/,'').trim();
- return{core,why}}
+const expParts=q=>splitExp(q.exp,(q.ch||[]).filter((_,i)=>i!==q.ok).map(plain));
 const whyHtml=ws=>ws.length?`<dl class="whyng">${ws.map(w=>`<dt>${esc(w.ch)}</dt><dd>${w.d}</dd>`).join('')}</dl>`:'';
 function openFb(){$('#fb').hidden=false;$('#fb .sheet-in').scrollTop=0;$('#nx').focus({preventScroll:true});requestAnimationFrame(()=>{document.body.style.setProperty('--sheet-h',$('#fb').offsetHeight+'px')})}
 // 正解したとき：理由を短く見せて、自分のタイミングで次へ。まぐれ当たりは「勘で選んだ」で翌日にもう一度
@@ -1301,7 +1310,7 @@ let lctx=null;
 function showLesson(sk,mode){const L=SK[sk]&&SK[sk].lesson;if(!L)return false;document.querySelector('#lesson .ltag').textContent='30秒レッスン';misAdd('lesson');lctx={sk,mode};$('#lT').textContent=SK[sk].name;
  $('#lB').innerHTML=`${L.v||''}<ul class="lpts">${L.p.map((x,i)=>`<li class="a-up" style="animation-delay:${.15+i*.25}s">${x}</li>`).join('')}</ul><div class="lex"><p class="lexq"><b>例題</b>${L.q}</p><button class="ghost lreveal">まず考えてから、解き方を見る</button><div class="lexa" hidden>${L.a}</div></div>`;
  $('#lGo').textContent=mode==='world'?'このスキルを練習する':'解いてみる';$('#lClose').hidden=false;$('#lGo').hidden=false;$('#lClose').textContent=mode==='pre'?'スキップ':'閉じる';
- $('#lesson').hidden=false;$('#lesson').scrollTop=0;D.lseen[sk]=1;save();setTimeout(()=>$('#lGo').focus(),50);return true}
+ $('#lesson').hidden=false;$('#lesson').scrollTop=0;D.lseen[sk]=1;save();return true}
 function closeLesson(go){$('#lesson').hidden=true;const c=lctx;lctx=null;if(!c)return;if(c.mode==='world'){if(go)start('skill',c.sk);return}if(run&&!run.done)run.t0=Date.now()}
 // ---------- ライブラリ（用語集・習得した単元・まとめ問題） ----------
 function dex(){const gl=GLOSS.length?`<h2 class="sec">用語集（${GLOSS.length}語）</h2><input id="glQ" class="glq" type="search" placeholder="用語や説明の言葉で探す" aria-label="用語を探す"><dl class="glist">${GLOSS.map(([t,d])=>`<div data-g="${esc((t+' '+d).toLowerCase())}"><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join('')}</dl><p class="note" id="glN"></p>`:'';
@@ -1444,13 +1453,13 @@ function panel(title,html){lctx={sk:null,mode:'info'};document.querySelector('#l
 function whenUI(){$('#whenSet').innerHTML=whenHtml().replace('class="when"','class="when flat"')}
 // 教科の性格（積み上げ型・4分野型など）と、気をつけることを、図で本人に伝える
 // ---------- 上に出るお知らせ ----------
-function banner(t){const b=document.createElement('div');b.className='banner';b.textContent=t;document.body.appendChild(b);setTimeout(()=>b.remove(),2300)}
+function banner(t){const b=document.createElement('div');b.className='banner';b.setAttribute('role','status');b.textContent=t;document.body.appendChild(b);setTimeout(()=>b.remove(),2300)}
 const dstr=d=>{const x=new Date(d*864e5);return`${x.getUTCMonth()+1}月${x.getUTCDate()}日`};
 const avgM=sks=>sks.length?sks.reduce((a,s)=>a+mastery(s),0)/sks.length:0;
 const WHENS=['朝の通勤中','昼休み','夕食のあと','寝る前'];
 function whenHtml(){if(D.when)return`<div class="when"><b>約束：${esc(D.when)}に${DGOAL}問</b><p class="note">決めた時間にやると習慣になりやすい。<button class="mini" id="whenRe">変える</button></p></div>`;
  return`<div class="when"><b>いつやるか、先に決めておく</b><div class="wchips">${WHENS.map(w=>`<button class="ghost" data-when="${w}">${w}</button>`).join('')}</div><p class="note">「いつ・どこで」を決めておくと、続けやすくなることが研究でわかっています。</p></div>`}
-function bakUI(){$('#bakSet').innerHTML=`<h2>記録の引っ越し</h2><p class="note">会社のPCと家のスマホなど、別の端末に記録を移せます。<b>全テーマの記録をまとめて</b>書き出し・読み込みします。</p><div class="btns"><button class="ghost" id="bOut">書き出す（コード）</button>${window.top===window?'<button class="ghost" id="bFile">ファイルで保存</button>':''}<label class="ghost btnlike">ファイルから読み込む<input type="file" id="bIn" accept=".json,application/json" hidden></label></div><textarea class="code" id="bCode" placeholder="ここに書き出したコードが出ます／移したいコードを貼りつけて「読み込む」"></textarea><div class="btns"><button class="ghost" id="bCopy">コピー</button><button class="go" id="bLoad">読み込む</button></div>`}
+function bakUI(){$('#bakSet').innerHTML=`<h2>記録の引っ越し</h2><p class="note">会社のPCと家のスマホなど、別の端末に記録を移せます。<b>全テーマの記録をまとめて</b>書き出し、読み込むとこの端末の記録と合わせます。両方の端末で解いていても、片方が消えることはありません。</p><div class="btns"><button class="ghost" id="bOut">書き出す（コード）</button>${window.top===window?'<button class="ghost" id="bFile">ファイルで保存</button>':''}<label class="ghost btnlike">ファイルから読み込む<input type="file" id="bIn" accept=".json,application/json" hidden></label></div><textarea class="code" id="bCode" placeholder="ここに書き出したコードが出ます／移したいコードを貼りつけて「読み込む」"></textarea><div class="btns"><button class="ghost" id="bCopy">コピー</button><button class="go" id="bLoad">読み込む</button></div>`}
 // 記録はテーマごとに localStorage の「otona-」で始まるキーにある。引っ越しは全部まとめて行う
 const BAKP='otona-';
 function bakAll(){const t=TODAY(),data={};D.bak=t;save();for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||!k.startsWith(BAKP))continue;try{const v=JSON.parse(localStorage.getItem(k));if(k===PKEY){data[k]=v;continue}if(v&&v.cards&&k!==SKEY){v.bak=t;localStorage.setItem(k,JSON.stringify(v))}data[k]=v}catch(e){}}return{v:2,app:'otona-dopashin',at:Date.now(),data}}
@@ -1462,10 +1471,17 @@ async function unBak(txt){txt=String(txt).trim().replace(/\s+/g,'');
  if(txt.startsWith('OTONA2J:'))return JSON.parse(new TextDecoder().decode(b64d(txt.slice(8))));
  if(txt.startsWith('DOPA1:')){const[,key,b64]=txt.split(':');return{v:2,data:{[key]:JSON.parse(new TextDecoder().decode(b64d(b64)))}}}
  const o=JSON.parse(txt);if(o&&o.v===2&&o.data)return o;if(o&&o.cards)return{v:2,data:{[SKEY]:o}};throw 0}
+// 2つの端末の記録を合わせる。問題ごとに、あとに解いたほうを残す。数は大きいほうを取るので、同じコードを何度読み込んでも増えない
+function mergeRec(a,b){if(!a||!a.cards)return b;if(!b||!b.cards)return a;const o={...b,...a},big=(x={},y={})=>{const z={...x};for(const k in y)z[k]=Math.max(z[k]||0,y[k]||0);return z},
+  pair=(x={},y={})=>{const z={...x};for(const k in y)if(!z[k]||(y[k].n||0)>(z[k].n||0))z[k]=y[k];return z},old=(x={},y={})=>{const z={...x};for(const k in y)z[k]=z[k]?Math.min(z[k],y[k]):y[k];return z};
+ o.cards={...a.cards};for(const[k,c]of Object.entries(b.cards)){const m=o.cards[k];if(!m||(c.last||0)>(m.last||0)||((c.last||0)===(m.last||0)&&(c.r||0)>(m.r||0)))o.cards[k]=c}
+ for(const k of['sk','log','rv'])o[k]=pair(a[k],b[k]);for(const k of['traps','boss','lseen','daily'])o[k]=big(a[k],b[k]);o.guard=old(a.guard,b.guard);o.gap=old(a.gap,b.gap);for(const k of['whys','myuse','shorts','pit'])o[k]={...b[k],...a[k]};
+ for(const k of['xp','total','ta'])o[k]=Math.max(a[k]||0,b[k]||0);const cs=c=>c?c.hiOk+c.hiNg+c.loOk+c.loNg:0;if(cs(b.cal)>cs(a.cal))o.cal=b.cal;o.first=Math.min(a.first||1e9,b.first||1e9);
+ if(b.dq&&(!a.dq||b.dq.d>a.dq.d||(b.dq.d===a.dq.d&&b.dq.n>a.dq.n)))o.dq=b.dq;return o}
 async function bakLoad(txt){let o;try{o=await unBak(txt)}catch(e){alert('読み込めませんでした。コードが最後までコピーされているか確かめてください。');return}
  const ks=Object.keys(o.data||{}).filter(k=>k.startsWith(BAKP)),n=ks.filter(k=>o.data[k]&&o.data[k].cards).length;if(!ks.length){alert('読み込める記録が見つかりませんでした。');return}
- if(!confirm(`${n} テーマ分の記録を読み込みます。この端末にある同じテーマの記録は置きかわります。よろしいですか？`))return;
- for(const k of ks){try{localStorage.setItem(k,JSON.stringify(o.data[k]))}catch(e){}}banner('記録を読み込みました');setTimeout(()=>location.reload(),600)}
+ if(!confirm(`${n} テーマ分の記録を、この端末の記録と合わせます。問題ごとに、あとに解いたほうが残ります。よろしいですか？`))return;
+ let ng=0;for(const k of ks){try{const cur=JSON.parse(localStorage.getItem(k)||'null'),v=o.data[k];if(!v||(k===PKEY||!v.cards)&&cur)continue;localStorage.setItem(k,JSON.stringify(v.cards?mergeRec(cur,v):v))}catch(e){ng++}}if(ng){alert(`${ng} テーマの記録を保存できませんでした。端末の空き容量を確かめてください。`);return}banner('記録を合わせました');setTimeout(()=>location.reload(),600)}
 // 非同期で作る文字列をコピーする。Safari はタップの直後でないとコピーできないので、ClipboardItem に Promise ごと渡す
 async function copyLater(p){try{if(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write){await navigator.clipboard.write([new ClipboardItem({'text/plain':p.then(t=>new Blob([t],{type:'text/plain'}))})]);banner('コピーしました');return}}catch(e){}copyText(await p)}
 function report(){const t=TODAY(),wk=Object.entries(D.log).filter(([d])=>d>t-7).reduce((a,[,l])=>[a[0]+(l.c||0),a[1]+(l.n||0)],[0,0]),days=Object.entries(D.log).filter(([d,l])=>d>t-7&&l.n).length;
@@ -1531,6 +1547,17 @@ document.addEventListener('keydown',e=>{if($('#lesson').hidden&&$('#play').class
  if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229&&document.activeElement&&document.activeElement.id==='ival'){e.preventDefault();submitInput()}
  if(e.key==='Enter'&&!$('#modal').hidden){e.preventDefault();modals.shift();nextModal()}
  if(e.key==='Enter'&&document.activeElement&&document.activeElement.closest&&document.activeElement.closest('[data-w]')){world(document.activeElement.closest('[data-w]').dataset.w)}});
+// 開いている窓（いちばん上のもの）の中だけで Tab を回し、Esc で閉じ、閉じたら開いたボタンへ戻す
+const OVL=['#modal','#shortS','#lesson'],topOv=()=>OVL.map($).find(e=>e&&!e.hidden);let ovBack=null,ovOn=false,lastBtn=null;
+document.addEventListener('focusin',e=>{if(!e.target.closest('#modal,#shortS,#lesson'))lastBtn=e.target});
+new MutationObserver(()=>{const o=topOv();if(o&&!ovOn){ovOn=true;ovBack=lastBtn;if(!o.contains(document.activeElement)){const b=o.querySelector('.lbox,.mbox,.shin');b.tabIndex=-1;b.focus({preventScroll:true})}}
+ else if(!o&&ovOn){ovOn=false;if(ovBack&&ovBack.isConnected&&ovBack.offsetParent)ovBack.focus({preventScroll:true})}}).observe(document.body,{attributes:true,attributeFilter:['hidden'],subtree:true});
+document.addEventListener('keydown',e=>{const o=topOv();if(!o)return;
+ if(e.key==='Escape'){e.preventDefault();if(o.id==='lesson')closeLesson(false);else if(o.id==='modal')$('#mOk').click();else shClose();return}
+ if(e.key!=='Tab')return;const f=[...o.querySelectorAll('button,a[href],input,textarea,summary,select')].filter(x=>!x.disabled&&x.offsetParent);if(!f.length)return;
+ const i=f.indexOf(document.activeElement),n=e.shiftKey?(i<=0?f.length-1:i-1):(i<0||i===f.length-1?0:i+1);if(i<0||(e.shiftKey?i===0:i===f.length-1)){e.preventDefault();f[n].focus()}});
+// 同じテーマを別のタブで解いたとき、古い記録で上書きしないよう読み直す（解いている途中なら、終わるまで待つ）
+addEventListener('storage',e=>{if(e.key!==SKEY)return;if($('#play').classList.contains('on')&&run&&!run.done){banner('別のタブでも同じテーマが開いています。どちらか1つで続けてください');return}location.reload()});
 // ---------- 動く解説のステップ再生 ----------
 const RM=matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 function stepGo(el,i){const n=+el.dataset.n,t=el.querySelectorAll('template');i=Math.max(0,Math.min(n-1,i));el._i=i;el.querySelector('.sview').innerHTML=t[i].innerHTML;

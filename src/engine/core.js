@@ -6,6 +6,16 @@ const cap=s=>s[0].toUpperCase()+s.slice(1);
 const fm=n=>Number.isInteger(n)?String(n):String(+n.toFixed(2));
 const hash=s=>{let h=2166136261;for(const c of String(s)){h^=c.codePointAt(0);h=Math.imul(h,16777619)}return(h>>>0).toString(36)};
 const plain=h=>String(h).replace(/<sup>(\d)<\/sup>/g,(m,d)=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]).replace(/<[^>]+>/g,'');
+// 解説を「正解の理由」と「誤答ごとの理由」に分ける。誤答の理由（✕ 「…」：…）は、言葉の重なりがいちばん大きい誤答に結びつける。
+// 結びつかない説明は lost に入れ、画面には出さない（tests/banks.mjs で0件を確かめている）
+const bigr=t=>{t=plain(t).replace(/（[^）]*）/g,'').replace(/[\s、。「」『』・]/g,'');const o=new Set();for(let i=0;i<t.length-1;i++)o.add(t.slice(i,i+2));return o};
+const alike=(a,b)=>{if(plain(a)===plain(b))return 1;const A=bigr(a),B=bigr(b);if(!A.size||!B.size)return 0;let n=0;for(const x of A)if(B.has(x))n++;return n/Math.min(A.size,B.size)};
+function splitExp(exp,ng){const ls=[],lost=[],why=[];
+ const core=String(exp||'').replace(/(?:<br>)?<span class="small">✕ 「(.*?)」：(.*?)<\/span>/g,(_,t,d)=>{ls.push({t,d,s:ng.map(x=>[x,alike(t,x)]).sort((a,b)=>b[1]-a[1])});return''}).replace(/<br>→ <b>[\s\S]*<\/b>$/,'').replace(/^答え：<b>[\s\S]*<\/b>$/,'').trim();
+ // よく合うものから決める。1つの誤答に説明が2つあるときは、つなげて1つにする
+ for(const l of ls.sort((a,b)=>(b.s[0]?.[1]||0)-(a.s[0]?.[1]||0))){const top=l.s[0];if(!top||top[1]<.4){lost.push(l.t);continue}
+  const free=l.s.find(([x,v])=>v>=Math.max(.4,top[1]-.1)&&!why.some(w=>w.ch===x));if(free)why.push({ch:free[0],d:l.d});else why.find(w=>w.ch===top[0]).d+=' '+l.d}
+ return{core,why:ng.map(x=>why.find(w=>w.ch===x)).filter(Boolean),lost}}
 // 問題文。math があれば lead は小さな見出し、なければ lead を大きく表示
 const L=(lead,math)=>math?`<p class="lead">${lead}</p><div class="math">${math}</div>`:`<p class="lead big">${lead}</p>`;
 // 4択問題をつくる。

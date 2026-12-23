@@ -1,11 +1,12 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>おとなのドパシン {{SUBJECT}} {{COURSE_SHORT}}</title>
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)"><meta name="apple-mobile-web-app-title" content="{{SUBJECT}}"><link rel="manifest" href="../manifest.webmanifest"><link rel="icon" type="image/png" href="../favicon-32.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png?v=3">
+<meta name="description" content="{{TAGLINE}}（おとなのドパシン）"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)"><meta name="apple-mobile-web-app-title" content="{{SUBJECT}}"><link rel="manifest" href="../manifest.webmanifest"><link rel="icon" type="image/png" href="../favicon-32.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png?v=3">
 <style>
 :root{--subject-bg:{{BG}};--math-size:{{MATH_SIZE}}}
 {{STYLE}}</style></head><body>
 
+<main>
 <section id="home" class="scr on"><div class="wrap">
 <header class="hhead">
 <div class="hnav"><a id="portal" class="portal" href="../" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>入口</a><span class="brand">おとなのドパシン</span><span class="hchips"><span id="stk" class="chip-streak"></span><button id="snd" class="icon" aria-label="音のオン・オフ">音 ON</button></span></div>
@@ -50,7 +51,7 @@
 <div id="spk" hidden><div class="card spT" id="spT"></div><div class="spB"><button id="spL" class="ghost">🔊 お手本</button><button id="spM" class="go">🎤 話す</button></div><div id="spR" aria-live="polite"></div><button id="spSkip" class="ghost spS">わからないので次へ</button></div>
 <div id="wr" hidden><div class="wbox card"><textarea id="wtx" rows="6" spellcheck="false" aria-label="答えを書く"></textarea><div class="wmeta"><span id="wtip"></span><span id="wcnt"></span></div></div><button id="wsub" class="go">答え合わせ</button><div id="wres" hidden></div></div>
 <div id="okb" class="sheet good" hidden aria-live="polite"><b id="okT"></b></div>
-<div id="fb" class="sheet bad" hidden role="dialog" aria-live="assertive"><div class="sheet-in"><div id="fbH" class="fbh">不正解</div><div id="fbE"></div><div id="sayrow"></div></div><button id="nx" class="go">次へ</button></div>
+<div id="fb" class="sheet bad" hidden role="dialog" aria-labelledby="fbH" aria-live="polite"><div class="sheet-in"><div id="fbH" class="fbh">不正解</div><div id="fbE"></div><div id="sayrow"></div></div><button id="nx" class="go">次へ</button></div>
 </div></section>
 
 <section id="result" class="scr"><div class="wrap">
@@ -81,6 +82,7 @@
 <div class="st" id="bakSet"></div>
 </div></section>
 
+</main>
 <nav id="tabs" class="tabs" aria-label="メニュー">
 <button id="tHome" class="tab on"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>ホーム</span></button>
 <button id="mDex" class="tab"><svg viewBox="0 0 24 24"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H11v17H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M13 3h5.5A1.5 1.5 0 0 1 20 4.5v14a1.5 1.5 0 0 1-1.5 1.5H13z" opacity=".6"/></svg><span>ライブラリ</span><em id="dexN"></em></button>
@@ -98,7 +100,7 @@
 </div></div>
 <div id="lesson" class="lesson" hidden role="dialog" aria-modal="true" aria-labelledby="lT"><div class="lbox"><p class="ltag">30秒レッスン</p><h2 id="lT"></h2><div id="lB"></div><div class="lbtns"><button id="lGo" class="go">解いてみる</button><button id="lClose" class="ghost">閉じる</button></div></div></div>
 
-<div id="modal" class="modal" hidden><div class="mbox" role="dialog" aria-modal="true"><div id="mBody"></div><button id="mOk" class="go">よくできました</button></div></div>
+<div id="modal" class="modal" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="mBody"><div id="mBody"></div><button id="mOk" class="go">よくできました</button></div></div>
 
 <script>
 {

@@ -9,6 +9,8 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "test": "node tests/check.mjs && node tests/tokens.mjs && node tests/banks.mjs",
+    "stale": "node scripts/stale.mjs",
+    "e2e": "python3 tests/nav_e2e.py",
     "check": "node tests/check.mjs && node tests/tokens.mjs && node tests/banks.mjs && node scripts/build.mjs"
   }
 }

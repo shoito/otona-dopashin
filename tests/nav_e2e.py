@@ -78,6 +78,24 @@ with sync_playwright() as p:
     pg.goto(LLM); pg.click('#mSt'); pg.click('#reset'); pg.click('#reset'); pg.wait_for_timeout(400)
     chk('リセット後もホームが開く', scr(pg) == 'home' and D(pg, 'total') == 0); pg.click('#daily'); ans(pg); chk('リセット後も解ける', D(pg, 'total') == 1); c.close()
 
+    print('— 記録を合わせる（引っ越し）'); c1, a = page(); a.goto(LLM); a.click('#daily'); ans(a); ka = a.evaluate('__dopa.run.card.k'); a.click('#nx'); clear(a); a.click('#quit'); a.click('#mVoice'); a.click('#bOut'); a.wait_for_function("document.querySelector('#bCode').value.startsWith('OTONA2')"); code = a.input_value('#bCode'); c1.close()
+    c, pg = page(); pg.goto(LLM); pg.click('#daily')
+    while pg.evaluate('__dopa.run.card.k') == ka: ans(pg); pg.click('#nx'); clear(pg)
+    kb = pg.evaluate('__dopa.run.card.k'); ans(pg); pg.click('#nx'); clear(pg); pg.click('#quit')
+    pg.on('dialog', lambda d: d.accept())
+    for i in range(2):
+        pg.click('#mVoice'); pg.fill('#bCode', code); pg.click('#bLoad'); pg.wait_for_timeout(1300)
+        cards = D(pg, 'cards'); chk(f'両方の端末の記録が残る（{i + 1}回目）', ka in cards and kb in cards, list(cards)); n1 = D(pg, 'total') if i == 0 else n1
+    chk('2回読み込んでも増えない', D(pg, 'total') == n1); c.close()
+
+    print('— キーボード'); c, pg = page(); pg.goto(LLM); pg.focus('#mSecret'); pg.keyboard.press('Enter'); pg.wait_for_timeout(100)
+    chk('パネルは上から表示', pg.evaluate("document.querySelector('#lesson').scrollTop") == 0)
+    for _ in range(12): pg.keyboard.press('Tab')
+    chk('Tab はパネルの中を回る', pg.evaluate("!!document.activeElement.closest('#lesson')"))
+    pg.keyboard.press('Escape'); pg.wait_for_timeout(100); chk('Esc で閉じて、元のボタンへ戻る', not pg.is_visible('#lesson') and pg.evaluate('document.activeElement.id') == 'mSecret', pg.evaluate('document.activeElement.id')); c.close()
+
+    print('— 2つのタブ'); c, pg = page(); pg.goto(LLM); p2 = c.new_page(); p2.goto(LLM); p2.click('#daily'); ans(p2); pg.wait_for_timeout(500); chk('別のタブの記録に追いつく', D(pg, 'total') == 1); c.close()
+
     print('— 使われなくなったカード'); c, pg = page(); pg.goto(LLM); pg.click('#daily'); ans(pg); key = pg.evaluate("Object.keys(localStorage).find(k=>k.startsWith('otona-')&&k!=='otona-prefs')")
     pg.evaluate("k=>{const d=JSON.parse(localStorage[k]);d.cards['old#1']={b:1,due:1,r:1,l:0};localStorage[k]=JSON.stringify(d)}", key); pg.goto(LLM); pg.goto(B)
     chk('入口の復習の数に入れない', pg.locator('.st.due').count() == 0); c.close()

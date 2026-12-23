@@ -17,13 +17,13 @@ D=Object.assign({xp:0,sk:{},ta:0,days:[],total:0,snd:true},D||{});
 if(!D.v){D.v=2;D.log={};for(const s of D.days||[]){const[y,m,d]=s.split('-').map(Number);if(y)D.log[Math.floor(Date.UTC(y,m-1,d)/864e5)]={n:0,c:0}}}
 for(const k of['cards','traps','log','boss','guard','daily','lseen'])D[k]=D[k]||{};D.mons=D.mons||[];D.sess=D.sess||{start:0,last:0,brk:0};D.first=D.first||TODAY();
 // 全テーマで共通の設定（音・やさしめモード・いつやるか・正解後の進み方）は otona-prefs に置く。テーマごとに設定し直さなくてよい
-const PKEY='otona-prefs',SHARED=['snd','easy','when','auto'];let PJ='';
+const PKEY='otona-prefs',SHARED=['snd','easy','when','auto'];let PJ='',saveNg=0;
 const OTHER=new Set();// ほかのテーマで1問でも解いた日（連続日数は全テーマで数える）
 {const others=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k.startsWith('otona-')||k===SKEY||k===PKEY)continue;let o=null;try{o=JSON.parse(localStorage.getItem(k))}catch(e){}if(o&&o.cards){others.push(o);for(const[d,l]of Object.entries(o.log||{}))if(l&&l.n)OTHER.add(+d)}}}catch(e){}
  let P=null;try{PJ=localStorage.getItem(PKEY)||'';P=JSON.parse(PJ)}catch(e){}
  if(P)for(const k of SHARED){if(P[k]!=null)D[k]=P[k];else if(k in P)delete D[k]}
  else for(const o of others){if(o.snd===false)D.snd=false;if(o.easy)D.easy=true;if(o.when&&!D.when)D.when=o.when}}
-const save=()=>{try{localStorage.setItem(SKEY,JSON.stringify(D));const p={};for(const k of SHARED)p[k]=D[k]??null;const j=JSON.stringify(p);if(j!==PJ){localStorage.setItem(PKEY,j);PJ=j}}catch(e){}};
+const save=()=>{try{localStorage.setItem(SKEY,JSON.stringify(D));const p={};for(const k of SHARED)p[k]=D[k]??null;const j=JSON.stringify(p);if(j!==PJ){localStorage.setItem(PKEY,j);PJ=j}saveNg=0}catch(e){if(!saveNg){saveNg=1;setTimeout(()=>banner('記録を保存できません（空き容量かプライベートモードを確認してください）'),0)}}};
 // ---------- 今日のミッション（毎日3つ。達成でXP、3つそろうとボーナスXP）----------
 const MIS=[['inp','入力チャレンジで5問正解',5],['fever','5問連続で正解する',1],['new','新しい問題に8問挑戦',8],['combo','8問連続で正解する',8],['boss','まとめ問題に1回挑む',1],['lesson','30秒レッスンを1つ見る',1],['right','20問正解する',20]];
 const misToday=()=>{const t=TODAY();let h=0;for(const ch of String(t)+SKEY)h=(h*31+ch.charCodeAt(0))>>>0;const pool=MIS.slice(),out=[];while(out.length<3){out.push(pool.splice(h%pool.length,1)[0]);h=Math.floor(h/7)+13}return out};
@@ -309,12 +309,7 @@ function diagHome(){const n=(CONFIG.diag||[]).length;if(!n)return'';const r=D.di
  return`<div class="tcard diag"><h3>つまずき診断</h3>${r?`<p>${dayStr(r.d)}に診断。${gaps.length?`直している土台：${gaps.slice(0,3).map(sk=>esc(SK[sk].name)).join('・')}${gaps.length>3?` ほか${gaps.length-3}つ`:''}（今日のクエストに少しずつ出ます）`:'つまずきは見つかりませんでした。'}</p>`:`<p>${n}問・約10分。どこでつまずいているかを見つけて、そこから練習できる。わからない問題は「わからない」でOK。</p>`}<button class="${r?'ghost':'go'}" id="diagGo">${r?'もう一度診断する':'診断を受ける'}</button>${D.easy?'<p class="note">やさしめモード：オン（設定で変えられます）</p>':''}</div>`}
 function autoUI(){$('#autoSet').innerHTML=`<h2>正解したあと</h2><p class="note">${D.auto?'解説を出さずに、すぐ次の問題へ進みます。':'短い解説を出し、「次へ」で進みます。'}</p><button class="ghost wide" id="autoTg">${D.auto?'解説を読んでから進む':'すぐ次へ進む'}</button>`}
 function easyUI(){autoUI();$('#easySet').innerHTML=`<h2>やさしめモード${D.easy?'（オン）':''}</h2><p class="note">慣れないテーマや、久しぶりに戻ったときにオンにする。正答率8割くらいの、やさしめのところから始めます。</p><ul class="note easyl"><li>新しい問題は1日4問まで。前の章から順番に</li><li>はじめての問題には「お手本」（似た問題の解き方）</li><li>「ヒント」で、手順を途中まで見られる</li><li>同じところで2回間違えたら、自動で土台の問題をはさむ</li><li>慣れてきたら、お手本とヒントはだんだん出なくなる</li></ul><button class="${D.easy?'ghost':'go'} wide" id="easyTg">${D.easy?'オフにする':'オンにする'}</button>`}
-// 解説を「正解の理由」と「誤答ごとの理由」に分ける。誤答の理由は、いま出ている選択肢と言葉の重なりで結びつけ、結びつかない説明は出さない
-const bigr=t=>{t=plain(t).replace(/（[^）]*）/g,'').replace(/[\s、。「」『』・]/g,'');const o=new Set();for(let i=0;i<t.length-1;i++)o.add(t.slice(i,i+2));return o};
-const alike=(a,b)=>{if(plain(a)===plain(b))return 1;const A=bigr(a),B=bigr(b);if(!A.size||!B.size)return 0;let n=0;for(const x of A)if(B.has(x))n++;return n/Math.min(A.size,B.size)};
-function expParts(q){const e=String(q.exp||''),ng=(q.ch||[]).filter((_,i)=>i!==q.ok).map(plain),why=[];
- const core=e.replace(/(?:<br>)?<span class="small">✕ 「(.*?)」：(.*?)<\/span>/g,(_,t,d)=>{const best=ng.filter(x=>!why.some(w=>w.ch===x)).map(x=>[x,alike(t,x)]).sort((a,b)=>b[1]-a[1])[0];if(best&&best[1]>=.4)why.push({ch:best[0],d});return''}).replace(/<br>→ <b>[\s\S]*<\/b>$/,'').replace(/^答え：<b>[\s\S]*<\/b>$/,'').trim();
- return{core,why}}
+const expParts=q=>splitExp(q.exp,(q.ch||[]).filter((_,i)=>i!==q.ok).map(plain));
 const whyHtml=ws=>ws.length?`<dl class="whyng">${ws.map(w=>`<dt>${esc(w.ch)}</dt><dd>${w.d}</dd>`).join('')}</dl>`:'';
 function openFb(){$('#fb').hidden=false;$('#fb .sheet-in').scrollTop=0;$('#nx').focus({preventScroll:true});requestAnimationFrame(()=>{document.body.style.setProperty('--sheet-h',$('#fb').offsetHeight+'px')})}
 // 正解したとき：理由を短く見せて、自分のタイミングで次へ。まぐれ当たりは「勘で選んだ」で翌日にもう一度
@@ -370,7 +365,7 @@ let lctx=null;
 function showLesson(sk,mode){const L=SK[sk]&&SK[sk].lesson;if(!L)return false;document.querySelector('#lesson .ltag').textContent='30秒レッスン';misAdd('lesson');lctx={sk,mode};$('#lT').textContent=SK[sk].name;
  $('#lB').innerHTML=`${L.v||''}<ul class="lpts">${L.p.map((x,i)=>`<li class="a-up" style="animation-delay:${.15+i*.25}s">${x}</li>`).join('')}</ul><div class="lex"><p class="lexq"><b>例題</b>${L.q}</p><button class="ghost lreveal">まず考えてから、解き方を見る</button><div class="lexa" hidden>${L.a}</div></div>`;
  $('#lGo').textContent=mode==='world'?'このスキルを練習する':'解いてみる';$('#lClose').hidden=false;$('#lGo').hidden=false;$('#lClose').textContent=mode==='pre'?'スキップ':'閉じる';
- $('#lesson').hidden=false;$('#lesson').scrollTop=0;D.lseen[sk]=1;save();setTimeout(()=>$('#lGo').focus(),50);return true}
+ $('#lesson').hidden=false;$('#lesson').scrollTop=0;D.lseen[sk]=1;save();return true}
 function closeLesson(go){$('#lesson').hidden=true;const c=lctx;lctx=null;if(!c)return;if(c.mode==='world'){if(go)start('skill',c.sk);return}if(run&&!run.done)run.t0=Date.now()}
 // ---------- ライブラリ（用語集・習得した単元・まとめ問題） ----------
 function dex(){const gl=GLOSS.length?`<h2 class="sec">用語集（${GLOSS.length}語）</h2><input id="glQ" class="glq" type="search" placeholder="用語や説明の言葉で探す" aria-label="用語を探す"><dl class="glist">${GLOSS.map(([t,d])=>`<div data-g="${esc((t+' '+d).toLowerCase())}"><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join('')}</dl><p class="note" id="glN"></p>`:'';
@@ -458,13 +453,13 @@ function panel(title,html){lctx={sk:null,mode:'info'};document.querySelector('#l
 function whenUI(){$('#whenSet').innerHTML=whenHtml().replace('class="when"','class="when flat"')}
 // 教科の性格（積み上げ型・4分野型など）と、気をつけることを、図で本人に伝える
 // ---------- 上に出るお知らせ ----------
-function banner(t){const b=document.createElement('div');b.className='banner';b.textContent=t;document.body.appendChild(b);setTimeout(()=>b.remove(),2300)}
+function banner(t){const b=document.createElement('div');b.className='banner';b.setAttribute('role','status');b.textContent=t;document.body.appendChild(b);setTimeout(()=>b.remove(),2300)}
 const dstr=d=>{const x=new Date(d*864e5);return`${x.getUTCMonth()+1}月${x.getUTCDate()}日`};
 const avgM=sks=>sks.length?sks.reduce((a,s)=>a+mastery(s),0)/sks.length:0;
 const WHENS=['朝の通勤中','昼休み','夕食のあと','寝る前'];
 function whenHtml(){if(D.when)return`<div class="when"><b>約束：${esc(D.when)}に${DGOAL}問</b><p class="note">決めた時間にやると習慣になりやすい。<button class="mini" id="whenRe">変える</button></p></div>`;
  return`<div class="when"><b>いつやるか、先に決めておく</b><div class="wchips">${WHENS.map(w=>`<button class="ghost" data-when="${w}">${w}</button>`).join('')}</div><p class="note">「いつ・どこで」を決めておくと、続けやすくなることが研究でわかっています。</p></div>`}
-function bakUI(){$('#bakSet').innerHTML=`<h2>記録の引っ越し</h2><p class="note">会社のPCと家のスマホなど、別の端末に記録を移せます。<b>全テーマの記録をまとめて</b>書き出し・読み込みします。</p><div class="btns"><button class="ghost" id="bOut">書き出す（コード）</button>${window.top===window?'<button class="ghost" id="bFile">ファイルで保存</button>':''}<label class="ghost btnlike">ファイルから読み込む<input type="file" id="bIn" accept=".json,application/json" hidden></label></div><textarea class="code" id="bCode" placeholder="ここに書き出したコードが出ます／移したいコードを貼りつけて「読み込む」"></textarea><div class="btns"><button class="ghost" id="bCopy">コピー</button><button class="go" id="bLoad">読み込む</button></div>`}
+function bakUI(){$('#bakSet').innerHTML=`<h2>記録の引っ越し</h2><p class="note">会社のPCと家のスマホなど、別の端末に記録を移せます。<b>全テーマの記録をまとめて</b>書き出し、読み込むとこの端末の記録と合わせます。両方の端末で解いていても、片方が消えることはありません。</p><div class="btns"><button class="ghost" id="bOut">書き出す（コード）</button>${window.top===window?'<button class="ghost" id="bFile">ファイルで保存</button>':''}<label class="ghost btnlike">ファイルから読み込む<input type="file" id="bIn" accept=".json,application/json" hidden></label></div><textarea class="code" id="bCode" placeholder="ここに書き出したコードが出ます／移したいコードを貼りつけて「読み込む」"></textarea><div class="btns"><button class="ghost" id="bCopy">コピー</button><button class="go" id="bLoad">読み込む</button></div>`}
 // 記録はテーマごとに localStorage の「otona-」で始まるキーにある。引っ越しは全部まとめて行う
 const BAKP='otona-';
 function bakAll(){const t=TODAY(),data={};D.bak=t;save();for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||!k.startsWith(BAKP))continue;try{const v=JSON.parse(localStorage.getItem(k));if(k===PKEY){data[k]=v;continue}if(v&&v.cards&&k!==SKEY){v.bak=t;localStorage.setItem(k,JSON.stringify(v))}data[k]=v}catch(e){}}return{v:2,app:'otona-dopashin',at:Date.now(),data}}
@@ -476,10 +471,17 @@ async function unBak(txt){txt=String(txt).trim().replace(/\s+/g,'');
  if(txt.startsWith('OTONA2J:'))return JSON.parse(new TextDecoder().decode(b64d(txt.slice(8))));
  if(txt.startsWith('DOPA1:')){const[,key,b64]=txt.split(':');return{v:2,data:{[key]:JSON.parse(new TextDecoder().decode(b64d(b64)))}}}
  const o=JSON.parse(txt);if(o&&o.v===2&&o.data)return o;if(o&&o.cards)return{v:2,data:{[SKEY]:o}};throw 0}
+// 2つの端末の記録を合わせる。問題ごとに、あとに解いたほうを残す。数は大きいほうを取るので、同じコードを何度読み込んでも増えない
+function mergeRec(a,b){if(!a||!a.cards)return b;if(!b||!b.cards)return a;const o={...b,...a},big=(x={},y={})=>{const z={...x};for(const k in y)z[k]=Math.max(z[k]||0,y[k]||0);return z},
+  pair=(x={},y={})=>{const z={...x};for(const k in y)if(!z[k]||(y[k].n||0)>(z[k].n||0))z[k]=y[k];return z},old=(x={},y={})=>{const z={...x};for(const k in y)z[k]=z[k]?Math.min(z[k],y[k]):y[k];return z};
+ o.cards={...a.cards};for(const[k,c]of Object.entries(b.cards)){const m=o.cards[k];if(!m||(c.last||0)>(m.last||0)||((c.last||0)===(m.last||0)&&(c.r||0)>(m.r||0)))o.cards[k]=c}
+ for(const k of['sk','log','rv'])o[k]=pair(a[k],b[k]);for(const k of['traps','boss','lseen','daily'])o[k]=big(a[k],b[k]);o.guard=old(a.guard,b.guard);o.gap=old(a.gap,b.gap);for(const k of['whys','myuse','shorts','pit'])o[k]={...b[k],...a[k]};
+ for(const k of['xp','total','ta'])o[k]=Math.max(a[k]||0,b[k]||0);const cs=c=>c?c.hiOk+c.hiNg+c.loOk+c.loNg:0;if(cs(b.cal)>cs(a.cal))o.cal=b.cal;o.first=Math.min(a.first||1e9,b.first||1e9);
+ if(b.dq&&(!a.dq||b.dq.d>a.dq.d||(b.dq.d===a.dq.d&&b.dq.n>a.dq.n)))o.dq=b.dq;return o}
 async function bakLoad(txt){let o;try{o=await unBak(txt)}catch(e){alert('読み込めませんでした。コードが最後までコピーされているか確かめてください。');return}
  const ks=Object.keys(o.data||{}).filter(k=>k.startsWith(BAKP)),n=ks.filter(k=>o.data[k]&&o.data[k].cards).length;if(!ks.length){alert('読み込める記録が見つかりませんでした。');return}
- if(!confirm(`${n} テーマ分の記録を読み込みます。この端末にある同じテーマの記録は置きかわります。よろしいですか？`))return;
- for(const k of ks){try{localStorage.setItem(k,JSON.stringify(o.data[k]))}catch(e){}}banner('記録を読み込みました');setTimeout(()=>location.reload(),600)}
+ if(!confirm(`${n} テーマ分の記録を、この端末の記録と合わせます。問題ごとに、あとに解いたほうが残ります。よろしいですか？`))return;
+ let ng=0;for(const k of ks){try{const cur=JSON.parse(localStorage.getItem(k)||'null'),v=o.data[k];if(!v||(k===PKEY||!v.cards)&&cur)continue;localStorage.setItem(k,JSON.stringify(v.cards?mergeRec(cur,v):v))}catch(e){ng++}}if(ng){alert(`${ng} テーマの記録を保存できませんでした。端末の空き容量を確かめてください。`);return}banner('記録を合わせました');setTimeout(()=>location.reload(),600)}
 // 非同期で作る文字列をコピーする。Safari はタップの直後でないとコピーできないので、ClipboardItem に Promise ごと渡す
 async function copyLater(p){try{if(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write){await navigator.clipboard.write([new ClipboardItem({'text/plain':p.then(t=>new Blob([t],{type:'text/plain'}))})]);banner('コピーしました');return}}catch(e){}copyText(await p)}
 function report(){const t=TODAY(),wk=Object.entries(D.log).filter(([d])=>d>t-7).reduce((a,[,l])=>[a[0]+(l.c||0),a[1]+(l.n||0)],[0,0]),days=Object.entries(D.log).filter(([d,l])=>d>t-7&&l.n).length;
@@ -545,6 +547,17 @@ document.addEventListener('keydown',e=>{if($('#lesson').hidden&&$('#play').class
  if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229&&document.activeElement&&document.activeElement.id==='ival'){e.preventDefault();submitInput()}
  if(e.key==='Enter'&&!$('#modal').hidden){e.preventDefault();modals.shift();nextModal()}
  if(e.key==='Enter'&&document.activeElement&&document.activeElement.closest&&document.activeElement.closest('[data-w]')){world(document.activeElement.closest('[data-w]').dataset.w)}});
+// 開いている窓（いちばん上のもの）の中だけで Tab を回し、Esc で閉じ、閉じたら開いたボタンへ戻す
+const OVL=['#modal','#shortS','#lesson'],topOv=()=>OVL.map($).find(e=>e&&!e.hidden);let ovBack=null,ovOn=false,lastBtn=null;
+document.addEventListener('focusin',e=>{if(!e.target.closest('#modal,#shortS,#lesson'))lastBtn=e.target});
+new MutationObserver(()=>{const o=topOv();if(o&&!ovOn){ovOn=true;ovBack=lastBtn;if(!o.contains(document.activeElement)){const b=o.querySelector('.lbox,.mbox,.shin');b.tabIndex=-1;b.focus({preventScroll:true})}}
+ else if(!o&&ovOn){ovOn=false;if(ovBack&&ovBack.isConnected&&ovBack.offsetParent)ovBack.focus({preventScroll:true})}}).observe(document.body,{attributes:true,attributeFilter:['hidden'],subtree:true});
+document.addEventListener('keydown',e=>{const o=topOv();if(!o)return;
+ if(e.key==='Escape'){e.preventDefault();if(o.id==='lesson')closeLesson(false);else if(o.id==='modal')$('#mOk').click();else shClose();return}
+ if(e.key!=='Tab')return;const f=[...o.querySelectorAll('button,a[href],input,textarea,summary,select')].filter(x=>!x.disabled&&x.offsetParent);if(!f.length)return;
+ const i=f.indexOf(document.activeElement),n=e.shiftKey?(i<=0?f.length-1:i-1):(i<0||i===f.length-1?0:i+1);if(i<0||(e.shiftKey?i===0:i===f.length-1)){e.preventDefault();f[n].focus()}});
+// 同じテーマを別のタブで解いたとき、古い記録で上書きしないよう読み直す（解いている途中なら、終わるまで待つ）
+addEventListener('storage',e=>{if(e.key!==SKEY)return;if($('#play').classList.contains('on')&&run&&!run.done){banner('別のタブでも同じテーマが開いています。どちらか1つで続けてください');return}location.reload()});
 // ---------- 動く解説のステップ再生 ----------
 const RM=matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 function stepGo(el,i){const n=+el.dataset.n,t=el.querySelectorAll('template');i=Math.max(0,Math.min(n-1,i));el._i=i;el.querySelector('.sview').innerHTML=t[i].innerHTML;
