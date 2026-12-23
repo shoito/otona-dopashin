@@ -107,6 +107,19 @@ def extras(b):
     ok('聞き取りの問題が出る', pg.locator('[data-act=say]').is_visible()); pg.click('[data-act=mute]'); ok('「いまは聞けない」で、文字の問題になる', pg.locator('.hear').count() == 0 and '音声のかわりに' in pg.inner_text('.q-ctx')); audit(pg, '聞けないとき'); play(pg); ok('最後まで進む', pg.locator('.end-t').is_visible()); pg.click('.end .btn.primary')
     at(pg, 'theme-english'); pg.wait_for_selector('.terms'); ok('練習したテーマは「復習だけ」になる', state(pg)['themes']['english'][0] == 1); pg.click('[data-act=solo]'); pg.wait_for_selector('.play'); ok('1つのテーマだけで始められる', all((x.get('c') or x['u']).startswith('english/') for x in state(pg)['cur']['steps'])); c.close()
 
+def leave_after_answer(b):
+    print('\n— 答えたあと「次へ」を押さずに離れる'); c, pg = new(b, service_workers='block'); pg.goto(URL); pg.wait_for_selector('.intro'); pg.click('[data-act=quick]'); pg.wait_for_selector('.points'); pg.click('[data-act=next]'); pg.wait_for_selector('.opt')
+    qs = [x['c'] for x in state(pg)['cur']['steps'] if x['t'] == 'q']; n = len(qs); pg.locator('.opt').nth(pg.evaluate(RIGHT)).click(); pg.wait_for_selector('.fb-v'); pg.reload(); pg.wait_for_selector('.opts:not(.done)'); s = state(pg)
+    ok('開きなおすと、次の問題から続く', s['cur']['steps'][s['cur']['i']]['c'] == qs[1] and len(s['cur']['res']) == 1 and pg.inner_text('.prog-n') == f'2/{n}')
+    i = pg.evaluate(RIGHT); pg.locator('.opt').nth((i + 1) % 4).click(); pg.click('[aria-label="中断する"]'); pg.wait_for_selector('.hero'); s = state(pg); ok('中断しても、残りの数が合う', f'あと{n - 1}問' in pg.inner_text('.hero p') and sum(x['c'] == qs[1] and x['k'] == 'again' for x in s['cur']['steps'] if x['t'] == 'q') == 1)
+    pg.click('[data-act=resume]'); pg.wait_for_selector('.opts:not(.done)'); play(pg, upto=n - 3); pg.wait_for_selector('.play'); s = state(pg); ok('同じ問題を二重に数えない', len(s['cur']['res']) == len({r[0] for r in s['cur']['res']}))
+    while True:
+        s = state(pg)['cur']
+        if s['i'] == len(s['steps']) - 1: break
+        pg.locator('.opt').nth(pg.evaluate(RIGHT)).click(); pg.click('[data-act=next]')
+    pg.locator('.opt').nth(pg.evaluate(RIGHT)).click(); pg.click('[aria-label="中断する"]'); pg.wait_for_selector('.hero'); ok('最後の問題のあとで離れても、まとめが見られる', 'まとめ' in pg.inner_text('.hero p')); pg.click('[data-act=resume]'); pg.wait_for_selector('.end-t'); s = state(pg)
+    ok('最後まで数が合う', f'{n}問中{n - 1}問に正解' in pg.inner_text('.end-s') and sum(d[0] for log in s['log'].values() for d in log.values()) == n and s['done'] > 0); c.close()
+
 def keys_and_wide(b):
     print('\n— キーボードと広い画面'); c = b.new_context(viewport={'width': 1280, 'height': 800}, locale='ja-JP', service_workers='block'); pg = c.new_page(); pg.on('pageerror', lambda e: errs.append(str(e))); pg.goto(URL); pg.wait_for_selector('.intro'); pg.click('[data-act=quick]'); pg.wait_for_selector('.points'); pg.keyboard.press('Enter'); pg.wait_for_selector('.opt')
     i = pg.evaluate(RIGHT); pg.keyboard.press(str(i + 1)); ok('数字のキーで答えられる', pg.locator('.fb-v.ok').count() == 1); pg.keyboard.press('Enter'); pg.wait_for_selector('.opts:not(.done)'); pg.keyboard.press('0'); ok('0で「わからない」', '答えはこちら' in pg.inner_text('.fb-v')); pg.keyboard.press('Escape'); pg.wait_for_selector('.hero'); ok('Escで中断する', True)
@@ -140,7 +153,7 @@ srv = subprocess.Popen(['node', os.path.join(ROOT, 'scripts/serve.mjs'), '--no-b
 try:
     with sync_playwright() as p:
         b = p.chromium.launch(); pick = sys.argv[1:]
-        for f in (first_run, screens, extras, keys_and_wide, moved, offline, no_storage):
+        for f in (first_run, screens, extras, leave_after_answer, keys_and_wide, moved, offline, no_storage):
             if not pick or f.__name__ in pick: f(b)
         ok('画面のエラーが出ていない', not errs, errs[:5]); b.close()
 finally: srv.terminate()

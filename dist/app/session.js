@@ -21,7 +21,8 @@ export function begin(kind, steps, more = {}) {
 export const startToday = min => { const p = planNow(min); begin('today', p.steps, { units: p.units }); return p; };
 /** 途中でやめたセッション（その日のうちだけ） */
 export const paused = () => { const c = state.cur; return c && !c.done && c.day === today() && c.steps?.length && c.i < c.steps.length ? c : null; };
-export const leftIn = c => c.steps.slice(c.i).filter(s => s.t === 'q').length;
+/** 残りの問題数。答えたあと「次へ」を押さずに離れたとき（ans）は、次の問題から数える */
+export const leftIn = c => c.steps.slice(c.i + (c.ans || 0)).filter(s => s.t === 'q').length;
 
 // ---------- 1問ごとの画面 ----------
 let root, cur, step, k, mode, opts, right, picked, answered, shownAt, snap, seenTerms, autoTimer, undo = null;
@@ -53,7 +54,8 @@ export async function render(el) {
     }
     if (location.hash !== '#play') return;
   }
-  undo = null; if (cur.done) end(); else show();
+  undo = null; if (cur.ans && !cur.done) advance();
+  if (cur.done) end(); else show();
 }
 export function leave() { document.body.classList.remove('playing'); clearTimeout(autoTimer); hush(); }
 
@@ -137,9 +139,10 @@ function settle(g) {
   if (!ok && cur.kind !== 'test' && (cur.again[id] || 0) < 2) {
     cur.again[id] = (cur.again[id] || 0) + 1; cur.steps.splice(Math.min(cur.steps.length, cur.i + 4), 0, { t: 'q', c: id, k: 'again' });
   }
-  save(); return ok;
+  cur.ans = 1; save(); return ok;
 }
 function restore(s, id) {
+  delete cur.ans;
   if (s.card) state.cards[id] = s.card; else delete state.cards[id];
   if (s.row) state.log[state.dev][s.day] = [...s.row]; else if (state.log[state.dev]) delete state.log[state.dev][s.day];
   cur.steps = [...s.steps]; cur.again = { ...s.again }; cur.res = [...s.res];
@@ -211,8 +214,9 @@ function next() {
   clearTimeout(autoTimer); hush();
   addLog(state, today(), [0, 0, 0, 0, Math.round(Math.min(step.t === 'lesson' ? 120 : 90, (Date.now() - shownAt) / 1000)), 0]);
   if (step.t === 'lesson') state.lessons[step.u] = today();
-  cur.i++; save(); show();
+  advance(); show();
 }
+const advance = () => { cur.i++; delete cur.ans; save(); };
 
 // ---------- 声で答える ----------
 async function talk(btn) {

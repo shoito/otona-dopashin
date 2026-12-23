@@ -22,7 +22,7 @@ export function renderHome(el) {
   const day = today(), rest = paused(), doneToday = state.done === day && !rest, all = days(state), run = streak(all, day), min = state.set.min;
   plan = rest ? null : planNow(doneToday ? 3 : min);
   const names = u => `「${C.unit(u).name}」`;
-  const line = rest ? `途中までできています。あと${leftIn(rest)}問です。`
+  const line = rest ? (leftIn(rest) ? `途中までできています。あと${leftIn(rest)}問です。` : '最後まで答えました。まとめを見て終わりです。')
     : doneToday ? (all[day] ? `${all[day][0]}問を解きました。続けるなら、あと3分だけ。` : '')
     : !plan.steps.length ? '' : [plan.review && `復習${plan.review}問`, plan.units.length && `新しい単元${names(plan.units[0])}${plan.units.length > 1 ? `など${plan.units.length}つ` : ''}`].filter(Boolean).join('と、');
   const marks = rest ? rest.steps.filter(s => s.t === 'q' && s.k !== 'again').map((s, i) => rest.res[i] ? rest.res[i][3] : inks([s.c])[0]) : doneToday && state.cur?.done && state.cur.day === day ? state.cur.res.map(r => r[3]) : inks(plan.steps.filter(s => s.t === 'q').map(s => s.c));
