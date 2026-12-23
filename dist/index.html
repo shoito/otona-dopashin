@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>おとなのドパシン｜大人の学び直し</title>
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)"><meta name="apple-mobile-web-app-title" content="おとなドパシン"><link rel="icon" type="image/png" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)"><meta name="apple-mobile-web-app-title" content="おとなドパシン"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
 <meta name="description" content="1日5分、ゲームみたいに。忘れる前に思い出すから、ちゃんと残る。仕事と人生に効く、大人のためのゲーム型学習ドリル。">
 <style>
 /* ============================================================
@@ -86,7 +86,8 @@
  --color-text-warning:light-dark(var(--p-amber-700),var(--p-amber-200));
  --color-streak:var(--p-amber-400);
  --color-focus:light-dark(var(--p-indigo-500),var(--p-indigo-300));
- --color-highlight:light-dark(var(--p-red-600),var(--p-red-300));
+ /* 図の強調。赤は不正解の意味にだけ使うので、図では群青を使う */
+ --color-highlight:light-dark(var(--p-indigo-500),var(--p-indigo-300));
  --color-overlay:#000000a6;
  --color-shadow:#0000001a;
  --color-scrim-light:#ffffff26;
@@ -136,6 +137,21 @@ a:focus-visible,button:focus-visible{outline:var(--focus-ring);outline-offset:2p
 .relay li.ok{text-decoration:line-through;color:var(--hero-fg-muted)}.relay li.now{background:var(--hero-fg);color:var(--hero-bg)}
 .relay .rgo{display:flex;align-items:center;justify-content:center;min-height:var(--btn-min-h);margin-top:var(--space-1);border-radius:var(--btn-radius);background:var(--color-on-accent);color:var(--color-accent);font-weight:var(--fw-bold);font-size:var(--fs-base);text-decoration:none}
 .relay.rest{background:var(--color-surface);color:var(--color-text)}.relay.rest p{color:var(--color-text-muted)}
+/* はじめての人：どのコースから始めるか */
+.picks{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+.picks button{min-height:40px;padding:0 var(--space-3);border-radius:var(--radius-pill);background:var(--color-scrim-light);font-size:var(--fs-s);font-weight:var(--fw-medium)}
+.picks button[aria-pressed=true]{background:var(--hero-fg);color:var(--hero-bg)}
+.relay .rmore{min-height:var(--btn-min-h);border-radius:var(--btn-radius);background:var(--color-accent-soft);color:var(--color-text-accent);font-weight:var(--fw-bold)}
+/* 全テーマの記録 */
+.sum{background:var(--color-surface);border-radius:var(--radius-l);padding:var(--space-4) var(--space-5) var(--space-5)}
+.sum dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-3);margin:0 0 var(--space-4)}
+.sum dt{font-size:var(--fs-xs);color:var(--color-text-muted);line-height:1.4}.sum dd{margin:0;font-size:var(--fs-2xl);font-weight:var(--fw-bold);font-variant-numeric:tabular-nums;line-height:1.3}
+.sum div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.sum svg{display:block;width:100%;height:auto}.sum p{margin:var(--space-2) 0 0;font-size:var(--fs-s);color:var(--color-text-muted)}
+/* テーマの検索 */
+.find{width:100%;min-height:44px;padding:0 var(--space-4);border:0;border-radius:var(--radius-m);background:var(--color-surface-sunken);color:var(--color-text);font:inherit;font-size:var(--fs-base)}
+.find::placeholder{color:var(--color-text-muted)}.find:focus-visible{outline:var(--focus-ring);outline-offset:2px}
 /* テーマの一覧（コースごとのグループ） */
 section.block{padding-top:var(--section-gap)}
 .block>h2{font-size:var(--fs-xl);margin-bottom:var(--space-2)}
@@ -172,7 +188,8 @@ footer{padding:var(--space-10) var(--page-pad) calc(var(--space-12) + env(safe-a
 </header>
 <main class="wrap">
 <div class="relay" id="relay"></div>
-<section class="block"><h2>テーマ</h2><div id="rooms"></div>
+<section class="block" id="sumS" hidden><h2>これまでの記録</h2><div class="sum" id="sum"></div></section>
+<section class="block"><h2>テーマ</h2><input id="find" class="find" type="search" placeholder="テーマを探す" aria-label="テーマを探す"><div id="rooms"></div>
 <p class="note">テーマごとの「今日のクエスト」は15問・約5分。じっくりやる日は、テーマを選んで進めましょう。</p></section>
 <section class="block"><h2>しくみ</h2><div class="how">
 <div><span class="hi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><span><b>1日15問、毎日すこしずつ</b><p>まとめてやるより、日を分けたほうが記憶に残ります。25分続けたら休憩をおすすめします。</p></span></div>
@@ -256,17 +273,20 @@ const DATA={"courses":[{"id":"ai","name":"AI時代を読む","order":10,"subject
 const TODAY=()=>{const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function read(key){let d=null;try{d=JSON.parse(localStorage.getItem(key))}catch(e){}if(!d)return null;const t=TODAY();
- return{lv:Math.floor(Math.sqrt((d.xp||0)/40))+1,due:Object.values(d.cards||{}).filter(c=>c&&c.due<=t).length,done:!!(d.daily||{})[t],today:((d.log||{})[t]||{}).n||0,log:d.log||{},total:d.total||0}}
+ return{lv:Math.floor(Math.sqrt((d.xp||0)/40))+1,due:Object.values(d.cards||{}).filter(c=>c&&!c.x&&c.due<=t).length,tom:Object.values(d.cards||{}).filter(c=>c&&!c.x&&c.due===t+1).length,kept:Object.values(d.cards||{}).filter(c=>c&&!c.x&&c.b>=4).length,rv:d.rv||{},done:!!(d.daily||{})[t],today:((d.log||{})[t]||{}).n||0,log:d.log||{},total:d.total||0}}
 const t=TODAY(),live=DATA.courses.filter(c=>c.subjects.length);const all=live.flatMap(c=>c.subjects.map(s=>({...s,course:c,st:read(s.key)})));
 const last=c=>Math.max(0,...all.filter(s=>s.course===c&&s.st).flatMap(s=>Object.keys(s.st.log).map(Number)));
 // 古いキー（dopa-）からの引き継ぎ。dopa- は子ども向けドパシンと同じ名前で、同じサイトだとぶつかるため otona- に変えた
 try{for(const[o,n]of[['dopa-relay','otona-relay'],['dopa-course','otona-course']]){const v=localStorage.getItem(o);if(v!=null&&localStorage.getItem(n)==null&&(n!=='otona-course'||live.some(c=>c.id===v)))localStorage.setItem(n,v)}}catch(e){}
 let cur=(()=>{let id=null;try{id=localStorage.getItem('otona-course')}catch(e){}const c=live.find(x=>x.id===id);if(c)return c;const act=[...live].sort((a,b)=>last(b)-last(a))[0];return last(act)>0?act:live[0]})();
 const CHEV='<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
-function render(){
- document.getElementById('rooms').innerHTML=live.map(c=>`<h3 class="grp">${esc(c.name)}</h3><div class="list">${all.filter(s=>s.course===c).map(s=>{const st=s.st;
-  const chip=!st?'':st.done?'<span class="st done">✓ 今日済</span>':st.due?`<span class="st due">復習 ${st.due}</span>`:'';
-  return`<a class="room" href="${s.course.id}/${s.id}.html"><span class="rt"><b>${esc(s.name)}</b><small>${st?`Lv.${st.lv} ・ 今日 ${st.today} 問 ・ 合計 ${st.total} 問`:esc(s.tagline.replace(/^[^：]*『[^』]*』[^：]*：/,'').replace(/（.*?）/g,''))}</small></span>${chip}${CHEV}</a>`}).join('')}</div>`).join('')}
+const row=s=>{const st=s.st,chip=!st?'':st.done?'<span class="st done">✓ 今日済</span>':st.due?`<span class="st due">復習 ${st.due}</span>`:'';
+ return`<a class="room" href="${s.course.id}/${s.id}.html"><span class="rt"><b>${esc(s.name)}</b><small>${st?`Lv.${st.lv} ・ 今日 ${st.today} 問 ・ 合計 ${st.total} 問`:esc(s.tagline.replace(/^[^：]*『[^』]*』[^：]*：/,'').replace(/（.*?）/g,''))}</small></span>${chip}${CHEV}</a>`};
+// 始めたテーマは復習の多い順に一番上へ。残りはコースごとに並べる。検索中はすべてから探す
+function render(){const v=document.getElementById('find').value.normalize('NFKC').trim().toLowerCase(),hit=s=>!v||`${s.name} ${s.tagline} ${s.course.name}`.normalize('NFKC').toLowerCase().includes(v);
+ const mine=all.filter(s=>s.st&&s.st.total),grp=[['取り組み中',mine.filter(hit).sort((a,b)=>b.st.due-a.st.due)],...live.map(c=>[c.name,all.filter(s=>s.course===c&&!mine.includes(s)&&hit(s))])].filter(g=>g[1].length);
+ document.getElementById('rooms').innerHTML=grp.length?grp.map(([n,ss])=>`<h3 class="grp">${esc(n)}</h3><div class="list">${ss.map(row).join('')}</div>`).join(''):'<p class="note">見つかりませんでした。別の言葉で探してみてください。</p>'}
+document.getElementById('find').oninput=render;
 const subs=all;
 // 連続日数（どの教科でも、その日に1問でも解けば1日）と今日の合計
 const days=new Set();let today=0;for(const s of subs)if(s.st){for(const d of Object.keys(s.st.log))days.add(+d);today+=s.st.today}
@@ -274,6 +294,12 @@ let streak=0,d=days.has(t)?t:t-1;while(days.has(d)){streak++;d--}
 const FL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-6 1-9z" fill="var(--color-streak)"/></svg>';
 document.getElementById('stats').innerHTML=`<span>${FL}<b>${streak}</b>日連続</span><span>今日 <b>${today}</b> 問</span>`;
 render();
+// ---------- 全テーマの記録：定着率・1週間以上覚えている問題・明日の復習と、12週間のカレンダー ----------
+{const on=all.filter(s=>s.st&&s.st.total);if(on.length){const n={};let rc=0,rn=0;for(const s of on){for(const[d,l]of Object.entries(s.st.log))n[d]=(n[d]||0)+(l.n||0);for(const[d,x]of Object.entries(s.st.rv))if(+d>t-14){rc+=x.c;rn+=x.n}}
+ const add=k=>on.reduce((a,s)=>a+s.st[k],0),dow=(new Date(t*864e5).getUTCDay()+6)%7,s0=t-dow-77;let g='';
+ for(let d=s0;d<=t;d++){const i=d-s0,q=n[d]||0;g+=`<rect x="${Math.floor(i/7)*24}" y="${i%7*14}" width="21" height="11" rx="3" fill="${q?'var(--color-text-accent)':'var(--color-surface-sunken)'}" fill-opacity="${q?(.35+.65*Math.min(1,q/30)).toFixed(2):1}"><title>${new Date(d*864e5).getUTCMonth()+1}/${new Date(d*864e5).getUTCDate()}：${q}問</title></rect>`}
+ document.getElementById('sum').innerHTML=`<dl><div><dt>定着率（14日）</dt><dd>${rn?Math.round(rc/rn*100)+'%':'—'}</dd></div><div><dt>1週間以上覚えている問題</dt><dd>${add('kept')}</dd></div><div><dt>明日の復習</dt><dd>${add('tom')}</dd></div></dl><svg viewBox="0 0 285 95" role="img" aria-label="この12週間の学習カレンダー">${g}</svg><p>この12週間（縦は月曜から日曜）</p>`;
+ document.getElementById('sumS').hidden=false}}
 // ---------- 今日の5分：テーマをまたいで、復習がたまっているところから合計15問 ----------
 // 始めたテーマのうち「今日まだ」で復習の多い順に最大3つ。まだ何も始めていなければ、いま選んでいるコースの最初から
 const RKEY='otona-relay',RTOTAL=15;
@@ -284,14 +310,20 @@ function rPlan(){const started=all.filter(s=>s.st),pri=s=>(s.st.done?0:1000)+s.s
  if(!pick.length)return null;
  const k=pick.length,base=Math.floor(RTOTAL/k);
  return{d:t,i:0,steps:pick.map((s,j)=>({key:s.key,href:`${s.course.id}/${s.id}.html`,name:s.name,n:base+(j<RTOTAL%k?1:0)}))}}
-function relayRender(){const el=document.getElementById('relay'),r=rGet(),fin=r&&r.i>=r.steps.length,plan=r&&!fin?r:rPlan();
+function relayRender(){const el=document.getElementById('relay'),r=rGet(),fin=r&&r.i>=r.steps.length,plan=r&&!fin?r:rPlan(),keep=p=>{try{localStorage.setItem(RKEY,JSON.stringify(p))}catch(e){}};
  el.classList.toggle('rest',!!fin||!plan);
- if(fin){el.innerHTML=`<h2>今日の5分は完了</h2><p>${r.steps.map(s=>esc(s.name)).join('・')}。続けるなら、下のテーマから選んでください。</p>`;return}
+ if(fin){el.innerHTML=`<h2>今日の5分は完了</h2><p>${r.steps.map(s=>esc(s.name)).join('・')}。${plan?'':'続けるなら、下のテーマから選んでください。'}</p>${plan?`<button class="rmore" id="rmore">もう5分（${plan.steps.map(s=>esc(s.name)).join('・')}）</button>`:''}`;
+  if(plan)document.getElementById('rmore').onclick=()=>{keep(plan);location.href=plan.steps[0].href+'?relay=1'};return}
  if(!plan){el.innerHTML=`<h2>今日の5分</h2><p>どのテーマも今日の分は済んでいます。</p>`;return}
- const go=r?r.steps[r.i]:plan.steps[0];
- el.innerHTML=`<h2>今日の5分</h2><p>${RTOTAL}問・忘れかけた問題から順に</p><ol>${plan.steps.map((s,j)=>`<li class="${r&&j<r.i?'ok':r&&j===r.i?'now':''}">${esc(s.name)} ${s.n}問</li>`).join('')}</ol><a class="rgo" id="rgo" href="${go.href}?relay=1">${r&&r.i>0?`続きから（${r.i+1} / ${r.steps.length}）`:'始める'}</a>`;
- document.getElementById('rgo').onclick=()=>{if(!r)try{localStorage.setItem(RKEY,JSON.stringify(plan))}catch(e){}}}
+ const go=r?r.steps[r.i]:plan.steps[0],newbie=!r&&!all.some(s=>s.st);
+ el.innerHTML=`<h2>今日の5分</h2><p>${newbie?`気になる分野を選ぶと、3つのテーマから${RTOTAL}問出します。`:`${RTOTAL}問・忘れかけた問題から順に`}</p>${newbie?`<div class="picks" role="group" aria-label="分野">${live.map(c=>`<button data-c="${c.id}" aria-pressed="${c===cur}">${esc(c.name)}</button>`).join('')}</div>`:''}<ol>${plan.steps.map((s,j)=>`<li class="${r&&j<r.i?'ok':r&&j===r.i?'now':''}">${esc(s.name)} ${s.n}問</li>`).join('')}</ol><a class="rgo" id="rgo" href="${go.href}?relay=1">${r&&r.i>0?`続きから（${r.i+1} / ${r.steps.length}）`:'始める'}</a>`;
+ el.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{cur=live.find(c=>c.id===b.dataset.c);try{localStorage.setItem('otona-course',cur.id)}catch(e){}relayRender();el.querySelector(`[data-c="${cur.id}"]`).focus()});
+ document.getElementById('rgo').onclick=()=>{if(!r)keep(plan)}}
 relayRender();
+// ほかのページから「戻る」で帰ってきたとき、古い数字のままにしない
+addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+// オフライン用：始めたテーマと今日の5分のテーマを端末に保存しておく
+if(/^https?:$/.test(location.protocol)&&window.top===window&&'serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(w=>{const p=rGet()||rPlan();w.active.postMessage({keep:[...new Set([...all.filter(s=>s.st&&s.st.total).map(s=>`${s.course.id}/${s.id}.html`),...(p?p.steps.map(s=>s.href):[])])]})}).catch(()=>{});
 }
 </script>
 </body></html>

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>おとなのドパシン {{SUBJECT}} {{COURSE_SHORT}}</title>
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)"><meta name="apple-mobile-web-app-title" content="{{SUBJECT}}"><link rel="icon" type="image/png" href="../favicon-32.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png?v=3">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)"><meta name="apple-mobile-web-app-title" content="{{SUBJECT}}"><link rel="manifest" href="../manifest.webmanifest"><link rel="icon" type="image/png" href="../favicon-32.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png?v=3">
 <style>
 :root{--subject-bg:{{BG}};--math-size:{{MATH_SIZE}}}
 {{STYLE}}</style></head><body>
@@ -73,8 +73,9 @@
 
 <section id="voiceS" class="scr"><div class="wrap">
 <div class="top"><h1 class="wname">設定</h1><button id="back4" class="mini" hidden>戻る</button></div>
-<div class="st"><h2>音</h2><button id="snd2" class="ghost wide"></button><p class="note">効果音と英語の読み上げをまとめてオン・オフします。</p></div>
+<div class="st"><h2>音</h2><button id="snd2" class="ghost wide"></button><p class="note">効果音をオン・オフします。音・やさしめモード・約束の時間の設定は、全テーマで共通です。</p></div>
 <div id="vB"></div>
+<div class="st" id="autoSet"></div>
 <div class="st" id="easySet"></div>
 <div class="st" id="whenSet"></div>
 <div class="st" id="bakSet"></div>

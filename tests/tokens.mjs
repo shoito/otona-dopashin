@@ -20,7 +20,7 @@ for (const f of files) {
   if (hits.length) errors.push(`${f}: 直接の色コードが ${hits.length} か所（${[...new Set(hits)].slice(0, 5).join(' ')}）。tokens.css のトークンを使う`);
 }
 // 2. 使っている var(--…) が定義されているか
-const LOCAL = new Set(['--x', '--y', '--d', '--math-size', '--subject-bg']);
+const LOCAL = new Set(['--x', '--y', '--d', '--math-size', '--subject-bg', '--sheet-h']);
 for (const f of files) {
   for (const m of read(f).matchAll(/var\((--[a-z0-9-]+)/g)) if (!defs[m[1]] && !LOCAL.has(m[1])) { errors.push(`${f}: 未定義のトークン ${m[1]}`); break; }
 }

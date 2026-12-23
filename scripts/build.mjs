@@ -12,5 +12,5 @@ for (const c of courses()) {
   }
 }
 writeFileSync(join(out, 'index.html'), buildPortal());
-for (const f of ['apple-touch-icon.png', 'icon-512.png', 'favicon-32.png']) copyFileSync(join(ROOT, 'site', f), join(out, f));
+for (const f of ['apple-touch-icon.png', 'icon-512.png', 'favicon-32.png', 'manifest.webmanifest', 'sw.js']) copyFileSync(join(ROOT, 'site', f), join(out, f));
 console.log('dist/index.html');

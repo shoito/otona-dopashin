@@ -21,7 +21,7 @@ function hBack(){
  if(hOpen('#shortS')){shClose();return}
  if(hOpen('#lesson')){closeLesson(false);return}
  const top=HS.st[HS.st.length-1];if(top==='home')return;
- if(top==='play'&&run&&!run.done){let y=true;try{y=confirm('クエストをやめる？\n（ここまでの記録は残るよ）')}catch(e){}if(!y)return;hQuitRun()}
+ if(top==='play'&&run&&!run.done){let y=true;try{y=confirm('クエストをやめる？\n（ここまでの記録は残ります。続きはあとで解けます）')}catch(e){}if(!y)return;hQuitRun()}
  HS.st.pop();if(HREN[top])HS.fwd.push(top);const prev=HS.st[HS.st.length-1];(HREN[prev]||(()=>show(prev)))()}
 addEventListener('popstate',e=>{if(!HS.ok)return;if(HS.skip){HS.skip--;return}
  const n=(e.state&&e.state.dopa)||0;

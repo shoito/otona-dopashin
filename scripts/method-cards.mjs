@@ -89,15 +89,15 @@ const CARDS = [
   { id: 'relearn', cat: 'mem', title: '成功するまで再学習', sub: '', what: ['正解できるまで解き直し、', '日を変えてくり返す'], dopa: ['まちがえた問題は少しあとで', 'もう一度、翌日以降も'], src: 'Rawson & Dunlosky 2011, 2022' },
   { id: 'interleave', cat: 'mem', title: 'インターリーブ', sub: '交互練習', what: ['単元をまぜて解くと、', '解き方を選ぶ力がつく'], dopa: ['今日のクエストと今日の5分は', '単元やテーマをまぜて出す'], src: 'Rohrer ら 2020' },
   { id: 'produce', cat: 'mem', title: '自分で書く', sub: '再生', what: ['選ぶより、自分で書いて', '答えるほうが覚える'], dopa: ['覚えてきた短い用語は', '選択肢を消して入力'], src: 'Kang ら 2007・Butler & Roediger 2007' },
-  { id: 'feedback', cat: 'err', title: 'すぐに正す', sub: '即時フィードバック', what: ['まちがいはその場で', '正しい答えにおきかえる'], dopa: ['正解と図と解説を', 'その場で表示'], src: 'Butler & Roediger 2008' },
-  { id: 'errex', cat: 'err', title: 'まちがいから学ぶ', sub: '', what: ['なぜちがうのかがわかると', '同じミスをしにくい'], dopa: ['解説で誤答のまちがいも説明、', '専門用語は「用語メモ」'], src: 'Metcalfe 2017' },
+  { id: 'feedback', cat: 'err', title: 'すぐに正す', sub: '即時フィードバック', what: ['まちがいはその場で', '正しい答えにおきかえる'], dopa: ['正解しても間違えても、', '理由をその場で表示'], src: 'Butler & Roediger 2008・Butler ら 2008' },
+  { id: 'errex', cat: 'err', title: 'まちがいから学ぶ', sub: '', what: ['なぜちがうのかがわかると', '同じミスをしにくい'], dopa: ['選んだ誤答のどこがちがうかを', '最初に表示'], src: 'Metcalfe 2017' },
   { id: 'hyper', cat: 'err', title: '自信ありのミス', sub: 'ハイパーコレクション', what: ['自信があったのに外すと、', '正解が強く記憶に残る'], dopa: ['答える前に「自信は？」、', '自信ありのミスは翌日も'], src: 'Butterfield & Metcalfe 2001' },
   { id: 'dual', cat: 'und', title: 'ことばと図', sub: '二重符号化', what: ['説明と図をいっしょに', '見るとわかりやすい'], dopa: ['全単元に図、', '図を見て答える問題'], src: 'Mayer 2009' },
   { id: 'fading', cat: 'und', title: '例題から学ぶ', sub: '例題効果', what: ['はじめは解き方の手本を', '見てから解く'], dopa: ['単元ごとの30秒レッスン', '（要点・例題・図）'], src: 'Sweller & Cooper 1985・Atkinson ら 2000' },
   { id: 'difficulty', cat: 'mot', title: 'ちょうどいい難しさ', sub: '望ましい困難', what: ['少し手ごたえがあるほうが', '記憶に残る'], dopa: ['正答率に合わせて', '新しい問題と復習の量を調整'], src: 'Bjork & Bjork 2011・Wilson ら 2019' },
   { id: 'utility', cat: 'mot', title: '何に使えるか', sub: '有用性の気づき', what: ['仕事や暮らしとのつながりに', '気づくとやる気が続く'], dopa: ['ワールドごとの', '「どこで使う？」'], src: 'Hulleman & Harackiewicz 2009' },
   { id: 'plan', cat: 'mot', title: 'いつやるか決める', sub: '実行意図', what: ['「いつ・どこで」を先に', '決めると実行しやすい'], dopa: ['「いつやる？」の約束'], src: 'Gollwitzer & Sheeran 2006' },
-  { id: 'growth', cat: 'mot', title: 'のびると知る', sub: 'グロースマインドセット', what: ['能力は練習でのびる、と', '知ると挑戦しやすい'], dopa: ['まちがえたときの', 'ひとこと'], src: 'Yeager ら 2019・Sisk ら 2018（効果は小さめ）' },
+  { id: 'growth', cat: 'mot', title: 'のびると知る', sub: 'グロースマインドセット', what: ['能力は練習でのびる、と', '知ると挑戦しやすい'], dopa: ['間違いのあった日の', '終わりのひとこと'], src: 'Yeager ら 2019・Sisk ら 2018（効果は小さめ）' },
   { id: 'game', cat: 'mot', title: 'ゲームのしかけ', sub: 'ゲーミフィケーション', what: ['レベルや達成の記録で', '続けやすくなる'], dopa: ['レベルと称号、連続日数、', 'ミッション、まとめ問題'], src: 'Sailer & Homner 2020（効果は小〜中）' },
 ];
 
