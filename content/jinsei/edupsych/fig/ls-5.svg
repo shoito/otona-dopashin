@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 280" role="img" aria-label="間隔反復の8つの箱と、正解・不正解での移動" font-size="13"><style>svg{color:#1d1d1f;background:#fff;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;--color-bg:#f5f5f7;--color-surface:#fff;--color-surface-sunken:#ececf0;--color-text:#1d1d1f;--color-text-muted:#636369;--color-border:#e2e2e7;--color-highlight:#2b50d8;--color-world:#3e63dd}</style>
+<defs>
+<marker id="spA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 10,5 0,10Z" style="fill:var(--color-text)"/></marker>
+<marker id="spB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 10,5 0,10Z" style="fill:var(--color-highlight)"/></marker>
+</defs>
+<g style="fill:var(--color-surface-sunken);stroke:var(--color-border)">
+<rect x="12" y="120" width="62" height="56" rx="8"/><rect x="84" y="120" width="62" height="56" rx="8"/><rect x="156" y="120" width="62" height="56" rx="8"/><rect x="228" y="120" width="62" height="56" rx="8"/><rect x="300" y="120" width="62" height="56" rx="8"/><rect x="372" y="120" width="62" height="56" rx="8"/><rect x="444" y="120" width="62" height="56" rx="8"/><rect x="516" y="120" width="62" height="56" rx="8"/>
+</g>
+<g style="fill:none;stroke:var(--color-text);stroke-width:2;marker-end:url(#spA)"><path d="M187,118 Q223,86 257,116"/><path d="M331,118 Q403,48 473,116"/></g>
+<path d="M403,178 Q223,272 45,180" style="fill:none;stroke:var(--color-highlight);stroke-width:2.5;marker-end:url(#spB)"/>
+<g text-anchor="middle">
+<g style="fill:var(--color-text-muted)"><text x="43" y="142">箱1</text><text x="115" y="142">箱2</text><text x="187" y="142">箱3</text><text x="259" y="142">箱4</text><text x="331" y="142">箱5</text><text x="403" y="142">箱6</text><text x="475" y="142">箱7</text><text x="547" y="142">箱8</text></g>
+<g font-size="14" font-weight="700"><text x="43" y="164">1日</text><text x="115" y="164">2日</text><text x="187" y="164">4日</text><text x="259" y="164">7日</text><text x="331" y="164">14日</text><text x="403" y="164">30日</text><text x="475" y="164">60日</text><text x="547" y="164">120日</text></g>
+<text x="223" y="80">正解 → 1つ右</text>
+<text x="403" y="68">すばやく正解 → 2つ右</text>
+<text x="223" y="262" font-weight="700" style="fill:var(--color-highlight)">まちがい → 箱1に戻る</text>
+</g>
+<text x="12" y="30" style="fill:var(--color-text-muted)">箱の数字＝次の復習までの間隔</text>
+</svg>

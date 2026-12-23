@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" role="img" aria-label="話し合いのダイアモンド。左のテーマから発散し、中央のうめきのゾーンを経て、右の決定へ収束する" font-size="13"><style>svg{color:#1d1d1f;background:#fff;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;--color-bg:#f5f5f7;--color-surface:#fff;--color-surface-sunken:#ececf0;--color-text:#1d1d1f;--color-text-muted:#636369;--color-border:#e2e2e7;--color-highlight:#2b50d8;--color-world:#3e63dd}</style>
+<path d="M40 150 L200 50 L400 50 L560 150 L400 250 L200 250 Z" style="fill:var(--color-surface-sunken);stroke:var(--color-border)"/>
+<line x1="200" y1="50" x2="200" y2="250" style="stroke:var(--color-border)" stroke-dasharray="5 4"/>
+<line x1="400" y1="50" x2="400" y2="250" style="stroke:var(--color-border)" stroke-dasharray="5 4"/>
+<circle cx="40" cy="150" r="5" style="fill:var(--color-text)"/>
+<circle cx="560" cy="150" r="5" style="fill:var(--color-highlight)"/>
+<text x="40" y="135" style="fill:var(--color-text)">テーマ</text>
+<text x="560" y="135" text-anchor="end" font-weight="700" style="fill:var(--color-highlight)">決定</text>
+<text x="125" y="155" text-anchor="middle" font-weight="700" style="fill:var(--color-text)">発散</text>
+<text x="300" y="145" text-anchor="middle" font-weight="700" style="fill:var(--color-highlight)">うめきのゾーン</text>
+<text x="300" y="168" text-anchor="middle" style="fill:var(--color-text)">意見がかみ合わず苦しい</text>
+<text x="475" y="155" text-anchor="middle" font-weight="700" style="fill:var(--color-text)">収束</text>
+<text x="120" y="285" text-anchor="middle" style="fill:var(--color-text)">意見を広げる</text>
+<text x="300" y="285" text-anchor="middle" style="fill:var(--color-text)">互いの前提や理由を理解する</text>
+<text x="480" y="285" text-anchor="middle" style="fill:var(--color-text)">選んで絞る</text>
+<text x="300" y="310" text-anchor="middle" style="fill:var(--color-text)">急いで多数決にすると、真ん中を飛ばしてしまう</text>
+</svg>

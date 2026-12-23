@@ -1,0 +1,81 @@
+[
+  {
+    "id": "ai",
+    "name": "AI時代を読む",
+    "short": "AI",
+    "description": "AIで変わる仕事・しくみ・品質・守り",
+    "themes": [
+      "aichange",
+      "llm",
+      "qa",
+      "design",
+      "security"
+    ]
+  },
+  {
+    "id": "shigoto",
+    "name": "チームと仕事",
+    "short": "仕事",
+    "description": "英語・会議・交渉・プロジェクト・プロダクト・組織・法律",
+    "themes": [
+      "english",
+      "dialogue",
+      "pm",
+      "product",
+      "team",
+      "makerlaw"
+    ]
+  },
+  {
+    "id": "kangaeru",
+    "name": "考える道具",
+    "short": "考える",
+    "description": "判断・数字・問い・経済・学び方",
+    "themes": [
+      "cogsci",
+      "learnsci",
+      "stats",
+      "philosophy",
+      "economics"
+    ]
+  },
+  {
+    "id": "sekai",
+    "name": "世界を読む",
+    "short": "世界",
+    "description": "ニュースの背景・エネルギー",
+    "themes": [
+      "geopolitics",
+      "energy",
+      "history",
+      "religion"
+    ]
+  },
+  {
+    "id": "jinsei",
+    "name": "家族と人生",
+    "short": "人生",
+    "description": "子ども・親・自分のからだと時間",
+    "themes": [
+      "edupsych",
+      "father",
+      "teen",
+      "thanatology",
+      "care",
+      "health"
+    ]
+  },
+  {
+    "id": "kurashi",
+    "name": "暮らしと楽しみ",
+    "short": "暮らし",
+    "description": "お金・旅・科学散歩・芸術",
+    "themes": [
+      "money",
+      "cryptoasset",
+      "travel",
+      "tsukuba",
+      "arts"
+    ]
+  }
+]

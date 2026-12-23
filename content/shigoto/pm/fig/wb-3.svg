@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" role="img" aria-label="作業A、B、C、Dのつながり。A→C→Dが11日でクリティカルパス" font-size="13"><style>svg{color:#1d1d1f;background:#fff;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;--color-bg:#f5f5f7;--color-surface:#fff;--color-surface-sunken:#ececf0;--color-text:#1d1d1f;--color-text-muted:#636369;--color-border:#e2e2e7;--color-highlight:#2b50d8;--color-world:#3e63dd}</style>
+<text x="300" y="28" text-anchor="middle" font-weight="700" style="fill:var(--color-text)">作業のつながりとクリティカルパス</text>
+<line x1="80" y1="160" x2="140" y2="160" style="stroke:var(--color-border);stroke-width:2"/>
+<line x1="230" y1="150" x2="290" y2="95" style="stroke:var(--color-border);stroke-width:2"/>
+<line x1="230" y1="170" x2="290" y2="225" style="stroke:var(--color-highlight);stroke-width:4"/>
+<line x1="380" y1="95" x2="440" y2="150" style="stroke:var(--color-border);stroke-width:2"/>
+<line x1="380" y1="225" x2="440" y2="170" style="stroke:var(--color-highlight);stroke-width:4"/>
+<polygon points="290,225 278,222 284,214" style="fill:var(--color-highlight)"/>
+<polygon points="440,170 428,173 434,181" style="fill:var(--color-highlight)"/>
+<polygon points="290,95 278,98 284,106" style="fill:var(--color-border)"/>
+<polygon points="440,150 428,147 434,139" style="fill:var(--color-border)"/>
+<text x="60" y="165" text-anchor="middle" style="fill:var(--color-text)">開始</text>
+<g style="fill:var(--color-surface-sunken);stroke:var(--color-border)">
+<rect x="140" y="135" width="90" height="50" rx="8"/>
+<rect x="290" y="70" width="90" height="50" rx="8"/>
+<rect x="440" y="135" width="90" height="50" rx="8"/>
+</g>
+<rect x="290" y="200" width="90" height="50" rx="8" style="fill:var(--color-surface-sunken);stroke:var(--color-highlight);stroke-width:3"/>
+<rect x="140" y="135" width="90" height="50" rx="8" style="fill:none;stroke:var(--color-highlight);stroke-width:3"/>
+<rect x="440" y="135" width="90" height="50" rx="8" style="fill:none;stroke:var(--color-highlight);stroke-width:3"/>
+<text x="185" y="165" text-anchor="middle" style="fill:var(--color-text)">A 3日</text>
+<text x="335" y="100" text-anchor="middle" style="fill:var(--color-text)">B 4日</text>
+<text x="335" y="230" text-anchor="middle" style="fill:var(--color-text)">C 6日</text>
+<text x="485" y="165" text-anchor="middle" style="fill:var(--color-text)">D 2日</text>
+<text x="335" y="58" text-anchor="middle" style="fill:var(--color-text)">余裕（フロート）2日</text>
+<text x="300" y="285" text-anchor="middle" style="fill:var(--color-text)">A→B→D：3＋4＋2＝9日</text>
+<text x="300" y="308" text-anchor="middle" font-weight="700" style="fill:var(--color-highlight)">A→C→D：3＋6＋2＝11日（クリティカルパス）</text>
+</svg>

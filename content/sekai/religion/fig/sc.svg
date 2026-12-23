@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 330" role="img" aria-label="キリスト教がカトリック、正教会、プロテスタントに分かれる系統図" font-size="13"><style>svg{color:#1d1d1f;background:#fff;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;--color-bg:#f5f5f7;--color-surface:#fff;--color-surface-sunken:#ececf0;--color-text:#1d1d1f;--color-text-muted:#636369;--color-border:#e2e2e7;--color-highlight:#2b50d8;--color-world:#3e63dd}</style>
+<g style="fill:none;stroke:var(--color-text);stroke-width:2"><path d="M140,165 230,165 M230,95 230,250 M230,95 470,95 M230,250 470,250 M400,95 400,40 470,40"/></g>
+<path d="M20,300 590,300 M78,295 78,305 M230,295 230,305 M400,295 400,305 M530,295 530,305" style="fill:none;stroke:var(--color-text-muted)"/>
+<g style="fill:var(--color-surface-sunken);stroke:var(--color-border)">
+<rect x="16" y="140" width="124" height="50" rx="10"/>
+<rect x="470" y="20" width="120" height="40" rx="8"/>
+<rect x="470" y="75" width="120" height="40" rx="8"/>
+<rect x="470" y="230" width="120" height="40" rx="8"/>
+</g>
+<circle cx="230" cy="165" r="6" style="fill:var(--color-highlight)"/>
+<circle cx="400" cy="95" r="5" style="fill:var(--color-text)"/>
+<g text-anchor="middle" font-size="15" font-weight="700"><text x="78" y="170">キリスト教</text><text x="530" y="45" font-size="14">プロテスタント</text><text x="530" y="100">カトリック</text><text x="530" y="255">正教会</text></g>
+<g text-anchor="middle" style="fill:var(--color-text-muted)"><text x="530" y="132">西・ローマ</text><text x="530" y="287">東・ギリシャなど</text><text x="78" y="320">1世紀</text><text x="230" y="320">1054年</text><text x="400" y="320">1517年</text></g>
+<text x="244" y="170" font-size="14" font-weight="700" style="fill:var(--color-highlight)">1054年 東西教会の分裂</text>
+<text x="390" y="64" text-anchor="end" font-size="14">1517年 宗教改革</text>
+</svg>

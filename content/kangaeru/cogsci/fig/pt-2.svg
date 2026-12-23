@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" role="img" aria-label="プロスペクト理論の価値関数。損の側の曲線のほうが急に下がる" font-size="13"><style>svg{color:#1d1d1f;background:#fff;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;--color-bg:#f5f5f7;--color-surface:#fff;--color-surface-sunken:#ececf0;--color-text:#1d1d1f;--color-text-muted:#636369;--color-border:#e2e2e7;--color-highlight:#2b50d8;--color-world:#3e63dd}</style>
+<rect x="20" y="10" width="560" height="300" rx="8" style="fill:var(--color-surface-sunken);stroke:var(--color-border)"/>
+<line x1="40" y1="160" x2="560" y2="160" style="fill:none;stroke:var(--color-border)"/>
+<line x1="300" y1="25" x2="300" y2="295" style="fill:none;stroke:var(--color-border)"/>
+<path d="M300,160 C340,122 430,100 555,92" style="fill:none;stroke:var(--color-highlight);stroke-width:3"/>
+<path d="M300,160 C275,215 200,262 45,282" style="fill:none;stroke:var(--color-highlight);stroke-width:3"/>
+<circle cx="300" cy="160" r="4" style="fill:var(--color-text)"/>
+<text x="548" y="182" text-anchor="end" style="fill:var(--color-text)">得（利益）</text>
+<text x="52" y="150" style="fill:var(--color-text)">損（損失）</text>
+<text x="308" y="38" style="fill:var(--color-text)">心の価値（うれしさ）</text>
+<text x="308" y="290" style="fill:var(--color-text)">心の価値（つらさ）</text>
+<text x="292" y="178" text-anchor="end" style="fill:var(--color-text)">基準点</text>
+<text x="430" y="80" text-anchor="middle" style="fill:var(--color-text)">ゆるやかに上がる</text>
+<text x="150" y="238" text-anchor="middle" style="fill:var(--color-text)">急に下がる（損失回避）</text>
+</svg>

@@ -1,0 +1,68 @@
+/* ============================================================
+   おとなのドパシン デザイントークン
+   色・余白・角丸・文字は、ここ以外で直接書かない（tests/tokens.test.mjs で確かめる）。考え方は docs/design-tokens.md
+
+   白とグレーの面に、群青1色。群青の濃さは「記憶の濃さ」を表す（--ink-0〜4）。
+   群青は「次にすること」と「記憶の濃さ」だけ、緑と赤は「正解・不正解」だけに使う。
+
+   1. 元の値（--p-）……色の段階  2. 役割（--color- と --ink-）……ライトとダークの値を持つ  3. 寸法……余白・角丸・文字・動き
+   ============================================================ */
+:root{color-scheme:light dark;
+
+/* ---------- 1. 元の値 ---------- */
+ --p-white:#ffffff;--p-black:#000000;
+ --p-gray-50:#f5f5f7;--p-gray-100:#ececf0;--p-gray-200:#e2e2e7;--p-gray-400:#8e8e96;--p-gray-500:#636369;--p-gray-550:#6e6e73;--p-gray-600:#98989f;
+ --p-gray-700:#48484a;--p-gray-750:#38383a;--p-gray-800:#2c2c2e;--p-gray-850:#1c1c1e;--p-gray-900:#1d1d1f;
+ --p-indigo-50:#edf2fe;--p-indigo-100:#dbe2fb;--p-indigo-300:#8da4ff;--p-indigo-500:#2b50d8;--p-indigo-700:#2440b0;--p-indigo-900:#182449;
+ --p-green-50:#e6f6eb;--p-green-300:#4cc38a;--p-green-700:#18794e;--p-green-900:#10291c;
+ --p-red-50:#feebec;--p-red-300:#ff9592;--p-red-700:#b42a2e;--p-red-900:#3b1219;
+ --p-amber-400:#f2a93b;--p-amber-700:#8a5a00;/* 図の塗り */
+ --p-world-1:#3e63dd;--p-world-2:#0b7f73;--p-world-3:#c2540a;--p-world-4:#8a4fc4;--p-world-5:#8a6a00;--p-world-6:#c4325f;/* 図の系列を見分ける色 */
+
+/* ---------- 2. 役割 ---------- */
+ --color-bg:light-dark(var(--p-gray-50),var(--p-black));
+ --color-surface:light-dark(var(--p-white),var(--p-gray-850));
+ --color-surface-sunken:light-dark(var(--p-gray-100),var(--p-gray-800));
+ --color-text:light-dark(var(--p-gray-900),var(--p-gray-50));
+ --color-text-muted:light-dark(var(--p-gray-500),var(--p-gray-600));
+ --color-selected:light-dark(var(--p-white),var(--p-gray-700));/* 切りかえの、選ばれているほう */
+ --color-border:light-dark(var(--p-gray-200),var(--p-gray-750));
+ --color-border-strong:light-dark(var(--p-gray-400),var(--p-gray-550));
+ --color-accent:var(--p-indigo-500);
+ --color-accent-press:var(--p-indigo-700);
+ --color-accent-soft:light-dark(var(--p-indigo-50),var(--p-indigo-900));
+ --color-text-accent:light-dark(var(--p-indigo-500),var(--p-indigo-300));
+ --color-on-accent:var(--p-white);
+ --color-on-accent-muted:var(--p-indigo-100);
+ /* 群青の面の上に置く「記憶の濃さ」（白の濃さで表す） */
+ --on-ink-0:#ffffff4d;--on-ink-1:#ffffff66;--on-ink-2:#ffffff99;--on-ink-3:#ffffffcc;--on-ink-4:var(--p-white);
+ --color-ok-soft:light-dark(var(--p-green-50),var(--p-green-900));
+ --color-text-ok:light-dark(var(--p-green-700),var(--p-green-300));
+ --color-ng-soft:light-dark(var(--p-red-50),var(--p-red-900));
+ --color-text-ng:light-dark(var(--p-red-700),var(--p-red-300));
+ --color-highlight:var(--color-text-accent);/* 図の強調 */
+ --color-world:var(--p-world-1);/* 図の系列の1番目 */
+ --color-glass:light-dark(#f5f5f7e0,#000000d0);
+ --color-overlay:#00000073;
+ /* 記憶の濃さ：0:まだ 1:覚えはじめ 2:なじんできた 3:覚えた 4:しっかり覚えた。隣の段と見分けられる差があることを tests/tokens.test.mjs で確かめる */
+ --ink-0:var(--color-border);
+ --ink-1:light-dark(#98acf4,#3f59bb);--ink-2:light-dark(#6d88ee,#6480ea);--ink-3:light-dark(#4262de,#94a9ff);--ink-4:light-dark(#1e38a2,#ccd7ff);
+
+/* ---------- 3. 寸法 ---------- */
+ --space-px:1px;--space-half:2px;--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;--space-10:40px;--space-12:48px;--space-16:64px;
+ --radius-cell:2px;--radius-xs:4px;--radius-s:8px;--radius-m:12px;--radius-l:18px;--radius-xl:26px;--radius-pill:999px;
+ /* 文字の大きさは rem。「設定」の文字の大きさと、ブラウザー側の設定の両方が効く */
+ --fs-fig:11px;/* 図の中 */--fs-2xs:.6875rem;--fs-xs:.75rem;--fs-s:.8125rem;--fs-m:.9375rem;--fs-base:1.0625rem;--fs-l:1.25rem;--fs-xl:1.5rem;--fs-2xl:1.875rem;
+ --lh-tight:1.35;--lh-ui:1.5;--lh-read:1.85;
+ --fw-regular:400;--fw-medium:600;--fw-bold:700;
+ /* 端末の標準の書体。読みこみ待ちがなく、オフラインでも同じ見た目になる */
+ --font:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI",Meiryo,system-ui,sans-serif;
+ --font-en:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Inter,Roboto,Arial,sans-serif;
+ --dur:.18s;--dur-slow:.42s;--ease:cubic-bezier(.2,.8,.2,1);
+ --tap:48px;/* 押すところの最小の高さ */
+ --col:640px;--col-wide:1040px;
+}
+:root[data-look=light]{color-scheme:light}
+:root[data-look=dark]{color-scheme:dark}
+:root[data-size="1"]{font-size:112.5%}
+:root[data-size="2"]{font-size:125%}

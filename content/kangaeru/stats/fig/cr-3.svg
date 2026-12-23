@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" role="img" aria-label="腎臓結石の治療AとBの成功率。石の大きさ別ではAが高く、全体ではBが高い" font-size="13"><style>svg{color:#1d1d1f;background:#fff;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;--color-bg:#f5f5f7;--color-surface:#fff;--color-surface-sunken:#ececf0;--color-text:#1d1d1f;--color-text-muted:#636369;--color-border:#e2e2e7;--color-highlight:#2b50d8;--color-world:#3e63dd}</style>
+<g style="fill:var(--color-text)">
+<text x="20" y="62">小さい石</text><text x="20" y="152">大きい石</text><text x="20" y="242" font-weight="700">全体</text>
+</g>
+<g style="fill:var(--color-highlight)">
+<rect x="120" y="40" width="279" height="20"/><rect x="120" y="130" width="219" height="20"/><rect x="120" y="220" width="234" height="20"/>
+</g>
+<g style="fill:var(--color-surface-sunken);stroke:var(--color-border)">
+<rect x="120" y="64" width="261" height="20"/><rect x="120" y="154" width="207" height="20"/><rect x="120" y="244" width="249" height="20"/>
+</g>
+<g style="fill:var(--color-text)">
+<text x="407" y="55">A 93%（81÷87）</text><text x="389" y="79">B 87%（234÷270）</text>
+<text x="347" y="145">A 73%（192÷263）</text><text x="335" y="169">B 69%（55÷80）</text>
+<text x="362" y="235">A 78%（273÷350）</text><text x="377" y="259">B 83%（289÷350）</text>
+<text x="20" y="298">Aは大きい石の患者が263人、Bは80人。難しい患者の多いAが、全体では低く見える。</text>
+</g>
+</svg>

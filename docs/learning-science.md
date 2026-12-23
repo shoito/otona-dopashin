@@ -1,194 +1,146 @@
-# おとなのドパシンの学習のしくみと科学的根拠
+# 学び方のしくみと根拠
 
-おとなのドパシンは、忙しい大人が1日数分でも「続けた時間がちゃんと記憶に残る」ことをねらった学び直しのドリルです。しくみは中学生向けの[ドパシン](https://github.com/shoito/dopashin)と同じ研究にもとづいていますが、大人向けに機能をしぼっています。
-このページでは、使っている学習法をカードで紹介し、そのあとで各しくみがどの研究にもとづいているかを対応表にまとめています。
+おとなのドパシンは、忙しい大人が1日5分でも「学んだことが、必要なときに思い出せる」ようにするためのアプリです。このページでは、アプリのしくみ1つずつについて、どの研究にもとづいているか、どこまで確かで、どこからは確かでないかをまとめます。
 
-> 正直な前提：どの方法も「これだけで成績が何倍」という魔法ではありません。
-> 下の研究で効果が大きいのは **想起練習（自分で思い出す）** と **間隔をあけた復習** の2つで、
-> このアプリはこの2つを毎日の中心にすえ、ほかの方法を重ねています。
+> 効果がはっきり大きいのは **自分で思い出す** ことと **間をあける** ことの2つです。このアプリはこの2つを毎日の中心に置き、ほかは支えとして使っています。
 
-## ひと目でわかる学習法
+## 1回の流れ
 
-<!-- カードは scripts/method-cards.mjs で作る（文言を直したら node scripts/method-cards.mjs。アプリの「学び方の根拠」にも同じカードが出る） -->
+1. **復習**：忘れかけた問題から始める
+2. **新しい単元**：図と3つの要点を読む → すぐ問題を解く
+3. **残りの復習**：ちがうテーマをはさむ
+4. **まちがえた問題**：ほかの問題をはさんで、もう一度
+5. **まとめ**：今日学んだ要点と、まちがえた問題、次の復習の日
 
-使っている学習法を15枚のカードにしました。「効果大」の2つ（想起練習・間隔反復）が毎日の中心で、ほかの13はそれを支えるしかけです。同じカードは、アプリの「学び方の根拠」でも1枚ずつめくって見られます。研究との細かい対応は下の[対応表](#対応表)、効果の大きさや注意点は[限界と注意](#限界と注意)にあります。
+## 使っている学習法
 
+アプリの「学び方のしくみと根拠」に出しているカードです。中身は [scripts/method-cards.mjs](../scripts/method-cards.mjs) にあります。
+
+<!-- cards -->
 **記憶に残す**
 
-<p>
-<img src="img/methods/recall.svg" width="300" alt="想起練習（テスト効果）：見直すより、自分で思い出すほうが残る。このアプリでは、すべてを「問題に答える」形で練習する">
-<img src="img/methods/spaced.svg" width="300" alt="間隔反復（分散学習）：忘れかけた頃にもう一度思い出す。このアプリでは、今日のクエストがちょうどいい日に出し直す">
-<img src="img/methods/relearn.svg" width="300" alt="成功するまで再学習：正解できるまで解き直し、日を変えてくり返す。このアプリでは、まちがえた問題は少しあとでもう一度、翌日以降も">
-<img src="img/methods/interleave.svg" width="300" alt="インターリーブ（交互練習）：単元をまぜて解くと、解き方を選ぶ力がつく。このアプリでは、今日のクエストと今日の5分は単元やテーマをまぜて出す">
-<img src="img/methods/produce.svg" width="300" alt="自分で書く（再生）：選ぶより、自分で書いて答えるほうが覚える。このアプリでは、覚えてきた短い用語は選択肢を消して入力">
-</p>
+<img src="img/methods/recall.svg" width="260" alt="想起練習（テスト効果）：読み返すより、自分で思い出すほうが残る。このアプリでは、すべてを「問題に答える」形で練習する。根拠：Dunlosky ら 2013">
+<img src="img/methods/spaced.svg" width="260" alt="間隔反復（分散学習）：忘れかけたころにもう一度思い出す。このアプリでは、問題ごとに、忘れかける日を計算して出し直す。根拠：Cepeda ら 2006・Latimier ら 2021">
+<img src="img/methods/relearn.svg" width="260" alt="成功するまで再学習（くり返しの習得）：正解できるまで解き直し、日を変えてくり返す。このアプリでは、まちがえた問題は少しあとでもう一度、次の日にも出す。根拠：Rawson と Dunlosky 2011, 2022">
+<img src="img/methods/voice.svg" width="260" alt="声に出して思い出す（選択肢なしの練習）：頭の中で答えるより、声に出すほうが少し残りやすい。このアプリでは、覚えてきたら選択肢を消し、小さく声に出して答える。根拠：Yu ら 2025">
 
-**間違いから学ぶ**
+**まちがいを生かす**
 
-<p>
-<img src="img/methods/feedback.svg" width="300" alt="すぐに正す（即時フィードバック）：まちがいはその場で正しい答えにおきかえる。このアプリでは、正解しても間違えても、理由をその場で表示">
-<img src="img/methods/errex.svg" width="300" alt="まちがいから学ぶ：なぜちがうのかがわかると同じミスをしにくい。このアプリでは、選んだ誤答のどこがちがうかを最初に表示">
-<img src="img/methods/hyper.svg" width="300" alt="自信ありのミス（ハイパーコレクション）：自信があったのに外すと、正解が強く記憶に残る。このアプリでは、答える前に「自信は？」、自信ありのミスは翌日も">
-</p>
+<img src="img/methods/feedback.svg" width="260" alt="すぐに正す（即時フィードバック）：まちがいはその場で正しい答えに置きかえる。このアプリでは、正解でもまちがいでも、理由をその場で見せる。根拠：Butler と Roediger 2008">
+<img src="img/methods/errex.svg" width="260" alt="まちがいから学ぶ（誤りの説明）：なぜちがうのかがわかると、同じまちがいをしにくい。このアプリでは、選んだ答えがどうちがうかを最初に見せる。根拠：Metcalfe 2017">
+<img src="img/methods/unsure.svg" width="260" alt="自信のない正解（確かめ直し）：まぐれで当たった答えも、確かめ直すと残りやすい。このアプリでは、「勘だった」を押すと、次の日にもう一度出す。根拠：Butler ら 2008">
 
 **わかるようにする**
 
-<p>
-<img src="img/methods/dual.svg" width="300" alt="ことばと図（二重符号化）：説明と図をいっしょに見るとわかりやすい。このアプリでは、全単元に図、図を見て答える問題">
-<img src="img/methods/fading.svg" width="300" alt="例題から学ぶ（例題効果）：はじめは解き方の手本を見てから解く。このアプリでは、単元ごとの30秒レッスン（要点・例題・図）">
-</p>
+<img src="img/methods/figure.svg" width="260" alt="言葉と図（マルチメディア学習）：説明と図をいっしょに見るとわかりやすい。このアプリでは、すべての単元に図をつけ、図を見て答える問題も出す。根拠：Mayer 2009">
+<img src="img/methods/first.svg" width="260" alt="先に考える（事前テスト）：答えを見る前に考えると、まちがえても残りやすい。このアプリでは、例題は、考えてから答えを開く。根拠：Kornell ら 2009">
 
-**続ける・やる気**
+**続ける**
 
-<p>
-<img src="img/methods/difficulty.svg" width="300" alt="ちょうどいい難しさ（望ましい困難）：少し手ごたえがあるほうが記憶に残る。このアプリでは、正答率に合わせて新しい問題と復習の量を調整">
-<img src="img/methods/utility.svg" width="300" alt="何に使えるか（有用性の気づき）：仕事や暮らしとのつながりに気づくとやる気が続く。このアプリでは、ワールドごとの「どこで使う？」">
-<img src="img/methods/plan.svg" width="300" alt="いつやるか決める（実行意図）：「いつ・どこで」を先に決めると実行しやすい。このアプリでは、「いつやる？」の約束">
-<img src="img/methods/growth.svg" width="300" alt="のびると知る（グロースマインドセット）：能力は練習でのびる、と知ると挑戦しやすい。このアプリでは、間違いのあった日の終わりのひとこと">
-<img src="img/methods/game.svg" width="300" alt="ゲームのしかけ（ゲーミフィケーション）：レベルや達成の記録で続けやすくなる。このアプリでは、レベルと称号、連続日数、ミッション、まとめ問題">
-</p>
+<img src="img/methods/use.svg" width="260" alt="何に使えるか（自分にとっての意味）：仕事や暮らしとのつながりに気づくと、やる気が続く。このアプリでは、章ごとの「どこで使う？」で使う場面を決めておく。根拠：Hulleman と Harackiewicz 2009">
+<img src="img/methods/when.svg" width="260" alt="いつやるか決める（実行意図）：「いつ・どこで」を先に決めると実行しやすい。このアプリでは、「夕食のあと」のように決め、終わりの画面で確かめる。根拠：Gollwitzer と Sheeran 2006">
+<img src="img/methods/rest.svg" width="260" alt="休んでもいい日（予備のある目標）：休んでよい日を少し用意した目標は続きやすい。このアプリでは、連続日数は、7日に1日までの休みなら途切れない。根拠：Sharif と Shu 2017">
 
-## 対応表
+<!-- /cards -->
 
-### 記憶に残す
+## しくみと根拠の対応
 
-| このアプリのしくみ | 学習法 | 主な根拠 |
-|---|---|---|
-| すべてが「問題に答える」形式 | 想起練習（テスト効果） | Dunlosky ら（2013）が10の学習法を比べ、「練習テスト」と「分散学習」の2つだけを最も有用（high utility）と評価 |
-| 今日のクエスト（忘れかけた日に出し直す） | 間隔反復（分散学習） | 同上。Cepeda ら（2006）のメタ分析 |
-| 間違えた問題は同じセッションの少しあとで解き直し、翌日以降もくり返す | 成功するまでの再学習（successive relearning） | Rawson & Dunlosky（2011, 2022） |
-| 今日のクエストは単元をまぜ、今日の5分はテーマもまたいで出す | インターリーブ（交互練習） | Rohrer ら（2014, 2020） |
-| 覚えてきた短い用語は選択肢を消して自分で入力 | 再認より再生（短答式の練習） | Kang, McDermott & Roediger（2007）、Butler & Roediger（2007） |
+| このアプリのしくみ | 学習法 | 根拠 | 確かさ |
+|---|---|---|---|
+| すべてが「問題に答える」形 | 思い出す練習（テスト効果） | Dunlosky ら（2013）が10の学習法を比べ、「練習テスト」と「分散学習」の2つだけを「有用性が高い」と評価。読み直しと比べたメタ分析（Rowland 2014、Adesope ら 2017）でも一貫して有利 | 高い |
+| 忘れかけたころに出し直す | 間をあけて思い出す（分散学習） | Cepeda ら（2006）、Latimier ら（2021）。続けて思い出すより、間をあけたほうが大きく有利（g = 0.74） | 高い |
+| 復習の日を、問題ごとの忘れやすさから決める | FSRS（公開されている計算方法） | Ye ら（2022）から発展し、公開データで改良が続いている。間隔を広げていくこと自体が記憶に有利とは言えない（Latimier ら 2021 で差なし、g = 0.03）。広げるのは、少ない回数で覚えておくため | 中くらい |
+| まちがえた問題は、正解するまで出し直し、次の日にも出す | 成功するまでの再学習 | Rawson と Dunlosky（2011, 2022） | 高い |
+| 覚えてきたら、選択肢なしで思い出す | 頭の中で思い出す練習 | 声や文字にするのと同じくらい効くという実験（Smith ら 2013）と、用語の定義では声や文字にするほうが効くという実験（Tauber ら 2018）がある。まとめた分析では、頭の中だけでも小さな効果があり（g = 0.23）、声や文字にするほうが少し強い（差は g = 0.17、Yu ら 2025） | 中くらい |
+| はじめは4択 | 多肢選択の練習 | もっともらしい誤答があれば、誤答についても思い出す助けになる（Little ら 2012）。記述式とどちらが効くかは、メタ分析でも結果が分かれる（Rowland 2014 と Adesope ら 2017） | 中くらい |
+| 答えたらすぐに理由を見せる。選んだ誤答がどうちがうかを先に出す | 訂正のフィードバック、誤りから学ぶ | Butler と Roediger（2008）、Metcalfe（2017） | 高い |
+| 「勘だった」を押すと、次の日にもう一度 | 自信のない正解の確かめ直し | Butler ら（2008）。自信のない正解は、フィードバックがあると残りやすい | 中くらい |
+| まちがい探し：説明の中の、まちがっている文を選ぶ | 誤解を示して正す文章（反駁文） | 誤解を示し、なぜちがうかを説明する文章は、ふつうの説明文より学びが大きい（g = 0.41、Schroeder と Kucera 2022）。ただし、これは読む場合の研究で、「文を選ぶ」形を直接確かめたものではない | 参考 |
+| 単元の最初に、図と3つの要点 | 言葉と図の組み合わせ | Mayer（2009） | 高い |
+| 例題は、考えてから答えを開く | 先に自分で答えを作ってみる | Kornell ら（2009） | 中くらい |
+| 「どこで使う？」を選ぶか、自分の言葉で書く | 自分にとっての意味づけ | Hulleman と Harackiewicz（2009）、Canning と Harackiewicz（2015）。人に言われるより、自分で書くほうが効きやすい | 中くらい |
+| 「いつやるか」を先に決める | 実行意図 | Gollwitzer と Sheeran（2006） | 高い |
+| 連続日数は、7日に1日までの休みなら途切れない | 少しの予備がある目標 | Sharif と Shu（2017）。予備のない目標より好まれ、続きやすい | 中くらい |
 
-### 間違いから学ぶ
+## くわしいしくみ
 
-| このアプリのしくみ | 学習法 | 主な根拠 |
-|---|---|---|
-| 正解しても間違えても、すぐに理由を表示。次へ進むタイミングは自分で決める | 即時の訂正フィードバック、言葉と図の二重符号化 | Butler & Roediger（2008）、Mayer（2009） |
-| 正解でも「勘で選んだ」を押すと、翌日もう一度。「わからない」も選べる | 自信のない正解へのフィードバック | Butler, Karpicke & Roediger（2008）：自信のない正解は、フィードバックがあると保持が約2倍 |
-| 選んだ誤答のどこがちがうかを、解説の最初に表示（説明のある問題）。専門用語は「用語メモ」で短く補う | 誤りからの学習 | Metcalfe（2017） |
-| 答える前にときどき「自信は？」。自信ありで間違えた問題は翌日もう一度 | ハイパーコレクション効果、キャリブレーション | Butterfield & Metcalfe（2001） |
+### 復習の間隔（FSRS-6）
 
-### わかるようにする
+問題ごとに2つの数を持ちます。
 
-| このアプリのしくみ | 学習法 | 主な根拠 |
-|---|---|---|
-| 30秒レッスン（要点3つ＋例題＋図）。新しい単元の最初に出し、同じ単元で2回間違えたら解説にボタンを出す。ワールド画面の「まなぶ」からも見られる | 例題（解き方の手本）から学ぶ・初心者には説明を先に | Sweller & Cooper（1985）、Atkinson ら（2000） |
-| 例題の答えは「まず考えてから」タップで表示 | 自分で答えを作ろうとしてから正解を見る | Kornell, Hays & Bjork（2009） |
-| 全単元に図。まちがえたら解説に図、図を見て答える問題もある | 言葉と図の二重符号化 | Mayer（2009） |
+- **安定度**：思い出せる見込みが90%まで下がるのにかかる日数
+- **難しさ**：1〜10
 
-### 続ける・やる気
+答えるたびに、この2つを更新します。計算式と係数は、公開されている FSRS-6 の既定値です（[src/app/fsrs.js](../src/app/fsrs.js)。公式の実装と同じ値になることを [tests/fsrs.test.mjs](../tests/fsrs.test.mjs) で確かめています）。
 
-| このアプリのしくみ | 学習法 | 主な根拠 |
-|---|---|---|
-| 難しさの自動調整（正答率に合わせて新しい問題と復習の量を変える） | 望ましい困難、最適な正答率 | Bjork & Bjork（2011）、Wilson ら（2019）、Rosenshine（2012） |
-| 「どこで使う？」と、まとめ問題を初めてクリアしたときの「何に使えそう？」 | 有用性の気づき（utility value） | Hulleman & Harackiewicz（2009）、Canning & Harackiewicz（2015） |
-| 「いつやる？」の約束 | 実行意図 | Gollwitzer & Sheeran（2006） |
-| 間違いのあった日の、終わりのひとこと | グロースマインドセット | Yeager ら（2019）、Sisk ら（2018） |
-| 学び方の根拠（忘却曲線・分散学習・想起練習・自己効力感・グロースマインドセットの図と、15の学び方カード） | 学び方そのものを知る | Murre & Dros（2015）、Bandura（1997）ほか上記 |
-| レベルと称号、連続日数、今日のミッション、まとめ問題、ライブラリ | ゲーミフィケーション | Sailer & Homner（2020） |
-| 1日15問（5問×3ラウンド）、今日の5分、25分で休憩のすすめ | やりすぎない・毎日少しずつ | 分散学習の考え方（一度に詰めこむより、日を分けたほうが残る） |
+![復習しない場合と、9割に下がるたびに思い出した場合の、思い出せる見込みの変化](img/forgetting.svg)
 
-## しくみの詳細
+ずっと思い出せた問題は、2日後 → 11日後 → 46日後 → 163日後のように間隔がのびます。忘れると、翌日に戻ります。
 
-### 記憶カードと間隔反復
-- 問題集の1問が、それぞれ1枚の「記憶カード」です。
-- カードには「箱」（0〜8）があり、正解するたびに1つ進みます。次に出すのは 1・2・4・7・14・30・60・120 日後です。
-- すばやく正解した（よく覚えている）ときは2つ進みます。間違えたら箱1に戻り、翌日にまた出ます。
-- **同じ日に何度正解しても、箱が進むのは1回だけ**です。日をあけて思い出せたときだけ記憶が強くなる、という研究に合わせています。
-- ★（0〜5）は箱の平均で、「どれくらい先まで覚えていられそうか」の目安です。
-- 4択では、知らなくても4回に1回は当たります。「勘で選んだ」を押すと、箱を進めずに翌日もう一度出します。
-- 記録画面の「定着率」は、復習の日が来た問題をどれだけ覚えていたかの割合です。
+| 答え | 計算での扱い |
+|---|---|
+| 4択で正解、「思い出せた」 | 思い出せた（Good） |
+| 「余裕だった」 | 余裕（Easy） |
+| 「あやふや」 | あやふや（Hard） |
+| 不正解、「わからない」「勘だった」「忘れていた」 | 出てこなかった（Again） |
 
-### 今日のクエストと今日の5分
-今日のクエスト（1教科15問）は、次の順に問題を集めます。
-1. 期限が来た復習カード（古いもの・弱いもの優先）
-2. まだ解いていないカード（全単元から順番に少しずつ）
-3. 足りなければ、弱いカードで補う
+- 間隔が変わるのは、その日はじめて解いたときだけです。同じ日に何度解いても変わりません。
+- 目標の割合は、設定で 85%・90%・95% から選べます。
+- FSRS には、利用者の記録に合わせて係数を調整する方法もありますが、使っていません。1人分の記録では少なく、記録をどこにも送らない方針だからです。そのため、見込みは「多くの人の平均」での値です。
+- 記録の画面で、目標と実際に思い出せた割合を比べられます。
 
-これをシャッフルして、同じ単元が続かないように並べます（インターリーブ）。15問は5問ずつの「ラウンド」に区切り、ラウンドの区切りは画面の上に短く知らせます。途中でやめたときは、次に開くと残りの数だけ出ます。
+### 今日の分の選び方
 
-入口ページの**今日の5分**は、復習がたまっているテーマを最大3つ選んで合計15問にします。1つのテーマが終わると次のテーマへそのまま進むので、テーマをまたいだインターリーブにもなります。何を勉強するかを毎回選ばずに始められることも、続けやすさのためです。はじめての人は、分野を1つ選んで始めます。終わったあとも、復習が残っていれば「もう5分」を選べます。
+- **問題の数**：選んだ時間（3分・5分・10分）を、その人が1問にかけている時間で割って決めます。
+- **新しい問題**：いつも2割は入れます。復習がたまっている日も同じです。1日15問で1年続けた場合を計算すると、復習が片づくまで新しい問題を止める方法より、1年後に思い出せる問題が約1.5倍になりました（[scripts/simulate.mjs](../scripts/simulate.mjs)。FSRS の平均的な忘れ方を仮定した計算で、実際の人で確かめたものではありません）。
+- **復習が入りきらない日**：まだ思い出せる見込みの高いものを先にします。忘れきる前に間に合わせるほうが、覚えている問題の数が多くなるためです。
+- **新しい単元**：学んでいるテーマから順番に選びます。1単元から一度に出すのは7問までで、残りは次の日にまわします。
 
-### テンポ（読ませすぎない）
-すきま時間に片手で答えられることを優先し、読む量は必要なときだけにしています。
-- はじめて開いたら、説明なしですぐ1問目へ。30秒レッスンは3問目以降に出します。
-- 正解したときは理由を短く出し、図とほかの選択肢の説明はたたんでおきます。解説がいらない人は、設定で「すぐ次へ進む」にできます。
-- 間違えたときは、正解・選んだ答えのどこがちがうか・理由・図の順に見せます。ほかの選択肢の説明は「くわしく」の中です。専門用語の説明（用語メモ）はたたんでおき、必要なときだけ開きます。
-- 25分続けたら、休憩をすすめます。
+### テーマをまぜることについて
 
-### 難しさの自動調整
-- 最近7日の正答率が9割を超えたら、新しい問題を増やし、入力の出題を早めます（箱1から）。
-- 7割を切ったら、復習を増やします。
-- 少し難しいくらいの課題が最も伸びます（望ましい困難）。最適な正答率はおよそ85%前後という理論研究もあります（Wilson ら, 2019）。成功率の高い練習を十分にとることも大切です（Rosenshine, 2012）。
+復習ではちがうテーマを交互に出しますが、これは**間をあけるため**です。まぜること自体の効果（インターリーブ）は、絵や数学では確かめられている一方、文章では差がはっきりせず、単語ではまとめたほうがよいという結果もあります（Brunmair と Richter 2019）。そのため、新しい単元の問題はまぜずに続けて出します。
 
-### 入力モード
-箱2以上（日をあけて2回以上正解した）のカードは、答えが短い用語なら選択肢を消して入力させます。正解すると XP が2倍です。選択肢から選ぶより、自分で思い出すほうが記憶に残りやすいためです。
-ひらがな・カタカナ・全角半角のちがいは同じとみなし、1文字ちがいは「おしい」で正解にします。ヒントと「選択肢にする」で、手が止まったままにしません。
+### 「覚えた」の数え方
 
-### 自信の確認
-約4問に1問、答える前に「自信ある／ない」を選びます。自信があったのに間違えた問題は、訂正すると特に記憶に残りやすい（ハイパーコレクション効果）ので、翌日にもう一度出します。
-記録画面に「自信あり／なし別の正答率」を出し、自分の実力を見積もる力（メタ認知）を育てます。
+安定度が21日以上の問題を「覚えた」、90日以上を「しっかり覚えた」と数えます。画面の青の濃さは、この安定度を表しています。復習の時期が来た問題は、1段薄くなります。
 
-### 解説・図・用語メモ
-- 全単元に図（SVG）があり、まちがえたときの解説にも図が出ます。図を見てから答える「図を読む」問題もあります。
-- 半分以上の問題に、誤答ごとの説明があります。間違えたときは、自分が選んだ答えの説明を最初に出します。なぜちがうかがわかると、同じまちがいをしにくくなります（Metcalfe, 2017）。
-- 間違えたとき、その問題に出てくる専門用語の短い説明を「用語メモ」で出します。ライブラリの用語集では、テーマの用語を一覧・検索できます。
+## 使っていないもの
 
-### 学ぶ意味とやる気
-- **どこで使う？**：ワールドを初めて開いたとき、その分野が仕事や暮らしのどこで使われるかを見せます。まとめ問題を初めてクリアしたら「何に使えそう？」を自分で選ぶか書きます。一方的に伝えるより、自分とのつながりを考えるほうが効きます（Canning & Harackiewicz, 2015）。
-- **いつやる？**：「通勤の電車で」など、勉強する時間を先に決めておきます（実行意図）。
-- **ひとこと**：間違いのあった日は、終わりに「間違いは直せば記憶に残る」と短く伝えます。効果は全体では小さいものの、成績が下がり気味の人で大きく出ています（Yeager ら, 2019; Sisk ら, 2018）。
-- **学び方の根拠**：根拠の強い5つ（忘却曲線と復習、分散学習、想起練習、自己効力感、グロースマインドセット）を図で説明し、その下で15の学び方カードを1枚ずつめくって見られます。学び方を知ること自体が、続ける理由になります。
-
-### 続けるしくみ
-レベルと称号、連続日数（どのテーマでも、1問解けば1日）、今日のミッション、ワールドごとのまとめ問題（仕上げのテスト）を用意しています。習得した単元とクリアしたまとめ問題はライブラリに残り、「何が身についたか」が見えるようにしています。
-
-## ドパシンとのちがい
-中学生向けのドパシンにあって、このアプリでは使っていないものです。
-- **キャラクター・宝箱・モンスター図鑑**：大人向けでは、収集より「何が身についたか」が見えることを重視し、ライブラリに記録します。
-- **つまずき診断・自動さかのぼり・苦手教科モード**：学年の積み上げがある中学の教科向けのしくみです。大人の教材はテーマごとに独立しているので入れていません。
-- **ショート・ハマりポイント・教科の性格の説明**：中学の教科に合わせて作った教材のため、入れていません。
-- **英語の読み上げとスピーキング**：今は使っていません。
-
-## 採用しなかったもの
-- **ダニング・クルーガー効果の「自信の山と谷」の曲線**：もとの研究の図ではなく、根拠が弱い通俗的な図です。自信の確認は、実際の正答率とくらべる形にしています。
-- **70:20:10の法則**：企業研修の経験則で、実証データが乏しいものです。
-- **シグモイド成長曲線**：「伸びは急に来る」という比喩としてはわかりやすいものの、学習の伸び方の法則ではありません。
+- **レベル・XP・ミッション・タイムアタック**：ゲームのしかけの効果は小さいか中くらいです（Sailer と Homner 2020）。点数や時間を競う形は、じっくり思い出す時間を減らすおそれがあるため、外しました。かわりに、覚えた数と記憶の濃さを見せます。
+- **学習スタイル（視覚型・聴覚型など）**：型に合わせると伸びるという証拠はありません。
+- **ダニング・クルーガー効果の「自信の山と谷」の曲線**、**70:20:10の法則**：もとの研究にない図や、裏づけの乏しい経験則です。
 
 ## 限界と注意
-- **研究の対象**：ここで挙げた研究の多くは、学生や生徒を対象にしたものです。想起練習や間隔反復は大人でも確かめられていますが、効果の大きさは対象や教材によって変わります。
-- **インターリーブ**：中学数学の大規模な試験では効果が大きく出ていますが、短期的なテストでは伸びても、学年末の総合テストでは差が出なかった研究もあります。
-- **選択式と記述式**：実験室では記述式の練習のほうが強いことが多い一方、教室での研究では差が出ないこともあります。このアプリは「最初は選択式、慣れたら入力」と段階をつけています。
-- **ゲーミフィケーション**：効果は「小〜中程度」です（認知面 g = .49、意欲面 g = .36、行動面 g = .25）。内発的動機づけへの影響は研究によって結果がまちまちです。
-- **教材の内容**：時事・制度・数字の問題は2026年12月時点の内容です。投資・医療・法律・介護などの問題は、しくみを理解するためのもので、個別の助言ではありません。
-- **用語メモ**は短い要約です。正確な定義は、それぞれの分野の資料で確かめてください。
+
+- ここに挙げた研究の多くは、学生や生徒が対象です。働いている大人に同じ大きさの効果があるとはかぎりません。
+- このアプリそのものの効果を、比べる実験で確かめたわけではありません。
+- 自分で「思い出せた」と判断する方法は、甘くなりがちです。あやしいときは「あやふや」を選ぶほうが、結果としてよく残ります。
+- 教材の時事・制度・数字は2026年12月時点の内容です。投資・医療・法律・介護の問題は、しくみを理解するためのもので、個別の助言ではありません。
 
 ## 参考文献
-- Atkinson, R. K., Derry, S. J., Renkl, A., & Wortham, D. (2000). Learning from examples: Instructional principles from the worked examples research. *Review of Educational Research*, 70(2), 181–214.
-- Bandura, A. (1997). *Self-efficacy: The exercise of control*. W. H. Freeman.
-- Bjork, E. L., & Bjork, R. A. (2011). Making things hard on yourself, but in a good way: Creating desirable difficulties to enhance learning. In M. A. Gernsbacher et al. (Eds.), *Psychology and the real world* (pp. 56–64). Worth.
-- Butler, A. C., & Roediger, H. L. (2007). Testing improves long-term retention in a simulated classroom setting. *European Journal of Cognitive Psychology*, 19(4–5), 514–527.
-- Butler, A. C., & Roediger, H. L. (2008). Feedback enhances the positive effects and reduces the negative effects of multiple-choice testing. *Memory & Cognition*, 36(3), 604–616.
+
+- Adesope, O. O., Trevisan, D. A., & Sundararajan, N. (2017). Rethinking the use of tests: A meta-analysis of practice testing. *Review of Educational Research*, 87(3), 659–701. https://doi.org/10.3102/0034654316689306
+- Brunmair, M., & Richter, T. (2019). Similarity matters: A meta-analysis of interleaved learning and its moderators. *Psychological Bulletin*, 145(11), 1029–1052. https://doi.org/10.1037/bul0000209
 - Butler, A. C., Karpicke, J. D., & Roediger, H. L. (2008). Correcting a metacognitive error: Feedback increases retention of low-confidence correct responses. *Journal of Experimental Psychology: Learning, Memory, and Cognition*, 34(4), 918–928.
-- Butterfield, B., & Metcalfe, J. (2001). Errors committed with high confidence are hypercorrected. *Journal of Experimental Psychology: Learning, Memory, and Cognition*, 27(6), 1491–1494.
+- Butler, A. C., & Roediger, H. L. (2008). Feedback enhances the positive effects and reduces the negative effects of multiple-choice testing. *Memory & Cognition*, 36(3), 604–616.
 - Canning, E. A., & Harackiewicz, J. M. (2015). Teach it, don't preach it: The differential effects of directly-communicated and self-generated utility value information. *Motivation Science*, 1(1), 47–71.
 - Cepeda, N. J., Pashler, H., Vul, E., Wixted, J. T., & Rohrer, D. (2006). Distributed practice in verbal recall tasks: A review and quantitative synthesis. *Psychological Bulletin*, 132(3), 354–380.
 - Dunlosky, J., Rawson, K. A., Marsh, E. J., Nathan, M. J., & Willingham, D. T. (2013). Improving students' learning with effective learning techniques. *Psychological Science in the Public Interest*, 14(1), 4–58.
 - Gollwitzer, P. M., & Sheeran, P. (2006). Implementation intentions and goal achievement: A meta-analysis of effects and processes. *Advances in Experimental Social Psychology*, 38, 69–119.
 - Hulleman, C. S., & Harackiewicz, J. M. (2009). Promoting interest and performance in high school science classes. *Science*, 326(5958), 1410–1412.
-- Kang, S. H. K., McDermott, K. B., & Roediger, H. L. (2007). Test format and corrective feedback modify the effect of testing on long-term retention. *European Journal of Cognitive Psychology*, 19(4–5), 528–558.
 - Kornell, N., Hays, M. J., & Bjork, R. A. (2009). Unsuccessful retrieval attempts enhance subsequent learning. *Journal of Experimental Psychology: Learning, Memory, and Cognition*, 35(4), 989–998.
+- Latimier, A., Peyre, H., & Ramus, F. (2021). A meta-analytic review of the benefit of spacing out retrieval practice episodes on retention. *Educational Psychology Review*. https://doi.org/10.1007/s10648-020-09572-8
+- Little, J. L., Bjork, E. L., Bjork, R. A., & Angello, G. (2012). Multiple-choice tests exonerated, at least of some charges: Fostering test-induced learning and avoiding test-induced forgetting. *Psychological Science*, 23(11), 1337–1344. https://doi.org/10.1177/0956797612443370
 - Mayer, R. E. (2009). *Multimedia learning* (2nd ed.). Cambridge University Press.
 - Metcalfe, J. (2017). Learning from errors. *Annual Review of Psychology*, 68, 465–489.
-- Murre, J. M. J., & Dros, J. (2015). Replication and analysis of Ebbinghaus' forgetting curve. *PLOS ONE*, 10(7), e0120644.
 - Rawson, K. A., & Dunlosky, J. (2011). Optimizing schedules of retrieval practice for durable and efficient learning. *Journal of Experimental Psychology: General*, 140(3), 283–302.
 - Rawson, K. A., & Dunlosky, J. (2022). Successive relearning: An underexplored but potent technique for obtaining and maintaining knowledge. *Current Directions in Psychological Science*. https://doi.org/10.1177/09637214221100484
-- Rohrer, D., Dedrick, R. F., & Burgess, K. (2014). The benefit of interleaved mathematics practice is not limited to superficially similar kinds of problems. *Psychonomic Bulletin & Review*, 21(5), 1323–1330.
-- Rohrer, D., Dedrick, R. F., Hartwig, M. K., & Cheung, C.-N. (2020). A randomized controlled trial of interleaved mathematics practice. *Journal of Educational Psychology*, 112(1), 40–52.
-- Rosenshine, B. (2012). Principles of instruction: Research-based strategies that all teachers should know. *American Educator*, 36(1), 12–19.
+- Rowland, C. A. (2014). The effect of testing versus restudy on retention: A meta-analytic review of the testing effect. *Psychological Bulletin*, 140(6), 1432–1463. https://doi.org/10.1037/a0037559
 - Sailer, M., & Homner, L. (2020). The gamification of learning: A meta-analysis. *Educational Psychology Review*, 32(1), 77–112.
-- Sisk, V. F., Burgoyne, A. P., Sun, J., Butler, J. L., & Macnamara, B. N. (2018). To what extent and under which circumstances are growth mind-sets important to academic achievement? Two meta-analyses. *Psychological Science*, 29(4), 549–571.
-- Sweller, J., & Cooper, G. A. (1985). The use of worked examples as a substitute for problem solving in learning algebra. *Cognition and Instruction*, 2(1), 59–89.
-- Wilson, R. C., Shenhav, A., Straccia, M., & Cohen, J. D. (2019). The Eighty Five Percent Rule for optimal learning. *Nature Communications*, 10, 4646.
-- Yeager, D. S., et al. (2019). A national experiment reveals where a growth mindset improves achievement. *Nature*, 573, 364–369.
+- Schroeder, N. L., & Kucera, A. C. (2022). Refutation text facilitates learning: A meta-analysis of between-subjects experiments. *Educational Psychology Review*, 34(2), 957–987. https://doi.org/10.1007/s10648-021-09656-z
+- Sharif, M. A., & Shu, S. B. (2017). The benefits of emergency reserves: Greater preference and persistence for goals that have slack with a cost. *Journal of Marketing Research*, 54(3), 495–509.
+- Smith, M. A., Roediger, H. L., & Karpicke, J. D. (2013). Covert retrieval practice benefits retention as much as overt retrieval practice. *Journal of Experimental Psychology: Learning, Memory, and Cognition*. [PDF](https://pcllab.github.io/downloads/2013/2013_Smith_Roediger_Karpicke_JEPLMC.pdf)
+- Tauber, S. K., Witherby, A. E., Dunlosky, J., Rawson, K. A., Putnam, A. L., & Roediger, H. L. (2018). Does covert retrieval benefit learning of key-term definitions? *Journal of Applied Research in Memory and Cognition*, 7(1), 106–115.
+- Ye, J., Su, J., & Cao, Y. (2022). A stochastic shortest path algorithm for optimizing spaced repetition scheduling. *Proceedings of the 28th ACM SIGKDD Conference on Knowledge Discovery and Data Mining*, 4381–4390. https://doi.org/10.1145/3534678.3539081
+- Yu, Y., Zhao, W., Li, A., Shanks, D. R., Hu, X., Luo, L., & Yang, C. (2025). Is covert retrieval an effective learning strategy? Is it as effective as overt retrieval? Answers from a meta-analytic review. *Educational Psychology Review*, 37, 52. https://doi.org/10.1007/s10648-025-10024-4
+- FSRS の計算方法：https://github.com/open-spaced-repetition/awesome-fsrs/wiki/The-Algorithm

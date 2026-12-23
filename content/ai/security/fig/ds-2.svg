@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" role="img" aria-label="暗号化と署名の鍵の向きの比較。暗号化は受信者の公開鍵と秘密鍵、署名は署名者の秘密鍵と公開鍵を使う" font-size="13"><style>svg{color:#1d1d1f;background:#fff;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;--color-bg:#f5f5f7;--color-surface:#fff;--color-surface-sunken:#ececf0;--color-text:#1d1d1f;--color-text-muted:#636369;--color-border:#e2e2e7;--color-highlight:#2b50d8;--color-world:#3e63dd}</style>
+<text x="20" y="30" style="fill:var(--color-text)" font-weight="bold">暗号化（中身を隠す）</text>
+<rect x="20" y="45" width="120" height="50" rx="6" style="fill:var(--color-surface-sunken);stroke:var(--color-border)"/>
+<text x="80" y="75" text-anchor="middle" style="fill:var(--color-text)">送信者の平文</text>
+<rect x="240" y="45" width="120" height="50" rx="6" style="fill:var(--color-surface-sunken);stroke:var(--color-border)"/>
+<text x="300" y="75" text-anchor="middle" style="fill:var(--color-text)">暗号文</text>
+<rect x="460" y="45" width="120" height="50" rx="6" style="fill:var(--color-surface-sunken);stroke:var(--color-border)"/>
+<text x="520" y="75" text-anchor="middle" style="fill:var(--color-text)">受信者が読む</text>
+<line x1="140" y1="70" x2="240" y2="70" style="stroke:var(--color-border);stroke-width:2"/>
+<line x1="360" y1="70" x2="460" y2="70" style="stroke:var(--color-border);stroke-width:2"/>
+<text x="190" y="115" text-anchor="middle" style="fill:var(--color-highlight)">受信者の公開鍵</text>
+<text x="410" y="115" text-anchor="middle" style="fill:var(--color-highlight)">受信者の秘密鍵</text>
+<text x="20" y="180" style="fill:var(--color-text)" font-weight="bold">署名（本物で書きかえなしと示す）</text>
+<rect x="20" y="195" width="120" height="50" rx="6" style="fill:var(--color-surface-sunken);stroke:var(--color-border)"/>
+<text x="80" y="225" text-anchor="middle" style="fill:var(--color-text)">署名者の文書</text>
+<rect x="240" y="195" width="120" height="50" rx="6" style="fill:var(--color-surface-sunken);stroke:var(--color-border)"/>
+<text x="300" y="218" text-anchor="middle" style="fill:var(--color-text)">文書と署名</text>
+<text x="300" y="236" text-anchor="middle" style="fill:var(--color-text)">（中身は読める）</text>
+<rect x="460" y="195" width="120" height="50" rx="6" style="fill:var(--color-surface-sunken);stroke:var(--color-border)"/>
+<text x="520" y="225" text-anchor="middle" style="fill:var(--color-text)">誰でも確かめる</text>
+<line x1="140" y1="220" x2="240" y2="220" style="stroke:var(--color-border);stroke-width:2"/>
+<line x1="360" y1="220" x2="460" y2="220" style="stroke:var(--color-border);stroke-width:2"/>
+<text x="190" y="265" text-anchor="middle" style="fill:var(--color-highlight)">署名者の秘密鍵</text>
+<text x="410" y="265" text-anchor="middle" style="fill:var(--color-highlight)">署名者の公開鍵</text>
+<text x="300" y="305" text-anchor="middle" style="fill:var(--color-text)">暗号化は「相手の鍵」、署名は「自分の鍵」を使い、秘密鍵の出番が逆になる</text>
+</svg>

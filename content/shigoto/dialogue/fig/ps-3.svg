@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" role="img" aria-label="縦軸が心理的安全性、横軸が基準の高さの4つのゾーン。左上が快適、右上が学習、左下が無関心、右下が不安" font-size="13"><style>svg{color:#1d1d1f;background:#fff;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;--color-bg:#f5f5f7;--color-surface:#fff;--color-surface-sunken:#ececf0;--color-text:#1d1d1f;--color-text-muted:#636369;--color-border:#e2e2e7;--color-highlight:#2b50d8;--color-world:#3e63dd}</style>
+<g style="fill:var(--color-surface-sunken);stroke:var(--color-border)">
+<rect x="130" y="30" width="210" height="115"/><rect x="340" y="30" width="210" height="115"/><rect x="130" y="145" width="210" height="115"/><rect x="340" y="145" width="210" height="115"/>
+</g>
+<rect x="340" y="30" width="210" height="115" style="fill:none;stroke:var(--color-highlight);stroke-width:3"/>
+<text x="235" y="82" text-anchor="middle" font-weight="700" style="fill:var(--color-text)">快適ゾーン</text>
+<text x="235" y="104" text-anchor="middle" style="fill:var(--color-text)">仲はよいが挑戦しない</text>
+<text x="445" y="82" text-anchor="middle" font-weight="700" style="fill:var(--color-highlight)">学習ゾーン</text>
+<text x="445" y="104" text-anchor="middle" style="fill:var(--color-text)">率直に言い合い、高い目標に挑む</text>
+<text x="235" y="197" text-anchor="middle" font-weight="700" style="fill:var(--color-text)">無関心ゾーン</text>
+<text x="235" y="219" text-anchor="middle" style="fill:var(--color-text)">言わないし、求められない</text>
+<text x="445" y="197" text-anchor="middle" font-weight="700" style="fill:var(--color-text)">不安ゾーン</text>
+<text x="445" y="219" text-anchor="middle" style="fill:var(--color-text)">失敗を隠し、懸念を言えない</text>
+<text x="60" y="150" text-anchor="middle" transform="rotate(-90 60 150)" style="fill:var(--color-text)">心理的安全性</text>
+<text x="120" y="45" text-anchor="end" style="fill:var(--color-text)">高い</text>
+<text x="120" y="258" text-anchor="end" style="fill:var(--color-text)">低い</text>
+<text x="340" y="305" text-anchor="middle" style="fill:var(--color-text)">目標や責任の基準</text>
+<text x="135" y="280" style="fill:var(--color-text)">低い</text>
+<text x="545" y="280" text-anchor="end" style="fill:var(--color-text)">高い</text>
+</svg>

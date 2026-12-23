@@ -1,341 +1,60 @@
 <!DOCTYPE html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>おとなのドパシン｜大人の学び直し</title>
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)"><meta name="apple-mobile-web-app-title" content="おとなドパシン"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
-<meta name="description" content="1日5分。忘れる前に思い出すから、ちゃんと残る。AI・仕事・考える道具・世界・家族・暮らしの31テーマで学び直す、大人のためのドリル。">
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>おとなのドパシン｜1日5分、大人の学び直し</title>
+<meta name="description" content="AI・英語・お金・歴史・健康など31テーマ、2,750問。忘れかけたころに思い出す、1日5分の学び直しアプリです。登録なし・無料・オフラインでも使えます。">
+<meta name="claude:search" content="おとなのドパシン：大人の学び直しアプリ（31テーマ・2,750問、間隔反復）">
+<meta property="og:title" content="おとなのドパシン｜1日5分、大人の学び直し">
+<meta property="og:description" content="31テーマ・2,750問。忘れかけたころに思い出して、身につける。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shoito.github.io/otona-dopashin/">
+<meta property="og:image" content="https://shoito.github.io/otona-dopashin/icon-512.png">
+<meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://shoito.github.io/otona-dopashin/">
-<meta property="og:type" content="website"><meta property="og:site_name" content="おとなのドパシン"><meta property="og:title" content="おとなのドパシン｜大人の学び直し"><meta property="og:description" content="1日5分。忘れる前に思い出すから、ちゃんと残る。AI・仕事・考える道具・世界・家族・暮らしの31テーマで学び直す、大人のためのドリル。"><meta property="og:url" content="https://shoito.github.io/otona-dopashin/"><meta property="og:image" content="https://shoito.github.io/otona-dopashin/icon-512.png"><meta property="og:locale" content="ja_JP"><meta name="twitter:card" content="summary">
-<style>
-/* ============================================================
-   おとなのドパシン デザイントークン
-   教科の画面と入口ページの両方がこのファイルを読む（scripts/lib.mjs が埋めこむ）。
-   色・余白・角丸・文字は、ここ以外で直接書かない（tests/tokens.mjs で確かめる）。
-
-   方針：白とグレーの面に、強調色は群青（ウルトラマリン）1色だけ。
-   - 群青は「次にやること」（今日のクエスト・決定ボタン・選択中のタブ）にだけ使う
-   - 緑と赤は正解・不正解の意味にだけ使う（ボタンの色には使わない）
-   - 分野の色（world）はグラフや図の系列を見分けるためだけに使う
-
-   1. 元の値（primitive）……色の段階、余白・角丸・文字の大きさの段階
-   2. 役割（semantic）……面・文字・線・強調・正解・不正解など。ライトとダークの値を持つ
-   3. 部品（component）……ボタン・カード・帯など。役割の層だけを参照する
-   ============================================================ */
-:root{color-scheme:light dark;
-
-/* ---------- 1. 元の値 ---------- */
- /* グレー（少しだけ青みのある無彩色） */
- --p-white:#ffffff;
- --p-gray-50:#f5f5f7;--p-gray-100:#ececf0;--p-gray-200:#e2e2e7;--p-gray-300:#c7c7cc;--p-gray-400:#8e8e96;--p-gray-500:#636369;
- --p-gray-550:#6e6e73;--p-gray-600:#98989f;--p-gray-700:#48484a;--p-gray-750:#38383a;--p-gray-800:#2c2c2e;--p-gray-850:#1c1c1e;--p-gray-900:#1d1d1f;--p-gray-950:#000000;--p-gray-paper:#f5f5f7;
- /* 群青（強調色） */
- --p-indigo-50:#edf2fe;--p-indigo-100:#dbe2fb;--p-indigo-300:#8da4ff;--p-indigo-500:#2b50d8;--p-indigo-700:#2440b0;--p-indigo-900:#182449;
- /* 緑（正解） */
- --p-green-50:#e6f6eb;--p-green-300:#4cc38a;--p-green-600:#1a7f52;--p-green-700:#18794e;--p-green-900:#10291c;
- /* 赤（不正解） */
- --p-red-50:#feebec;--p-red-300:#ff9592;--p-red-600:#d13438;--p-red-700:#b42a2e;--p-red-900:#3b1219;
- /* 琥珀（注意・連続日数の炎・図の塗り） */
- --p-amber-50:#fff7e0;--p-amber-200:#ffd773;--p-amber-400:#f2a93b;--p-amber-700:#8a5a00;--p-amber-900:#2c2109;
- /* 分野の色（図の系列用。白地で4.4以上、暗地で3以上） */
- --p-world-1:#3e63dd;--p-world-2:#0b7f73;--p-world-3:#c2540a;--p-world-4:#8a4fc4;--p-world-5:#8a6a00;--p-world-6:#c4325f;
-
- /* 余白の段階（4の倍数） */
- --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;--space-10:40px;--space-12:48px;
- /* 角丸の段階 */
- --radius-xs:4px;--radius-s:8px;--radius-m:12px;--radius-l:16px;--radius-xl:22px;--radius-pill:999px;
- /* 文字の大きさの段階 */
- --fs-2xs:11px;--fs-xs:12px;--fs-s:13px;--fs-m:15px;--fs-base:17px;--fs-l:19px;--fs-xl:22px;--fs-2xl:26px;--fs-3xl:32px;--fs-4xl:44px;
- --lh-tight:1.25;--lh-base:1.6;
- /* 書体：端末の標準（iPhone はヒラギノ角ゴ、Android は Noto Sans JP）。読みこみ待ちがなく、オフラインでも同じ */
- --font-body:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","Meiryo",system-ui,sans-serif;
- --font-heading:var(--font-body);
- --font-mono:ui-monospace,SFMono-Regular,Menlo,monospace;
- --fw-regular:400;--fw-medium:600;--fw-bold:700;
- /* 動き */
- --dur-fast:.12s;--dur-base:.2s;--ease:cubic-bezier(.2,.8,.2,1);
-
-/* ---------- 2. 役割 ---------- */
- --color-bg:light-dark(var(--p-gray-50),var(--p-gray-950));
- --color-surface:light-dark(var(--p-white),var(--p-gray-850));
- --color-surface-sunken:light-dark(var(--p-gray-100),var(--p-gray-800));
- --color-surface-inverse:var(--p-gray-850);
- --color-surface-inverse-2:var(--p-gray-800);
- --color-text:light-dark(var(--p-gray-900),var(--p-gray-paper));
- --color-text-muted:light-dark(var(--p-gray-500),var(--p-gray-600));
- --color-text-on-inverse:var(--p-gray-paper);
- --color-text-on-inverse-muted:var(--p-gray-600);
- --color-border:light-dark(var(--p-gray-200),var(--p-gray-750));
- --color-border-strong:light-dark(var(--p-gray-400),var(--p-gray-550));
- /* 強調（群青）：塗りの面は両モードで同じ。文字や線として使うときはダークで明るくする */
- --color-accent:var(--p-indigo-500);
- --color-accent-strong:var(--p-indigo-700);
- --color-accent-soft:light-dark(var(--p-indigo-50),var(--p-indigo-900));
- --color-text-accent:light-dark(var(--p-indigo-500),var(--p-indigo-300));
- --color-on-accent:var(--p-white);
- --color-on-accent-muted:var(--p-indigo-100);
- --color-success:var(--p-green-600);
- --color-success-strong:light-dark(var(--p-green-700),var(--p-green-300));
- --color-success-soft:light-dark(var(--p-green-50),var(--p-green-900));
- --color-text-success:light-dark(var(--p-green-700),var(--p-green-300));
- --color-danger:var(--p-red-600);
- --color-danger-strong:light-dark(var(--p-red-700),var(--p-red-300));
- --color-danger-soft:light-dark(var(--p-red-50),var(--p-red-900));
- --color-text-danger:light-dark(var(--p-red-700),var(--p-red-300));
- --color-on-strong:var(--p-white);
- --color-info-soft:var(--color-accent-soft);
- --color-text-info:var(--color-text-accent);
- --color-warning:var(--p-amber-400);
- --color-warning-soft:light-dark(var(--p-amber-50),var(--p-amber-900));
- --color-text-warning:light-dark(var(--p-amber-700),var(--p-amber-200));
- --color-streak:var(--p-amber-400);
- --color-focus:light-dark(var(--p-indigo-500),var(--p-indigo-300));
- /* 図の強調。赤は不正解の意味にだけ使うので、図では群青を使う */
- --color-highlight:light-dark(var(--p-indigo-500),var(--p-indigo-300));
- --color-overlay:#000000a6;
- --color-shadow:#0000001a;
- --color-scrim-light:#ffffff26;
- --color-glass:light-dark(#ffffffd9,#1c1c1ed9);
- --color-world:var(--p-world-1);
-
-/* ---------- 3. 部品 ---------- */
- --page-pad:var(--space-5);
- --page-max:600px;
- --card-bg:var(--color-surface);--card-border:transparent;--card-radius:var(--radius-l);--card-pad:var(--space-5);
- --stack-gap:var(--space-3);
- --section-gap:var(--space-8);
- --btn-radius:var(--radius-m);--btn-min-h:50px;
- --btn-primary-bg:var(--color-accent);--btn-primary-fg:var(--color-on-accent);
- --btn-secondary-bg:var(--color-accent-soft);--btn-secondary-fg:var(--color-text-accent);
- --hero-bg:var(--color-accent);--hero-fg:var(--color-on-accent);--hero-fg-muted:var(--color-on-accent-muted);
- --tag-radius:var(--radius-s);
- --focus-ring:3px solid var(--color-focus);
- --shadow-card:0 1px 2px var(--color-shadow);
- --shadow-overlay:0 12px 40px var(--color-shadow);
-}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-
-/* 図の系列の色は --p-world-1〜6 から選ぶ */
-
-/* おとなのドパシン 入口ページ。値はすべて tokens.css（教科の画面と共通）。決まりは src/engine/style.css の冒頭と同じ */
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--color-bg);color:var(--color-text);font-family:var(--font-body);font-size:var(--fs-base);line-height:var(--lh-base);font-weight:var(--fw-regular);overflow-x:clip;-webkit-font-smoothing:antialiased}
-h1,h2,h3{margin:0;font-family:var(--font-heading);font-weight:var(--fw-bold);line-height:var(--lh-tight)}
-.wrap{max-width:var(--page-max);margin:0 auto;padding:0 var(--page-pad)}
-a{color:var(--color-text-accent)}
-a:focus-visible,button:focus-visible{outline:var(--focus-ring);outline-offset:2px}
-/* 見出し */
-.head{padding-top:calc(var(--space-8) + env(safe-area-inset-top));padding-bottom:var(--space-5)}
-.kicker{margin:0 0 var(--space-1);font-size:var(--fs-s);font-weight:var(--fw-medium);color:var(--color-text-muted)}
-.logo{font-size:var(--fs-3xl);letter-spacing:-.01em}
-.lead{margin:var(--space-2) 0 0;font-size:var(--fs-m);color:var(--color-text-muted)}
-.stats{display:flex;gap:var(--space-4);margin-top:var(--space-4);font-size:var(--fs-m);color:var(--color-text-muted)}
-.stats b{color:var(--color-text);font-variant-numeric:tabular-nums}
-.stats span{display:inline-flex;align-items:center;gap:2px}.stats svg{width:18px;height:18px}
-/* 今日の5分（1画面に1つの群青） */
-.relay{background:var(--hero-bg);color:var(--hero-fg);border-radius:var(--radius-xl);padding:var(--space-5);display:grid;gap:var(--space-3)}
-.relay h2{font-size:var(--fs-xl)}
-.relay p{margin:0;font-size:var(--fs-m);color:var(--hero-fg-muted)}
-.relay ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--space-2)}
-.relay li{font-size:var(--fs-s);font-weight:var(--fw-medium);background:var(--color-scrim-light);border-radius:var(--radius-pill);padding:var(--space-1) var(--space-3)}
-.relay li.ok{text-decoration:line-through;color:var(--hero-fg-muted)}.relay li.now{background:var(--hero-fg);color:var(--hero-bg)}
-.relay .rgo{display:flex;align-items:center;justify-content:center;min-height:var(--btn-min-h);margin-top:var(--space-1);border-radius:var(--btn-radius);background:var(--color-on-accent);color:var(--color-accent);font-weight:var(--fw-bold);font-size:var(--fs-base);text-decoration:none}
-.relay.rest{background:var(--color-surface);color:var(--color-text)}.relay.rest p{color:var(--color-text-muted)}
-/* はじめての人：どのコースから始めるか */
-.picks{display:flex;flex-wrap:wrap;gap:var(--space-2)}
-button{font:inherit;color:inherit;border:0;cursor:pointer}
-.picks button{min-height:40px;padding:0 var(--space-3);border-radius:var(--radius-pill);background:var(--color-scrim-light);font-size:var(--fs-s);font-weight:var(--fw-medium)}
-.picks button[aria-pressed=true]{background:var(--hero-fg);color:var(--hero-bg)}
-.relay .rmore{min-height:var(--btn-min-h);border-radius:var(--btn-radius);background:var(--color-accent-soft);color:var(--color-text-accent);font-weight:var(--fw-bold)}
-/* 全テーマの記録 */
-.sum{background:var(--color-surface);border-radius:var(--radius-l);padding:var(--space-4) var(--space-5) var(--space-5)}
-.sum dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-3);margin:0 0 var(--space-4)}
-.sum dt{font-size:var(--fs-xs);color:var(--color-text-muted);line-height:1.4}.sum dd{margin:0;font-size:var(--fs-2xl);font-weight:var(--fw-bold);font-variant-numeric:tabular-nums;line-height:1.3}
-.sum div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
-.sum svg{display:block;width:100%;height:auto}.sum p{margin:var(--space-2) 0 0;font-size:var(--fs-s);color:var(--color-text-muted)}
-/* テーマの検索 */
-.find{width:100%;min-height:44px;padding:0 var(--space-4);border:0;border-radius:var(--radius-m);background:var(--color-surface-sunken);color:var(--color-text);font:inherit;font-size:var(--fs-base)}
-.find::placeholder{color:var(--color-text-muted)}.find:focus-visible{outline:var(--focus-ring);outline-offset:2px}
-/* テーマの一覧（コースごとのグループ） */
-section.block{padding-top:var(--section-gap)}
-.block>h2{font-size:var(--fs-xl);margin-bottom:var(--space-2)}
-.grp{margin:var(--space-5) 0 var(--space-2) var(--space-4);font-size:var(--fs-s);font-weight:var(--fw-medium);color:var(--color-text-muted)}
-.list{background:var(--color-surface);border-radius:var(--radius-l);overflow:hidden}
-.room{display:flex;align-items:center;gap:var(--space-3);min-height:64px;padding:var(--space-3) var(--space-4);text-decoration:none;color:var(--color-text);position:relative}
-.room+.room::before{content:"";position:absolute;top:0;left:var(--space-4);right:0;border-top:1px solid var(--color-border)}
-.room:active{background:var(--color-surface-sunken)}
-.room .rt{flex:1;display:grid;gap:2px}
-.room b{font-size:var(--fs-base);font-weight:var(--fw-medium);line-height:1.35}
-.room small{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;color:var(--color-text-muted);font-size:var(--fs-s)}
-.st{flex:none;font-size:var(--fs-xs);font-weight:var(--fw-bold);border-radius:var(--radius-pill);padding:2px var(--space-2);white-space:nowrap}
-.st.due{background:var(--color-accent-soft);color:var(--color-text-accent)}.st.done{color:var(--color-text-success)}
-.chev{width:16px;height:16px;flex:none;fill:none;stroke:var(--color-border-strong);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-/* しくみ */
-.how{background:var(--color-surface);border-radius:var(--radius-l);overflow:hidden}
-.how>div{display:grid;grid-template-columns:40px minmax(0,1fr);gap:var(--space-4);align-items:start;padding:var(--space-4);position:relative}
-.how>div+div::before{content:"";position:absolute;top:0;left:72px;right:0;border-top:1px solid var(--color-border)}
-.how .hi{width:40px;height:40px;border-radius:var(--radius-m);background:var(--color-accent-soft);display:grid;place-items:center}
-.how .hi svg{width:22px;height:22px;fill:none;stroke:var(--color-text-accent);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.how b{display:block;font-size:var(--fs-base);font-weight:var(--fw-bold);margin-bottom:2px}.how p{margin:0;font-size:var(--fs-s);color:var(--color-text-muted);line-height:1.65}
-.parents{background:var(--color-surface);border-radius:var(--radius-l);padding:var(--space-4) var(--space-5)}
-.parents ul{margin:0;padding-left:1.1em}.parents li{margin:var(--space-2) 0;font-size:var(--fs-s);line-height:1.65}
-.note{font-size:var(--fs-s);color:var(--color-text-muted);margin:var(--space-3) var(--space-4) 0}
-footer{padding:var(--space-10) var(--page-pad) calc(var(--space-12) + env(safe-area-inset-bottom));font-size:var(--fs-s);color:var(--color-text-muted);text-align:center}
-@media(max-width:380px){:root{--page-pad:var(--space-4)}.logo{font-size:var(--fs-2xl)}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style></head><body>
-<header class="wrap head">
-<p class="kicker">大人の学び直し</p>
-<h1 class="logo">おとなのドパシン</h1>
-<p class="lead">1日5分。忘れる前に思い出すから、ちゃんと残る。</p>
-<div class="stats" id="stats"></div>
-</header>
-<main class="wrap">
-<div class="relay" id="relay"></div>
-<section class="block" id="sumS" hidden><h2>これまでの記録</h2><div class="sum" id="sum"></div></section>
-<section class="block"><h2>テーマ</h2><input id="find" class="find" type="search" placeholder="テーマを探す" aria-label="テーマを探す"><div id="rooms"></div>
-<p class="note">テーマごとの「今日のクエスト」は15問・約5分。じっくりやる日は、テーマを選んで進めましょう。</p></section>
-<section class="block"><h2>しくみ</h2><div class="how">
-<div><span class="hi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><span><b>1日15問、毎日すこしずつ</b><p>まとめてやるより、日を分けたほうが記憶に残ります。25分続けたら休憩をおすすめします。</p></span></div>
-<div><span class="hi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4M12 8v4l3 2"/></svg></span><span><b>忘れかけたころに、もう一度</b><p>正解するたびに、次に出す日が 1日 → 2日 → 4日 → 1週間…とのびていきます。</p></span></div>
-<div><span class="hi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg></span><span><b>単元をまぜて出す</b><p>どの考え方を使うかを自分で見分ける練習になり、実際の場面で使える知識になります。</p></span></div>
-<div><span class="hi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg></span><span><b>覚えてきたら、自分で答えを書く</b><p>選ぶより思い出すほうが記憶は強くなります。間違えた問題は、少しあとでもう一度。</p></span></div>
-</div><p class="note">根拠の研究：<a href="https://github.com/shoito/otona-dopashin/blob/main/docs/learning-science.md">学習のしくみと科学的根拠</a></p></section>
-<section class="block"><h2>使う人へ</h2><div class="parents"><ul>
-<li>アカウント登録・広告・課金はありません。記録はこの端末のブラウザにだけ保存されます。</li>
-<li>各テーマの「記録」で、正答率・習熟度・復習の予定を見られます。</li>
-<li>時事・制度・数字の問題は作成時点（2026年12月）の内容です。古くなったものは見直していきます。</li>
-<li>投資・医療などの問題は、しくみを理解するためのもので、個別の助言ではありません。</li>
-</ul></div></section>
-</main>
-<footer class="wrap">おとなのドパシン｜<a href="https://github.com/shoito/otona-dopashin">GitHub</a>（<a href="https://github.com/shoito/dopashin">ドパシン</a>のしくみを使っています）</footer>
-
-<script>
-{
-// 全教科で共通の小さな道具。問題データ（generators.js / banks）はこれを使う。
-const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
-const pick=a=>a[Math.floor(Math.random()*a.length)];
-const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const cap=s=>s[0].toUpperCase()+s.slice(1);
-const fm=n=>Number.isInteger(n)?String(n):String(+n.toFixed(2));
-const hash=s=>{let h=2166136261;for(const c of String(s)){h^=c.codePointAt(0);h=Math.imul(h,16777619)}return(h>>>0).toString(36)};
-const plain=h=>String(h).replace(/<sup>(\d)<\/sup>/g,(m,d)=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]).replace(/<[^>]+>/g,'');
-// 解説を「正解の理由」と「誤答ごとの理由」に分ける。誤答の理由（✕ 「…」：…）は、言葉の重なりがいちばん大きい誤答に結びつける。
-// 結びつかない説明は lost に入れ、画面には出さない（tests/banks.mjs で0件を確かめている）
-const bigr=t=>{t=plain(t).replace(/（[^）]*）/g,'').replace(/[\s、。「」『』・]/g,'');const o=new Set();for(let i=0;i<t.length-1;i++)o.add(t.slice(i,i+2));return o};
-const alike=(a,b)=>{if(plain(a)===plain(b))return 1;const A=bigr(a),B=bigr(b);if(!A.size||!B.size)return 0;let n=0;for(const x of A)if(B.has(x))n++;return n/Math.min(A.size,B.size)};
-function splitExp(exp,ng){const ls=[],lost=[],why=[];
- const core=String(exp||'').replace(/(?:<br>)?<span class="small">✕ 「(.*?)」：(.*?)<\/span>/g,(_,t,d)=>{ls.push({t,d,s:ng.map(x=>[x,alike(t,x)]).sort((a,b)=>b[1]-a[1])});return''}).replace(/<br>→ <b>[\s\S]*<\/b>$/,'').replace(/^答え：<b>[\s\S]*<\/b>$/,'').trim();
- // よく合うものから決める。1つの誤答に説明が2つあるときは、つなげて1つにする
- for(const l of ls.sort((a,b)=>(b.s[0]?.[1]||0)-(a.s[0]?.[1]||0))){const top=l.s[0];if(!top||top[1]<.4){lost.push(l.t);continue}
-  const free=l.s.find(([x,v])=>v>=Math.max(.4,top[1]-.1)&&!why.some(w=>w.ch===x));if(free)why.push({ch:free[0],d:l.d});else why.find(w=>w.ch===top[0]).d+=' '+l.d}
- return{core,why:ng.map(x=>why.find(w=>w.ch===x)).filter(Boolean),lost}}
-// 問題文。math があれば lead は小さな見出し、なければ lead を大きく表示
-const L=(lead,math)=>math?`<p class="lead">${lead}</p><div class="math">${math}</div>`:`<p class="lead big">${lead}</p>`;
-// 4択問題をつくる。
-//   cands: 誤答の候補。重複は除いて3つ使い、足りなければ fb() で補う。
-//          ['誤答', '罠の名前'] の形にすると、その誤答を選んだときに「罠」として記録される
-//   say:   英語の読み上げ用の英文
-function Q(q,ans,cands,exp,fb,say){const set=[ans],trap={};
- for(let c of cands){let t=null;if(Array.isArray(c)){t=c[1];c=c[0]}if(c!=null&&!set.includes(c)){set.push(c);if(t)trap[c]=t}if(set.length===4)break}
- let g=0;while(fb&&set.length<4&&g++<80){const c=fb();if(!set.includes(c))set.push(c)}
- const ch=sh(set),o={q,ch,ok:ch.indexOf(ans),ansH:ans,exp,say,traps:ch.map(c=>trap[c]||null)};
- // 答えが「数（＋単位）」なら、覚えてきたら選択肢なしで数字を入力させる
- const m=/^(x = )?(−?\d+(?:\.\d+)?)\s?(本|人|分後|点|°|m|cm|cm²|cm³|g|g\/cm³|%|秒|時間|段階|種類|度|回|倍|個|日|年|km|N|枚|分|円|通り|m²|L|mL|kg|ページ|km²|dL)?$/.exec(ans);
- if(m)o.inp={val:m[2],pre:m[1]?'x =':'',suf:m[3]||'',kb:'num'};return o}
-// 入力モード（選択肢なしで自分で答える）用の正解をつける。kb:'num'（数字キー）か 'text'（ふつうのキーボード）
-const I=(q,val,o={})=>{q.inp={val:String(val),pre:o.pre||'',suf:o.suf||'',kb:o.kb||'num'};return q};
-// 図解をつける。q: 問題に出す図、e: 解説に出す図
-const V=(q,o)=>{if(o.q)q.viz=o.q;if(o.e)q.evz=o.e;return q};
-const SK={},BVIZ={};const def=(id,name,g)=>SK[id]={name,g};
-// 問題集（banks/*.txt）を登録する。1行1問：問題|正解|誤答1,誤答2,誤答3|解説（解説は省略可）
-// 1問ずつが記憶カードになる（カードIDは 問題集ID#問題文のハッシュ）
-// 問題集の答えが短い用語なら、覚えてきたら自分で書いて答える（思い出す練習）
-function termInp(q,a){if(/<|\d{3,}/.test(a)||/[（(]/.test(a.replace(/（[^）]*）$|\([^)]*\)$/,'')))return null;const main=a.replace(/（[^）]*）|\([^)]*\)/g,'').trim(),plainA=main.replace(/\s/g,'');
- const alts=[a,...(a.match(/（([^）]+)）/g)||[]).map(x=>x.slice(1,-1))].filter(x=>!/[、。]/.test(x)&&x.length<=16);
- if(!plainA||plainA.length>12||/[、。,，→＋/／？!！「」～〜]/.test(main))return null;
- const en=/^[A-Za-z][A-Za-z' .-]*$/.test(main),blank=/（[　\s]*）|\([\s　]*\)|_{2,}/.test(q);
- if(en&&!(blank||/何という|英語で|英語/.test(q)))return null;
- if(!en&&/[ぁ-ん]/.test(main.replace(/[ぁ-ん]+$/,'')+'')&&!/何という|何と呼|を何|だれ|人物は|名前/.test(q))return null;
- if(!en&&!/何という|何と呼|を何|だれ|人物|名前|は？|は何|品詞|どれ？|何群|何型|何類/.test(q)&&!blank)return null;
- if(/どれ|正しい|あてはまる|含まれない|間違|誤っ|適切|理由|なぜ|どうなる|どのよう/.test(q)||(/意味/.test(q)&&/[ぁ-ん]{3}/.test(main)))return null;
- return{val:main,alts,kb:'text',pre:'',suf:'',term:1}}
-function bank(id,name,txt,lead,opt={}){const items=txt.trim().split('\n').map(l=>l.trim().split('|'));let deck=[];const bv=BVIZ[id];
- const mk=i=>{const[q,a,w,e]=items[i];const o=Q(lead?L(lead,q):L(q),a,sh(w.split(/,(?! )/)),e?`${e}<br>→ <b>${a}</b>`:`答え：<b>${a}</b>`);
-  o.card=id+'#'+hash(q);if(!o.inp){const t=termInp(q,a);if(t)o.inp=t}const bvf=bv||BVIZ[id];if(bvf){const v=bvf(q,a,e,w.split(/,(?! )/));if(v)o.evz=v}else if(opt.era&&typeof vEra==='function')o.evz=vEra(opt.era[0],opt.era[1]);return o};
- def(id,name,()=>{if(!deck.length)deck=sh(items.map((_,i)=>i));return mk(deck.pop())});
- SK[id].items=items;SK[id].keys=items.map(it=>id+'#'+hash(it[0]));SK[id].gi=mk}
-// 図の問題など、1問ずつを関数で作るカード集。items：[[キー, ()=>Q(...)], ...]
-function deck(id,name,items){let d=[];def(id,name,()=>{if(!d.length)d=sh(items.map((_,i)=>i));return items[d.pop()][1]()});SK[id].keys=items.map(it=>id+'#'+it[0]);SK[id].gi=i=>items[i][1]();SK[id].dk=items}
-// ミニレッスン（スキルごとの30秒まとめ）。lessons.js で登録する
-//   p: 要点（3つまで）、q: 例題、a: 解き方、v: 図解（SVG。なくてもよい）
-// レッスンに図がないときは、そのスキルの問題の解説図を1枚借りて見せる
-const lessonAutoV=sk=>{const ok=v=>typeof v==='string'&&(/^<svg/.test(v)||/^<div class="steps"/.test(v));let best='';for(let k=0;k<10;k++){let q;try{q=sk.g()}catch(e){continue}if(ok(q.evz)&&/<svg|ptab|chips|class="xl"/.test(q.evz))return q.evz;if(!best&&ok(q.viz)&&/<svg/.test(q.viz))best=q.viz;if(!best&&ok(q.evz))best=q.evz}return best};
-// 書き方の型の図（上から順に組み立てる）
-const wFig=(steps,title)=>vS(320,30+steps.length*52,steps.map(([h,d],i)=>`<rect x="10" y="${10+i*52}" width="300" height="42" rx="12" fill="${['var(--p-amber-400)','var(--p-world-1)','var(--p-world-2)','var(--p-world-3)','var(--p-world-4)'][i%5]}" fill-opacity=".4"/>`+vT(24,36+i*52,(i+1)+'',`font-size="16" font-weight="900" fill="currentColor"`)+vT(46,30+i*52,h,`font-size="13" font-weight="900" fill="currentColor"`)+vT(46,46+i*52,d,`font-size="10" font-weight="700" fill="currentColor"`)).join(''),title);
-// 記述・作文（自分で書いて、模範解答と要素チェックで自己採点）
-// items: {k, q, model, keys:[[要素名,[キーワード…]]], min, max, en, viz, tip, exp}
-function wdeck(id,name,items){deck(id,name,items.map((it,i)=>[it.k||'w'+i,()=>({type:'write',q:L(it.q),viz:it.viz||'',model:it.model,keys:it.keys||[],min:it.min||0,max:it.max||0,en:!!it.en,tip:it.tip||'',exp:it.exp||'',ansH:it.model,ch:[],ok:-1,traps:[],say:it.en?it.model:''})]));SK[id].write=1}
-// スピーキング：指定ワールドの英語の問題から文を借りて「言ってみよう」にする（音声認識が使える端末だけ表示）
-function speakDeck(id,name,worldIds){const mk=t=>({type:'speak',q:L('英語で言ってみよう'),target:t,ansH:t,say:t,ch:[],ok:-1,traps:[],exp:'赤い単語は、お手本を聞いてからまねしよう'});
- def(id,name,()=>{let pool=W.filter(w=>worldIds.includes(w.id)).flatMap(w=>w.sk);if(!pool.length)pool=W.flatMap(w=>w.sk);pool=pool.filter(s=>SK[s]&&!SK[s].speak&&!SK[s].listen&&!SK[s].write);
-  for(let k=0;k<60&&pool.length;k++){const s=pick(pool);let q;try{q=SK[s].g()}catch(e){continue}const t=q&&q.say,n=typeof t==='string'?t.split(' ').length:0;if(n>=3&&n<=14&&/^[A-Z"']/.test(t)&&/[.!?]$/.test(t)&&!/_|\d{3,}/.test(t))return mk(t)}return mk('Nice to meet you.')});SK[id].speak=1}
-const lesson=(id,o)=>{const sk=SK[id];if(!sk)return;if(!o.v){let c;Object.defineProperty(o,"v",{get(){if(c===undefined)c=lessonAutoV(sk);return c},set(x){c=x},enumerable:true,configurable:true})}sk.lesson=o};
-
-
-const DATA={"courses":[{"id":"ai","name":"AI時代を読む","order":10,"subjects":[{"id":"aichange","name":"AIと変化の構造","tagline":"AIで何が安くなり、何が希少になるかを業界横断で読む","bg":"var(--color-surface-sunken)","key":"otona-aichange-v1"},{"id":"llm","name":"AI・LLMのしくみ","tagline":"言語モデルの中身と限界を知り、仕事で使いこなす","bg":"var(--color-surface-sunken)","key":"otona-llm-v1"},{"id":"qa","name":"AI時代のQA","tagline":"検証がボトルネックになる時代のテストと評価","bg":"var(--color-surface-sunken)","key":"otona-qa-v1"},{"id":"design","name":"ソフトウェア設計","tagline":"変更に強い構造と、レガシーを安全に移す技術","bg":"var(--color-surface-sunken)","key":"otona-design-v1"},{"id":"security","name":"セキュリティと暗号","tagline":"事件と手口から守り方、暗号のしくみまで","bg":"var(--color-surface-sunken)","key":"otona-security-v1"}]},{"id":"shigoto","name":"チームと仕事","order":20,"subjects":[{"id":"english","name":"英語","tagline":"仕事の会議・日常・家族の会話","bg":"var(--color-surface-sunken)","key":"otona-english-v1"},{"id":"dialogue","name":"会議と対話","tagline":"会議の場づくりから、利害を聞く交渉と難しい会話まで","bg":"var(--color-surface-sunken)","key":"otona-dialogue-v1"},{"id":"pm","name":"プロジェクト管理","tagline":"計画・見積もり・リスクを根拠で進める","bg":"var(--color-surface-sunken)","key":"otona-pm-v1"},{"id":"product","name":"プロダクトの勝ち筋と届け方","tagline":"作るのが安くなった時代に、選ばれ続けるしくみと届け方を知る","bg":"var(--color-surface-sunken)","key":"otona-product-v1"},{"id":"team","name":"組織とチームの設計","tagline":"組織の形・チームが育つ条件・対話と測り方を、研究と実例で知る","bg":"var(--color-surface-sunken)","key":"otona-team-v1"},{"id":"makerlaw","name":"作る人のための法律","tagline":"著作権とAI・ライセンス・個人情報・規約。作って公開する人が知っておきたい法律の基本","bg":"var(--color-surface-sunken)","key":"otona-makerlaw-v1"}]},{"id":"kangaeru","name":"考える道具","order":30,"subjects":[{"id":"cogsci","name":"認知科学と行動経済学","tagline":"記憶・注意・判断のくせを仕事に生かす","bg":"var(--color-surface-sunken)","key":"otona-cogsci-v1"},{"id":"learnsci","name":"学び方の科学","tagline":"思い出す・間をあける・混ぜる。研究で確かめられた、記憶に残る学び方と続け方","bg":"var(--color-surface-sunken)","key":"otona-learnsci-v1"},{"id":"stats","name":"統計とデータの読み方","tagline":"数字とテスト結果をうのみにしない読み方","bg":"var(--color-surface-sunken)","key":"otona-stats-v1"},{"id":"philosophy","name":"哲学と倫理","tagline":"生と死、AIと責任を考える道具","bg":"var(--color-surface-sunken)","key":"otona-philosophy-v1"},{"id":"economics","name":"経済学の基礎","tagline":"金利・物価・為替のニュースを、しくみで読む","bg":"var(--color-surface-sunken)","key":"otona-economics-v1"}]},{"id":"sekai","name":"世界を読む","order":40,"subjects":[{"id":"geopolitics","name":"地政学","tagline":"国どうしの関係が今のようになっている理由","bg":"var(--color-surface-sunken)","key":"otona-geopolitics-v1"},{"id":"energy","name":"電気とエネルギーのしくみ","tagline":"電気が届くしくみ・電源の組み合わせ・資源と半導体の地政学を知る（2026年12月時点）","bg":"var(--color-surface-sunken)","key":"otona-energy-v1"},{"id":"history","name":"近現代史","tagline":"ニュースの背景にある20世紀の出来事","bg":"var(--color-surface-sunken)","key":"otona-history-v1"},{"id":"religion","name":"宗教学","tagline":"戦争・経済・国家に影響する宗教を、中立に理解する","bg":"var(--color-surface-sunken)","key":"otona-religion-v1"}]},{"id":"jinsei","name":"家族と人生","order":50,"subjects":[{"id":"edupsych","name":"教育心理学","tagline":"学び方とやる気の科学を、親として使える形で","bg":"var(--color-surface-sunken)","key":"otona-edupsych-v1"},{"id":"father","name":"AI時代の父親","tagline":"前提が変わった世界で、子どもに何をどう伝えるか","bg":"var(--color-surface-sunken)","key":"otona-father-v1"},{"id":"teen","name":"思春期の脳と親子の対話","tagline":"10代の脳と睡眠、やる気の育て方、聞き方とぶつかり方を、研究から知る","bg":"var(--color-surface-sunken)","key":"otona-teen-v1"},{"id":"thanatology","name":"死生学","tagline":"死と喪失を学び、親とのこれからと自分の生き方を考える","bg":"var(--color-surface-sunken)","key":"otona-thanatology-v1"},{"id":"care","name":"親の老いと介護・相続","tagline":"介護保険のしくみ・仕事との両立・相続と遺言を、いざという前に知っておく（2026年12月時点の制度）","bg":"var(--color-surface-sunken)","key":"otona-care-v1"},{"id":"health","name":"健康と睡眠の科学","tagline":"40代からの睡眠・運動・食事を、研究でわかっていることから","bg":"var(--color-surface-sunken)","key":"otona-health-v1"}]},{"id":"kurashi","name":"暮らしと楽しみ","order":60,"subjects":[{"id":"money","name":"お金のリテラシー","tagline":"複利・分散・制度・詐欺の見分け方を、しくみで知る","bg":"var(--color-surface-sunken)","key":"otona-money-v1"},{"id":"cryptoasset","name":"暗号資産","tagline":"しくみと制度で暗号資産のニュースを読む","bg":"var(--color-surface-sunken)","key":"otona-cryptoasset-v1"},{"id":"travel","name":"旅と地理","tagline":"気候と地形と文化を知って、旅先を深く楽しむ","bg":"var(--color-surface-sunken)","key":"otona-travel-v1"},{"id":"tsukuba","name":"つくばで知る科学","tagline":"研究学園都市の成り立ち・宇宙と素粒子・地球と自然。行って見られる科学を知る","bg":"var(--color-surface-sunken)","key":"otona-tsukuba-v1"},{"id":"arts","name":"アートと音楽の見方","tagline":"美術館と演奏会を、見どころ・聴きどころを知って楽しむ","bg":"var(--color-surface-sunken)","key":"otona-arts-v1"}]}]};
-const TODAY=()=>{const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function read(key){let d=null;try{d=JSON.parse(localStorage.getItem(key))}catch(e){}if(!d)return null;const t=TODAY();
- return{lv:Math.floor(Math.sqrt((d.xp||0)/40))+1,due:Object.values(d.cards||{}).filter(c=>c&&!c.x&&c.due<=t).length,tom:Object.values(d.cards||{}).filter(c=>c&&!c.x&&c.due===t+1).length,kept:Object.values(d.cards||{}).filter(c=>c&&!c.x&&c.b>=4).length,rv:d.rv||{},done:!!(d.daily||{})[t],today:((d.log||{})[t]||{}).n||0,log:d.log||{},total:d.total||0}}
-const t=TODAY(),live=DATA.courses.filter(c=>c.subjects.length);const all=live.flatMap(c=>c.subjects.map(s=>({...s,course:c,st:read(s.key)})));
-const last=c=>Math.max(0,...all.filter(s=>s.course===c&&s.st).flatMap(s=>Object.keys(s.st.log).map(Number)));
-// 古いキー（dopa-）からの引き継ぎ。dopa- は子ども向けドパシンと同じ名前で、同じサイトだとぶつかるため otona- に変えた
-try{for(const[o,n]of[['dopa-relay','otona-relay'],['dopa-course','otona-course']]){const v=localStorage.getItem(o);if(v!=null&&localStorage.getItem(n)==null&&(n!=='otona-course'||live.some(c=>c.id===v)))localStorage.setItem(n,v)}}catch(e){}
-let cur=(()=>{let id=null;try{id=localStorage.getItem('otona-course')}catch(e){}const c=live.find(x=>x.id===id);if(c)return c;const act=[...live].sort((a,b)=>last(b)-last(a))[0];return last(act)>0?act:live[0]})();
-const CHEV='<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
-const row=s=>{const st=s.st,chip=!st?'':st.done?'<span class="st done">✓ 今日済</span>':st.due?`<span class="st due">復習 ${st.due}</span>`:'';
- return`<a class="room" href="${s.course.id}/${s.id}.html"><span class="rt"><b>${esc(s.name)}</b><small>${st?`Lv.${st.lv} ・ 今日 ${st.today} 問 ・ 合計 ${st.total} 問`:esc(s.tagline.replace(/^[^：]*『[^』]*』[^：]*：/,'').replace(/（.*?）/g,''))}</small></span>${chip}${CHEV}</a>`};
-// 始めたテーマは復習の多い順に一番上へ。残りはコースごとに並べる。検索中はすべてから探す
-function render(){const v=document.getElementById('find').value.normalize('NFKC').trim().toLowerCase(),hit=s=>!v||`${s.name} ${s.tagline} ${s.course.name}`.normalize('NFKC').toLowerCase().includes(v);
- const mine=all.filter(s=>s.st&&s.st.total),grp=[['取り組み中',mine.filter(hit).sort((a,b)=>b.st.due-a.st.due)],...live.map(c=>[c.name,all.filter(s=>s.course===c&&!mine.includes(s)&&hit(s))])].filter(g=>g[1].length);
- document.getElementById('rooms').innerHTML=grp.length?grp.map(([n,ss])=>`<h3 class="grp">${esc(n)}</h3><div class="list">${ss.map(row).join('')}</div>`).join(''):'<p class="note">見つかりませんでした。別の言葉で探してみてください。</p>'}
-document.getElementById('find').oninput=render;
-const subs=all;
-// 連続日数（どの教科でも、その日に1問でも解けば1日）と今日の合計
-const days=new Set();let today=0;for(const s of subs)if(s.st){for(const d of Object.keys(s.st.log))days.add(+d);today+=s.st.today}
-let streak=0,d=days.has(t)?t:t-1;while(days.has(d)){streak++;d--}
-const FL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-6 1-9z" fill="var(--color-streak)"/></svg>';
-document.getElementById('stats').innerHTML=`<span>${FL}<b>${streak}</b>日連続</span><span>今日 <b>${today}</b> 問</span>`;
-render();
-// ---------- 全テーマの記録：定着率・1週間以上覚えている問題・明日の復習と、12週間のカレンダー ----------
-{const on=all.filter(s=>s.st&&s.st.total);if(on.length){const n={};let rc=0,rn=0;for(const s of on){for(const[d,l]of Object.entries(s.st.log))n[d]=(n[d]||0)+(l.n||0);for(const[d,x]of Object.entries(s.st.rv))if(+d>t-14){rc+=x.c;rn+=x.n}}
- const add=k=>on.reduce((a,s)=>a+s.st[k],0),dow=(new Date(t*864e5).getUTCDay()+6)%7,s0=t-dow-77;let g='';
- for(let d=s0;d<=t;d++){const i=d-s0,q=n[d]||0;g+=`<rect x="${Math.floor(i/7)*24}" y="${i%7*14}" width="21" height="11" rx="3" fill="${q?'var(--color-text-accent)':'var(--color-surface-sunken)'}" fill-opacity="${q?(.35+.65*Math.min(1,q/30)).toFixed(2):1}"><title>${new Date(d*864e5).getUTCMonth()+1}/${new Date(d*864e5).getUTCDate()}：${q}問</title></rect>`}
- document.getElementById('sum').innerHTML=`<dl><div><dt>定着率（14日）</dt><dd>${rn?Math.round(rc/rn*100)+'%':'—'}</dd></div><div><dt>1週間以上覚えている問題</dt><dd>${add('kept')}</dd></div><div><dt>明日の復習</dt><dd>${add('tom')}</dd></div></dl><svg viewBox="0 0 285 95" role="img" aria-label="この12週間の学習カレンダー">${g}</svg><p>この12週間（縦は月曜から日曜）</p>`;
- document.getElementById('sumS').hidden=false}}
-// ---------- 今日の5分：テーマをまたいで、復習がたまっているところから合計15問 ----------
-// 始めたテーマのうち「今日まだ」で復習の多い順に最大3つ。まだ何も始めていなければ、いま選んでいるコースの最初から
-const RKEY='otona-relay',RTOTAL=15;
-const rGet=()=>{try{const r=JSON.parse(localStorage.getItem(RKEY));return r&&r.d===t&&Array.isArray(r.steps)?r:null}catch(e){return null}};
-function rPlan(){const started=all.filter(s=>s.st),pri=s=>(s.st.done?0:1000)+s.st.due;
- let pick=started.filter(s=>!s.st.done||s.st.due>0).sort((a,b)=>pri(b)-pri(a)).slice(0,3);
- if(!pick.length&&!started.length)pick=all.filter(s=>s.course===cur).slice(0,3);
- if(!pick.length)return null;
- const k=pick.length,base=Math.floor(RTOTAL/k);
- return{d:t,i:0,steps:pick.map((s,j)=>({key:s.key,href:`${s.course.id}/${s.id}.html`,name:s.name,n:base+(j<RTOTAL%k?1:0)}))}}
-function relayRender(){const el=document.getElementById('relay'),r=rGet(),fin=r&&r.i>=r.steps.length,plan=r&&!fin?r:rPlan(),keep=p=>{try{localStorage.setItem(RKEY,JSON.stringify(p))}catch(e){}};
- el.classList.toggle('rest',!!fin||!plan);
- if(fin){el.innerHTML=`<h2>今日の5分は完了</h2><p>${r.steps.map(s=>esc(s.name)).join('・')}。${plan?'':'続けるなら、下のテーマから選んでください。'}</p>${plan?`<button class="rmore" id="rmore">もう5分（${plan.steps.map(s=>esc(s.name)).join('・')}）</button>`:''}`;
-  if(plan)document.getElementById('rmore').onclick=()=>{keep(plan);location.href=plan.steps[0].href+'?relay=1'};return}
- if(!plan){el.innerHTML=`<h2>今日の5分</h2><p>どのテーマも今日の分は済んでいます。</p>`;return}
- const go=r?r.steps[r.i]:plan.steps[0],newbie=!r&&!all.some(s=>s.st);
- el.innerHTML=`<h2>今日の5分</h2><p>${newbie?`気になる分野を選ぶと、3つのテーマから${RTOTAL}問出します。`:`${RTOTAL}問・忘れかけた問題から順に`}</p>${newbie?`<div class="picks" role="group" aria-label="分野">${live.map(c=>`<button data-c="${c.id}" aria-pressed="${c===cur}">${esc(c.name)}</button>`).join('')}</div>`:''}<ol>${plan.steps.map((s,j)=>`<li class="${r&&j<r.i?'ok':r&&j===r.i?'now':''}">${esc(s.name)} ${s.n}問</li>`).join('')}</ol><a class="rgo" id="rgo" href="${go.href}?relay=1">${r&&r.i>0?`続きから（${r.i+1} / ${r.steps.length}）`:'始める'}</a>`;
- el.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{cur=live.find(c=>c.id===b.dataset.c);try{localStorage.setItem('otona-course',cur.id)}catch(e){}relayRender();el.querySelector(`[data-c="${cur.id}"]`).focus()});
- document.getElementById('rgo').onclick=()=>{if(!r)keep(plan)}}
-relayRender();
-// ほかのページから「戻る」で帰ってきたとき、古い数字のままにしない
-addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
-// オフライン用：始めたテーマと今日の5分のテーマを端末に保存しておく
-if(/^https?:$/.test(location.protocol)&&window.top===window&&'serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(w=>{const p=rGet()||rPlan();w.active.postMessage({keep:[...new Set([...all.filter(s=>s.st&&s.st.total).map(s=>`${s.course.id}/${s.id}.html`),...(p?p.steps.map(s=>s.href):[])])]})}).catch(()=>{});
-}
-</script>
-</body></html>
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme:dark)">
+<meta name="apple-mobile-web-app-title" content="おとなドパシン">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>try{var v=(localStorage.getItem('otona:look')||'').split('|'),d=document.documentElement.dataset;if(v[0])d.look=v[0];if(+v[1])d.size=v[1]}catch(e){}</script>
+<link rel="stylesheet" href="app.css">
+<link rel="preload" href="data/catalog.json" as="fetch" crossorigin>
+<link rel="modulepreload" href="app/about.js">
+<link rel="modulepreload" href="app/backup.js">
+<link rel="modulepreload" href="app/content.js">
+<link rel="modulepreload" href="app/fsrs.js">
+<link rel="modulepreload" href="app/home.js">
+<link rel="modulepreload" href="app/legacy.js">
+<link rel="modulepreload" href="app/main.js">
+<link rel="modulepreload" href="app/plan.js">
+<link rel="modulepreload" href="app/records.js">
+<link rel="modulepreload" href="app/search.js">
+<link rel="modulepreload" href="app/session.js">
+<link rel="modulepreload" href="app/settings.js">
+<link rel="modulepreload" href="app/speech.js">
+<link rel="modulepreload" href="app/state.js">
+<link rel="modulepreload" href="app/store.js">
+<link rel="modulepreload" href="app/themes.js">
+<link rel="modulepreload" href="app/ui.js">
+<script type="module" src="app/main.js"></script>
+</head>
+<body class="boot">
+<a class="skip" href="#main" onclick="event.preventDefault();document.getElementById('main').focus()">本文へ移動</a>
+<nav class="nav" aria-label="メイン">
+  <a class="brand" href="#today"><img src="icon-512.png" alt="" width="32" height="32">おとなのドパシン</a>
+  <a href="#today" data-tab="today"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.2" opacity=".35"/><path d="M12 3.8a8.2 8.2 0 1 1-7.8 5.7"/></svg>今日</a>
+  <a href="#themes" data-tab="themes"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h10"/></svg>テーマ</a>
+  <a href="#search" data-tab="search"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.6 15.6 4.4 4.4"/></svg>調べる</a>
+  <a href="#records" data-tab="records"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.6" height="6.6" rx="1.4"/><rect x="13.4" y="4" width="6.6" height="6.6" rx="1.4" fill="currentColor"/><rect x="4" y="13.4" width="6.6" height="6.6" rx="1.4" fill="currentColor"/><rect x="13.4" y="13.4" width="6.6" height="6.6" rx="1.4"/></svg>記録</a>
+  <a href="#settings" data-tab="settings" class="only-wide"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3.2v2.4M12 18.4v2.4M3.2 12h2.4M18.4 12h2.4M5.8 5.8l1.7 1.7M16.5 16.5l1.7 1.7M5.8 18.2l1.7-1.7M16.5 7.5l1.7-1.7"/></svg>設定</a>
+</nav>
+<main id="main" tabindex="-1"><noscript><div class="empty"><h1>おとなのドパシン</h1><p>このアプリを使うには、ブラウザーの JavaScript をオンにしてください。</p></div></noscript></main>
+<dialog id="sheet"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<svg width="0" height="0" class="defs" aria-hidden="true"><defs><marker id="vzA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="vzH" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="vz-h"/></marker></defs></svg>
+</body>
+</html>

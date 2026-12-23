@@ -1,16 +1,70 @@
-// dist/ に1ファイルHTMLを書き出す。dist/<course>/<subject>.html と dist/index.html
-import { mkdirSync, writeFileSync, copyFileSync } from 'node:fs';
-import { join } from 'node:path';
-import { ROOT, courses, buildSubject, buildPortal } from './lib.mjs';
+// 教材（content/）と画面（src/）から、公開するファイル一式（dist/）を作る。使い方：npm run build
+import { readFileSync, writeFileSync, mkdirSync, rmSync, readdirSync, statSync, copyFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { join, dirname, relative } from 'node:path';
+import { ROOT, loadContent, recallText, expandVariant } from './content.mjs';
+import { phrase } from './phrase.mjs';
+import { forApp } from './method-cards.mjs';
 
-const out = join(ROOT, 'dist');
-for (const c of courses()) {
-  mkdirSync(join(out, c.id), { recursive: true });
-  for (const s of c.subjects) {
-    writeFileSync(join(out, c.id, `${s}.html`), buildSubject(c.id, s));
-    console.log(`dist/${c.id}/${s}.html`);
-  }
+const SRC = join(ROOT, 'src'), DIST = join(ROOT, 'dist');
+const read = p => readFileSync(join(SRC, p), 'utf8');
+const { courses, themes, errors } = loadContent();
+if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
+
+// ---------- 教材 ----------
+// 図に入っている、ファイル単体で開いたとき用の色と、どの図にも同じ矢印の形は、ここで外す（矢印は index.html に1つだけ置く）
+const figure = svg => svg.replace(/ xmlns="[^"]*"/, '').replace(/<style>[\s\S]*?<\/style>/, '').replace(/<marker id="vz[AH]"[\s\S]*?<\/marker>/g, '').replace('<defs></defs>', '');
+const pic = f => f && [f.id, f.cap];
+
+function card(k) {
+  const recall = recallText(k), o = { id: k.id, q: phrase(k.q), a: phrase(k.a) };
+  if (k.ctx) o.c = phrase(k.ctx);
+  if (k.from) o.w = k.from;
+  if (k.say) { o.say = k.say; if (k.ja) o.ja = k.ja; }
+  if (k.ng.length) o.ng = k.ng.map(([t, r]) => [phrase(t), r]);
+  if (k.model.length) { o.m = k.model.map(phrase); o.v = k.variants.map(([t, r]) => { const v = expandVariant(k.model, t); return v && !v.whole && v.ng.length ? { s: v.s.map(phrase), x: v.ng, r } : null; }).filter(Boolean); if (!o.v.length) delete o.v; delete o.a; }
+  if (k.exp.length) o.e = k.exp;
+  if (k.fig) o.f = pic(k.fig);
+  if (k.qfig) o.qf = pic(k.qfig);
+  if (recall) o.r = recall === k.q ? 1 : phrase(recall);
+  return o;
 }
-writeFileSync(join(out, 'index.html'), buildPortal());
-for (const f of ['apple-touch-icon.png', 'icon-512.png', 'favicon-32.png', 'manifest.webmanifest', 'sw.js']) copyFileSync(join(ROOT, 'site', f), join(out, f));
-console.log('dist/index.html');
+
+const files = new Map(), put = (p, body) => files.set(p, body);
+const catalog = { courses: courses.map(c => ({ id: c.id, name: c.name, short: c.short, about: phrase(c.description), themes: c.themes })), themes: {} };
+for (const T of Object.values(themes)) {
+  catalog.themes[T.id] = {
+    name: phrase(T.name), tag: phrase(T.tagline), course: T.course, terms: T.terms.length,
+    ch: T.chapters.map(ch => ({ id: ch.id, name: phrase(ch.name), units: ch.units.map(u => [u, phrase(T.units[u].name), T.units[u].cards.map(k => k.id)]) })),
+  };
+  put(`data/${T.id}.json`, JSON.stringify({
+    use: Object.fromEntries(T.chapters.filter(ch => ch.use).map(ch => [ch.id, [phrase(ch.use.title), ch.use.text, ch.use.for]])),
+    units: Object.fromEntries(Object.entries(T.units).map(([u, U]) => [u, { p: U.points.map(phrase), f: pic(U.fig), ex: U.ex, k: U.cards.map(card) }])),
+    terms: T.terms, figs: Object.fromEntries(Object.entries(T.figs).map(([id, s]) => [id, figure(s)])),
+  }));
+}
+put('data/catalog.json', JSON.stringify(catalog));
+put('data/methods.json', JSON.stringify(forApp().map(([cat, title, sub, big, what, app, src, art]) => [cat, phrase(title), sub, big, phrase(what), phrase(app), src, art])));
+
+// ---------- 画面 ----------
+const walk = d => readdirSync(d).sort().flatMap(f => { const p = join(d, f); return statSync(p).isDirectory() ? walk(p) : [p]; });
+for (const f of walk(join(SRC, 'app'))) put('app/' + relative(join(SRC, 'app'), f), readFileSync(f, 'utf8'));
+put('app.css', ['tokens.css', 'app.css'].map(f => read('styles/' + f)).join('\n'));
+put('manifest.webmanifest', read('manifest.webmanifest'));
+for (const f of walk(join(SRC, 'static'))) put(relative(join(SRC, 'static'), f), readFileSync(f));
+const N = Object.values(themes).reduce((a, T) => a + Object.values(T.units).reduce((b, U) => b + U.cards.length, 0), 0);
+const fill = s => s.replaceAll('{{themes}}', Object.keys(themes).length).replaceAll('{{questions}}', N.toLocaleString('en-US')).replaceAll('{{modules}}', walk(join(SRC, 'app')).map(f => `<link rel="modulepreload" href="app/${relative(join(SRC, 'app'), f)}">`).join('\n'));
+put('index.html', fill(read('index.html')));
+
+// 版の番号：中身が1文字でも変わると変わる。Service Worker は版ごとに全部を入れかえる
+const hash = createHash('sha256'); for (const [p, b] of [...files].sort(([a], [b]) => a < b ? -1 : 1)) hash.update(p).update(b);
+const version = hash.digest('hex').slice(0, 10);
+put('sw.js', read('sw.js').replace('{{version}}', version).replace("'{{files}}'", JSON.stringify([...files.keys()].filter(p => p !== 'index.html')).replaceAll('","', '", "')));
+
+// 以前の住所（テーマごとのページ）は、新しいテーマの画面へ送る
+for (const T of Object.values(themes)) put(`${T.course}/${T.id}.html`, read('moved.html').replaceAll('{{id}}', T.id).replaceAll('{{name}}', T.name));
+
+rmSync(DIST, { recursive: true, force: true });
+for (const [p, body] of files) { mkdirSync(dirname(join(DIST, p)), { recursive: true }); writeFileSync(join(DIST, p), body); }
+const kb = n => (n / 1024).toFixed(0) + 'KB', size = f => [...files].filter(([p]) => f(p)).reduce((a, [, b]) => a + Buffer.byteLength(b), 0);
+console.log(`dist/ を作りました（版 ${version}）　${Object.keys(themes).length}テーマ・${N}問　教材 ${kb(size(p => p.startsWith('data/')))}・画面 ${kb(size(p => /^app|index/.test(p)))}`);

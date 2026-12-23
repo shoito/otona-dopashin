@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340" role="img" aria-label="東アジアの第一列島線と第二列島線の概略図" font-size="13"><style>svg{color:#1d1d1f;background:#fff;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;--color-bg:#f5f5f7;--color-surface:#fff;--color-surface-sunken:#ececf0;--color-text:#1d1d1f;--color-text-muted:#636369;--color-border:#e2e2e7;--color-highlight:#2b50d8;--color-world:#3e63dd}</style>
+<g style="fill:var(--color-surface-sunken);stroke:var(--color-border)">
+<path d="M0,0 330,0 300,20 310,70 292,80 270,58 250,42 212,48 200,67 224,99 200,131 160,150 128,157 100,160 68,175 72,215 44,245 0,250Z"/>
+<path d="M330,96 340,86 370,80 410,70 440,58 450,32 462,28 470,40 456,70 430,84 390,92 350,100Z"/>
+<path d="M456,20 482,6 502,10 492,26 466,26Z"/>
+<ellipse cx="214" cy="148" rx="9" ry="12"/>
+<path d="M206,178 220,176 224,200 240,214 236,222 252,228 270,238 274,262 250,264 232,246 220,226 208,204Z"/>
+<path d="M82,272 118,250 160,254 188,272 180,300 150,324 100,322 72,300Z"/>
+<path d="M336,306 420,300 480,318 520,340 336,340Z"/>
+<circle cx="314" cy="117" r="3"/><circle cx="294" cy="129" r="5"/><circle cx="264" cy="139" r="3"/><circle cx="248" cy="142" r="3"/>
+</g>
+<path d="M332,92 314,117 294,129 248,142 218,156 212,186 228,236 250,262 168,256" style="fill:none;stroke:var(--color-highlight);stroke-width:3;stroke-dasharray:8 5"/>
+<path d="M428,80 466,125 498,212 374,250 400,302" style="fill:none;stroke:var(--color-text);stroke-width:2;stroke-dasharray:6 5"/>
+<g style="fill:var(--color-text)"><circle cx="466" cy="125" r="4"/><circle cx="498" cy="212" r="4"/><circle cx="374" cy="250" r="4"/></g>
+<text x="90" y="90" font-size="16" font-weight="700">中国</text>
+<text x="470" y="66" font-size="15" font-weight="700">日本</text>
+<text x="304" y="142">沖縄</text>
+<text x="196" y="170" text-anchor="end">台湾</text>
+<text x="282" y="214">フィリピン</text>
+<text x="128" y="294" text-anchor="middle">ボルネオ</text>
+<text x="476" y="128">小笠原</text>
+<text x="508" y="216">グアム</text>
+<text x="364" y="254" text-anchor="end">パラオ</text>
+<text x="240" y="172" font-size="15" font-weight="700" style="fill:var(--color-highlight)">第一列島線</text>
+<text x="512" y="150" font-size="15" font-weight="700">第二列島線</text>
+<g style="fill:var(--color-text-muted)" text-anchor="middle"><text x="140" y="212">南シナ海</text><text x="250" y="110">東シナ海</text><text x="540" y="280">太平洋</text><text x="420" y="330">ニューギニア</text></g>
+</svg>

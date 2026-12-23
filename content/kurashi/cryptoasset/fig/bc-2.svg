@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" role="img" aria-label="ブロックが前のブロックのハッシュ値でつながるようす" font-size="13"><style>svg{color:#1d1d1f;background:#fff;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;--color-bg:#f5f5f7;--color-surface:#fff;--color-surface-sunken:#ececf0;--color-text:#1d1d1f;--color-text-muted:#636369;--color-border:#e2e2e7;--color-highlight:#2b50d8;--color-world:#3e63dd}</style>
+<defs><marker id="caArr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--color-highlight)"/></marker></defs>
+<g>
+<rect x="20" y="40" width="160" height="240" rx="8" style="fill:var(--color-surface-sunken);stroke:var(--color-border)"/>
+<text x="100" y="64" text-anchor="middle" style="fill:var(--color-text)">ブロック 100</text>
+<rect x="32" y="76" width="136" height="96" rx="6" style="fill:none;stroke:var(--color-border)"/>
+<text x="40" y="96" style="fill:var(--color-text)">前のハッシュ</text>
+<text x="40" y="122" style="fill:var(--color-text)">マークルルート</text>
+<text x="40" y="148" style="fill:var(--color-text)">時刻・ナンス</text>
+<text x="100" y="200" text-anchor="middle" style="fill:var(--color-text)">取引 A, B, C …</text>
+<line x1="100" y1="186" x2="100" y2="132" style="stroke:var(--color-border);stroke-dasharray:4 3"/>
+</g>
+<g>
+<rect x="220" y="40" width="160" height="240" rx="8" style="fill:var(--color-surface-sunken);stroke:var(--color-border)"/>
+<text x="300" y="64" text-anchor="middle" style="fill:var(--color-text)">ブロック 101</text>
+<rect x="232" y="76" width="136" height="96" rx="6" style="fill:none;stroke:var(--color-border)"/>
+<text x="240" y="96" style="fill:var(--color-highlight)">前のハッシュ</text>
+<text x="240" y="122" style="fill:var(--color-text)">マークルルート</text>
+<text x="240" y="148" style="fill:var(--color-text)">時刻・ナンス</text>
+<text x="300" y="200" text-anchor="middle" style="fill:var(--color-text)">取引 D, E …</text>
+<line x1="300" y1="186" x2="300" y2="132" style="stroke:var(--color-border);stroke-dasharray:4 3"/>
+</g>
+<g>
+<rect x="420" y="40" width="160" height="240" rx="8" style="fill:var(--color-surface-sunken);stroke:var(--color-border)"/>
+<text x="500" y="64" text-anchor="middle" style="fill:var(--color-text)">ブロック 102</text>
+<rect x="432" y="76" width="136" height="96" rx="6" style="fill:none;stroke:var(--color-border)"/>
+<text x="440" y="96" style="fill:var(--color-highlight)">前のハッシュ</text>
+<text x="440" y="122" style="fill:var(--color-text)">マークルルート</text>
+<text x="440" y="148" style="fill:var(--color-text)">時刻・ナンス</text>
+<text x="500" y="200" text-anchor="middle" style="fill:var(--color-text)">取引 F, G …</text>
+<line x1="500" y1="186" x2="500" y2="132" style="stroke:var(--color-border);stroke-dasharray:4 3"/>
+</g>
+<path d="M170,124 C195,124 205,92 234,92" style="fill:none;stroke:var(--color-highlight);stroke-width:2" marker-end="url(#caArr)"/>
+<path d="M370,124 C395,124 405,92 434,92" style="fill:none;stroke:var(--color-highlight);stroke-width:2" marker-end="url(#caArr)"/>
+<text x="300" y="250" text-anchor="middle" style="fill:var(--color-text)">ヘッダー全体のハッシュ値が、次のブロックの「前のハッシュ」になる</text>
+<text x="300" y="270" text-anchor="middle" style="fill:var(--color-text)">取引を1つ変えると、そこから先のつながりがすべて合わなくなる</text>
+</svg>

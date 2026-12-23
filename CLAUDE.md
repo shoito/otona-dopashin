@@ -16,8 +16,10 @@ git config user.email shoito@users.noreply.github.com
 
 ## そのほかの約束
 
-- 変更したら `npm test` と `npm run build` を通し、`dist/` もコミットする（CI で dist が最新か確かめている）。
-- 色・余白・角丸・文字は `src/engine/tokens.css` のトークンだけを使う（`tests/tokens.mjs` で確かめている）。
+- 変更したら `npm test` と `npm run build` を通し、`dist/` もコミットする（CI で dist が最新か確かめている）。画面の動きを変えたら `npm run e2e` も通す。
+- 色・余白・角丸・文字は `src/styles/tokens.css` のトークンだけを使う（`tests/tokens.test.mjs` で確かめている）。
 - 見た目と言葉づかいは大人向け（ドパシンの子ども向けの表現をそのまま持ちこまない）。
-- `docs/learning-science.md` は追記ではなく、このアプリにあるしくみに合わせて全体を書き直す。参考文献は実在を確かめたものだけ載せる。
-- 学習法のカード（`docs/img/methods/`、アプリの「学び方の根拠」）は `scripts/method-cards.mjs` から作る。文言はそこで直し、`node scripts/method-cards.mjs` と `npm run build` を実行する。
+- 教材は `content/README.md` の書式で書く。**問題のID（`<!-- … -->`）は学習の記録と結びついているので、問題文を直しても変えない。**
+- 記録の形（`src/app/state.js` の `State`）を変えるときは、すでに保存されている記録が読めることをテストで確かめる。以前の版からの引き継ぎ（`src/app/legacy.js`）は残す。
+- `docs/learning-science.md` は追記ではなく、このアプリにあるしくみに合わせて全体を書き直す。参考文献は実在を確かめたものだけ載せる。アプリの「学び方のしくみと根拠」（`src/app/about.js`）も同じ内容にそろえる。図は `node scripts/figures.mjs` で作る。
+- 学習法のカード（`docs/img/methods/`、アプリの「学び方のしくみと根拠」）は `scripts/method-cards.mjs` から作る。文言はそこで直し、`node scripts/method-cards.mjs` と `npm run build` を実行する。

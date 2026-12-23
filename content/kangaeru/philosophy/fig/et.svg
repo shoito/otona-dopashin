@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" role="img" aria-label="人柄から行為、行為から結果への流れと、それぞれに注目する徳倫理、義務論、功利主義" font-size="13"><style>svg{color:#1d1d1f;background:#fff;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;--color-bg:#f5f5f7;--color-surface:#fff;--color-surface-sunken:#ececf0;--color-text:#1d1d1f;--color-text-muted:#636369;--color-border:#e2e2e7;--color-highlight:#2b50d8;--color-world:#3e63dd}</style>
+<g style="fill:var(--color-surface-sunken);stroke:var(--color-border)">
+<rect x="30" y="90" width="150" height="80" rx="10"/>
+<rect x="225" y="90" width="150" height="80" rx="10"/>
+<rect x="420" y="90" width="150" height="80" rx="10"/>
+</g>
+<g style="fill:none;stroke:var(--color-border);stroke-width:2">
+<path d="M182,130 L218,130"/><path d="M210,123 L220,130 L210,137"/>
+<path d="M377,130 L413,130"/><path d="M405,123 L415,130 L405,137"/>
+</g>
+<g style="fill:var(--color-text)" text-anchor="middle">
+<text x="105" y="125" font-weight="700">人柄</text><text x="105" y="148">どんな人か</text>
+<text x="300" y="125" font-weight="700">行為</text><text x="300" y="148">何をするか</text>
+<text x="495" y="125" font-weight="700">結果</text><text x="495" y="148">何が起きるか</text>
+<text x="105" y="230">性格と実践知を問う</text>
+<text x="300" y="230">義務や規則にかなうか</text>
+<text x="495" y="230">幸福の総量が増えるか</text>
+</g>
+<g style="fill:var(--color-highlight)" text-anchor="middle" font-size="16" font-weight="700">
+<text x="105" y="205">徳倫理</text><text x="300" y="205">義務論</text><text x="495" y="205">功利主義</text>
+</g>
+<text x="300" y="50" text-anchor="middle" font-size="15" font-weight="700" style="fill:var(--color-text)">同じ行為を、どこから評価するか</text>
+<text x="300" y="285" text-anchor="middle" style="fill:var(--color-text)">一つに決めず、3つの物差しで見落としを減らす</text>
+</svg>

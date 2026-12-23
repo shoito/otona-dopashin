@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" role="img" aria-label="形の妥当さと前提の真偽による2かける2の表。妥当で前提が本当のときだけ健全" font-size="13"><style>svg{color:#1d1d1f;background:#fff;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;--color-bg:#f5f5f7;--color-surface:#fff;--color-surface-sunken:#ececf0;--color-text:#1d1d1f;--color-text-muted:#636369;--color-border:#e2e2e7;--color-highlight:#2b50d8;--color-world:#3e63dd}</style>
+<g style="fill:var(--color-surface-sunken);stroke:var(--color-border)">
+<rect x="180" y="70" width="190" height="100"/><rect x="380" y="70" width="190" height="100"/>
+<rect x="180" y="180" width="190" height="100"/><rect x="380" y="180" width="190" height="100"/>
+</g>
+<rect x="180" y="70" width="190" height="100" style="fill:none;stroke:var(--color-highlight);stroke-width:3"/>
+<g style="fill:var(--color-text)" text-anchor="middle">
+<text x="275" y="55" font-weight="700">前提がすべて本当</text>
+<text x="475" y="55" font-weight="700">前提に偽がある</text>
+<text x="90" y="125" font-weight="700">形が妥当</text>
+<text x="90" y="235" font-weight="700">形が妥当でない</text>
+<text x="475" y="115">妥当だが健全でない</text>
+<text x="475" y="138">結論は偽のこともある</text>
+<text x="275" y="225">健全でない</text>
+<text x="275" y="248">結論はたまたま本当かも</text>
+<text x="475" y="225">健全でない</text>
+<text x="475" y="248">何も保証されない</text>
+</g>
+<text x="275" y="115" text-anchor="middle" font-size="16" font-weight="700" style="fill:var(--color-highlight)">健全</text>
+<text x="275" y="140" text-anchor="middle" style="fill:var(--color-highlight)">結論は必ず本当</text>
+<text x="300" y="308" text-anchor="middle" style="fill:var(--color-text)">妥当は「形」、健全は「形＋中身」</text>
+</svg>

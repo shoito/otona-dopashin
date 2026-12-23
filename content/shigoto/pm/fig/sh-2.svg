@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" role="img" aria-label="権力と関心の2かける2のグリッドと、4つの接し方" font-size="13"><style>svg{color:#1d1d1f;background:#fff;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;--color-bg:#f5f5f7;--color-surface:#fff;--color-surface-sunken:#ececf0;--color-text:#1d1d1f;--color-text-muted:#636369;--color-border:#e2e2e7;--color-highlight:#2b50d8;--color-world:#3e63dd}</style>
+<text x="300" y="24" text-anchor="middle" font-weight="700" style="fill:var(--color-text)">権力と関心のグリッド</text>
+<g style="fill:var(--color-surface-sunken);stroke:var(--color-border)">
+<rect x="120" y="45" width="220" height="115"/>
+<rect x="120" y="160" width="220" height="115"/>
+<rect x="340" y="160" width="220" height="115"/>
+</g>
+<rect x="340" y="45" width="220" height="115" style="fill:var(--color-surface-sunken);stroke:var(--color-highlight);stroke-width:3"/>
+<text x="230" y="98" text-anchor="middle" font-weight="700" style="fill:var(--color-text)">満足を保つ</text>
+<text x="230" y="120" text-anchor="middle" style="fill:var(--color-text)">節目に要点を短く</text>
+<text x="450" y="98" text-anchor="middle" font-weight="700" style="fill:var(--color-highlight)">密に関わる</text>
+<text x="450" y="120" text-anchor="middle" style="fill:var(--color-text)">判断に早くから巻き込む</text>
+<text x="230" y="213" text-anchor="middle" font-weight="700" style="fill:var(--color-text)">様子を見る</text>
+<text x="230" y="235" text-anchor="middle" style="fill:var(--color-text)">手間をかけすぎない</text>
+<text x="450" y="213" text-anchor="middle" font-weight="700" style="fill:var(--color-text)">十分に知らせる</text>
+<text x="450" y="235" text-anchor="middle" style="fill:var(--color-text)">情報を届け、意見を聞く</text>
+<text x="110" y="70" text-anchor="end" style="fill:var(--color-text)">権力 大</text>
+<text x="110" y="270" text-anchor="end" style="fill:var(--color-text)">権力 小</text>
+<text x="125" y="298" style="fill:var(--color-text)">関心 小</text>
+<text x="555" y="298" text-anchor="end" style="fill:var(--color-text)">関心 大</text>
+</svg>

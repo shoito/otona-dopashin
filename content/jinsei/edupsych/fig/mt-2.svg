@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 310" role="img" aria-label="自信あり・なしと正解・不正解の2×2の表" font-size="13"><style>svg{color:#1d1d1f;background:#fff;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;--color-bg:#f5f5f7;--color-surface:#fff;--color-surface-sunken:#ececf0;--color-text:#1d1d1f;--color-text-muted:#636369;--color-border:#e2e2e7;--color-highlight:#2b50d8;--color-world:#3e63dd}</style>
+<g style="fill:var(--color-surface-sunken);stroke:var(--color-border)"><rect x="150" y="54" width="220" height="120"/><rect x="150" y="174" width="220" height="120"/><rect x="370" y="174" width="220" height="120"/></g>
+<rect x="370" y="54" width="220" height="120" style="fill:var(--color-highlight);fill-opacity:.15;stroke:var(--color-highlight);stroke-width:3"/>
+<g font-size="15" font-weight="700">
+<g text-anchor="middle"><text x="260" y="40">正解</text><text x="480" y="40">不正解</text></g>
+<g text-anchor="end"><text x="140" y="119">自信あり</text><text x="140" y="239">自信なし</text></g>
+</g>
+<g text-anchor="middle">
+<g font-size="15" font-weight="700"><text x="260" y="108">身についている</text><text x="480" y="100">自信ありで不正解</text><text x="260" y="228">あやふや</text><text x="480" y="228">まだ知らない</text></g>
+<text x="480" y="124" font-size="14" font-weight="700" style="fill:var(--color-highlight)">直りやすい</text>
+<g style="fill:var(--color-text-muted)"><text x="260" y="132">このままでOK</text><text x="480" y="146">（ハイパーコレクション）</text><text x="260" y="252">まぐれかも → 復習</text><text x="480" y="252">ていねいに学び直す</text></g>
+</g>
+</svg>

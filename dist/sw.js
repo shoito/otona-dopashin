@@ -1,35 +1,35 @@
-// オフラインでも開けるようにする。いつも新しい版を先に取りにいき、つながらない・遅いときだけ保存した版を使う
-// 保存するのは、入口ページ・開いたことのあるテーマ・入口ページが頼んだテーマ（始めたテーマと今日の5分）
-const PRE = 'otona-dopashin-', CACHE = PRE + 'v1', WAIT = 4000;
-const CORE = ['./', 'manifest.webmanifest', 'favicon-32.png', 'icon-512.png', 'apple-touch-icon.png'];
-const keyOf = u => { const x = new URL(u); x.search = ''; x.hash = ''; x.pathname = x.pathname.replace(/\/index\.html$/, '/'); return x.href; };
+// オフラインでも全テーマを使えるようにする。版ごとに全ファイルをまとめて保存し、そろってから切りかえる
+const PRE = 'otona-dopashin-', CACHE = PRE + '9f44ccc26c', FILES = ["data/aichange.json", "data/llm.json", "data/qa.json", "data/design.json", "data/security.json", "data/english.json", "data/dialogue.json", "data/pm.json", "data/product.json", "data/team.json", "data/makerlaw.json", "data/cogsci.json", "data/learnsci.json", "data/stats.json", "data/philosophy.json", "data/economics.json", "data/geopolitics.json", "data/energy.json", "data/history.json", "data/religion.json", "data/edupsych.json", "data/father.json", "data/teen.json", "data/thanatology.json", "data/care.json", "data/health.json", "data/money.json", "data/cryptoasset.json", "data/travel.json", "data/tsukuba.json", "data/arts.json", "data/catalog.json", "data/methods.json", "app/about.js", "app/backup.js", "app/content.js", "app/fsrs.js", "app/home.js", "app/legacy.js", "app/main.js", "app/plan.js", "app/records.js", "app/search.js", "app/session.js", "app/settings.js", "app/speech.js", "app/state.js", "app/store.js", "app/themes.js", "app/ui.js", "app.css", "manifest.webmanifest", "apple-touch-icon.png", "favicon-32.png", "icon-512.png"];
 
-self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting())));
-self.addEventListener('activate', e => e.waitUntil(
-  // 同じドメインにある別のアプリ（ドパシンなど）のキャッシュにはさわらない
-  caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith(PRE) && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
+self.addEventListener('install', e => e.waitUntil((async () => {
+  const c = await caches.open(CACHE);
+  // ブラウザーが持っている古い控えは使わず、必ずサーバーから取る
+  await c.addAll(['./', ...FILES].map(u => new Request(u, { cache: 'reload' })));
+  // テーマごとにページが分かれていた以前の版からは、待たずに切りかえる
+  if (await caches.has(PRE + 'v1')) await self.skipWaiting();
+})()));
 
-async function fresh(req, key) {
-  const res = await fetch(req);
-  if (res.ok && res.type === 'basic') { const c = await caches.open(CACHE); await c.put(key, res.clone()); }
-  return res;
-}
+self.addEventListener('activate', e => e.waitUntil((async () => {
+  // 同じドメインにある別のアプリ（ドパシンなど）の保存分にはさわらない
+  for (const k of await caches.keys()) if (k.startsWith(PRE) && k !== CACHE) await caches.delete(k);
+  await self.clients.claim();
+})()));
+
+self.addEventListener('message', e => { if (e.data === 'update') self.skipWaiting(); });
+
 self.addEventListener('fetch', e => {
-  const { request: q } = e;
-  if (q.method !== 'GET' || !q.url.startsWith(self.registration.scope)) return;
-  const key = keyOf(q.url), net = fresh(q, key);
-  e.waitUntil(net.catch(() => {}));
+  const { request: q } = e, scope = self.registration.scope;
+  if (q.method !== 'GET' || !q.url.startsWith(scope)) return;
+  const path = q.url.slice(scope.length).replace(/[?#].*$/, '');
+  const key = path === '' || path === 'index.html' ? './' : path;
   e.respondWith((async () => {
-    const old = await caches.match(key);
-    if (!old) return net;
-    return Promise.race([net.catch(() => old), new Promise(r => setTimeout(() => r(old), WAIT))]);
+    const hit = await (await caches.open(CACHE)).match(key);
+    if (hit) return hit;
+    try { return await fetch(q); } catch (err) {
+      // つながらないときに以前の住所を開いたら、保存してある画面へ送る
+      const m = /^[a-z]+\/([a-z]+)\.html$/.exec(path);
+      if (q.mode === 'navigate') return Response.redirect(scope + (m ? '#theme-' + m[1] : ''), 302);
+      throw err;
+    }
   })());
-});
-self.addEventListener('message', e => {
-  const urls = e.data && e.data.keep;
-  if (!Array.isArray(urls)) return;
-  e.waitUntil(caches.open(CACHE).then(c => Promise.all(urls.map(async u => {
-    const url = new URL(u, self.registration.scope).href;
-    if (url.startsWith(self.registration.scope) && !(await c.match(url))) await c.add(url).catch(() => {});
-  }))));
 });

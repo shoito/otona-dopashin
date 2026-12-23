@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 470" width="400" height="470" role="img" aria-label="先に考える（事前テスト）：答えを見る前に考えると、まちがえても残りやすい。このアプリでは、例題は、考えてから答えを開く。根拠：Kornell ら 2009" style="font-family:-apple-system,'Hiragino Sans','Noto Sans JP',sans-serif">
+<rect x="1" y="1" width="398" height="468" rx="18" fill="#ffffff" stroke="#e2e2e7" stroke-width="2"/>
+<path d="M2 180V19A17 17 0 0 1 19 2H381A17 17 0 0 1 398 19V180z" fill="#edf2fe"/>
+<g transform="translate(62,22)"><rect x="56" y="14" width="128" height="112" rx="8" fill="#ffffff" stroke="#1d1d1f" stroke-width="2.5"/><path d="M72 34h96M72 50h58" fill="none" stroke="#8e8e96" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="70" y="66" width="100" height="46" rx="6" fill="none" stroke="#2b50d8" stroke-width="2.5" stroke-dasharray="6 5"/><text x="120" y="98" text-anchor="middle" style="font-size:26px;font-weight:700;fill:#2b50d8">?</text></g>
+<text x="24" y="214" style="font-size:13px;font-weight:600;fill:#636369">わかるようにする</text><text x="24" y="248" style="font-size:26px;font-weight:700;fill:#1d1d1f">先に考える</text><text x="24" y="273" style="font-size:14px;font-weight:400;fill:#636369">事前テスト</text>
+<text x="24" y="308" style="font-size:19px;font-weight:400;fill:#1d1d1f">答えを見る前に考えると、</text><text x="24" y="336" style="font-size:19px;font-weight:400;fill:#1d1d1f">まちがえても残りやすい</text>
+<text x="24" y="368" style="font-size:13px;font-weight:600;fill:#2b50d8">このアプリでは</text><text x="24" y="394" style="font-size:17px;font-weight:600;fill:#1d1d1f">例題は、考えてから</text><text x="24" y="420" style="font-size:17px;font-weight:600;fill:#1d1d1f">答えを開く</text>
+<text x="380" y="454" text-anchor="end" style="font-size:12px;fill:#636369">Kornell ら 2009</text>
+</svg>

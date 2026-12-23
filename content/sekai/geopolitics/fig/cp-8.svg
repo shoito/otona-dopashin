@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340" role="img" aria-label="ペルシャ湾から日本への原油輸送ルートの概略図" font-size="13"><style>svg{color:#1d1d1f;background:#fff;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;--color-bg:#f5f5f7;--color-surface:#fff;--color-surface-sunken:#ececf0;--color-text:#1d1d1f;--color-text-muted:#636369;--color-border:#e2e2e7;--color-highlight:#2b50d8;--color-world:#3e63dd}</style>
+<defs><marker id="oilA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 10,5 0,10Z" style="fill:var(--color-highlight)"/></marker></defs>
+<g style="fill:var(--color-surface-sunken);stroke:var(--color-border)">
+<path d="M0,0 480,0 470,30 452,40 445,80 410,126 380,134 382,190 360,200 350,256 340,250 330,200 318,168 290,150 262,132 230,170 200,216 186,180 172,136 150,118 120,112 90,100 60,94 40,86 0,88Z"/>
+<path d="M0,96 46,100 70,112 84,104 92,116 76,150 40,172 0,168Z"/>
+<path d="M490,74 500,64 530,56 550,44 556,20 566,22 562,48 540,62 510,74Z"/>
+<path d="M300,226 312,228 365,290 356,298Z"/>
+<path d="M386,230 420,212 440,230 430,280 396,284Z"/>
+<path d="M446,150 458,150 462,185 476,210 470,228 452,214 448,180Z"/>
+<ellipse cx="222" cy="214" rx="5" ry="8"/><ellipse cx="446" cy="121" rx="5" ry="9"/>
+</g>
+<path d="M60,98 85,101 Q108,128 140,190 Q180,240 236,228 Q280,212 318,224 L334,244 Q354,272 368,240 L388,196 Q412,160 438,140 Q466,116 486,86" style="fill:none;stroke:var(--color-highlight);stroke-width:3;marker-end:url(#oilA)"/>
+<circle cx="85" cy="101" r="5" style="fill:var(--color-highlight)"/>
+<g style="stroke:var(--color-text-muted);stroke-width:1.5"><path d="M40,66 52,93"/><path d="M100,84 88,98"/><path d="M318,208 334,238"/></g>
+<text x="18" y="62">ペルシャ湾</text>
+<text x="96" y="80" font-weight="700">ホルムズ海峡</text>
+<text x="326" y="206" text-anchor="end">マラッカ海峡</text>
+<text x="394" y="206">南シナ海</text>
+<text x="520" y="96" font-size="15" font-weight="700">日本</text>
+<g style="fill:var(--color-text-muted)"><text x="30" y="140">中東</text><text x="190" y="170">インド</text><text x="330" y="90">中国</text><text x="150" y="290" font-size="14">インド洋</text></g>
+</svg>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>おとなのドパシン｜1日5分、大人の学び直し</title>
+<meta name="description" content="AI・英語・お金・歴史・健康など{{themes}}テーマ、{{questions}}問。忘れかけたころに思い出す、1日5分の学び直しアプリです。登録なし・無料・オフラインでも使えます。">
+<meta name="claude:search" content="おとなのドパシン：大人の学び直しアプリ（{{themes}}テーマ・{{questions}}問、間隔反復）">
+<meta property="og:title" content="おとなのドパシン｜1日5分、大人の学び直し">
+<meta property="og:description" content="{{themes}}テーマ・{{questions}}問。忘れかけたころに思い出して、身につける。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shoito.github.io/otona-dopashin/">
+<meta property="og:image" content="https://shoito.github.io/otona-dopashin/icon-512.png">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://shoito.github.io/otona-dopashin/">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme:dark)">
+<meta name="apple-mobile-web-app-title" content="おとなドパシン">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>try{var v=(localStorage.getItem('otona:look')||'').split('|'),d=document.documentElement.dataset;if(v[0])d.look=v[0];if(+v[1])d.size=v[1]}catch(e){}</script>
+<link rel="stylesheet" href="app.css">
+<link rel="preload" href="data/catalog.json" as="fetch" crossorigin>
+{{modules}}
+<script type="module" src="app/main.js"></script>
+</head>
+<body class="boot">
+<a class="skip" href="#main" onclick="event.preventDefault();document.getElementById('main').focus()">本文へ移動</a>
+<nav class="nav" aria-label="メイン">
+  <a class="brand" href="#today"><img src="icon-512.png" alt="" width="32" height="32">おとなのドパシン</a>
+  <a href="#today" data-tab="today"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.2" opacity=".35"/><path d="M12 3.8a8.2 8.2 0 1 1-7.8 5.7"/></svg>今日</a>
+  <a href="#themes" data-tab="themes"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h10"/></svg>テーマ</a>
+  <a href="#search" data-tab="search"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.6 15.6 4.4 4.4"/></svg>調べる</a>
+  <a href="#records" data-tab="records"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.6" height="6.6" rx="1.4"/><rect x="13.4" y="4" width="6.6" height="6.6" rx="1.4" fill="currentColor"/><rect x="4" y="13.4" width="6.6" height="6.6" rx="1.4" fill="currentColor"/><rect x="13.4" y="13.4" width="6.6" height="6.6" rx="1.4"/></svg>記録</a>
+  <a href="#settings" data-tab="settings" class="only-wide"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3.2v2.4M12 18.4v2.4M3.2 12h2.4M18.4 12h2.4M5.8 5.8l1.7 1.7M16.5 16.5l1.7 1.7M5.8 18.2l1.7-1.7M16.5 7.5l1.7-1.7"/></svg>設定</a>
+</nav>
+<main id="main" tabindex="-1"><noscript><div class="empty"><h1>おとなのドパシン</h1><p>このアプリを使うには、ブラウザーの JavaScript をオンにしてください。</p></div></noscript></main>
+<dialog id="sheet"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<svg width="0" height="0" class="defs" aria-hidden="true"><defs><marker id="vzA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="vzH" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="vz-h"/></marker></defs></svg>
+</body>
+</html>

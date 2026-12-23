@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" role="img" aria-label="忘却曲線と、1・2・4・7日目の復習で記憶が戻る曲線" font-size="13"><style>svg{color:#1d1d1f;background:#fff;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;--color-bg:#f5f5f7;--color-surface:#fff;--color-surface-sunken:#ececf0;--color-text:#1d1d1f;--color-text-muted:#636369;--color-border:#e2e2e7;--color-highlight:#2b50d8;--color-world:#3e63dd}</style>
+<path d="M60,30 60,280 575,280" style="fill:none;stroke:var(--color-text);stroke-width:1.5"/>
+<path d="M60,30 C75,120 95,160 111,168 S200,205 264,218 S400,228 570,232" style="fill:none;stroke:var(--color-text-muted);stroke-width:2.5;stroke-dasharray:7 5"/>
+<path d="M60,30 C80,100 95,135 111,142 V30 C130,80 145,100 162,105 V30 C200,65 230,77 264,80 V30 C320,55 370,65 417,67 V30 C470,45 520,52 570,55" style="fill:none;stroke:var(--color-highlight);stroke-width:3"/>
+<g text-anchor="middle">
+<text x="60" y="298">0</text><text x="111" y="298">1</text><text x="162" y="298">2</text><text x="264" y="298">4</text><text x="417" y="298">7</text><text x="570" y="298">10日</text>
+<g style="fill:var(--color-highlight)"><text x="111" y="22">復習</text><text x="162" y="22">復習</text><text x="264" y="22">復習</text><text x="417" y="22">復習</text></g>
+<text x="490" y="90" style="fill:var(--color-highlight)">だんだん忘れにくくなる</text>
+<g style="fill:var(--color-text-muted)"><text x="320" y="316">経過日数</text><text transform="rotate(-90)" x="-155" y="24">覚えている割合</text></g>
+</g>
+<g text-anchor="end"><text x="52" y="36">100%</text><text x="52" y="284">0</text></g>
+<path d="M330,140 360,140" style="stroke:var(--color-text-muted);stroke-width:2.5;stroke-dasharray:7 5"/>
+<path d="M330,165 360,165" style="stroke:var(--color-highlight);stroke-width:3"/>
+<text x="368" y="145">復習しない</text>
+<text x="368" y="170">1・2・4・7日目に復習</text>
+</svg>
