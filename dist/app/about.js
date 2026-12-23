@@ -22,7 +22,7 @@ export function curve() {
 
 /** 学習法のカード（中身は scripts/method-cards.mjs） */
 const card = ([cat, title, sub, big, what, app, src, art]) => html`<li class="mcard"><div class="mcard-a">${raw(art)}</div><div class="mcard-b">
-  <p class="mcard-c">${cat}${big ? html`<b>効果が大きい</b>` : ''}</p><h3>${title}</h3><p class="mcard-s">${sub}</p><p class="mcard-w">${what}</p><p class="mcard-u"><b>このアプリでは</b>${app}</p><p class="mcard-r">${src}</p></div></li>`;
+  <p class="mcard-c">${cat}${big ? html`<span class="vh">、</span><b>効果が大きい</b>` : ''}</p><h3>${title}</h3><p class="mcard-s">${sub}</p><p class="mcard-w">${what}</p><p class="mcard-u"><b>このアプリでは</b>${app}</p><p class="mcard-r">${src}</p></div></li>`;
 let cards = null;
 export function renderAbout(el) {
   el.innerHTML = String(html`<header class="page-h"><a class="back" href="#settings">${icon('back')}設定</a><h1 tabindex="-1">学び方のしくみと根拠</h1></header>
