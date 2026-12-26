@@ -16,7 +16,7 @@ export function renderSettings(el) {
   const n = Object.keys(state.cards).length, keep = Math.round(state.set.keep * 100);
   el.innerHTML = String(html`<header class="page-h"><a class="back" href="#today">${icon('back')}今日</a><h1 tabindex="-1">設定</h1></header>
     <section class="sec"><div class="sec-h"><h2>学び方</h2></div><div class="sets">
-      ${row('1回の長さ', seg('min', [[3, '3分'], [5, '5分'], [10, '10分']], '1回の長さ'), '問題の数は、あなたが1問にかけている時間から決めます。')}
+      ${row('1回の長さ', seg('min', [[3, '3分'], [5, '5分'], [10, '10分']], '1回の長さ'), '3分は6問、5分は10問、10分は20問です。1問に時間がかかるときは、少なくします。')}
       ${row('復習で思い出せる割合の目標', seg('keep', [[.85, '85%'], [.9, '90%'], [.95, '95%']], '目標'), keep === 85 ? '復習の間隔が長めになり、新しい問題がたくさん出ます。忘れる問題は少し増えます。' : keep === 95 ? '忘れる前に、こまめに復習します。そのぶん、新しい問題は減ります。' : '忘れにくさと、進む速さのバランスがよい設定です。')}
       ${sw('recall', '覚えてきたら、選択肢なしで思い出す', 'オフにすると、いつも4択で出ます。')}
       ${sw('auto', '正解したら、自動で次へ進む', '解説を読みたいときは、画面にさわると止まります。')}

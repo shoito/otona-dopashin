@@ -16,6 +16,12 @@ test('はじめての日：要点を読んでから問題を解く。1単元は7
   assert.deepEqual(p.steps[0], { t: 'lesson', u: 'a/p' }); assert.deepEqual(p.units, ['a/p', 'b/p']); assert.equal(p.fresh, 14); assert.equal(p.review, 0);
   assert.equal(p.steps.filter(s => s.t === 'lesson').length, 2); assert.equal(new Set(qs(p).map(s => s.c)).size, 14);
 });
+test('1〜2問足りないときは、次の単元を始めずに、いまの単元から足して10問にそろえる', () => {
+  for (const due of [0, 1, 2]) {
+    const cards = Object.fromEntries(Array.from({ length: due }, (_, i) => ['b/p' + i, card(D - i)])), p = planToday({ state: state({ a: 2, b: 2 }, cards), book, day: D, n: 10, rnd: seeded() });
+    assert.equal(qs(p).length, 10, `復習${due}問`); assert.equal(new Set(qs(p).map(s => s.c)).size, 10); assert.equal(p.review, due); assert.equal(p.units.length, due ? 1 : 2);
+  }
+});
 test('復習と新しい単元をまぜる。最初は復習から', () => {
   const p = planToday({ state: state({ a: 2, b: 1 }, { 'b/p0': card(D), 'b/p1': card(D - 2), 'b/p2': card(D), 'b/p3': card(D - 1), 'b/p4': card(D + 3) }), book, day: D, n: 14, rnd: seeded() });
   assert.equal(p.review, 4); assert.equal(p.steps[0].k, 'review'); assert.ok(qs(p).every(s => s.c !== 'b/p4')); assert.deepEqual(p.units, ['a/p']);

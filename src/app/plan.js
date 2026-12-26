@@ -53,8 +53,10 @@ export function planToday({ state, book, day, n, only, rnd = Math.random }) {
     const left = u.cards.filter(fresh1(state)), cards = left.slice(0, Math.min(cap, quota));
     // 1〜2問だけのために、次の単元を始めない
     if (quota <= 0 || (blocks.length && cards.length < Math.min(3, left.length))) break;
-    blocks.push({ u: u.id, cards }); quota -= cards.length;
+    blocks.push({ u: u.id, cards, left }); quota -= cards.length;
   }
+  // 残った1〜2問は、いまの単元に足して、決めた数にそろえる
+  for (const b of blocks) { const more = b.left.slice(b.cards.length, b.cards.length + quota); b.cards.push(...more); quota -= more.length; }
   const fresh = blocks.reduce((a, b) => a + b.cards.length, 0);
   // 復習：入りきらない日は、まだ思い出せる見込みの高いものを先に（忘れきる前に間に合わせる）
   const room = Math.max(0, n - fresh);
