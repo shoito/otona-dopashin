@@ -6,20 +6,20 @@
 <g style="stroke:var(--color-highlight);stroke-width:2"><line x1="192" y1="172" x2="192" y2="232"/><line x1="391" y1="158" x2="391" y2="90"/></g>
 <g style="fill:var(--color-text)">
 <circle cx="57" cy="165" r="4"/><circle cx="122" cy="165" r="4"/><circle cx="166" cy="165" r="4"/><circle cx="209" cy="165" r="4"/><circle cx="265" cy="165" r="4"/><circle cx="313" cy="165" r="4"/><circle cx="382" cy="165" r="4"/><circle cx="434" cy="165" r="4"/><circle cx="465" cy="165" r="4"/><circle cx="525" cy="165" r="4"/>
-<text x="60" y="126">1914 第一次世界大戦</text>
-<text x="125" y="206">1929 世界恐慌</text>
-<text x="169" y="86">1939 第二次世界大戦</text>
+<text x="60" y="126">1914 第一次大戦</text>
+<text x="119" y="206" text-anchor="end">1929 世界恐慌</text>
+<text x="163" y="86" text-anchor="end">1939 第二次大戦</text>
 <text x="212" y="46">1949 中華人民共和国</text>
 <text x="268" y="286">1962 キューバ危機</text>
-<text x="316" y="126">1973 石油危機</text>
-<text x="385" y="206">1989 壁の崩壊</text>
+<text x="310" y="126" text-anchor="end">1973 石油危機</text>
+<text x="379" y="206" text-anchor="end">1989 壁の崩壊</text>
 <text x="437" y="246">2001 9.11</text>
 <text x="468" y="46">2008 リーマン</text>
 <text x="590" y="286" text-anchor="end">2022 ウクライナ侵攻</text>
 </g>
 <g style="fill:var(--color-highlight)" font-weight="700">
 <circle cx="192" cy="165" r="5"/><circle cx="391" cy="165" r="5"/>
-<text x="195" y="246">1945 大戦の終わり・国連</text>
-<text x="394" y="86">1991 ソ連の崩壊</text>
+<text x="189" y="246" text-anchor="end">1945 大戦の終わり・国連</text>
+<text x="388" y="86" text-anchor="end">1991 ソ連の崩壊</text>
 </g>
 </svg>

@@ -11,5 +11,5 @@
 <text x="308" y="290" style="fill:var(--color-text)">心の価値（つらさ）</text>
 <text x="292" y="178" text-anchor="end" style="fill:var(--color-text)">基準点</text>
 <text x="430" y="80" text-anchor="middle" style="fill:var(--color-text)">ゆるやかに上がる</text>
-<text x="150" y="238" text-anchor="middle" style="fill:var(--color-text)">急に下がる（損失回避）</text>
+<text x="126" y="230" text-anchor="middle" style="fill:var(--color-text)">急に下がる（損失回避）</text>
 </svg>
