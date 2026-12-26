@@ -1,7 +1,7 @@
 // 学習の記録：採点・連続日数・2台の記録を合わせる・以前の版からの引き継ぎ・バックアップ
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { emptyState, repair, grade, ink, addLog, days, streak, merge, dayOf, dateOf, pace, setTheme } from '../src/app/state.js';
+import { emptyState, repair, grade, ink, addLog, days, streak, merge, dayOf, dateOf, pace, setTheme, PACE } from '../src/app/state.js';
 import { fromLegacy, readLegacy } from '../src/app/legacy.js';
 import { encode, decode } from '../src/app/backup.js';
 
@@ -31,8 +31,13 @@ test('連続日数：7日に1日までの休みは途切れない', () => {
   assert.equal(streak(L(0, -1, -2, -3, -4, -5, -7, -8), D), 8);
 });
 test('1問にかかる時間は最近の記録から決める', () => {
-  assert.equal(pace({}, D), 22);
-  assert.equal(pace({ [D]: [30, 20, 0, 0, 450, 0] }, D), 15);
+  const s = log => ({ log });
+  assert.equal(pace(s({}), D), PACE); assert.equal(pace(s({ a: { [D]: [10, 8, 0, 0, 450, 0] } }), D), PACE, '20問までは目安のまま');
+  assert.equal(pace(s({ a: { [D]: [30, 20, 0, 0, 1200, 0] } }), D), 40); assert.equal(pace(s({ a: { [D - 20]: [30, 20, 0, 0, 1200, 0] } }), D), PACE, '古い記録は使わない');
+});
+test('以前の版から引き継いだ、時間のない記録で、1問の時間が短くならない', () => {
+  const now = { [D - 1]: [10, 8, 0, 0, 350, 0], [D]: [10, 8, 0, 0, 350, 0] };
+  assert.equal(pace({ log: { a: now, v1: { [D - 5]: [60, 50, 0, 0, 0, 0], [D]: [40, 30, 0, 0, 0, 0] } } }, D), 35); assert.equal(pace({ log: { v1: { [D]: [80, 60, 0, 0, 0, 0] } } }, D), PACE);
 });
 test('2台の記録を合わせる：新しい答えが残り、くり返しても増えない', () => {
   const a = emptyState(D), b = emptyState(D); a.dev = 'aaaaa'; b.dev = 'bbbbb';

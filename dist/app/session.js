@@ -1,7 +1,7 @@
 // 出題の画面。要点を読む → 答える → 解説を読む → 次へ、をくり返し、最後にまとめを出す
 import { html, raw, icon, $, $$, plain, cells, after, dateText, toast, copy, yes } from './ui.js';
 import { state, save, today } from './store.js';
-import { grade, ink, addLog, days, pace, setTheme, REVIEW } from './state.js';
+import { grade, ink, addLog, pace, setTheme, PACE, REVIEW } from './state.js';
 import { AGAIN, HARD, GOOD, EASY } from './fsrs.js';
 import { planToday, dueCards, themeOfCard } from './plan.js';
 import * as C from './content.js';
@@ -11,8 +11,8 @@ export const REPO = 'https://github.com/shoito/otona-dopashin';
 const GOAL = 8;// まとめテストの合格点（10問中）
 
 // ---------- 始める ----------
-/** 何分かに合わせた問題数。これまでにかかった時間から決める */
-export const sizeOf = min => Math.min(60, Math.max(5, Math.round(min * 60 / pace(days(state), today()))));
+/** 何分かに合わせた問題数。3分は6問、5分は10問、10分は20問まで。1問に時間がかかっている人には減らし、速くなっても増やさない */
+export const sizeOf = min => Math.max(5, Math.round(min * 60 / Math.max(PACE, pace(state, today()))));
 export const planNow = (min = state.set.min, only) => planToday({ state, book: C.book, day: today(), n: sizeOf(min), only });
 export function begin(kind, steps, more = {}) {
   if (!steps.length) return;
@@ -246,7 +246,7 @@ function end() {
     save(); chime('end');
   }
   const title = test ? (pass ? 'まとめテスト、合格' : 'まとめテスト、もう少し') : cur.kind === 'today' ? `今日の${cur.min || state.set.min}分、終わり` : '練習、終わり';
-  const mins = Math.max(1, Math.round(tomorrow * pace(days(state), day) / 60)), when = state.set.when;
+  const mins = Math.max(1, Math.round(tomorrow * pace(state, day) / 60)), when = state.set.when;
   root.innerHTML = String(html`<div class="play end"><div class="play-body">
     <h1 class="end-t" tabindex="-1">${title}</h1>
     ${N ? html`<div class="cells big ink-in" aria-hidden="true">${cur.res.map((r, i) => raw(`<i class="c${r[3]}" style="--from:var(--ink-${r[2]});animation-delay:${Math.min(i * 45, 900) + 200}ms"></i>`))}</div>` : ''}

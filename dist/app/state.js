@@ -77,10 +77,13 @@ export function streak(all, today) {
     return n;
   }
 }
-/** 1問にかかる時間の目安（秒）。最近2週間の平均から */
-export function pace(all, today) {
-  let n = 0, s = 0; for (let d = today - 13; d <= today; d++) if (all[d]) { n += all[d][0]; s += all[d][4]; }
-  return n >= 20 && s ? Math.min(45, Math.max(10, s / n)) : 22;
+/** 1問にかかる時間の目安（秒）。要点を読む時間と、まちがえた問題をもう一度解く時間も含む。5分で10問 */
+export const PACE = 30;
+/** その人が1問にかけている時間（秒）。最近2週間の平均から。時間の記録がない分（以前の版から引き継いだ記録）は数えない */
+export function pace(state, today) {
+  let n = 0, s = 0;
+  for (const log of Object.values(state.log)) for (let d = today - 13; d <= today; d++) if (log[d]?.[4]) { n += log[d][0]; s += log[d][4]; }
+  return n >= 20 ? Math.min(60, Math.max(10, s / n)) : PACE;
 }
 
 // ---------- 2台の記録を合わせる ----------

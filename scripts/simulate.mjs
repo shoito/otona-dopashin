@@ -1,11 +1,11 @@
 // 1日 n 問を続けたとき、どれだけ身につくかを計算して、出題の組み立て方（src/app/plan.js）を決めるための道具
-// 使い方：node scripts/simulate.mjs [日数=365] [1日の問題数=15] [休む日の割合=0]
+// 使い方：node scripts/simulate.mjs [日数=365] [1日の問題数=10] [休む日の割合=0]
 // 人の忘れ方は、FSRS-6 の既定の係数（多くの利用者の平均）のとおりと仮定する。はじめて見る問題の正解率は6割とする
 import { next, recall, AGAIN, GOOD } from '../src/app/fsrs.js';
 import { grade, strength } from '../src/app/state.js';
 import { newQuota } from '../src/app/plan.js';
 
-const [DAYS = 365, N = 15, SKIP = 0] = process.argv.slice(2).map(Number), TOTAL = 2750;
+const [DAYS = 365, N = 10, SKIP = 0] = process.argv.slice(2).map(Number), TOTAL = 2750;
 const random = seed => () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
 
 function run(seed, keep, quota) {

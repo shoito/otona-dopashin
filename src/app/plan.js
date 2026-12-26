@@ -30,7 +30,7 @@ export function interleave(ids, rnd = Math.random) {
 
 /**
  * 1回で新しく出す問題の数。復習がたまっていても2割は新しい問題にする。
- * 1日15問で1年続けたときを計算すると、復習が片づくまで新しい問題を止めるより、思い出せる問題が1.5倍に増える（scripts/simulate.mjs）
+ * 1日10問で1年続けたときを計算すると、復習が片づくまで新しい問題を止めるより、思い出せる問題が1.5倍に増える（scripts/simulate.mjs）
  */
 export const newQuota = (n, due) => Math.max(Math.round(n * .2), n - due);
 

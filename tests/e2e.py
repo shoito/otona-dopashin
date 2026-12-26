@@ -66,7 +66,7 @@ def first_run(b):
     pg.click('[data-act=save]'); ok('保存できる', cid in state(pg)['saved']); pg.click('[data-act=next]'); play(pg); s = state(pg)
     ok('最後にまとめが出る', pg.inner_text('.end-t') == '今日の5分、終わり' and '問に正解' in pg.inner_text('.end-s')); ok('学んだ単元と、まちがえた問題が出る', '今日学んだ単元' in pg.inner_text('.end') and 'まちがえた問題' in pg.inner_text('.end')); audit(pg, '終わり')
     pg.locator('[data-act=when]').nth(4).click(); ok('いつやるかを決められる', state(pg)['set']['when'] == '寝る前に'); pg.click('.end .btn.primary'); pg.wait_for_selector('.hero')
-    ok('今日の分が終わったとわかる', pg.inner_text('.hero h1') == '今日の分、終わり' and s['done'] == day); audit(pg, '今日'); ok('連続日数は1日から', state(pg)['log'][dev][str(day)][0] == 14)
+    ok('今日の分が終わったとわかる', pg.inner_text('.hero h1') == '今日の分、終わり' and s['done'] == day); audit(pg, '今日'); ok('解いた数が残る', state(pg)['log'][dev][str(day)][0] == 10)
     # 次の日から2週間、毎日つづける
     modes = set()
     for i in range(1, 15):
@@ -120,6 +120,12 @@ def leave_after_answer(b):
     pg.locator('.opt').nth(pg.evaluate(RIGHT)).click(); pg.click('[aria-label="中断する"]'); pg.wait_for_selector('.hero'); ok('最後の問題のあとで離れても、まとめが見られる', 'まとめ' in pg.inner_text('.hero p')); pg.click('[data-act=resume]'); pg.wait_for_selector('.end-t'); s = state(pg)
     ok('最後まで数が合う', f'{n}問中{n - 1}問に正解' in pg.inner_text('.end-s') and sum(d[0] for log in s['log'].values() for d in log.values()) == n and s['done'] > 0); c.close()
 
+SIZE = """async a=>{const S=await import('/app/session.js'),{state}=await import('/app/store.js'),{dayOf}=await import('/app/state.js'),D=dayOf();state.log={};if(a.old)state.log.v1={[D-3]:[90,70,0,0,0,0]};if(a.sec)state.log[state.dev]={[D-1]:[40,30,0,0,40*a.sec,0]};return [3,5,10].map(S.sizeOf)}"""
+def length(b):
+    print('\n— 1回の長さ'); c, pg = new(b, service_workers='block'); pg.goto(URL); pg.wait_for_selector('.intro'); size = lambda **a: pg.evaluate(SIZE, a)
+    ok('3分は6問、5分は10問、10分は20問', size() == [6, 10, 20]); ok('速くなっても増えない', size(sec=12) == [6, 10, 20]); ok('時間がかかる人には減らす', size(sec=45) == [5, 7, 13]); ok('時間のない記録を引き継いでも変わらない', size(old=1) == [6, 10, 20] and size(old=1, sec=45) == [5, 7, 13])
+    size(); pg.click('[data-act=quick]'); pg.wait_for_selector('.play'); ok('はじめての日も10問', sum(x['t'] == 'q' for x in state(pg)['cur']['steps']) == 10); c.close()
+
 def keys_and_wide(b):
     print('\n— キーボードと広い画面'); c = b.new_context(viewport={'width': 1280, 'height': 800}, locale='ja-JP', service_workers='block'); pg = c.new_page(); pg.on('pageerror', lambda e: errs.append(str(e))); pg.goto(URL); pg.wait_for_selector('.intro'); pg.click('[data-act=quick]'); pg.wait_for_selector('.points'); pg.keyboard.press('Enter'); pg.wait_for_selector('.opt')
     i = pg.evaluate(RIGHT); pg.keyboard.press(str(i + 1)); ok('数字のキーで答えられる', pg.locator('.fb-v.ok').count() == 1); pg.keyboard.press('Enter'); pg.wait_for_selector('.opts:not(.done)'); pg.keyboard.press('0'); ok('0で「わからない」', '答えはこちら' in pg.inner_text('.fb-v')); pg.keyboard.press('Escape'); pg.wait_for_selector('.hero'); ok('Escで中断する', True)
@@ -153,7 +159,7 @@ srv = subprocess.Popen(['node', os.path.join(ROOT, 'scripts/serve.mjs'), '--no-b
 try:
     with sync_playwright() as p:
         b = p.chromium.launch(); pick = sys.argv[1:]
-        for f in (first_run, screens, extras, leave_after_answer, keys_and_wide, moved, offline, no_storage):
+        for f in (first_run, screens, extras, leave_after_answer, length, keys_and_wide, moved, offline, no_storage):
             if not pick or f.__name__ in pick: f(b)
         ok('画面のエラーが出ていない', not errs, errs[:5]); b.close()
 finally: srv.terminate()
