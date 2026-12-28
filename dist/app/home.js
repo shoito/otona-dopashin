@@ -76,9 +76,9 @@ function notice() {
 let chosen = null;
 export function renderPick(el, first = false) {
   chosen = new Set(learning(state)); const total = C.themes().reduce((a, t) => a + C.theme(t).cards.length, 0);
-  el.innerHTML = String(html`${first ? html`<header class="intro"><h1 tabindex="-1">1日5分、<wbr>忘れかけたころに<wbr>思い出す。</h1><p>${C.themes().length}テーマ・${num(total)}問から、今日の分を選んで出します。覚えた問題ほど間隔をあけ、忘れかけた問題を先に出します。</p><h2>学びたいテーマを選んでください</h2><p class="note">3つくらいまでがおすすめです。あとで変えられます。</p></header>`
+  el.innerHTML = String(html`${first ? html`<header class="intro"><h1 tabindex="-1">1日5分、忘れかけたころに思い出す。</h1><p>${C.themes().length}テーマ・${num(total)}問から、今日の分を選んで出します。覚えた問題ほど間隔をあけ、忘れかけた問題を先に出します。</p><h2>学びたいテーマを選んでください</h2><p class="note">3つくらいまでがおすすめです。あとで変えられます。</p></header>`
     : html`<header class="page-h"><a class="back" href="#today">${icon('back')}今日</a><h1 tabindex="-1">学ぶテーマ</h1><p class="note">選んだテーマの新しい単元が、「今日の${state.set.min}分」に出ます。3つくらいまでがおすすめです。外したテーマも、学んだ分の復習は続きます。</p></header>`}
-    ${first ? html`${notice()}<div class="quick"><button class="btn soft" data-act="quick">迷ったら、<wbr>AI・お金・健康から</button><a class="link" href="#settings">ほかの端末の記録がある</a></div>` : ''}
+    ${first ? html`${notice()}<div class="quick"><button class="btn soft" data-act="quick">迷ったら、AI・お金・健康から</button><a class="link" href="#settings">ほかの端末の記録がある</a></div>` : ''}
     ${C.catalog.courses.map(c => html`<fieldset class="pick"><legend>${c.name}</legend>${c.themes.map(t => html`<label><input type="checkbox" value="${t}" ${chosen.has(t) ? raw('checked') : ''}><span class="pick-t">${C.theme(t).name}</span><span class="pick-s">${C.theme(t).tag}</span></label>`)}</fieldset>`)}
     <div class="pick-foot" ${first ? raw('hidden') : ''}><button class="btn primary wide" data-act="${first ? 'first' : 'picked'}">これで決める</button></div>`);
   el.oninput = () => { chosen = new Set($$('.pick input:checked', el).map(i => i.value)); if (first) { const f = $('.pick-foot', el); f.hidden = !chosen.size; f.firstElementChild.textContent = `${chosen.size}つのテーマではじめる`; } };

@@ -11,7 +11,7 @@ export const html = (parts, ...v) => new Html(parts.reduce((a, s, i) => a + put(
 export const $ = (q, el = document) => el.querySelector(q);
 export const $$ = (q, el = document) => [...el.querySelectorAll(q)];
 /** 改行位置の印（U+200B）を取りのぞく。コピー・検索・読み上げ用の文字にする */
-export const plain = s => String(s).replace(/\u200b/g, '');
+export const plain = s => String(s).replace(/[\u200b\u2060]/g, '');
 
 const ICONS = {
   today: '<circle cx="12" cy="12" r="8.2" opacity=".35"/><path d="M12 3.8a8.2 8.2 0 1 1-7.8 5.7"/>',

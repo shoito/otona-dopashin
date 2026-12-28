@@ -1,8 +1,9 @@
 // 教材の点検：書式、数、選択肢の質（見ただけで正解がわかるくせがないか）、図・用語のつながり
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { globSync, readFileSync } from 'node:fs';
 import { loadContent, expandVariant, recallText, sentences, parseUnit } from '../scripts/content.mjs';
-import { phrase, ZW } from '../scripts/phrase.mjs';
+import { phrase, ZW, WJ } from '../src/app/phrase.js';
 
 const { courses, themes, errors } = loadContent();
 const cards = Object.values(themes).flatMap(T => Object.entries(T.units).flatMap(([u, U]) => U.cards.map(k => ({ ...k, at: `content/${T.course}/${T.id}/${u}.md:${k.line}`, theme: T.id }))));
@@ -108,9 +109,24 @@ test('選択肢なしで思い出せる問題の見分け', () => {
 });
 test('文節の切れ目：文字は変わらず、かっこと句読点の前では切れない', () => {
   assert.equal(phrase('大規模言語モデルが文章を扱うときの最小単位は？'), ['大規模言語モデルが', '文章を', '扱う', 'ときの', '最小単位は？'].join(ZW));
-  for (const c of cards) for (const t of [c.q, c.a]) { const p = phrase(t); assert.equal(p.replaceAll(ZW, ''), t); assert.doesNotMatch(p, /\u200b[、。）」』？]|[（「『]\u200b/); }
+  assert.equal(phrase('「中東戦争」と（用語）で'), `「中東戦争」${WJ}と${ZW}（用語）${WJ}で`);
+  for (const c of cards) for (const t of [c.q, c.a]) { const p = phrase(t); assert.equal(p.replaceAll(ZW, '').replaceAll(WJ, ''), t); assert.doesNotMatch(p, /\u200b[、。）」』？]|[（「『]\u200b/); }
 });
 test('書式の誤りを、行番号つきで知らせる', () => {
   const { errors: e } = parseUnit('# 単元\n- 要点\nなにこれ\n## 問題だけ\n## ある？ <!-- x1 -->\n- [x] はい\n- [x] いいえ', 'a.md');
   assert.deepEqual(e.map(x => x.split(' ')[0]), ['a.md:3', 'a.md:4', 'a.md:7']);
+});
+test('長い言葉は、せまい画面のために、部品の切れ目で行を変えてよいことにする', () => {
+  for (const t of ['コンテキスト|エンジニアリング', 'プロンプト|インジェクション対策', 'フィッシングと|なりすまし', 'はっきり|するかもしれません。']) assert.equal(phrase(t.replaceAll('|', '')).replaceAll(ZW, '|'), t);
+});
+test('図の中の文字は、言葉の途中で行を変えない', () => {
+  // 幅が足りず、部品の切れ目で分けた言葉
+  const ok = new Set(['起こり|にくい', '起こり|やすい', '起き|にくい', '温かさ|少', '温かさ|多', 'レトロ|スペクティブ', 'プロダクト|オーナー', 'スクラム|マスター', 'ウィンド|プロファイラ', '内之浦宇宙|空間観測所', 'ペロブスカイト|太陽電池', '2026.12|時点', '日本|金曜18時', '日本|土曜7時', '逆張り（カウンター|ポジショニング）', '例：問題ない|ですよね？', '例：いちばん|気になる点は？', '→ 隠すように|なりやすい', '何回か試して|ばらつきも見る', 'コンスタンティ|ノープル|（1054年に分裂）']);
+  const bad = [];
+  for (const f of globSync('content/**/*.svg')) for (const m of readFileSync(f, 'utf8').matchAll(/<text\b[^>]*>(.*?)<\/text>/gs)) {
+    const lines = [...m[1].matchAll(/<tspan[^>]*>([^<]*)<\/tspan>/g)].map(x => x[1].replace(/&\w+;/g, '&')); if (lines.length < 2 || ok.has(lines.join('|'))) continue;
+    const text = lines.join(''), may = new Set(); let n = 0; for (const x of phrase(text).split(ZW)) may.add(n += x.replaceAll(WJ, '').length);
+    n = 0; for (const l of lines.slice(0, -1)) { n += l.length; if (!may.has(n) && !/[、。：→≒ A-Za-z]$/.test(l) && !/^[（←→]/.test(text.slice(n))) { bad.push(`${f} ${lines.join('|')}`); break; } }
+  }
+  assert.deepEqual(bad, []);
 });

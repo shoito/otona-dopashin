@@ -30,7 +30,7 @@
 
 ## 文節の改行
 
-教材を組み立てるとき、文節の切れ目に見えない印（U+200B）を入れ、CSS の `word-break:keep-all` でその位置だけで行を変えます。切れ目は BudouX のモデルで見つけます（`scripts/phrase.mjs`）。iPhone の Safari には、同じことをする CSS（`word-break:auto-phrase`）がまだないためです。
+画面の文字を書きかえるたびに、文節の切れ目に見えない印（U+200B）を入れ、CSS の `word-break:keep-all` でその位置だけで行を変えます。切れ目は BudouX のモデルで見つけます（`src/app/phrase.js`）。かっこと続く助詞の間は、離れないように U+2060 でつなぎます。図（SVG）の中の行は、文節の切れ目で分けて書きます（`tests/content.test.mjs` で確かめています）。iPhone の Safari には、同じことをする CSS（`word-break:auto-phrase`）がまだないためです。
 
 検索・コピー・読み上げ用の文字では、この印を取りのぞきます（`src/app/ui.js` の `plain`）。
 

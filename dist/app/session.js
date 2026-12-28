@@ -100,7 +100,7 @@ export function lessonBody(u) {
 }
 
 const head = (text = k.q) => html`<p class="q-theme">${C.theme(k.theme).name}</p>
-  ${mode === 'find' && html`<p class="q-task">次の説明には、<wbr>まちがっている文が<wbr>あります。<wbr>どれですか？</p>`}
+  ${mode === 'find' && html`<p class="q-task">次の説明には、まちがっている文があります。どれですか？</p>`}
   ${k.w && html`<div class="bubble"><span>${k.w[0]}</span><p lang="en">${k.w[1]}</p>${hasVoice() && html`<button data-act="from" aria-label="相手の言葉を聞く">${icon('sound')}</button>`}</div>`}
   <h1 class="q ${mode === 'find' ? 'small' : ''}" tabindex="-1"${lang(text.replace(BLANK, ''))}>${withBlank(text)}</h1>
   ${k.c && html`<p class="q-ctx">${k.c}</p>`}${k.qf && raw(C.figure(k.theme, k.qf))}

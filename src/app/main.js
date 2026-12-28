@@ -1,6 +1,7 @@
 // 起動と画面の切りかえ。住所は #名前 だけを使う（例：#theme-llm、#unit-llm-tk）
 import { $, $$, sheet, html, icon, plain, toast } from './ui.js';
 import { state, load, save, today } from './store.js';
+import { watch } from './phrase.js';
 import * as C from './content.js';
 import * as Session from './session.js';
 import * as Home from './home.js';
@@ -64,6 +65,7 @@ async function offline() {
 }
 
 // ---------- 起動 ----------
+watch([main, $('#sheet'), $('#toast')]);
 let opened = today();
 document.addEventListener('visibilitychange', () => { if (!document.hidden && opened !== today()) { opened = today(); if (at !== 'play') draw(); } });
 history.scrollRestoration = 'manual';
