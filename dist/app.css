@@ -78,7 +78,6 @@ ul,ol{list-style:none}
 h1,h2,b,dt,legend{font-weight:var(--fw-bold)}
 h1,h2,legend{line-height:var(--lh-tight);font-feature-settings:"palt"}
 /* 行を変えるのは、文節の切れ目（phrase.js が入れる見えない印）だけ。見出しは行の長さをそろえ、文章は最後の行に1語だけ残さない */
-h1,h2,h3,.btn,figcaption{text-wrap:balance}p,li,dd{text-wrap:pretty}
 input,textarea,noscript{word-break:normal}
 h1:focus,main:focus,.q:focus,.ans:focus{outline:none}
 button,input,textarea{font:inherit;color:inherit}

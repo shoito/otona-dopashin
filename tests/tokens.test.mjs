@@ -62,3 +62,4 @@ test('「記憶の濃さ」の4段が、順に濃くなり、隣と見分けら�
     for (const b of ['--color-surface', '--color-bg']) assert.ok(ratio(resolve('var(--ink-1)', mode), resolve(`var(${b})`, mode)) >= 2, `${mode}: いちばん薄い段が ${b} から見えにくい`);
   }
 });
+test('text-wrap は使わない（Safari で、幅が余っていても行が変わる）', () => assert.doesNotMatch(readFileSync('src/styles/app.css', 'utf8'), /text-wrap/));
