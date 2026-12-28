@@ -12,7 +12,7 @@
 4. **まちがえた問題**：ほかの問題をはさんで、もう一度
 5. **まとめ**：今日学んだ要点と、まちがえた問題、次の復習の日
 
-疲れている日は、かわりに「疲れている日は、4問だけ」を選べます。前に学んだ問題を4問思い出して、終わりです。
+疲れている日は、かわりに「疲れている日は、軽めに」を選べます。前に学んだ問題を4問か1問だけ思い出すか、要点を見返しながら「なぞって」、終わりです。
 
 ## 使っている学習法
 
@@ -42,7 +42,7 @@
 <img src="img/methods/use.svg" width="260" alt="何に使えるか（自分にとっての意味）：仕事や暮らしとのつながりに気づくと、やる気が続く。このアプリでは、章ごとの「どこで使う？」で使う場面を決めておく。根拠：Hulleman と Harackiewicz 2009">
 <img src="img/methods/when.svg" width="260" alt="いつやるか決める（実行意図）：「いつ・どこで」を先に決めると実行しやすい。このアプリでは、「夕食のあと」のように決め、終わりの画面で確かめる。根拠：Gollwitzer と Sheeran 2006">
 <img src="img/methods/rest.svg" width="260" alt="休んでもいい日（予備のある目標）：休んでよい日を少し用意した目標は続きやすい。このアプリでは、連続日数は、7日に1日までの休みなら途切れない。根拠：Sharif と Shu 2017">
-<img src="img/methods/tired.svg" width="260" alt="疲れた日は軽く（新しいことは後日に）：寝不足のときは、新しいことが頭に入りにくい。このアプリでは、疲れた日は新しい単元を出さず、4問だけ思い出して終わる。根拠：Newbury ら 2021">
+<img src="img/methods/tired.svg" width="260" alt="疲れた日は軽く（新しいことは後日に）：寝不足のときは、新しいことが頭に入りにくい。このアプリでは、疲れた日は新しい単元を出さず、学んだことを少しだけなぞる。根拠：Newbury ら 2021">
 
 <!-- /cards -->
 
@@ -65,7 +65,8 @@
 | 「いつやるか」を先に決める | 実行意図 | Gollwitzer と Sheeran（2006） | 高い |
 | 連続日数は、7日に1日までの休みなら途切れない | 少しの予備がある目標 | Sharif と Shu（2017）。予備のない目標より好まれ、続きやすい | 中くらい |
 | 疲れた日は、新しい単元を出さない | 新しいことは、頭が休まってから | 学ぶ前に眠らないでいると、覚える力が落ちる（g = 0.62、Newbury ら 2021 のメタ分析。都合のよい結果にかたよっている可能性あり）。ただし徹夜などの研究で、仕事のあとの疲れを直接調べたものではない | 参考 |
-| 疲れた日も、4問は思い出す | 思い出す練習を、量だけ減らす | 思い出す練習そのものの根拠は上のとおり。疲れた日に4問がちょうどよいと確かめた研究はなく、続けやすさを考えて決めた数 | 参考 |
+| 疲れた日も、4問か1問は思い出す | 思い出す練習を、量だけ減らす | 思い出す練習そのものの根拠は上のとおり。疲れた日に何問がちょうどよいかを確かめた研究はなく、続けやすさを考えて決めた数 | 参考 |
+| なぞる：要点を見返してから、見ながら解く | 解説を見ながらの解き直し | 頭が疲れた状態のほうが、並びや音のパターンを無意識に覚えやすいという小さな実験がある（Borragán ら 2016、Smalle ら 2022）。ただし、用語や知識を覚える学習で確かめたものではない。残りやすさでは思い出す練習が上なので、選んだときだけ出す | 参考 |
 | 疲れた日の終わりに、続きではなく休むことをすすめる | 学んだあとの静かな休み | 学んだあとに静かに休むと、別のことをするより残りやすい（51の研究で g = 0.34）。健康な若い人や中年では小さい（g = 0.20、Parra ら 2026） | 中くらい |
 
 ## くわしいしくみ
@@ -106,11 +107,20 @@
 
 疲れた日は量を減らし、休むことも学びのうちに入れます。しくみは上の表の研究と、このアプリの考え方から決めています。
 
-- **出すもの**：前に学んだ問題だけを4問。復習の時期が来たもののうち、まだ思い出せる見込みの高いものから選びます。足りないときは、忘れかけているものを足します。
+疲れ具合に合わせて、3つから選びます。
+
+| 選び方 | 出すもの |
+|---|---|
+| 4問だけ思い出す | 復習の時期が来たもののうち、まだ思い出せる見込みの高いもの。足りないときは、忘れかけているものを足す |
+| 1問だけ思い出す | 同じ選び方で1問 |
+| なぞる | 前に学んだ単元1つの要点と、その単元の問題を3問まで。要点を見ながら解ける |
+
 - **出さないもの**：新しい単元と、長い説明を読む問題（まちがい探しなど）。
 - **まちがえたとき**：その日はくり返さず、次の日に出します。
 - **途中で終わる**：1問でも答えれば、「ここで終わる」でその日の分が終わります。連続日数にも数えます。
-- **眺めるだけにはしない**：読み直すだけより、思い出すほうが残るためです（Rowland 2014）。
+- **なぞるときの復習の日**：要点を見た直後に正解しても、覚えているかはわかりません。そのため復習の日は変えず、「思い出せた割合」にも数えません。まちがえたときと「勘だった」ときだけ、次の日に出します。
+- **終わりの休み方**：3分ほどスマホを見ずに、目を閉じて休むことをすすめます。「3分」は続けやすさを考えて決めた長さです。研究では10分ほど休む実験がよく使われるので、3分で同じ効果があるとは言えません。
+- **眺めるだけにはしない**：読み直すだけより思い出すほうが残るため（Rowland 2014）、どの選び方でも1問は答えます。
 - **引きかえになること**：選んだ日は新しい単元が進まず、残りの復習は次の日からに回ります。毎日使うための形ではありません。
 
 「がまんや集中で心のエネルギーを使い果たす」という説明（自我消耗）は、根拠にしていません。36の研究室で確かめた実験で、効果がほとんど見られなかったためです（d = 0.06、Vohs ら 2021）。
@@ -139,6 +149,7 @@
 ## 参考文献
 
 - Adesope, O. O., Trevisan, D. A., & Sundararajan, N. (2017). Rethinking the use of tests: A meta-analysis of practice testing. *Review of Educational Research*, 87(3), 659–701. https://doi.org/10.3102/0034654316689306
+- Borragán, G., Slama, H., Destrebecqz, A., & Peigneux, P. (2016). Cognitive fatigue facilitates procedural sequence learning. *Frontiers in Human Neuroscience*, 10, 86. https://doi.org/10.3389/fnhum.2016.00086
 - Brunmair, M., & Richter, T. (2019). Similarity matters: A meta-analysis of interleaved learning and its moderators. *Psychological Bulletin*, 145(11), 1029–1052. https://doi.org/10.1037/bul0000209
 - Butler, A. C., Karpicke, J. D., & Roediger, H. L. (2008). Correcting a metacognitive error: Feedback increases retention of low-confidence correct responses. *Journal of Experimental Psychology: Learning, Memory, and Cognition*, 34(4), 918–928.
 - Butler, A. C., & Roediger, H. L. (2008). Feedback enhances the positive effects and reduces the negative effects of multiple-choice testing. *Memory & Cognition*, 36(3), 604–616.
@@ -160,6 +171,7 @@
 - Sailer, M., & Homner, L. (2020). The gamification of learning: A meta-analysis. *Educational Psychology Review*, 32(1), 77–112.
 - Schroeder, N. L., & Kucera, A. C. (2022). Refutation text facilitates learning: A meta-analysis of between-subjects experiments. *Educational Psychology Review*, 34(2), 957–987. https://doi.org/10.1007/s10648-021-09656-z
 - Sharif, M. A., & Shu, S. B. (2017). The benefits of emergency reserves: Greater preference and persistence for goals that have slack with a cost. *Journal of Marketing Research*, 54(3), 495–509.
+- Smalle, E. H. M., Daikoku, T., Szmalec, A., Duyck, W., & Möttönen, R. (2022). Unlocking adults' implicit statistical learning by cognitive depletion. *PNAS*, 119(2), e2026011119. https://doi.org/10.1073/pnas.2026011119
 - Smith, M. A., Roediger, H. L., & Karpicke, J. D. (2013). Covert retrieval practice benefits retention as much as overt retrieval practice. *Journal of Experimental Psychology: Learning, Memory, and Cognition*. [PDF](https://pcllab.github.io/downloads/2013/2013_Smith_Roediger_Karpicke_JEPLMC.pdf)
 - Tauber, S. K., Witherby, A. E., Dunlosky, J., Rawson, K. A., Putnam, A. L., & Roediger, H. L. (2018). Does covert retrieval benefit learning of key-term definitions? *Journal of Applied Research in Memory and Cognition*, 7(1), 106–115.
 - Vohs, K. D., Schmeichel, B. J., Lohmann, S., ほか (2021). A multisite preregistered paradigmatic test of the ego-depletion effect. *Psychological Science*, 32(10), 1566–1581.

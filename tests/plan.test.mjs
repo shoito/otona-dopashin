@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { emptyState } from '../src/app/state.js';
-import { planToday, planUnit, planTest, planTired, interleave, newQuota, themeOfCard, stuck } from '../src/app/plan.js';
+import { planToday, planUnit, planTest, planTired, planTrace, interleave, newQuota, themeOfCard, stuck } from '../src/app/plan.js';
 
 const D = 20000, unit = (t, u, n) => ({ id: `${t}/${u}`, cards: Array.from({ length: n }, (_, i) => `${t}/${u}${i}`) });
 const book = { themes: { a: { units: [unit('a', 'p', 10), unit('a', 'q', 8)] }, b: { units: [unit('b', 'p', 9)] }, c: { units: [unit('c', 'p', 9)] } } };
@@ -80,4 +80,9 @@ test('疲れた日の分：復習が足りなければ、忘れかけている�
   const s = state({ a: 2 }, { 'a/p0': card(D), 'a/p1': [60, 5, D - 1, D + 40, 2, 0], 'a/p2': card(D + 1, 2), 'a/p3': card(D + 3, 9), 'a/p4': card(D + 4, 10) }), p = planTired({ state: s, book, day: D, rnd: seeded() });
   assert.deepEqual(p.map(x => x.c).sort(), ['a/p0', 'a/p2', 'a/p3', 'a/p4']); assert.equal(p.filter(x => x.k === 'extra').length, 3);
   assert.deepEqual(planTired({ state: state({ a: 2 }), book, day: D }), []);
+});
+test('なぞる：前に学んだ単元を1つ選び、要点のあとに、その単元の学んだ問題だけを3問まで', () => {
+  const s = state({ a: 2, b: 1, c: 0 }, { 'a/p0': card(D), 'a/p1': card(D + 3, 9), 'b/p0': card(D), 'b/p1': card(D - 1), 'b/p2': card(D - 2), 'b/p3': card(D + 2, 9), 'c/p0': card(D), 'c/p1': card(D), 'c/p2': card(D) });
+  const p = planTrace({ state: s, book, day: D }); assert.deepEqual(p[0], { t: 'lesson', u: 'b/p' }); assert.deepEqual(p.slice(1).map(x => x.c).sort(), ['b/p0', 'b/p1', 'b/p2']);
+  assert.deepEqual(planTrace({ state: state({ a: 2 }), book, day: D }), []);
 });

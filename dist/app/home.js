@@ -1,10 +1,10 @@
 // 「今日」の画面と、学ぶテーマを選ぶ画面
-import { html, raw, icon, $, $$, cells, dateLong, weekday, inkBar, toast, num, yes } from './ui.js';
+import { html, raw, icon, $, $$, cells, dateLong, weekday, inkBar, toast, num, yes, sheet } from './ui.js';
 import { state, save, today, canSave, keep } from './store.js';
 import { ink, days, streak, dateOf, setTheme, LEARN, REVIEW, known } from './state.js';
 import { learning, dueCards, unitsLeft, themeOfCard } from './plan.js';
 import * as C from './content.js';
-import { planNow, tiredNow, startTired, startToday, paused, leftIn, begin } from './session.js';
+import { planNow, tiredNow, traceNow, startTired, startTrace, startToday, paused, leftIn, begin } from './session.js';
 
 const ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const installed = () => navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
@@ -38,7 +38,7 @@ export function renderHome(el) {
       ${marks.length ? cells(marks, doneToday ? '' : 'on-accent') : ''}
       <div class="hero-row">${empty ? html`<a class="btn on-accent" href="#pick">テーマを選ぶ</a>` : html`<button class="btn ${rested ? 'quiet' : doneToday ? 'soft' : 'on-accent'}" data-act="${rest ? 'resume' : doneToday ? 'more' : 'start'}">${rest ? '続ける' : doneToday ? 'もう3分' : 'はじめる'}</button>`}
         ${!rest && !doneToday && !empty && html`<div class="seg on-accent" role="group" aria-label="1回の長さ">${[3, 5, 10].map(m => html`<button data-act="min" data-m="${m}" aria-pressed="${yes(m === min)}">${m}分</button>`)}</div>`}</div>
-      ${tired ? html`<button class="btn hero-tired" data-act="tired">疲れている日は、${tired}問だけ</button>` : ''}
+      ${tired ? html`<button class="btn hero-tired" data-act="tired">疲れている日は、軽めに</button>` : ''}
     </section>
     ${week(all, day, run)}
     ${notice()}
@@ -90,7 +90,10 @@ function applyPick() {
 
 export const actions = {
   start: () => { keep(); startToday(state.set.min); }, more: () => startToday(3).steps.length || toast('今日出せる問題は、もうありません'),
-  tired: () => { keep(); startTired(); },
+  tired: () => {
+    const n = tiredNow().length, tr = traceNow().filter(s => s.t === 'q').length, item = (id, title, note) => html`<button class="way" data-do="${id}"><b>${title}</b><span>${note}</span></button>`;
+    sheet(html`<h2>疲れている日の学び方</h2><p class="note">どれも、前に学んだ内容だけです。1問でも答えれば、今日の分になります。</p>${n > 1 ? item('some', `${n}問だけ思い出す`, '短い復習をして終わります。') : ''}${item('one', '1問だけ思い出す', '答えたら、すぐに休みます。')}${tr ? item('trace', `なぞる（要点と${tr}問）`, '要点を見返してから、見ながら解きます。考える元気がない日に。') : ''}`, b => { keep(); if (b.dataset.do === 'trace') startTrace(); else startTired(b.dataset.do === 'one' ? 1 : undefined); });
+  },
   resume: () => { location.hash = 'play'; },
   min: b => { state.set.min = +b.dataset.m; save(); renderHome($('#main')); $(`[data-m="${b.dataset.m}"]`)?.focus(); },
   hide: b => { const id = b.dataset.id; state.hide = { ...state.hide, [id]: id === 'from' ? 1 : today() + 30 }; save(); renderHome($('#main')); },

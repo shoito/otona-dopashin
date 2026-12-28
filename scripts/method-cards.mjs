@@ -44,7 +44,7 @@ export const CARDS = [
   { id: 'use', cat: 'mot', title: '何に使えるか', sub: '自分にとっての意味', what: ['仕事や暮らしとのつながりに', '気づくと、やる気が続く'], app: ['章ごとの「どこで使う？」で', '使う場面を決めておく'], src: 'Hulleman と Harackiewicz 2009' },
   { id: 'when', cat: 'mot', title: 'いつやるか決める', sub: '実行意図', what: ['「いつ・どこで」を先に', '決めると実行しやすい'], app: ['「夕食のあと」のように決め、', '終わりの画面で確かめる'], src: 'Gollwitzer と Sheeran 2006' },
   { id: 'rest', cat: 'mot', title: '休んでもいい日', sub: '予備のある目標', what: ['休んでよい日を少し', '用意した目標は続きやすい'], app: ['連続日数は、7日に1日までの', '休みなら途切れない'], src: 'Sharif と Shu 2017' },
-  { id: 'tired', cat: 'mot', title: '疲れた日は軽く', sub: '新しいことは後日に', what: ['寝不足のときは、新しいことが', '頭に入りにくい'], app: ['疲れた日は新しい単元を出さず、', '4問だけ思い出して終わる'], src: 'Newbury ら 2021' },
+  { id: 'tired', cat: 'mot', title: '疲れた日は軽く', sub: '新しいことは後日に', what: ['寝不足のときは、新しいことが', '頭に入りにくい'], app: ['疲れた日は新しい単元を出さず、', '学んだことを少しだけなぞる'], src: 'Newbury ら 2021' },
 ];
 /** アプリに渡す形：[分類, 名前, 別名, 効果が大きいか, わかっていること, このアプリでは, 出典, 絵] */
 export const forApp = () => CARDS.map(k => [CAT[k.cat], k.title, k.sub, k.big ? 1 : 0, k.what.join('') + '。', k.app.join('') + '。', k.src, `<svg viewBox="0 0 240 140" aria-hidden="true">${ART[k.id]}</svg>`]);

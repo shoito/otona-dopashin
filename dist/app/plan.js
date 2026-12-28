@@ -87,10 +87,29 @@ export const TIRED = 4;
  * @returns {Step[]}
  */
 export function planTired({ state, book, day, n = TIRED, rnd = Math.random }) {
-  const p = id => strength(state.cards[id], day), due = id => state.cards[id][3] <= day;
-  const pool = Object.keys(state.cards).filter(id => state.themes[themeOfCard(id)]?.[0] && book.has(id) && !book.long?.(id) && state.cards[id][2] !== day);
+  const { p, due, pool } = learned(state, book, day);
   const pick = [...pool.filter(due).sort((a, b) => p(b) - p(a)), ...pool.filter(id => !due(id)).sort((a, b) => p(a) - p(b))].slice(0, n);
   return interleave(pick, rnd).map(c => ({ t: 'q', c, k: due(c) ? 'review' : 'extra' }));
+}
+/** 疲れた日に出してよい問題（学んだもののうち、長い説明を読まず、今日まだ解いていないもの） */
+function learned(state, book, day) {
+  const p = id => strength(state.cards[id], day), due = id => state.cards[id][3] <= day;
+  return { p, due, pool: Object.keys(state.cards).filter(id => state.themes[themeOfCard(id)]?.[0] && book.has(id) && !book.long?.(id) && state.cards[id][2] !== day) };
+}
+/** 「なぞる」で出す問題の数（要点を読む分、少なくする） */
+export const TRACE = 3;
+/**
+ * なぞる：前に学んだ単元を1つ選び、要点を見返してから、その単元の問題を解く。
+ * 復習の時期が来た問題が多い単元から。同じ数なら、忘れかけている単元を先に
+ * @returns {Step[]}
+ */
+export function planTrace({ state, book, day, n = TRACE }) {
+  const { p, due, pool } = learned(state, book, day), ok = new Set(pool);
+  const units = [...new Set(pool.map(themeOfCard))].flatMap(t => book.themes[t].units).map(u => {
+    const ids = u.cards.filter(c => ok.has(c)).sort((a, b) => due(b) - due(a) || p(a) - p(b)).slice(0, n);
+    return { u: u.id, ids, due: ids.filter(due).length, mean: ids.reduce((a, c) => a + p(c), 0) / ids.length };
+  }).filter(x => x.ids.length).sort((a, b) => b.due - a.due || b.ids.length - a.ids.length || a.mean - b.mean);
+  return units.length ? [{ t: 'lesson', u: units[0].u }, ...units[0].ids.map(c => ({ t: 'q', c, k: due(c) ? 'review' : 'extra' }))] : [];
 }
 
 /** 単元の練習：要点 → 復習の時期が来たもの → まだの問題 → 残り（忘れかけている順） */

@@ -3,7 +3,7 @@ import { html, raw, icon, $, $$, plain, cells, after, dateText, toast, copy, yes
 import { state, save, today } from './store.js';
 import { grade, ink, addLog, pace, setTheme, PACE, REVIEW } from './state.js';
 import { AGAIN, HARD, GOOD, EASY } from './fsrs.js';
-import { planToday, planTired, dueCards, themeOfCard } from './plan.js';
+import { planToday, planTired, planTrace, dueCards, themeOfCard } from './plan.js';
 import * as C from './content.js';
 import { speak, hush, hasVoice, canListen, listen, compare, chime } from './speech.js';
 
@@ -19,9 +19,11 @@ export function begin(kind, steps, more = {}) {
   state.cur = { kind, day: today(), steps, i: 0, res: [], again: {}, how: {}, ...more }; save(); location.hash = 'play';
 }
 export const startToday = min => { const p = planNow(min); begin('today', p.steps, { units: p.units }); return p; };
-/** 疲れた日の分 */
-export const tiredNow = () => planTired({ state, book: C.book, day: today() });
-export const startTired = () => begin('tired', tiredNow());
+/** 疲れた日の分。trace は「なぞる」（要点を見返してから解く） */
+export const tiredNow = n => planTired({ state, book: C.book, day: today(), n });
+export const traceNow = () => planTrace({ state, book: C.book, day: today() });
+export const startTired = n => begin('tired', tiredNow(n));
+export const startTrace = () => begin('tired', traceNow(), { trace: 1 });
 /** 途中でやめたセッション（その日のうちだけ） */
 export const paused = () => { const c = state.cur; return c && !c.done && c.day === today() && c.steps?.length && c.i < c.steps.length ? c : null; };
 /** 残りの問題数。答えたあと「次へ」を押さずに離れたとき（ans）は、次の問題から数える */
@@ -86,7 +88,7 @@ function show() {
 
 function showLesson() {
   const u = C.unit(step.u);
-  frame(html`<p class="q-theme">${C.theme(u.theme).name}</p><h1 class="q" tabindex="-1">${u.name}</h1>${lessonBody(u)}`, html`<button class="btn primary wide" data-act="next">この単元の問題へ</button>`);
+  frame(html`<p class="q-theme">${C.theme(u.theme).name}</p><h1 class="q" tabindex="-1">${u.name}</h1>${cur.trace ? html`<p class="note">前に学んだ要点です。小さく声に出しながら、なぞるように読んでください。</p>` : ''}${lessonBody(u)}`, html`<button class="btn primary wide" data-act="next">この単元の問題へ</button>`);
   $('.q', root).focus({ preventScroll: true });
 }
 /** 単元の要点（図・3つの要点・例題）。単元のページでも使う */
@@ -104,6 +106,9 @@ const head = (text = k.q) => html`<p class="q-theme">${C.theme(k.theme).name}</p
   ${k.c && html`<p class="q-ctx">${k.c}</p>`}${k.qf && raw(C.figure(k.theme, k.qf))}
   ${k.say && (hasVoice() && !cur.mute ? html`<div class="hear"><button class="btn soft" data-act="say">${icon('sound')}聞く</button><button class="btn quiet" data-act="slow">ゆっくり</button></div>` : html`<p class="q-ctx">${k.ja && mode === 'choice' ? `音声のかわりに、日本語で出します。英語にすると？「${k.ja}」` : '音声のかわりに、文で出します。'}</p>${!(k.ja && mode === 'choice') && html`<p class="say" lang="en">${k.say}</p>`}`)}`;
 
+/** 「なぞる」のときは、要点を見ながら解ける */
+const peek = () => cur.trace ? html`<details class="whole"><summary>要点を見ながら解く</summary><ul class="points plain">${C.lesson(k.unit).p.map(p => html`<li>${p}</li>`)}</ul></details>` : '';
+
 function showChoices() {
   if (mode === 'find') {
     const v = k.v[(state.cards[step.c]?.[4] || 0) % k.v.length];
@@ -112,13 +117,13 @@ function showChoices() {
     const all = [[k.a, '', 1], ...k.ng.map(([t, r]) => [t, r, 0])]; for (let i = all.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [all[i], all[j]] = [all[j], all[i]]; }
     opts = all; right = i => !!all[i][2];
   }
-  frame(html`${head()}<ol class="opts ${mode}">${opts.map(([t], i) => html`<li><button class="opt" data-act="pick" data-i="${i}"><span class="opt-n" aria-hidden="true">${i + 1}</span><span class="opt-t"${lang(t)}>${t}</span></button></li>`)}</ol>`,
+  frame(html`${head()}<ol class="opts ${mode}">${opts.map(([t], i) => html`<li><button class="opt" data-act="pick" data-i="${i}"><span class="opt-n" aria-hidden="true">${i + 1}</span><span class="opt-t"${lang(t)}>${t}</span></button></li>`)}</ol>${peek()}`,
     html`<div class="foot-row even"><button class="btn quiet" data-act="dunno">わからない</button>${k.say && hasVoice() && !cur.mute && html`<button class="btn quiet" data-act="mute">いまは聞けない</button>`}</div>`);
   if (k.say && hasVoice() && !cur.mute) speak(k.say);
 }
 
 function showRecall() {
-  frame(html`${head(k.r === 1 || !k.r ? k.q : k.r)}<p class="think">${k.m ? '自分の言葉で最後まで説明してから、答えを見ます。' : english() ? '英語で声に出して言ってから、答えを見ます。' : '小さく声に出すか、頭の中で言い切ってから、答えを見ます。'}</p><div class="talk"></div><div class="reveal"></div>`,
+  frame(html`${head(k.r === 1 || !k.r ? k.q : k.r)}<p class="think">${k.m ? '自分の言葉で最後まで説明してから、答えを見ます。' : english() ? '英語で声に出して言ってから、答えを見ます。' : '小さく声に出すか、頭の中で言い切ってから、答えを見ます。'}</p>${peek()}<div class="talk"></div><div class="reveal"></div>`,
     html`<div class="foot-row">${!k.m && html`<button class="btn quiet" data-act="choices">選択肢を出す</button>`}<button class="btn primary grow" data-act="reveal">答えを見る</button></div>`);
   if (english() && canListen) $('.talk', root).innerHTML = String(html`<button class="btn soft" data-act="talk">${icon('mic')}声で答える</button><div class="talk-out" role="status"></div>`);
 }
@@ -129,7 +134,11 @@ function settle(g) {
   const id = step.c, day = today(), log = state.log[state.dev]?.[day];
   if (snap) restore(snap, id); else snap = { card: state.cards[id], day, row: log && [...log], steps: [...cur.steps], again: { ...cur.again }, res: [...cur.res] };
   const was = snap.card, ok = g > AGAIN;
-  if (step.k !== 'again') {
+  if (cur.trace) {
+    // 要点を見た直後の正解では、覚えているかがわからない。復習の日は変えず、思い出せた割合にも数えない
+    if (!ok) state.cards[id] = grade(id, was, g, day, state.set.keep);
+    addLog(state, day, [1, +ok, 0, 0, 0, 0]); cur.res.push([id, +ok, ink(was, day), ink(state.cards[id], day)]);
+  } else if (step.k !== 'again') {
     // 復習の間隔を変えるのは、その日はじめて解いたときだけ
     if (!was || was[2] !== day) {
       state.cards[id] = grade(id, was, g, day, state.set.keep);
@@ -150,7 +159,7 @@ function restore(s, id) {
   if (s.row) state.log[state.dev][s.day] = [...s.row]; else if (state.log[state.dev]) delete state.log[state.dev][s.day];
   cur.steps = [...s.steps]; cur.again = { ...s.again }; cur.res = [...s.res];
 }
-const nextText = () => { const c = state.cards[step.c], n = c[3] - today(); return `次は${after(n)}${n > 1 ? `（${dateText(c[3])}）` : ''}`; };
+const nextText = () => { if (cur.trace && cur.res.at(-1)[1]) return '復習の日は変えません'; const c = state.cards[step.c], n = c[3] - today(); return `次は${after(n)}${n > 1 ? `（${dateText(c[3])}）` : ''}`; };
 const later = () => cur.steps.slice(cur.i + 1).some(s => s.c === step.c);
 
 function answer(i) {
@@ -192,7 +201,7 @@ function feedback(ok, dunno) {
     <p class="fb-v ${ok ? 'ok' : 'ng'}" role="status">${ok ? '正解' : dunno ? '答えはこちら' : 'ちがいます'}<span class="fb-n">${again ? '' : later() ? `このあともう一度。${nextText()}` : nextText()}</span></p>
     <div class="fb-e">${explain()}</div>
     ${rest && html`<button class="link" data-act="rest" aria-expanded="false">ほかの選択肢がちがう理由${icon('down')}</button>`}
-    ${!again && cur.kind !== 'test' && !dunno && html`<div class="chips">${(ok ? [['guess', '勘だった'], ['easy', '余裕だった']] : [['slip', '押しまちがえた']]).map(([a, t]) => html`<button class="chip" data-act="${a}" aria-pressed="false">${t}</button>`)}</div>`}
+    ${!again && cur.kind !== 'test' && !dunno && html`<div class="chips">${(ok ? [['guess', '勘だった'], ...(cur.trace ? [] : [['easy', '余裕だった']])] : [['slip', '押しまちがえた']]).map(([a, t]) => html`<button class="chip" data-act="${a}" aria-pressed="false">${t}</button>`)}</div>`}
     ${tools()}</section>`;
 }
 /** 「勘だった」「余裕だった」「押しまちがえた」。もう一度押すと元に戻る */
@@ -209,7 +218,7 @@ function reveal() {
   $('.think', root)?.remove(); $('.talk .btn', root)?.remove();
   $('.reveal', root).innerHTML = String(html`${k.m ? html`<div class="model"><h2>答えの例</h2><p>${k.m.map(s => raw(C.withTerms(k.theme, s, seenTerms)))}</p></div>` : html`<p class="ans"${lang(k.a)} tabindex="-1">${k.a}</p>`}<section class="fb"><div class="fb-e">${explain()}</div>${tools()}</section>`);
   const day = today(), was = state.cards[step.c], fresh = step.k !== 'again' && (!was || was[2] !== day);
-  const when = g => fresh ? after(grade(step.c, was, g, day, state.set.keep)[3] - day) : g === AGAIN && (cur.again[step.c] || 0) < 2 ? 'このあと' : '';
+  const when = g => cur.trace && g > AGAIN ? '' : fresh ? after(grade(step.c, was, g, day, state.set.keep)[3] - day) : g === AGAIN && (cur.again[step.c] || 0) < 2 ? 'このあと' : '';
   $('.play-foot', root).innerHTML = String(html`<div class="grades" role="group" aria-label="思い出せましたか">${[[AGAIN, '忘れていた'], [HARD, 'あやふや'], [GOOD, '思い出せた']].map(([g, t]) => html`<button class="btn soft" data-act="grade" data-g="${g}"><b>${t}</b><small>${when(g)}</small></button>`)}</div>`);
   ($('.ans', root) || $('.model', root)).focus?.({ preventScroll: true });
 }
@@ -217,7 +226,7 @@ function reveal() {
 function next() {
   clearTimeout(autoTimer); hush();
   addLog(state, today(), [0, 0, 0, 0, Math.round(Math.min(step.t === 'lesson' ? 120 : 90, (Date.now() - shownAt) / 1000)), 0]);
-  if (step.t === 'lesson') state.lessons[step.u] = today();
+  if (step.t === 'lesson' && !(cur.trace && state.lessons[step.u])) state.lessons[step.u] = today();
   advance(); show();
 }
 const advance = () => { cur.i++; delete cur.ans; save(); };
@@ -248,8 +257,8 @@ function endTired(first) {
   root.innerHTML = String(html`<div class="play end"><div class="play-body">
     <h1 class="end-t" tabindex="-1">今日はここまで</h1>
     ${cells(cur.res.map(r => r[3]), 'big')}
-    <p class="end-s">${N}問中${ok}問に正解。${ok < N ? 'まちがえた問題は、明日もう一度出ます。' : ''}${left ? '残りの復習は、明日からの分に回します。' : ''}</p>
-    <section class="end-sec"><h2>このあとは、休む時間に</h2><p>画面を閉じて、少し目を休めてください。学んだあとに静かに休むと、覚えたことが少し残りやすいという研究があります。眠いときは、早めに寝るのがいちばんです。</p></section>
+    <p class="end-s">${N}問中${ok}問に正解。${ok < N ? 'まちがえた問題は、明日もう一度出ます。' : ''}${cur.trace && ok ? '要点を見てからの正解なので、復習の日は変えていません。' : ''}${left ? '残りの復習は、明日からの分に回します。' : ''}</p>
+    <section class="end-sec"><h2>このあと3分は、スマホを見ない</h2><p>画面を閉じ、目を閉じて休んでください。学んだあとに静かに休むと、覚えたことが少し残りやすいという研究があります。眠いときは、早めに寝るのがいちばんです。</p></section>
     </div><footer class="play-foot"><a class="btn primary wide" href="#today">終わる</a></footer></div>`);
   $('.end-t', root).focus({ preventScroll: true }); window.scrollTo(0, 0);
 }
