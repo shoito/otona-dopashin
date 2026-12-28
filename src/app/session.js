@@ -3,7 +3,7 @@ import { html, raw, icon, $, $$, plain, cells, after, dateText, toast, copy, yes
 import { state, save, today } from './store.js';
 import { grade, ink, addLog, pace, setTheme, PACE, REVIEW } from './state.js';
 import { AGAIN, HARD, GOOD, EASY } from './fsrs.js';
-import { planToday, dueCards, themeOfCard } from './plan.js';
+import { planToday, planTired, dueCards, themeOfCard } from './plan.js';
 import * as C from './content.js';
 import { speak, hush, hasVoice, canListen, listen, compare, chime } from './speech.js';
 
@@ -19,6 +19,9 @@ export function begin(kind, steps, more = {}) {
   state.cur = { kind, day: today(), steps, i: 0, res: [], again: {}, how: {}, ...more }; save(); location.hash = 'play';
 }
 export const startToday = min => { const p = planNow(min); begin('today', p.steps, { units: p.units }); return p; };
+/** 疲れた日の分 */
+export const tiredNow = () => planTired({ state, book: C.book, day: today() });
+export const startTired = () => begin('tired', tiredNow());
 /** 途中でやめたセッション（その日のうちだけ） */
 export const paused = () => { const c = state.cur; return c && !c.done && c.day === today() && c.steps?.length && c.i < c.steps.length ? c : null; };
 /** 残りの問題数。答えたあと「次へ」を押さずに離れたとき（ans）は、次の問題から数える */
@@ -62,7 +65,7 @@ export function leave() { document.body.classList.remove('playing'); clearTimeou
 const frame = (body, foot) => {
   const qs = cur.steps.filter(s => s.t === 'q' && s.k !== 'again').length, n = cur.res.length, again = step.k === 'again';
   root.innerHTML = String(html`<div class="play">
-    <header class="play-top"><button class="icon-btn" data-act="quit" aria-label="中断する">${icon('close')}</button>
+    <header class="play-top"><button class="icon-btn" data-act="quit" aria-label="${cur.kind === 'tired' && n ? 'ここで終わる' : '中断する'}">${icon('close')}</button>
       <div class="prog" role="progressbar" aria-label="進み具合" aria-valuemin="0" aria-valuemax="${qs}" aria-valuenow="${n}">${Array.from({ length: qs }, (_, i) => raw(`<i class="${i < n ? (cur.res[i][1] ? 'ok' : 'ng') : i === n && step.t === 'q' && !again ? 'now' : ''}"></i>`))}</div>
       ${undo?.i === cur.i - 1 && html`<button class="icon-btn" data-act="undo" aria-label="ひとつ前の答えを取り消す">${icon('undo')}</button>`}<span class="prog-n">${again ? 'もう一度' : `${Math.min(qs, n + (step.t === 'q' ? 1 : 0))}/${qs}`}</span></header>
     <div class="play-body enter">${body}</div>
@@ -135,8 +138,8 @@ function settle(g) {
     } else addLog(state, day, [1, +ok, 0, 0, 0, 0]);
     cur.res.push([id, +ok, was ? ink(was, day) : 0, ink(state.cards[id], day)]);
   }
-  // まちがえた問題は、ほかの問題をはさんでもう一度出す（2回まで）
-  if (!ok && cur.kind !== 'test' && (cur.again[id] || 0) < 2) {
+  // まちがえた問題は、ほかの問題をはさんでもう一度出す（2回まで）。疲れた日は増やさず、次の日に出す
+  if (!ok && cur.kind !== 'test' && cur.kind !== 'tired' && (cur.again[id] || 0) < 2) {
     cur.again[id] = (cur.again[id] || 0) + 1; cur.steps.splice(Math.min(cur.steps.length, cur.i + 4), 0, { t: 'q', c: id, k: 'again' });
   }
   cur.ans = 1; save(); return ok;
@@ -166,7 +169,8 @@ function answer(i) {
   if (mode === 'find') { const fix = k.m.filter(s => !opts.some(([t]) => t === s)), at = $$('li.ng', list).pop(); if (fix.length) at.insertAdjacentHTML('afterend', String(html`<li class="ok"><div class="opt"><span class="opt-n" aria-hidden="true">${icon('ok')}</span><span class="opt-t"><span class="vh">正しくは：</span>${fix}</span></div></li>`)); }
   $('.hear', root)?.remove();
   list.insertAdjacentHTML('afterend', String(feedback(ok, i < 0)));
-  $('.play-foot', root).innerHTML = String(html`<button class="btn primary wide" data-act="next">次へ</button>`);
+  const stop = cur.kind === 'tired' && cur.i < cur.steps.length - 1;
+  $('.play-foot', root).innerHTML = String(stop ? html`<div class="foot-row even"><button class="btn quiet" data-act="quit">ここで終わる</button><button class="btn primary" data-act="next">次へ</button></div>` : html`<button class="btn primary wide" data-act="next">次へ</button>`);
   progress(); $('[data-act=next]', root).focus({ preventScroll: true });
   if (ok && state.set.auto) autoTimer = setTimeout(next, 1500);
 }
@@ -237,7 +241,20 @@ async function ask() {
 }
 
 // ---------- 終わり ----------
+/** 疲れた日の終わり。続きはすすめず、休むことをすすめる */
+function endTired(first) {
+  const day = today(), N = cur.res.length, ok = cur.res.filter(r => r[1]).length, left = dueCards(state, day).length;
+  if (first) { cur.done = 1; state.done = day; save(); chime('end'); }
+  root.innerHTML = String(html`<div class="play end"><div class="play-body">
+    <h1 class="end-t" tabindex="-1">今日はここまで</h1>
+    ${cells(cur.res.map(r => r[3]), 'big')}
+    <p class="end-s">${N}問中${ok}問に正解。${ok < N ? 'まちがえた問題は、明日もう一度出ます。' : ''}${left ? '残りの復習は、明日からの分に回します。' : ''}</p>
+    <section class="end-sec"><h2>このあとは、休む時間に</h2><p>画面を閉じて、少し目を休めてください。学んだあとに静かに休むと、覚えたことが少し残りやすいという研究があります。眠いときは、早めに寝るのがいちばんです。</p></section>
+    </div><footer class="play-foot"><a class="btn primary wide" href="#today">終わる</a></footer></div>`);
+  $('.end-t', root).focus({ preventScroll: true }); window.scrollTo(0, 0);
+}
 function end() {
+  if (cur.kind === 'tired') return endTired(!cur.done);
   const day = today(), first = !cur.done, N = cur.res.length, ok = cur.res.filter(r => r[1]).length, miss = cur.res.filter(r => !r[1]).map(r => r[0]);
   const up = cur.res.filter(r => r[3] > r[2]).length, tomorrow = dueCards(state, day + 1).length, learned = (cur.units || []).filter(u => state.lessons[u]), test = cur.kind === 'test', pass = test && ok >= GOAL * N / 10;
   if (first) {
@@ -261,7 +278,7 @@ function end() {
 
 // ---------- 操作 ----------
 export const actions = {
-  retry: () => render(root), quit: () => { location.hash = cur.back?.slice(1) || 'today'; }, next,
+  retry: () => render(root), quit: () => { if (cur.kind === 'tired' && !cur.done && cur.res.length) { clearTimeout(autoTimer); hush(); return end(); } location.hash = cur.back?.slice(1) || 'today'; }, next,
   pick: b => answer(+b.dataset.i), dunno: () => answer(-1), reveal,
   choices: () => { mode = cur.how[step.c] = 'choice'; showChoices(); $('.q', root).focus({ preventScroll: true }); },
   mute: () => { cur.mute = 1; save(); hush(); showChoices(); },

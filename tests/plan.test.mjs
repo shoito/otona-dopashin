@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { emptyState } from '../src/app/state.js';
-import { planToday, planUnit, planTest, interleave, newQuota, themeOfCard, stuck } from '../src/app/plan.js';
+import { planToday, planUnit, planTest, planTired, interleave, newQuota, themeOfCard, stuck } from '../src/app/plan.js';
 
 const D = 20000, unit = (t, u, n) => ({ id: `${t}/${u}`, cards: Array.from({ length: n }, (_, i) => `${t}/${u}${i}`) });
 const book = { themes: { a: { units: [unit('a', 'p', 10), unit('a', 'q', 8)] }, b: { units: [unit('b', 'p', 9)] }, c: { units: [unit('c', 'p', 9)] } } };
@@ -70,4 +70,14 @@ test('単元の練習とまとめテスト', () => {
 test('つまずいている問題は、3回以上忘れてまだ覚えていないもの', () => {
   const s = state({ a: 1, b: 0 }, { 'a/p0': [2, 9, D, D + 1, 6, 4], 'a/p1': [30, 7, D, D + 30, 9, 3], 'a/p2': [2, 5, D, D + 1, 3, 2], 'b/p0': [2, 9, D, D + 1, 6, 5] });
   assert.deepEqual(stuck(s), ['a/p0']);
+});
+test('疲れた日の分：学んだ問題だけを4問。新しい問題・長い問題・休むテーマ・今日解いた問題は出さない', () => {
+  const long = { ...book, long: id => id === 'a/p1' }, s = state({ a: 2, b: 1, c: 0 }, { 'a/p0': card(D), 'a/p1': card(D), 'a/p2': card(D - 40), 'a/p3': card(D - 1), 'a/p4': [5, 5, D, D, 2, 0], 'b/p0': card(D), 'b/p1': card(D - 2), 'c/p0': card(D), 'a/gone': card(D) });
+  const p = planTired({ state: s, book: long, day: D, rnd: seeded() });
+  assert.deepEqual(p.map(x => x.c).sort(), ['a/p0', 'a/p3', 'b/p0', 'b/p1'], '思い出せる見込みの高いものから'); assert.ok(p.every(x => x.t === 'q' && x.k === 'review'));
+});
+test('疲れた日の分：復習が足りなければ、忘れかけているものを足す。学んだ問題がなければ、何も出さない', () => {
+  const s = state({ a: 2 }, { 'a/p0': card(D), 'a/p1': [60, 5, D - 1, D + 40, 2, 0], 'a/p2': card(D + 1, 2), 'a/p3': card(D + 3, 9), 'a/p4': card(D + 4, 10) }), p = planTired({ state: s, book, day: D, rnd: seeded() });
+  assert.deepEqual(p.map(x => x.c).sort(), ['a/p0', 'a/p2', 'a/p3', 'a/p4']); assert.equal(p.filter(x => x.k === 'extra').length, 3);
+  assert.deepEqual(planTired({ state: state({ a: 2 }), book, day: D }), []);
 });

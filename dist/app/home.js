@@ -4,7 +4,7 @@ import { state, save, today, canSave, keep } from './store.js';
 import { ink, days, streak, dateOf, setTheme, LEARN, REVIEW, known } from './state.js';
 import { learning, dueCards, unitsLeft, themeOfCard } from './plan.js';
 import * as C from './content.js';
-import { planNow, startToday, paused, leftIn, begin } from './session.js';
+import { planNow, tiredNow, startTired, startToday, paused, leftIn, begin } from './session.js';
 
 const ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const installed = () => navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
@@ -21,8 +21,10 @@ export function renderHome(el) {
   if (!Object.keys(state.themes).length) return renderPick(el, true);
   const day = today(), rest = paused(), doneToday = state.done === day && !rest, all = days(state), run = streak(all, day), min = state.set.min;
   plan = rest ? null : planNow(doneToday ? 3 : min);
+  const rested = doneToday && state.cur?.kind === 'tired' && state.cur.day === day, tired = doneToday || rest?.kind === 'tired' ? 0 : tiredNow().length;
   const names = u => `「${C.unit(u).name}」`;
   const line = rest ? (leftIn(rest) ? `途中までできています。あと${leftIn(rest)}問です。` : '最後まで答えました。まとめを見て終わりです。')
+    : rested ? `${state.cur.res.length}問に答えました。ゆっくり休んでください。`
     : doneToday ? (all[day] ? `${all[day][0]}問を解きました。続けるなら、あと3分だけ。` : '')
     : !plan.steps.length ? '' : [plan.review && `復習${plan.review}問`, plan.units.length && `新しい単元${names(plan.units[0])}${plan.units.length > 1 ? `など${plan.units.length}つ` : ''}`].filter(Boolean).join('と、');
   const marks = rest ? rest.steps.filter(s => s.t === 'q' && s.k !== 'again').map((s, i) => rest.res[i] ? rest.res[i][3] : inks([s.c])[0]) : doneToday && state.cur?.done && state.cur.day === day ? state.cur.res.map(r => r[3]) : inks(plan.steps.filter(s => s.t === 'q').map(s => s.c));
@@ -31,11 +33,12 @@ export function renderHome(el) {
     <header class="top"><p class="date">${dateLong(day)}</p><a class="icon-btn" href="#settings" aria-label="設定">${icon('gear')}</a></header>
     ${moved()}
     <section class="hero ${doneToday ? 'done' : ''}">
-      <h1 tabindex="-1">${rest ? '続きから' : doneToday ? '今日の分、終わり' : empty ? '今日はお休みです' : `今日の${min}分`}</h1>
+      <h1 tabindex="-1">${rest ? '続きから' : rested ? '今日はここまで' : doneToday ? '今日の分、終わり' : empty ? '今日はお休みです' : `今日の${min}分`}</h1>
       <p>${empty && !doneToday ? 'いま出せる復習も、新しい単元もありません。テーマを選ぶと、新しい単元が出ます。' : line}</p>
       ${marks.length ? cells(marks, doneToday ? '' : 'on-accent') : ''}
-      <div class="hero-row">${empty ? html`<a class="btn on-accent" href="#pick">テーマを選ぶ</a>` : html`<button class="btn ${doneToday ? 'soft' : 'on-accent'}" data-act="${rest ? 'resume' : doneToday ? 'more' : 'start'}">${rest ? '続ける' : doneToday ? 'もう3分' : 'はじめる'}</button>`}
+      <div class="hero-row">${empty ? html`<a class="btn on-accent" href="#pick">テーマを選ぶ</a>` : html`<button class="btn ${rested ? 'quiet' : doneToday ? 'soft' : 'on-accent'}" data-act="${rest ? 'resume' : doneToday ? 'more' : 'start'}">${rest ? '続ける' : doneToday ? 'もう3分' : 'はじめる'}</button>`}
         ${!rest && !doneToday && !empty && html`<div class="seg on-accent" role="group" aria-label="1回の長さ">${[3, 5, 10].map(m => html`<button data-act="min" data-m="${m}" aria-pressed="${yes(m === min)}">${m}分</button>`)}</div>`}</div>
+      ${tired ? html`<button class="btn hero-tired" data-act="tired">疲れている日は、${tired}問だけ</button>` : ''}
     </section>
     ${week(all, day, run)}
     ${notice()}
@@ -87,6 +90,7 @@ function applyPick() {
 
 export const actions = {
   start: () => { keep(); startToday(state.set.min); }, more: () => startToday(3).steps.length || toast('今日出せる問題は、もうありません'),
+  tired: () => { keep(); startTired(); },
   resume: () => { location.hash = 'play'; },
   min: b => { state.set.min = +b.dataset.m; save(); renderHome($('#main')); $(`[data-m="${b.dataset.m}"]`)?.focus(); },
   hide: b => { const id = b.dataset.id; state.hide = { ...state.hide, [id]: id === 'from' ? 1 : today() + 30 }; save(); renderHome($('#main')); },

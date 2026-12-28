@@ -35,6 +35,7 @@ const catalog = { courses: courses.map(c => ({ id: c.id, name: c.name, short: c.
 for (const T of Object.values(themes)) {
   catalog.themes[T.id] = {
     name: phrase(T.name), tag: phrase(T.tagline), course: T.course, terms: T.terms.length,
+    long: Object.values(T.units).flatMap(U => U.cards.filter(k => k.model.length).map(k => k.id)),
     ch: T.chapters.map(ch => ({ id: ch.id, name: phrase(ch.name), units: ch.units.map(u => [u, phrase(T.units[u].name), T.units[u].cards.map(k => k.id)]) })),
   };
   put(`data/${T.id}.json`, JSON.stringify({

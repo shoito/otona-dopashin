@@ -3,7 +3,7 @@ import { strength, LEARN } from './state.js';
 
 /**
  * @typedef {{ t: 'lesson', u: string } | { t: 'q', c: string, k: 'review' | 'new' | 'again' | 'extra' }} Step
- * @typedef {{ themes: Record<string, { units: { id: string, cards: string[] }[] }>, has: (id: string) => boolean }} Book 教材の目次（問題IDは「テーマ/番号」、単元IDは「テーマ/単元」）。has: いまもある問題か
+ * @typedef {{ themes: Record<string, { units: { id: string, cards: string[] }[] }>, has: (id: string) => boolean, long?: (id: string) => boolean }} Book 教材の目次（問題IDは「テーマ/番号」、単元IDは「テーマ/単元」）。has: いまもある問題か、long: 長い説明を読む問題か
  */
 
 const shuffle = (a, rnd) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -77,6 +77,20 @@ export function planToday({ state, book, day, n, only, rnd = Math.random }) {
   steps.push(...rev);
   const review = steps.filter(s => s.t === 'q' && s.k !== 'new').length;
   return { steps, review, fresh, units: blocks.map(b => b.u), left: Math.max(0, due.length - pick.length) };
+}
+
+/** 疲れた日に出す問題の数 */
+export const TIRED = 4;
+/**
+ * 疲れた日の分：一度学んだ問題を、少しだけ思い出す。新しい単元と、長い説明を読む問題は出さない。
+ * 復習の時期が来たもののうち、まだ思い出せる見込みの高いものから選ぶ。足りなければ、忘れかけている順に足す
+ * @returns {Step[]}
+ */
+export function planTired({ state, book, day, n = TIRED, rnd = Math.random }) {
+  const p = id => strength(state.cards[id], day), due = id => state.cards[id][3] <= day;
+  const pool = Object.keys(state.cards).filter(id => state.themes[themeOfCard(id)]?.[0] && book.has(id) && !book.long?.(id) && state.cards[id][2] !== day);
+  const pick = [...pool.filter(due).sort((a, b) => p(b) - p(a)), ...pool.filter(id => !due(id)).sort((a, b) => p(a) - p(b))].slice(0, n);
+  return interleave(pick, rnd).map(c => ({ t: 'q', c, k: due(c) ? 'review' : 'extra' }));
 }
 
 /** 単元の練習：要点 → 復習の時期が来たもの → まだの問題 → 残り（忘れかけている順） */

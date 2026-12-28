@@ -94,7 +94,7 @@ def screens(b):
     pg.reload(); pg.wait_for_selector('.sets'); ok('見た目の設定が残る', pg.evaluate("document.documentElement.dataset.look+document.documentElement.dataset.size") == 'dark2'); pg.locator('[data-k=min][data-v="3"]').click(); ok('1回の長さを変えられる', state(pg)['set']['min'] == 3); pg.locator('.switch').first.click(); ok('選択肢なしの出題を止められる', state(pg)['set']['recall'] == 0)
     s = state(pg); code = pg.evaluate("async()=>{const {encode}=await import('/app/backup.js'),{state}=await import('/app/store.js');return encode(state)}"); pg.click('[data-act=reset]'); audit(pg, '確かめる画面'); pg.locator('[data-do=reset]').click(); pg.wait_for_selector('.intro'); ok('すべて消すと、はじめの画面に戻る', state(pg)['cards'] == {} and state(pg)['set']['look'] == 'dark')
     pg.locator('.quick .link').click(); pg.click('[data-act=in]'); pg.fill('#in-code', 'まちがったコード'); pg.click('[data-do=code]'); pg.wait_for_timeout(150); ok('読めないコードは、理由を伝える', '読みこめませんでした' in pg.inner_text('.err')); pg.fill('#in-code', code); pg.click('[data-do=code]'); pg.wait_for_timeout(400); r = state(pg); ok('コードから記録が戻る', r['cards'] == s['cards'] and r['themes'] == s['themes'] and r['tests'] == s['tests'] and r['saved'] == s['saved'])
-    pg.set_input_files('#in-file', []) if pg.query_selector('#sheet[open]') else None; at(pg, 'about'); audit(pg, '学び方の根拠'); ok('学び方の説明に図とカードがある', pg.locator('.curve').count() == 1 and pg.locator('.mcard').count() == 12); pg.click('[data-act=deck][data-d="1"]'); pg.wait_for_timeout(600); ok('カードをめくれる', pg.evaluate("document.querySelector('.deck').scrollLeft") > 200); at(pg, 'theme-nothing'); pg.wait_for_timeout(200); ok('ない住所を開いても、テーマの一覧が出る', pg.inner_text('h1') == 'テーマ'); at(pg, 'play'); pg.wait_for_timeout(250); ok('出題中でないときに出題の住所を開くと、今日の画面', pg.locator('.hero').count() == 1); c.close()
+    pg.set_input_files('#in-file', []) if pg.query_selector('#sheet[open]') else None; at(pg, 'about'); audit(pg, '学び方の根拠'); ok('学び方の説明に図とカードがある', pg.locator('.curve').count() == 1 and pg.locator('.mcard').count() == 13); pg.click('[data-act=deck][data-d="1"]'); pg.wait_for_timeout(600); ok('カードをめくれる', pg.evaluate("document.querySelector('.deck').scrollLeft") > 200); at(pg, 'theme-nothing'); pg.wait_for_timeout(200); ok('ない住所を開いても、テーマの一覧が出る', pg.inner_text('h1') == 'テーマ'); at(pg, 'play'); pg.wait_for_timeout(250); ok('出題中でないときに出題の住所を開くと、今日の画面', pg.locator('.hero').count() == 1); c.close()
 
 # 覚えてきた問題（n 問）と、聞き取りの問題1つで始める
 SETUP = """async n=>{const C=await import('/app/content.js'),S=await import('/app/session.js'),{state,save}=await import('/app/store.js'),{dayOf}=await import('/app/state.js');await C.loadTheme('llm');await C.loadTheme('english');const D=dayOf();
@@ -125,6 +125,18 @@ def length(b):
     print('\n— 1回の長さ'); c, pg = new(b, service_workers='block'); pg.goto(URL); pg.wait_for_selector('.intro'); size = lambda **a: pg.evaluate(SIZE, a)
     ok('3分は6問、5分は10問、10分は20問', size() == [6, 10, 20]); ok('速くなっても増えない', size(sec=12) == [6, 10, 20]); ok('時間がかかる人には減らす', size(sec=45) == [5, 7, 13]); ok('時間のない記録を引き継いでも変わらない', size(old=1) == [6, 10, 20] and size(old=1, sec=45) == [5, 7, 13])
     size(); pg.click('[data-act=quick]'); pg.wait_for_selector('.play'); ok('はじめての日も10問', sum(x['t'] == 'q' for x in state(pg)['cur']['steps']) == 10); c.close()
+
+def tired(b):
+    print('\n— 疲れた日'); c, pg = new(b, service_workers='block'); pg.goto(URL); pg.wait_for_selector('.intro'); pg.click('[data-act=quick]'); pg.wait_for_selector('.points'); pg.click('[aria-label="中断する"]'); pg.wait_for_selector('.hero')
+    ok('学んだ問題がないうちは、疲れた日の分を出さない', pg.locator('[data-act=tired]').count() == 0)
+    seed = """async()=>{const C=await import('/app/content.js'),{state,save}=await import('/app/store.js'),{dayOf}=await import('/app/state.js'),D=dayOf();state.cur=null;state.done=0;state.log={};state.cards={};const all=C.theme('llm').cards,long=all.filter(C.book.long).slice(0,2);[...long,...all.filter(i=>!C.book.long(i)).slice(0,8)].forEach(i=>{state.cards[i]=[3,5,D-3,D,1,0]});save();window.dispatchEvent(new CustomEvent('otona:redraw'));return long}"""
+    long = pg.evaluate(seed); pg.wait_for_selector('[data-act=tired]'); ok('今日の画面から選べる', '4問だけ' in pg.inner_text('[data-act=tired]')); audit(pg, '今日（疲れた日の入口）')
+    pg.click('[data-act=tired]'); pg.wait_for_selector('.opt'); s = state(pg)['cur']; ok('復習だけが4問', len(s['steps']) == 4 and all(x['t'] == 'q' and x['k'] == 'review' for x in s['steps'])); ok('長い説明を読む問題は出ない', long and not {x['c'] for x in s['steps']} & set(long))
+    n, _ = play(pg, wrong=(1,)); s = state(pg); ok('まちがえても増えず、次の日に出る', n == 4 and len(s['cur']['steps']) == 4 and sum(r[1] for r in s['cur']['res']) == 3 and [s['cards'][r[0]][3] - s['cards'][r[0]][2] for r in s['cur']['res'] if not r[1]] == [1])
+    ok('終わりは休むことをすすめ、続きは出さない', '今日はここまで' == text(pg, '.end-t') and '休む' in text(pg, '.end-sec') and pg.locator('.end [data-act=more]').count() == 0); audit(pg, '疲れた日の終わり')
+    pg.click('.end .btn.primary'); pg.wait_for_selector('.hero.done'); ok('その日の分が終わり、連続日数にも数える', s['done'] > 0 and '4問に答えました' in pg.inner_text('.hero p') and pg.locator('.week .now .c0').count() == 0)
+    pg.evaluate(seed); pg.click('[data-act=tired]'); pg.wait_for_selector('.opt'); play(pg, upto=1); pg.wait_for_selector('.opts:not(.done)'); pg.locator('.opt').nth(pg.evaluate(RIGHT)).click(); pg.click('.play-foot [data-act=quit]'); pg.wait_for_selector('.end-t'); s = state(pg); ok('途中で「ここで終わる」を押しても、その日の分になる', s['done'] > 0 and s['cur']['done'] == 1 and len(s['cur']['res']) == 2 and '2問中2問' in pg.inner_text('.end-s')); pg.keyboard.press('Escape'); pg.wait_for_selector('.hero.done')
+    pg.evaluate(seed); pg.click('[data-act=tired]'); pg.wait_for_selector('.opt'); pg.click('[aria-label="中断する"]'); pg.wait_for_selector('.hero'); ok('1問も答えずにやめたら、終わりにしない', state(pg)['done'] == 0 and pg.inner_text('.hero h1') == '続きから'); c.close()
 
 def keys_and_wide(b):
     print('\n— キーボードと広い画面'); c = b.new_context(viewport={'width': 1280, 'height': 800}, locale='ja-JP', service_workers='block'); pg = c.new_page(); pg.on('pageerror', lambda e: errs.append(str(e))); pg.goto(URL); pg.wait_for_selector('.intro'); pg.click('[data-act=quick]'); pg.wait_for_selector('.points'); pg.keyboard.press('Enter'); pg.wait_for_selector('.opt')
@@ -159,7 +171,7 @@ srv = subprocess.Popen(['node', os.path.join(ROOT, 'scripts/serve.mjs'), '--no-b
 try:
     with sync_playwright() as p:
         b = p.chromium.launch(); pick = sys.argv[1:]
-        for f in (first_run, screens, extras, leave_after_answer, length, keys_and_wide, moved, offline, no_storage):
+        for f in (first_run, screens, extras, leave_after_answer, length, tired, keys_and_wide, moved, offline, no_storage):
             if not pick or f.__name__ in pick: f(b)
         ok('画面のエラーが出ていない', not errs, errs[:5]); b.close()
 finally: srv.terminate()

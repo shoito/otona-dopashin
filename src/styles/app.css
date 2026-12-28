@@ -85,6 +85,7 @@ path[class^=c]{fill:var(--c)}
 .on-accent .c0{background:none;box-shadow:inset 0 0 0 1.5px var(--on-ink-0)}.on-accent .c1{--c:var(--on-ink-1)}.on-accent .c2{--c:var(--on-ink-2)}.on-accent .c3{--c:var(--on-ink-3)}.on-accent .c4{--c:var(--on-ink-4)}
 .hero.done{background:var(--color-surface);color:var(--color-text)}.hero.done p{color:var(--color-text-muted)}
 .hero-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-3);margin-top:var(--space-5)}
+.hero-tired{width:100%;margin-top:var(--space-3);background:var(--color-accent-press);color:var(--color-on-accent);font-size:var(--fs-m)}
 .week{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);padding:var(--space-5) var(--space-1) 0}
 .week ol{display:flex;gap:6px}.week li{display:grid;justify-items:center;gap:var(--space-1);font-size:var(--fs-xs);color:var(--color-text-muted)}
 .week li i{width:24px;height:24px;border-radius:var(--radius-xs)}.week .now{color:var(--color-text);font-weight:var(--fw-bold)}.week .now .c0{background:none;box-shadow:inset 0 0 0 2px var(--color-text-accent)}

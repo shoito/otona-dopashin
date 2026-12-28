@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 470" width="400" height="470" role="img" aria-label="疲れた日は軽く（新しいことは後日に）：寝不足のときは、新しいことが頭に入りにくい。このアプリでは、疲れた日は新しい単元を出さず、4問だけ思い出して終わる。根拠：Newbury ら 2021" style="font-family:-apple-system,'Hiragino Sans','Noto Sans JP',sans-serif">
+<rect x="1" y="1" width="398" height="468" rx="18" fill="#ffffff" stroke="#e2e2e7" stroke-width="2"/>
+<path d="M2 180V19A17 17 0 0 1 19 2H381A17 17 0 0 1 398 19V180z" fill="#edf2fe"/>
+<g transform="translate(62,22)"><path d="M88 26a40 40 0 1 0 34 58A34 34 0 0 1 88 26z" fill="none" stroke="#1d1d1f" stroke-width="3.5" stroke-linejoin="round"/><rect x="140" y="38" width="22" height="22" rx="4" fill="#4262de"/><rect x="170" y="38" width="22" height="22" rx="4" fill="#4262de"/><rect x="140" y="68" width="22" height="22" rx="4" fill="#4262de"/><rect x="170" y="68" width="22" height="22" rx="4" fill="#4262de"/><text x="120" y="130" text-anchor="middle" style="font-size:13px;font-weight:400;fill:#636369">少しだけ思い出して、休む</text></g>
+<text x="24" y="214" style="font-size:13px;font-weight:600;fill:#636369">続ける</text><text x="24" y="248" style="font-size:26px;font-weight:700;fill:#1d1d1f">疲れた日は軽く</text><text x="24" y="273" style="font-size:14px;font-weight:400;fill:#636369">新しいことは後日に</text>
+<text x="24" y="308" style="font-size:19px;font-weight:400;fill:#1d1d1f">寝不足のときは、新しいことが</text><text x="24" y="336" style="font-size:19px;font-weight:400;fill:#1d1d1f">頭に入りにくい</text>
+<text x="24" y="368" style="font-size:13px;font-weight:600;fill:#2b50d8">このアプリでは</text><text x="24" y="394" style="font-size:17px;font-weight:600;fill:#1d1d1f">疲れた日は新しい単元を出さず、</text><text x="24" y="420" style="font-size:17px;font-weight:600;fill:#1d1d1f">4問だけ思い出して終わる</text>
+<text x="380" y="454" text-anchor="end" style="font-size:12px;fill:#636369">Newbury ら 2021</text>
+</svg>

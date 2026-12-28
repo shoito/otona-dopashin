@@ -3,8 +3,8 @@ import { plain } from './ui.js';
 
 export let catalog = null;
 /** @type {import('./plan.js').Book} */
-export const book = { themes: {}, has: id => unitOf.has(id) };
-const unitOf = new Map(), loaded = new Map(), waiting = new Map();
+export const book = { themes: {}, has: id => unitOf.has(id), long: id => long.has(id) };
+const long = new Set(), unitOf = new Map(), loaded = new Map(), waiting = new Map();
 
 const get = async path => { const r = await fetch(path); if (!r.ok) throw new Error(`${path} ${r.status}`); return r.json(); };
 
@@ -17,6 +17,7 @@ export async function loadCatalog() {
       for (const c of U.cards) unitOf.set(c, U);
       T.units.push(U); return U;
     });
+    for (const c of T.long) long.add(`${t}/${c}`);
     T.cards = T.units.flatMap(U => U.cards); book.themes[t] = { units: T.units };
   }
 }
