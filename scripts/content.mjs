@@ -23,7 +23,7 @@ const IMG = /^!\[(.*)\]\(fig\/([\w-]+)\.svg\)$/;
 
 /** 単元ファイル1つを読む。形がおかしい行は、行番号つきで errors に入れる */
 export function parseUnit(src, where = '') {
-  const errors = [], unit = { name: '', points: [], fig: null, ex: null, cards: [] };
+  const errors = [], unit = { name: '', points: [], fig: null, ex: null, more: [], own: '', src: [], cards: [] };
   const err = (i, m) => errors.push(`${where}:${i + 1} ${m}`);
   let card = null, opt = null, phase = 'q';
   src.split('\n').forEach((line, i) => {
@@ -42,6 +42,9 @@ export function parseUnit(src, where = '') {
       else if (line.startsWith('- ')) unit.points.push(line.slice(2).trim());
       else if (s.startsWith('例題：')) unit.ex = [s.slice(3).trim(), ''];
       else if (s.startsWith('→ ') && unit.ex) unit.ex[1] = s.slice(2).trim();
+      else if (s.startsWith('くわしく：')) unit.more.push(s.slice(5).trim());
+      else if (s.startsWith('考えてみる：')) unit.own = s.slice(6).trim();
+      else if (s.startsWith('出典：')) { const m = /^出典：\[(.+)\]\((https:\/\/\S+)\)$/.exec(s); if (m) unit.src.push([m[1], m[2]]); else err(i, '出典は「出典：[名前](https://…)」の形で書く'); }
       else err(i, `要点のところで読めない行: ${s.slice(0, 40)}`);
       return;
     }

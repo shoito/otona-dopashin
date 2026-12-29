@@ -95,7 +95,7 @@ test('図：参照している図があり、使っていない図がない。�
 test('用語：重ならず、どれもそのテーマの教材に出てくる', () => {
   const bad = [];
   for (const T of Object.values(themes)) {
-    const text = Object.values(T.units).flatMap(U => [...U.points, ...(U.ex || []), U.name, ...U.cards.flatMap(k => [k.q, k.a, k.ctx, k.say, ...k.model, ...k.exp, ...k.ng.flat(), ...k.variants.flat()])]).join('\n').toLowerCase(), seen = new Set();
+    const text = Object.values(T.units).flatMap(U => [...U.points, ...U.more, ...(U.ex || []), U.name, ...U.cards.flatMap(k => [k.q, k.a, k.ctx, k.say, ...k.model, ...k.exp, ...k.ng.flat(), ...k.variants.flat()])]).join('\n').toLowerCase(), seen = new Set();
     for (const [t] of T.terms) { if (seen.has(t)) bad.push(`${T.id}: ${t} が重なっている`); seen.add(t); if (!text.includes(t.toLowerCase())) bad.push(`${T.id}: ${t} が教材に出てこない`); }
   }
   none(bad, '用語の誤り');
@@ -105,7 +105,7 @@ test('選択肢なしで思い出せる問題の見分け', () => {
   assert.ok(k('脳の損傷で新しい記憶が作れなくなる状態を何という？', '前向性健忘')); assert.equal(k('次のうち正しいのは？', 'A'), null); assert.equal(k('当てはまらないものは？', 'A'), null);
   assert.ok(k('日本で最も長い川は？', '信濃川')); assert.equal(k('交渉の準備として最も効果が大きいとされるのは？', '利害とBATNAを書き出す'), null);
   assert.equal(k('「寝る準備して」。自然な英語はどれ？', 'Get ready for bed.'), '「寝る準備して」。英語で言うと？'); assert.equal(k('何という？', 'A', { only: true }), null);
-  const n = cards.filter(c => recallText(c)).length; assert.ok(n > 1700 && n < 2300, `${n}問`);
+  const n = cards.filter(c => recallText(c)).length; assert.ok(n > 1800 && n < 2500, `${n}問`);
 });
 test('文節の切れ目：文字は変わらず、かっこと句読点の前では切れない', () => {
   assert.equal(phrase('大規模言語モデルが文章を扱うときの最小単位は？'), ['大規模言語モデルが', '文章を', '扱う', 'ときの', '最小単位は？'].join(ZW));

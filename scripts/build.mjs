@@ -39,7 +39,7 @@ for (const T of Object.values(themes)) {
   };
   put(`data/${T.id}.json`, JSON.stringify({
     use: Object.fromEntries(T.chapters.filter(ch => ch.use).map(ch => [ch.id, [ch.use.title, ch.use.text, ch.use.for]])),
-    units: Object.fromEntries(Object.entries(T.units).map(([u, U]) => [u, { p: U.points, f: pic(U.fig), ex: U.ex, k: U.cards.map(card) }])),
+    units: Object.fromEntries(Object.entries(T.units).map(([u, U]) => [u, { p: U.points, f: pic(U.fig), ex: U.ex, ...(U.more.length && { more: U.more }), ...(U.own && { own: U.own }), ...(U.src.length && { src: U.src }), k: U.cards.map(card) }])),
     terms: T.terms, figs: Object.fromEntries(Object.entries(T.figs).map(([id, s]) => [id, figure(s)])),
   }));
 }
@@ -53,7 +53,7 @@ put('app.css', ['tokens.css', 'app.css'].map(f => read('styles/' + f)).join('\n'
 put('manifest.webmanifest', read('manifest.webmanifest'));
 for (const f of walk(join(SRC, 'static'))) put(relative(join(SRC, 'static'), f), readFileSync(f));
 const N = Object.values(themes).reduce((a, T) => a + Object.values(T.units).reduce((b, U) => b + U.cards.length, 0), 0);
-const fill = s => s.replaceAll('{{themes}}', Object.keys(themes).length).replaceAll('{{questions}}', N.toLocaleString('en-US')).replaceAll('{{modules}}', walk(join(SRC, 'app')).map(f => `<link rel="modulepreload" href="app/${relative(join(SRC, 'app'), f)}">`).join('\n'));
+const fill = s => s.replaceAll('{{themes}}', Object.keys(themes).length).replaceAll('{{questions}}', N.toLocaleString('en-US')).replaceAll('{{modules}}', walk(join(SRC, 'app')).filter(f => !f.includes('keiei')).map(f => `<link rel="modulepreload" href="app/${relative(join(SRC, 'app'), f)}">`).join('\n'));
 put('index.html', fill(read('index.html')));
 
 // 版の番号：中身が1文字でも変わると変わる。Service Worker は版ごとに全部を入れかえる

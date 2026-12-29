@@ -16,14 +16,15 @@
     "id": "shigoto",
     "name": "チームと仕事",
     "short": "仕事",
-    "description": "英語・会議・交渉・プロジェクト・プロダクト・組織・法律",
+    "description": "英語・会議・交渉・プロジェクト・プロダクト・組織・法律・経営",
     "themes": [
       "english",
       "dialogue",
       "pm",
       "product",
       "team",
-      "makerlaw"
+      "makerlaw",
+      "keiei"
     ]
   },
   {
