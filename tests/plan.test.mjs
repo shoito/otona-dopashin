@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { emptyState } from '../src/app/state.js';
-import { planToday, planUnit, planTest, planTired, planTrace, interleave, newQuota, themeOfCard, stuck } from '../src/app/plan.js';
+import { planToday, planUnit, planTest, planTired, planTrace, SAME, interleave, newQuota, themeOfCard, stuck } from '../src/app/plan.js';
 
 const D = 20000, unit = (t, u, n) => ({ id: `${t}/${u}`, cards: Array.from({ length: n }, (_, i) => `${t}/${u}${i}`) });
 const book = { themes: { a: { units: [unit('a', 'p', 10), unit('a', 'q', 8)] }, b: { units: [unit('b', 'p', 9)] }, c: { units: [unit('c', 'p', 9)] } } };
@@ -85,4 +85,30 @@ test('なぞる：前に学んだ単元を1つ選び、要点のあとに、そ�
   const s = state({ a: 2, b: 1, c: 0 }, { 'a/p0': card(D), 'a/p1': card(D + 3, 9), 'b/p0': card(D), 'b/p1': card(D - 1), 'b/p2': card(D - 2), 'b/p3': card(D + 2, 9), 'c/p0': card(D), 'c/p1': card(D), 'c/p2': card(D) });
   const p = planTrace({ state: s, book, day: D }); assert.deepEqual(p[0], { t: 'lesson', u: 'b/p' }); assert.deepEqual(p.slice(1).map(x => x.c).sort(), ['b/p0', 'b/p1', 'b/p2']);
   assert.deepEqual(planTrace({ state: state({ a: 2 }), book, day: D }), []);
+});
+
+const yest = (s = 1) => [s, 6, D - 1, D, 2, 1];// 前の日にまちがえて、今日また出す問題
+test('復習が入りきらない日は、前の日と同じ問題を2問までにする。入りきる日は、全部出す', () => {
+  const again = Object.fromEntries([0, 1, 2, 3, 4, 5].map(i => ['b/p' + i, yest(9)])), old = Object.fromEntries(Array.from({ length: 20 }, (_, i) => ['c/x' + i, card(D - i)]));
+  const same = p => qs(p).filter(x => x.c.startsWith('b/p')).length, go = cards => planToday({ state: state({ a: 2, b: 1, c: 1 }, cards), book, day: D, n: 10, rnd: seeded() });
+  const p = go({ ...again, ...old }); assert.equal(same(p), SAME); assert.equal(p.review, 8); assert.equal(same(go(again)), 6);
+  // ほかの復習が足りなければ、前の日と同じ問題で埋める
+  const few = go({ ...again, ...Object.fromEntries(Object.entries(old).slice(0, 4)) }); assert.equal(few.review, 8); assert.equal(same(few), 4);
+});
+test('新しい問題のテーマは毎日替わる。1つの単元を何日かに分けて学んでいても、次のテーマへ進む', () => {
+  const s = state({ a: 2, b: 2, c: 2 }, Object.fromEntries(Array.from({ length: 40 }, (_, i) => ['a/x' + i, card(D - i)]))), seen = [];
+  for (let d = D; d < D + 9; d++) for (const x of planToday({ state: s, book, day: d, n: 10, rnd: seeded() }).steps) {
+    if (x.t === 'lesson') s.lessons[x.u] = d; else if (x.k === 'new') { const t = themeOfCard(x.c); s.cards[x.c] = [2, 5, d, d + 2, 1, 0]; s.begun[t] = d; if (seen.at(-1)?.[0] !== d) seen.push([d, t]); }
+  }
+  assert.equal(seen.map(x => x[1]).join(''), 'abcabcabc');
+});
+test('疲れた日の分：前の日と同じ問題は、ほかに出せるものがあれば1問まで。なければ出す', () => {
+  const again = Object.fromEntries([0, 1, 2, 3].map(i => ['a/p' + i, yest(9)])), s = c => state({ a: 2, b: 1 }, c), ids = (c, n) => planTired({ state: s(c), book, day: D, n, rnd: seeded() }).map(x => x.c).sort();
+  const more = { 'b/p0': card(D - 3), 'b/p1': card(D + 3, 9), 'b/p2': card(D + 2, 9) };
+  assert.deepEqual(ids({ ...again, ...more }).filter(c => c[0] === 'b'), ['b/p0', 'b/p1', 'b/p2']); assert.equal(ids({ ...again, ...more }).length, 4);
+  assert.deepEqual(ids({ ...again, ...more }, 1), ['b/p0'], '1問だけのときは、前の日と別の問題'); assert.equal(ids(again).length, 4);
+});
+test('なぞる：前の日になぞった単元とは別の単元を選ぶ', () => {
+  const s = state({ a: 2, b: 1 }, { 'a/p0': card(D), 'a/p1': card(D), 'b/p0': card(D) }); assert.equal(planTrace({ state: s, book, day: D })[0].u, 'a/p');
+  s.cur = { kind: 'tired', day: D - 1, res: [['a/p0', 1, 1, 1], ['a/p1', 1, 1, 1]] }; assert.equal(planTrace({ state: s, book, day: D })[0].u, 'b/p');
 });

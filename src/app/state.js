@@ -9,9 +9,9 @@ import { next, recall, interval, AGAIN } from './fsrs.js';
  * テーマの学び方：2:学ぶ（新しい単元も出す） 1:復習だけ 0:休む（何も出さない）。[学び方, 変えた時刻（秒）]
  * @typedef {{ v: 3, dev: string, at: number, cards: Record<string, Card>, log: Record<string, Record<string, Day>>,
  *   themes: Record<string, [0 | 1 | 2, number]>, lessons: Record<string, number>, tests: Record<string, [number, number]>,
- *   saved: Record<string, number>, use: Record<string, [string, number]>, done: number, backup: number, set: Settings, cur: any, from?: any }} State
+ *   saved: Record<string, number>, begun: Record<string, number>, use: Record<string, [string, number]>, done: number, backup: number, set: Settings, cur: any, from?: any }} State
  *   lessons:「テーマ/単元」→ 要点を読んだ日、tests と use:「テーマ/章」→ [最高点, 日] と [自分のメモ, 書いた日]、
- *   done: 今日の分を最後までやった日、backup: 最後に書き出した日、cur: 途中のセッション、from: 以前の版から引き継いだときの控え
+ *   begun: テーマ → 新しい問題を最後に解いた日、done: 今日の分を最後までやった日、backup: 最後に書き出した日、cur: 途中のセッション、from: 以前の版から引き継いだときの控え
  * @typedef {{ min: number, keep: number, auto: number, recall: number, sound: number, size: number, look: string, when: string }} Settings
  */
 
@@ -23,7 +23,7 @@ export const SETTINGS = { min: 5, keep: 0.9, auto: 0, recall: 1, sound: 0, size:
 const newId = () => Math.random().toString(36).slice(2, 7).padEnd(5, '0');
 
 /** @returns {State} */
-export const emptyState = (day = dayOf()) => ({ v: 3, dev: newId(), at: day, cards: {}, log: {}, themes: {}, lessons: {}, tests: {}, saved: {}, use: {}, done: 0, backup: 0, set: { ...SETTINGS }, cur: null });
+export const emptyState = (day = dayOf()) => ({ v: 3, dev: newId(), at: day, cards: {}, log: {}, themes: {}, lessons: {}, tests: {}, saved: {}, begun: {}, use: {}, done: 0, backup: 0, set: { ...SETTINGS }, cur: null });
 
 /** 足りない項目を補う（古い保存データや、こわれた保存データでも動くように） */
 export function repair(s) {
@@ -95,6 +95,7 @@ export function merge(a, b) {
   for (const [dev, log] of Object.entries(b.log)) { const t = o.log[dev] || (o.log[dev] = {}); for (const [d, r] of Object.entries(log)) if (!t[d] || r[0] > t[d][0]) t[d] = r; }
   for (const [t, v] of Object.entries(b.themes)) if (!o.themes[t] || v[1] > o.themes[t][1]) o.themes[t] = v;
   for (const k of ['lessons', 'saved']) for (const [id, d] of Object.entries(b[k])) if (!o[k][id] || d < o[k][id]) o[k][id] = d;
+  for (const [t, d] of Object.entries(b.begun)) o.begun[t] = Math.max(o.begun[t] || 0, d);
   for (const [id, v] of Object.entries(b.tests)) if (!o.tests[id] || v[0] > o.tests[id][0]) o.tests[id] = v;
   for (const [id, v] of Object.entries(b.use)) if (!o.use[id] || v[1] > o.use[id][1]) o.use[id] = v;
   o.at = Math.min(a.at, b.at); o.done = Math.max(a.done, b.done); o.backup = Math.max(a.backup, b.backup);

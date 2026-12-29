@@ -35,6 +35,11 @@ export function interleave(ids, rnd = Math.random) {
 export const newQuota = (n, due) => Math.max(Math.round(n * .2), n - due);
 
 
+/** 復習がたまっている日に、前の日と同じ問題を出す数の上限。まちがえた問題ばかりが毎日くり返されないように、残りは次の日からに回す */
+export const SAME = 2;
+/** 前の日に解いた問題。「なぞる」は復習の日を変えないので、最後のセッションの記録も見る */
+const yesterday = (state, day) => { const c = state.cur, last = new Set(c?.day === day - 1 ? (c.res || []).map(r => r[0]) : []); return id => state.cards[id][2] === day - 1 || last.has(id); };
+
 /**
  * @param {{ state: import('./state.js').State, book: Book, day: number, n: number, only?: string, rnd?: () => number }} o n: 出す問題の数、only: このテーマだけから出す
  * @returns {{ steps: Step[], review: number, fresh: number, units: string[], left: number }}
@@ -44,7 +49,7 @@ export function planToday({ state, book, day, n, only, rnd = Math.random }) {
   const done = id => state.cards[id]?.[2] === day;
   const due = dueCards(state, day).filter(id => book.has(id) && !done(id));
   // 新しい単元：前に新しい問題を出してから時間がたっているテーマから順に
-  const lastNew = t => Math.max(-1, ...Object.entries(state.lessons).filter(([u]) => u.startsWith(t + '/')).map(([, d]) => d));
+  const lastNew = t => state.begun[t] ?? Math.max(-1, ...Object.entries(state.lessons).filter(([u]) => u.startsWith(t + '/')).map(([, d]) => d));
   const rota = learning(state).map(t => [t, lastNew(t)]).sort((a, b) => a[1] - b[1]).map(([t]) => unitsLeft(state, book, t));
   // 1単元から一度に出すのは7問まで（残りは次の日にまわし、間をあけて出す）。学ぶテーマが1つのときは10問まで
   const cap = rota.filter(us => us.length).length > 1 ? 7 : 10, blocks = [];
@@ -58,9 +63,9 @@ export function planToday({ state, book, day, n, only, rnd = Math.random }) {
   // 残った1〜2問は、いまの単元に足して、決めた数にそろえる
   for (const b of blocks) { const more = b.left.slice(b.cards.length, b.cards.length + quota); b.cards.push(...more); quota -= more.length; }
   const fresh = blocks.reduce((a, b) => a + b.cards.length, 0);
-  // 復習：入りきらない日は、まだ思い出せる見込みの高いものを先に（忘れきる前に間に合わせる）
+  // 復習：入りきらない日は、まだ思い出せる見込みの高いものを先に（忘れきる前に間に合わせる）。前の日と同じ問題は SAME 問まで
   const room = Math.max(0, n - fresh);
-  const pick = due.length > room ? due.sort((a, b) => strength(state.cards[b], day) - strength(state.cards[a], day)).slice(0, room) : due;
+  const pick = due.length > room ? limitSame(due.sort((a, b) => strength(state.cards[b], day) - strength(state.cards[a], day)), yesterday(state, day), SAME).slice(0, room) : due;
   let rev = interleave(pick, rnd).map(c => ({ t: 'q', c, k: 'review' }));
   // どちらも足りないときは、いちばん忘れかけている問題を先に復習する
   if (rev.length + fresh < Math.min(n, 5)) {
@@ -79,36 +84,44 @@ export function planToday({ state, book, day, n, only, rnd = Math.random }) {
   return { steps, review, fresh, units: blocks.map(b => b.u), left: Math.max(0, due.length - pick.length) };
 }
 
+/** 前の日と同じ問題は max 問だけ先に出し、残りはいちばん後ろへまわす */
+function limitSame(ids, same, max) {
+  const again = ids.filter(same), rest = ids.filter(id => !same(id));
+  return [...again.slice(0, max), ...rest, ...again.slice(max)];
+}
+
 /** 疲れた日に出す問題の数 */
 export const TIRED = 4;
 /**
  * 疲れた日の分：一度学んだ問題を、少しだけ思い出す。新しい単元と、長い説明を読む問題は出さない。
- * 復習の時期が来たもののうち、まだ思い出せる見込みの高いものから選ぶ。足りなければ、忘れかけている順に足す
+ * 復習の時期が来たもののうち、まだ思い出せる見込みの高いものから選ぶ。足りなければ、忘れかけている順に足す。
+ * 前の日と同じ問題は、ほかに出せる問題があるうちは、復習の時期が来た1問までにする
  * @returns {Step[]}
  */
 export function planTired({ state, book, day, n = TIRED, rnd = Math.random }) {
-  const { p, due, pool } = learned(state, book, day);
-  const pick = [...pool.filter(due).sort((a, b) => p(b) - p(a)), ...pool.filter(id => !due(id)).sort((a, b) => p(a) - p(b))].slice(0, n);
+  const { p, due, same, pool } = learned(state, book, day);
+  const ready = pool.filter(due).sort((a, b) => p(b) - p(a)), more = pool.filter(id => !due(id)).sort((a, b) => p(a) - p(b)), again = ready.filter(same).slice(0, n > 1 ? 1 : 0);
+  const pick = [...again, ...limitSame([...ready, ...more].filter(id => !again.includes(id)), same, 0)].slice(0, n);
   return interleave(pick, rnd).map(c => ({ t: 'q', c, k: due(c) ? 'review' : 'extra' }));
 }
 /** 疲れた日に出してよい問題（学んだもののうち、長い説明を読まず、今日まだ解いていないもの） */
 function learned(state, book, day) {
   const p = id => strength(state.cards[id], day), due = id => state.cards[id][3] <= day;
-  return { p, due, pool: Object.keys(state.cards).filter(id => state.themes[themeOfCard(id)]?.[0] && book.has(id) && !book.long?.(id) && state.cards[id][2] !== day) };
+  return { p, due, same: yesterday(state, day), pool: Object.keys(state.cards).filter(id => state.themes[themeOfCard(id)]?.[0] && book.has(id) && !book.long?.(id) && state.cards[id][2] !== day) };
 }
 /** 「なぞる」で出す問題の数（要点を読む分、少なくする） */
 export const TRACE = 3;
 /**
  * なぞる：前に学んだ単元を1つ選び、要点を見返してから、その単元の問題を解く。
- * 復習の時期が来た問題が多い単元から。同じ数なら、忘れかけている単元を先に
+ * 前の日と同じ問題が少ない単元から。同じなら、復習の時期が来た問題が多い単元、忘れかけている単元の順に
  * @returns {Step[]}
  */
 export function planTrace({ state, book, day, n = TRACE }) {
-  const { p, due, pool } = learned(state, book, day), ok = new Set(pool);
+  const { p, due, same, pool } = learned(state, book, day), ok = new Set(pool);
   const units = [...new Set(pool.map(themeOfCard))].flatMap(t => book.themes[t].units).map(u => {
-    const ids = u.cards.filter(c => ok.has(c)).sort((a, b) => due(b) - due(a) || p(a) - p(b)).slice(0, n);
-    return { u: u.id, ids, due: ids.filter(due).length, mean: ids.reduce((a, c) => a + p(c), 0) / ids.length };
-  }).filter(x => x.ids.length).sort((a, b) => b.due - a.due || b.ids.length - a.ids.length || a.mean - b.mean);
+    const ids = u.cards.filter(c => ok.has(c)).sort((a, b) => same(a) - same(b) || due(b) - due(a) || p(a) - p(b)).slice(0, n);
+    return { u: u.id, ids, due: ids.filter(due).length, same: ids.filter(same).length, mean: ids.reduce((a, c) => a + p(c), 0) / ids.length };
+  }).filter(x => x.ids.length).sort((a, b) => a.same - b.same || b.due - a.due || b.ids.length - a.ids.length || a.mean - b.mean);
   return units.length ? [{ t: 'lesson', u: units[0].u }, ...units[0].ids.map(c => ({ t: 'q', c, k: due(c) ? 'review' : 'extra' }))] : [];
 }
 

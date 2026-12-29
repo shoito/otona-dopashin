@@ -143,6 +143,7 @@ function settle(g) {
     if (!was || was[2] !== day) {
       state.cards[id] = grade(id, was, g, day, state.set.keep);
       addLog(state, day, [1, +ok, was ? 1 : 0, was && ok ? 1 : 0, 0, was ? 0 : 1]);
+      if (!was) state.begun[k.theme] = day;
       if (!state.themes[k.theme]) setTheme(state, k.theme, REVIEW);
     } else addLog(state, day, [1, +ok, 0, 0, 0, 0]);
     cur.res.push([id, +ok, was ? ink(was, day) : 0, ink(state.cards[id], day)]);
@@ -257,7 +258,7 @@ function endTired(first) {
   root.innerHTML = String(html`<div class="play end"><div class="play-body">
     <h1 class="end-t" tabindex="-1">今日はここまで</h1>
     ${cells(cur.res.map(r => r[3]), 'big')}
-    <p class="end-s">${N}問中${ok}問に正解。${ok < N ? 'まちがえた問題は、明日もう一度出ます。' : ''}${cur.trace && ok ? '要点を見てからの正解なので、復習の日は変えていません。' : ''}${left ? '残りの復習は、明日からの分に回します。' : ''}</p>
+    <p class="end-s">${N}問中${ok}問に正解。${ok < N ? 'まちがえた問題は、明日からの復習に入ります。' : ''}${cur.trace && ok ? '要点を見てからの正解なので、復習の日は変えていません。' : ''}${left ? '残りの復習は、明日からの分に回します。' : ''}</p>
     <section class="end-sec"><h2>このあと3分は、スマホを見ない</h2><p>画面を閉じ、目を閉じて休んでください。学んだあとに静かに休むと、覚えたことが少し残りやすいという研究があります。眠いときは、早めに寝るのがいちばんです。</p></section>
     </div><footer class="play-foot"><a class="btn primary wide" href="#today">終わる</a></footer></div>`);
   $('.end-t', root).focus({ preventScroll: true }); window.scrollTo(0, 0);

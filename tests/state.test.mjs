@@ -98,3 +98,9 @@ test('書き出したコードを読みもどせる。以前の版のコード�
   for (const c of ['OTONA2:' + Buffer.from(gz).toString('base64'), 'OTONA2J:' + Buffer.from(j).toString('base64'), j]) assert.equal(Object.keys((await decode(c, has)).cards).length, 3);
   for (const bad of ['', 'こんにちは', 'OTONA3:xxxx', '{"v":2,"data":{}}', '{}']) await assert.rejects(decode(bad, has));
 });
+
+test('新しい問題を最後に解いた日（begun）がない以前の記録も読め、合わせるときは新しい日を残す', () => {
+  const old = { v: 3, dev: 'x', cards: { 'a/1': [5, 5, D, D + 5, 1, 0] }, lessons: { 'a/p': D }, themes: { a: [2, 1] } }, a = repair(structuredClone(old)), b = repair(structuredClone(old));
+  assert.deepEqual(a.begun, {}); assert.equal(a.cards['a/1'][3], D + 5); a.begun = { a: D, b: D - 3 }; b.begun = { a: D - 1, c: D };
+  assert.deepEqual(merge(a, b).begun, { a: D, b: D - 3, c: D });
+});
