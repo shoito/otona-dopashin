@@ -104,3 +104,14 @@ test('新しい問題を最後に解いた日（begun）がない以前の記録
   assert.deepEqual(a.begun, {}); assert.equal(a.cards['a/1'][3], D + 5); a.begun = { a: D, b: D - 3 }; b.begun = { a: D - 1, c: D };
   assert.deepEqual(merge(a, b).begun, { a: D, b: D - 3, c: D });
 });
+test('「店を1年」と「自分の数字」：前からある記録に足され、こわれた値は捨て、合わせるときは新しいほうを残す', () => {
+  const old = emptyState(D); delete old.year; delete old.mine; old.cards['t/a'] = [5, 5, D, D + 5, 1, 0];
+  const s = repair(JSON.parse(JSON.stringify(old))); assert.equal(s.year, null); assert.deepEqual(s.mine, {}); assert.ok(s.cards['t/a']);
+  const odd = repair({ ...emptyState(D), year: { c: [0, 9], n: 1, at: 1 }, mine: { sales: '<b>', cash: 5 } }); assert.equal(odd.year, null); assert.deepEqual(odd.mine, { cash: 5 });
+  const a = { ...emptyState(D), year: { c: [0], n: 0, at: 10 }, mine: { sales: 1 } }, b = { ...emptyState(D), year: { c: [0, 1], n: 0, at: 20 }, mine: { sales: 2, cash: 3 } };
+  assert.deepEqual(merge(a, b).year.c, [0, 1]); assert.deepEqual(merge(b, a).year.c, [0, 1]); assert.deepEqual(merge(a, b).mine, { sales: 1, cash: 3 });
+});
+test('自分の会社の数字は、書き出しに入れない', async () => {
+  const s = { ...emptyState(D), year: { c: [2], n: 0, at: 5 }, mine: { sales: 1234567 } }, back = await decode(await encode(s));
+  assert.deepEqual(back.mine, {}); assert.deepEqual(back.year.c, [2]); assert.deepEqual(s.mine, { sales: 1234567 }, '元の記録はそのまま');
+});

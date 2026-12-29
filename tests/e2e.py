@@ -46,7 +46,7 @@ def audit(pg, name):
 
 def first_run(b):
     print('\n— はじめて使う'); d0 = datetime.datetime(2026, 12, 24, 9, 0, tzinfo=datetime.timezone(datetime.timedelta(hours=9))); c, pg = new(b, d0, service_workers='block')
-    pg.goto(URL); pg.wait_for_selector('.intro'); ok('説明とテーマの一覧が出る', pg.locator('.pick input').count() == 31); audit(pg, 'テーマを選ぶ')
+    pg.goto(URL); pg.wait_for_selector('.intro'); ok('説明とテーマの一覧が出る', pg.locator('.pick input').count() == 32); audit(pg, 'テーマを選ぶ')
     ok('選ぶまで、始めるボタンは出ない', not pg.is_visible('.pick-foot'))
     for t in ['LLM', '英語']: pg.locator('.pick label', has_text=t).first.click()
     ok('選んだ数が出る', text(pg, '.pick-foot .btn') == '2つのテーマではじめる'); pg.click('.pick-foot .btn'); pg.wait_for_selector('.play .points')
@@ -74,12 +74,12 @@ def first_run(b):
         if i == 1: ok('次の日は、復習と新しい単元が出る', '復習' in text(pg, '.hero p') and '新しい単元' in text(pg, '.hero p'), text(pg, '.hero p'))
         pg.click('[data-act=start]'); n, seen = play(pg, wrong=(3,)); modes |= set(seen)
     s = state(pg); ok('2週間で、選択肢なしの「思い出す」が出てくる', 'recall' in modes, modes); at(pg, 'today'); ok('15日連続になる', '15' in text(pg, '.week p')); ok('記録と画面の数が合う', len(s['cards']) == sum(r[5] for l in s['log'].values() for r in l.values()))
-    at(pg, 'records'); ok('記録の画面が出る', pg.locator('.cal-g i').count() == 84 and pg.locator('.bar').count() == 14 and pg.locator('.map a').count() == 31); audit(pg, '記録'); c.close()
+    at(pg, 'records'); ok('記録の画面が出る', pg.locator('.cal-g i').count() == 84 and pg.locator('.bar').count() == 14 and pg.locator('.map a').count() == 32); audit(pg, '記録'); c.close()
 
 def screens(b):
     print('\n— 画面と操作'); c, pg = new(b, service_workers='block'); pg.goto(URL); pg.wait_for_selector('.intro'); pg.click('[data-act=quick]'); pg.wait_for_selector('.play'); s = state(pg)
     ok('「迷ったら」で3テーマが始まる', sorted(s['themes']) == ['health', 'llm', 'money'] and all(v[0] == 2 for v in s['themes'].values())); play(pg, upto=3); pg.click('[aria-label="中断する"]')
-    at(pg, 'themes'); ok('テーマが31個並ぶ', pg.locator('.rows a').count() == 31); audit(pg, 'テーマの一覧'); pg.locator('.row', has_text='近現代史').click(); pg.wait_for_selector('.terms'); ok('テーマのページが開く', text(pg, 'h1') == '近現代史')
+    at(pg, 'themes'); ok('テーマが32個並ぶ', pg.locator('.rows a').count() == 32); audit(pg, 'テーマの一覧'); pg.locator('.row', has_text='近現代史').click(); pg.wait_for_selector('.terms'); ok('テーマのページが開く', text(pg, 'h1') == '近現代史')
     pg.click('[data-act=follow]'); ok('「学ぶ」にできる', state(pg)['themes']['history'][0] == 2); pg.locator('[data-act=mode]', has_text='休む').click(); ok('「休む」にできる', state(pg)['themes']['history'][0] == 0); audit(pg, 'テーマのページ')
     pg.locator('.use summary').first.click(); pg.locator('.use .chip').first.click(); pg.wait_for_timeout(50); ok('どこで使うかを選べて、開いたまま', pg.locator('.use[open] .chip[aria-pressed=true]').count() == 1); pg.fill('.use[open] input', '子どもと話すとき'); pg.press('.use[open] input', 'Enter'); ok('自分の言葉でも書ける', '子どもと話すとき' in text(pg, '.use >> nth=0'))
     pg.locator('.row.unit').nth(1).click(); pg.wait_for_selector('.unit-body'); ok('単元のページが開く', pg.locator('.unit-body .points li').count() == 3 and pg.locator('.qa details').count() >= 5); audit(pg, '単元のページ')
@@ -149,11 +149,26 @@ def keys_and_wide(b):
     ok('左に項目が並ぶ', pg.locator('.nav').bounding_box()['width'] < 260 and pg.locator('.nav .only-wide').is_visible()); pg.keyboard.press('/'); pg.wait_for_timeout(120); ok('「/」で検索に移る', pg.evaluate("document.activeElement.id") == 'q'); audit(pg, '広い画面')
     for w in (320, 390, 768, 1280):
         pg.set_viewport_size({'width': w, 'height': 800}); bad = []
-        for h in ['today', 'themes', 'theme-english', 'unit-history-w1', 'search', 'records', 'settings', 'about', 'pick']:
+        for h in ['today', 'themes', 'theme-english', 'unit-history-w1', 'theme-keiei', 'unit-keiei-link', 'unit-keiei-bep', 'extra-keiei-year', 'extra-keiei-mine', 'search', 'records', 'settings', 'about', 'pick']:
             at(pg, h); pg.wait_for_timeout(150)
             if pg.evaluate('document.documentElement.scrollWidth>innerWidth'): bad.append(h)
         ok(f'幅{w}で、横にはみ出さない', not bad, bad)
     c.close()
+
+def keiei(b):
+    print('\n— 経営とお金：動かす図・店を1年・自分の数字'); c, pg = new(b, service_workers='block'); pg.goto(URL); pg.wait_for_selector('.intro'); at(pg, 'unit-keiei-bep'); pg.wait_for_selector('.k-lab input'); ok('単元のページで、動かす図が開いている', pg.locator('.lab[open] svg.k-g').count() == 1); audit(pg, '動かす図')
+    move = lambda k, v: pg.eval_on_selector(f'#r-{k}', "(e,v)=>{e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))}", str(v)); before = text(pg, '.k-big'); move('unit', 50); ok('つまみを動かすと、答えとめあてが変わる', text(pg, '.k-big') != before and pg.locator('.k-aims .ok').count() == 1, text(pg, '.k-aims')); pg.locator('[data-hint]').first.click(); ok('ヒントが出る', pg.locator('.k-aims .note').count() == 1)
+    pg.locator('.more summary').click(); ok('くわしい説明と出典が出る', pg.locator('.more[open] .src a').count() >= 1 and pg.locator('.more[open] p').count() >= 3); audit(pg, 'くわしく')
+    at(pg, 'unit-keiei-link'); pg.wait_for_selector('.k-trio'); pg.locator('.k-trio button').nth(0).click(); ok('押したボタンに、キーボードの位置が残る', pg.evaluate("document.activeElement.dataset.set") == 'p:bs'); pg.click('[data-set=open]'); ok('予想の答えが出る', pg.locator('.k-trio .ok').count() >= 1); audit(pg, '取引の予想')
+    at(pg, 'theme-keiei'); pg.wait_for_selector('.extras'); pg.locator('.extras a').first.click(); pg.wait_for_selector('.k-page'); audit(pg, '店を1年：はじめ'); pg.click('[data-go]')
+    for i in range(12):
+        pg.locator('.k-opt').nth(i % 3).click(); pg.wait_for_selector('.k-told')
+        if i == 3: audit(pg, '店を1年：結果'); pg.reload(); pg.wait_for_selector('.k-opt'); ok('途中で閉じても、次の月から続く', len(state(pg)['year']['c']) == 4); continue
+        pg.click('[data-go]')
+    ok('1年の決算が出る', text(pg, 'h1') == '1年の決算' and pg.locator('.k-ifs details').count() == 12 and state(pg)['year']['n'] == 1); audit(pg, '店を1年：決算'); pg.locator('.k-ifs summary').first.click(); pg.locator('.k-ifs a').first.click(); pg.wait_for_selector('.unit-body'); ok('決算から、単元へ移れる', '#unit-keiei-' in pg.url)
+    at(pg, 'extra-keiei-mine'); pg.wait_for_selector('[data-n]'); pg.click('[data-fill]'); ok('例を入れると、読み方が出る', pg.locator('.k-read').count() == 7); audit(pg, '自分の数字'); pg.fill('#n-sales', '２，０００'); ok('全角の数字も読める', state(pg)['mine']['sales'] == 2000); pg.fill('#n-sales', 'abc'); ok('数でない入力は、そう知らせる', pg.get_attribute('#n-sales', 'aria-invalid') == 'true' and 'sales' not in state(pg)['mine']); pg.click('[data-wipe]'); ok('入れた数字を消せる', state(pg)['mine'] == {})
+    at(pg, 'extra-keiei-nothing'); pg.wait_for_timeout(300); ok('ない画面を開くと、テーマに戻る', text(pg, 'h1') == '経営とお金')
+    pg.evaluate("async()=>{const C=await import('/app/content.js'),S=await import('/app/session.js'),{state}=await import('/app/store.js');await C.loadTheme('keiei');const u=C.unit('keiei/dep');S.begin('unit',[{t:'lesson',u:u.id},{t:'q',c:u.cards[0],k:'new'}])}"); pg.wait_for_selector('.play .lab'); ok('学習中は、動かす図を閉じておく', pg.locator('.lab[open]').count() == 0); pg.click('.lab summary'); pg.wait_for_selector('.k-lab input'); ok('学習中でも、押せば動かせる', True); audit(pg, '学習中の動かす図'); c.close()
 
 def moved(b):
     print('\n— 以前の版からの引き継ぎ'); c, pg = new(b, service_workers='block'); pg.goto(URL + 'manifest.webmanifest'); T = pg.evaluate("Math.floor(Date.UTC(new Date().getFullYear(),new Date().getMonth(),new Date().getDate())/864e5)")
@@ -167,7 +182,7 @@ def offline(b):
     for t in pg.evaluate("async()=>(await import('/app/content.js')).themes()"):
         at(pg, f'theme-{t}'); pg.wait_for_timeout(60)
         if not pg.query_selector('.terms'): bad.append(t)
-    ok('つながらなくても、全テーマが開く', not bad, bad); pg.goto(URL + 'sekai/history.html'); pg.wait_for_selector('.terms'); ok('つながらないときに以前の住所を開いても、移れる', pg.url.endswith('#theme-history')); c.close()
+    ok('つながらなくても、全テーマが開く', not bad, bad); at(pg, 'unit-keiei-kuri'); pg.wait_for_selector('.k-lab svg'); ok('つながらなくても、動かす図が動く', True); pg.goto(URL + 'sekai/history.html'); pg.wait_for_selector('.terms'); ok('つながらないときに以前の住所を開いても、移れる', pg.url.endswith('#theme-history')); c.close()
 
 def no_storage(b):
     print('\n— 記録を残せない環境'); c, pg = new(b, service_workers='block'); pg.add_init_script("Object.defineProperty(window,'localStorage',{get(){throw new Error('no')}})"); pg.goto(URL); pg.wait_for_selector('.intro'); ok('残せないことを知らせる', '記録が残りません' in text(pg, '.notice')); pg.click('[data-act=quick]'); pg.wait_for_selector('.play'); play(pg, upto=2); pg.click('[aria-label="中断する"]'); ok('それでも使える', text(pg, '.hero h1') == '続きから'); c.close()
@@ -176,7 +191,7 @@ srv = subprocess.Popen(['node', os.path.join(ROOT, 'scripts/serve.mjs'), '--no-b
 try:
     with sync_playwright() as p:
         b = p.chromium.launch(); pick = sys.argv[1:]
-        for f in (first_run, screens, extras, leave_after_answer, length, tired, keys_and_wide, moved, offline, no_storage):
+        for f in (first_run, screens, extras, leave_after_answer, length, tired, keys_and_wide, keiei, moved, offline, no_storage):
             if not pick or f.__name__ in pick: f(b)
         ok('画面のエラーが出ていない', not errs, errs[:5]); b.close()
 finally: srv.terminate()
