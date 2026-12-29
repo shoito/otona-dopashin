@@ -16,7 +16,7 @@ const main = $('#main'), actions = { ...Home.actions, ...Themes.actions, ...Sear
 function route(hash) {
   const [a, b, c] = hash.split('-');
   return a === 'themes' ? [Themes.renderThemes, 'themes', 'テーマ'] : a === 'theme' ? [el => Themes.renderTheme(el, b), 'themes', plain(C.theme(b)?.name || '')]
-    : a === 'unit' ? [el => Themes.renderUnit(el, b, c), 'themes', plain(C.unit(`${b}/${c}`)?.name || '')] : a === 'search' ? [Search.renderSearch, 'search', '調べる']
+    : a === 'unit' ? [el => Themes.renderUnit(el, b, c), 'themes', plain(C.unit(`${b}/${c}`)?.name || '')] : a === 'extra' ? [el => Themes.renderExtra(el, b, c), 'themes', plain(C.data(b)?.extras?.find(x => x[0] === c)?.[1] || C.theme(b)?.name || '')] : a === 'search' ? [Search.renderSearch, 'search', '調べる']
     : a === 'records' ? [Records.renderRecords, 'records', '記録'] : a === 'settings' ? [Settings.renderSettings, '', '設定'] : a === 'about' ? [About.renderAbout, '', '学び方のしくみと根拠']
     : a === 'pick' ? [Home.renderPick, 'today', '学ぶテーマ'] : a === 'play' ? [Session.render, '', '学習中'] : [Home.renderHome, 'today', ''];
 }

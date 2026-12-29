@@ -89,14 +89,29 @@ function show() {
 function showLesson() {
   const u = C.unit(step.u);
   frame(html`<p class="q-theme">${C.theme(u.theme).name}</p><h1 class="q" tabindex="-1">${u.name}</h1>${cur.trace ? html`<p class="note">前に学んだ要点です。小さく声に出しながら、なぞるように読んでください。</p>` : ''}${lessonBody(u)}`, html`<button class="btn primary wide" data-act="next">この単元の問題へ</button>`);
+  wireLabs(root);
   $('.q', root).focus({ preventScroll: true });
 }
-/** 単元の要点（図・3つの要点・例題）。単元のページでも使う */
-export function lessonBody(u) {
+/** 単元の要点（図・3つの要点・例題と、あれば動かす図・くわしい説明）。page は単元のページ（動かす図を開いて出す） */
+export function lessonBody(u, page = false) {
   const L = C.lesson(u.id), seen = new Set();
   return html`${raw(C.figure(u.theme, L.f))}
     <ol class="points">${L.p.map(p => html`<li>${raw(C.withTerms(u.theme, p, seen))}</li>`)}</ol>
-    ${L.ex && html`<section class="ex"><h2>例題</h2><p>${L.ex[0]}</p>${L.ex[1] && html`<details><summary>答えを見る</summary><p>${raw(C.withTerms(u.theme, L.ex[1], seen))}</p></details>`}</section>`}`;
+    ${L.ex && html`<section class="ex"><h2>例題</h2><p>${L.ex[0]}</p>${L.ex[1] && html`<details><summary>答えを見る</summary><p>${raw(C.withTerms(u.theme, L.ex[1], seen))}</p></details>`}</section>`}
+    ${L.lab && html`<details class="lab" data-lab="${u.id}"${page && raw(' open')}><summary>${icon('down')}動かして確かめる</summary><p>${L.lab}</p><div class="lab-in"><p class="note" role="status">読みこんでいます</p></div></details>`}
+    ${L.more && html`<details class="more"><summary>${icon('down')}くわしく</summary>${L.more.map(p => html`<p>${raw(C.withTerms(u.theme, p, seen))}</p>`)}${L.own && html`<p class="own"><b>考えてみる</b>${L.own}</p>`}${L.src && html`<ul class="src">${L.src.map(([t, h]) => html`<li><a href="${h}" target="_blank" rel="noopener">${t}</a></li>`)}</ul>`}</details>`}`;
+}
+/** 動かす図のプログラムは、開いたときにはじめて読みこむ（どのテーマにも要るものではないため） */
+export function wireLabs(el) {
+  for (const d of $$('[data-lab]', el)) {
+    let done = false; const [t, key] = d.dataset.lab.split('/');
+    const load = async () => {
+      if (!d.open || done) return; done = true;
+      try { const m = await import(`./${t}/mount.js`); if (d.isConnected) m.mountLab($('.lab-in', d), key); }
+      catch (e) { done = false; console.warn(e); $('.lab-in', d).innerHTML = '<p class="note">読みこめませんでした。つながるところで、もう一度開いてください。</p>'; }
+    };
+    d.addEventListener('toggle', load); load();
+  }
 }
 
 const head = (text = k.q) => html`<p class="q-theme">${C.theme(k.theme).name}</p>

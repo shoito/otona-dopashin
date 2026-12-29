@@ -8,7 +8,7 @@ import { ROOT } from '../scripts/content.mjs';
 const read = p => readFileSync(join(ROOT, p), 'utf8');
 const TOKENS = read('src/styles/tokens.css'), CSS = read('src/styles/app.css'), defs = {};
 for (const m of TOKENS.matchAll(/(--[a-z0-9-]+)\s*:\s*([^;]+);/g)) defs[m[1]] ??= m[2].trim();
-const apps = readdirSync(join(ROOT, 'src/app')).map(f => `src/app/${f}`);
+const apps = readdirSync(join(ROOT, 'src/app'), { recursive: true }).filter(f => f.endsWith('.js')).map(f => `src/app/${f}`);
 const none = (list, what) => assert.equal(list.length, 0, `${what}\n  ${list.slice(0, 20).join('\n  ')}`);
 
 test('色は tokens.css のトークンだけを使う', () => {
@@ -27,7 +27,7 @@ test('余白・角丸・文字の大きさは、トークンだけを使う', ()
 });
 test('使っているトークンは、すべて決めてある', () => {
   const LOCAL = new Set(['--c', '--h', '--from', '--col']), bad = [];
-  for (const f of ['src/styles/app.css', 'src/styles/tokens.css', ...apps]) for (const m of read(f).matchAll(/var\((--[a-z0-9-]+)/g)) if (!defs[m[1]] && !LOCAL.has(m[1]) && m[1] !== '--ink-') bad.push(`${f}: ${m[1]}`);
+  for (const f of ['src/styles/app.css', 'src/styles/tokens.css', ...apps]) for (const m of read(f).matchAll(/var\((--[a-z0-9-]+)/g)) if (!defs[m[1]] && !LOCAL.has(m[1]) && m[1] !== '--ink-' && m[1] !== '--money-') bad.push(`${f}: ${m[1]}`);
   // 図で使ってよいトークン
   for (const c of readdirSync(join(ROOT, 'content'), { withFileTypes: true }).filter(d => d.isDirectory())) for (const t of readdirSync(join(ROOT, 'content', c.name))) for (const f of readdirSync(join(ROOT, 'content', c.name, t, 'fig'))) for (const m of read(`content/${c.name}/${t}/fig/${f}`).matchAll(/var\((--[a-z0-9-]+)/g)) if (!defs[m[1]]) bad.push(`content/${c.name}/${t}/fig/${f}: ${m[1]}`);
   none([...new Set(bad)], '決めていないトークン');
@@ -47,6 +47,8 @@ const PAIRS = [// [文字や線, 背景, 必要な差]（文字は4.5、大き�
   ['--color-on-accent', '--color-accent', 4.5], ['--color-on-accent-muted', '--color-accent', 4.5], ['--color-on-accent', '--color-accent-press', 4.5], ['--color-accent', '--color-on-accent', 4.5],
   ['--color-text-accent', '--color-accent-soft', 4.5], ['--color-text', '--color-selected', 4.5], ['--color-text-ok', '--color-ok-soft', 4.5], ['--color-text-ng', '--color-ng-soft', 4.5], ['--color-text', '--color-ok-soft', 4.5], ['--color-text', '--color-ng-soft', 4.5],
   ['--color-text-ok', '--color-bg', 4.5], ['--color-text-ng', '--color-bg', 4.5], ['--color-text-ng', '--color-surface', 4.5], ['--color-border-strong', '--color-surface', 3], ['--color-border-strong', '--color-bg', 2.9],
+  ...['--color-surface', '--color-bg', '--color-surface-sunken'].flatMap(b => [['--money-in', b, 4.5], ['--money-out', b, 4.5], ['--money-main', b, 3]]), ['--money-main', '--color-surface', 4.5],
+  ...['asset', 'debt', 'own'].map(x => ['--color-text', `--money-${x}`, 4.5]), ['--color-surface', '--color-text', 4.5], ['--color-text-ok', '--color-surface', 4.5],
   ...[1, 2, 3, 4, 5, 6].flatMap(i => [[`--p-world-${i}`, '--color-surface', 3], ['--p-white', `--p-world-${i}`, 4.5]]),
 ];
 test('文字と線が、背景から読み取れる（WCAG 2 のコントラスト）', () => {

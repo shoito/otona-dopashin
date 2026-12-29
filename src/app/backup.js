@@ -6,9 +6,9 @@ const toB64 = u8 => { let s = ''; for (let i = 0; i < u8.length; i += 8192) s +=
 const fromB64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 const pipe = async (u8, stream) => new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(stream)).arrayBuffer());
 
-/** 記録をコードにする（途中のセッションは入れない） */
+/** 記録をコードにする（途中のセッションと、「自分の数字を読む」に入れた数字は入れない） */
 export async function encode(state) {
-  const u8 = new TextEncoder().encode(JSON.stringify({ ...state, cur: null }));
+  const u8 = new TextEncoder().encode(JSON.stringify({ ...state, cur: null, mine: {} }));
   return typeof CompressionStream === 'function' ? 'OTONA3:' + toB64(await pipe(u8, new CompressionStream('gzip'))) : 'OTONA3J:' + toB64(u8);
 }
 /**

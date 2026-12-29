@@ -4,7 +4,7 @@ import { state, save, today } from './store.js';
 import { ink, setTheme, LEARN, REVIEW, REST, known } from './state.js';
 import { planUnit, planTest, themeOfCard } from './plan.js';
 import * as C from './content.js';
-import { begin, lessonBody, planNow } from './session.js';
+import { begin, lessonBody, planNow, wireLabs } from './session.js';
 import { progressOf, inks } from './home.js';
 
 export function renderThemes(el) {
@@ -22,6 +22,7 @@ export async function renderTheme(el, id) {
         : html`<div class="mode"><div class="seg" role="group" aria-label="学び方">${[[LEARN, '学ぶ'], [REVIEW, '復習だけ'], [REST, '休む']].map(([v, t]) => html`<button data-act="mode" data-id="${id}" data-v="${v}" aria-pressed="${yes(m === v)}">${t}</button>`)}</div><p class="note">${m === LEARN ? '新しい単元と復習が、「今日」に出ます。' : m === REVIEW ? '学んだ分の復習だけが、「今日」に出ます。' : '「今日」には何も出ません。記録は残ります。'}</p></div>`}
       ${m !== undefined && html`<button class="btn soft wide" data-act="solo" data-id="${id}">このテーマだけで${state.set.min}分</button>`}
       <p class="sum">${T.cards.length}問のうち${n}問を覚えました。</p>
+      ${data?.extras && html`<ul class="rows extras">${data.extras.map(([x, n, s]) => html`<li><a class="row test" href="#extra-${id}-${x}"><span class="row-t">${n}</span><span class="row-s">${s}</span>${icon('go')}</a></li>`)}</ul>`}
       ${T.ch.map(ch => chapter(T, ch, data))}
       ${data ? html`<details class="terms"><summary>用語（${data.terms.length}）</summary><dl>${data.terms.map(([t, d]) => html`<div><dt>${t}</dt><dd>${d}</dd></div>`)}</dl></details>` : ''}`);
   };
@@ -41,11 +42,22 @@ export async function renderUnit(el, t, key) {
   if (!C.data(t)) { el.innerHTML = '<div class="wait" role="status">読みこんでいます</div>'; try { await C.loadTheme(t); } catch { el.innerHTML = String(html`<div class="empty"><h1 tabindex="-1">教材を読みこめませんでした</h1><p>つながるところで、もう一度開いてください。</p><a class="btn quiet" href="#theme-${t}">戻る</a></div>`); return; } if (location.hash !== `#unit-${t}-${key}`) return; }
   const T = C.theme(t), i = T.units.indexOf(u), next = T.units[i + 1], day = today();
   el.innerHTML = String(html`<header class="page-h"><a class="back" href="#theme-${t}">${icon('back')}${T.name}</a><h1 tabindex="-1">${u.name}</h1></header>
-    <div class="unit-body">${lessonBody(u)}</div>
+    <div class="unit-body">${lessonBody(u, true)}</div>
     <button class="btn primary wide" data-act="practice" data-u="${u.id}">この単元を練習する</button>
     <section class="sec"><div class="sec-h"><h2>問題</h2></div><div class="qa">${u.cards.map(id => qa(id, day))}</div></section>
     ${next ? html`<a class="next-unit" href="#unit-${t}-${next.key}"><span>次の単元</span>${next.name}${icon('go')}</a>` : ''}`);
+  wireLabs(el);
   if (!state.lessons[u.id]) { state.lessons[u.id] = day; save(); }
+}
+/** テーマだけの特別な画面（theme.json の extras）。プログラムは src/app/<テーマ>/pages.js にある */
+export async function renderExtra(el, t, id) {
+  const T = C.theme(t), at = location.hash; if (!T) { location.replace('#themes'); return; }
+  el.innerHTML = '<div class="wait" role="status">読みこんでいます</div>';
+  try {
+    const [d, m] = await Promise.all([C.loadTheme(t), import(`./${t}/pages.js`)]); if (location.hash !== at) return;
+    if (!d.extras?.some(x => x[0] === id)) { location.replace(`#theme-${t}`); return; }
+    m.pages[id](el); $('h1', el)?.focus({ preventScroll: true });
+  } catch (e) { console.warn(e); if (location.hash === at) el.innerHTML = String(html`<div class="empty"><h1 tabindex="-1">読みこめませんでした</h1><p>つながるところで、もう一度開いてください。</p><a class="btn quiet" href="#theme-${t}">戻る</a></div>`); }
 }
 /** 問題と答えの1行（開くと、答えと解説が出る） */
 export function qa(id, day = today()) {

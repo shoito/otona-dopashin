@@ -39,8 +39,8 @@ for (const T of Object.values(themes)) {
   };
   put(`data/${T.id}.json`, JSON.stringify({
     use: Object.fromEntries(T.chapters.filter(ch => ch.use).map(ch => [ch.id, [ch.use.title, ch.use.text, ch.use.for]])),
-    units: Object.fromEntries(Object.entries(T.units).map(([u, U]) => [u, { p: U.points, f: pic(U.fig), ex: U.ex, ...(U.more.length && { more: U.more }), ...(U.own && { own: U.own }), ...(U.src.length && { src: U.src }), k: U.cards.map(card) }])),
-    terms: T.terms, figs: Object.fromEntries(Object.entries(T.figs).map(([id, s]) => [id, figure(s)])),
+    units: Object.fromEntries(Object.entries(T.units).map(([u, U]) => [u, { p: U.points, f: pic(U.fig), ex: U.ex, ...(U.lab && { lab: U.lab }), ...(U.more.length && { more: U.more }), ...(U.own && { own: U.own }), ...(U.src.length && { src: U.src }), k: U.cards.map(card) }])),
+    ...(T.extras && { extras: T.extras.map(x => [x.id, x.name, x.text]) }), terms: T.terms, figs: Object.fromEntries(Object.entries(T.figs).map(([id, s]) => [id, figure(s)])),
   }));
 }
 put('data/catalog.json', JSON.stringify(catalog));

@@ -42,6 +42,9 @@
  --color-text-ng:light-dark(var(--p-red-700),var(--p-red-300));
  --color-highlight:var(--color-text-accent);/* 図の強調 */
  --color-world:var(--p-world-1);/* 図の系列の1番目 */
+ /* お金の図（テーマ「経営とお金」）。正解・不正解の緑と赤とは別の色にする。main:額 in:増える・残る out:減る・足りない asset:持っているもの debt:返すお金 own:返さなくてよいお金 */
+ --money-main:light-dark(var(--p-world-1),#6f8ff5);--money-in:light-dark(#0a6b61,#56c2b4);--money-out:light-dark(#a04207,#f3a068);
+ --money-asset:light-dark(var(--p-indigo-100),#26386f);--money-debt:light-dark(#fbe0cc,#5a3012);--money-own:light-dark(#cfece7,#12463f);
  --color-glass:light-dark(#f5f5f7e0,#000000d0);
  --color-overlay:#00000073;
  /* 記憶の濃さ：0:まだ 1:覚えはじめ 2:なじんできた 3:覚えた 4:しっかり覚えた。隣の段と見分けられる差があることを tests/tokens.test.mjs で確かめる */
